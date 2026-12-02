@@ -163,7 +163,7 @@ Roles from the sub-plugin `workflow-app` (install with `/plugin install workflow
 | `mobile-app-builder` | MO | concept, acceptance, review | View on mobile apps, that is platform guidelines, navigation, offline behaviour and data storage. Used in concept, acceptance and review of apps for iOS and Android. | only notes file and evidence | agency-agents/engineering/engineering-mobile-app-builder.md |
 | `mobile-release-engineer` | MR | acceptance, pilot | View on signing, store submission, staged rollout and the checklist before submitting. Used before an app release. | only notes file and evidence | agency-agents/engineering/engineering-mobile-release-engineer.md |
 
-### Module `finance`: Specialist views on controlling, cloud costs, financial models, securities analysis, payments (5)
+### Module `finance`: Controlling, cloud costs, financial models, securities analysis, payments (5)
 
 Roles from the sub-plugin `workflow-finance` (install with `/plugin install workflow-finance@seb-nsu`) are called `workflow-finance:<role>`, the others `workflow:<role>`.
 

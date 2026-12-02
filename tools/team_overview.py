@@ -46,7 +46,7 @@ WORKFLOW_VALUES = ("product", "game", "module")
 MODULES = {
     "ai": "AI features, data pipelines, RAG, agents, MCP",
     "app": "Mobile apps and desktop apps",
-    "finance": "Specialist views on controlling, cloud costs, financial models, securities analysis, payments",
+    "finance": "Controlling, cloud costs, financial models, securities analysis, payments",
     "ops": "Performance, CI and delivery, reliability, backups, incidents",
     "godot": "Games with the Godot engine",
 }

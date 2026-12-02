@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Version des Pakets: in allen Manifesten gleich, nach Semver.
+"""Version of the package: the same in all manifests, after semver.
 
-    python3 tools/version.py            # aktuelle Version zeigen
-    python3 tools/version.py 1.1.0      # in allen Manifesten setzen
+    python3 tools/version.py            # show the current version
+    python3 tools/version.py 1.1.0      # set it in all manifests
 
-Claude Code liefert einen neuen Stand nur aus, wenn die Version steigt. Änderungen auf `main`
-ohne neue Version kommen bei den Nutzern nicht an. Nur Standardbibliothek.
+Claude Code only delivers a new state when the version rises. Changes on `main`
+without a new version do not reach the users. Standard library only.
 """
 from __future__ import annotations
 
@@ -14,29 +14,29 @@ import re
 import sys
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 
-def manifeste() -> list[Path]:
-    return [WURZEL / ".claude-plugin" / "plugin.json", WURZEL / "plugin.json",
-            *sorted(WURZEL.glob("plugins/*/.claude-plugin/plugin.json"))]
+def manifests() -> list[Path]:
+    return [ROOT / ".claude-plugin" / "plugin.json", ROOT / "plugin.json",
+            *sorted(ROOT.glob("plugins/*/.claude-plugin/plugin.json"))]
 
 
 def main() -> int:
     if len(sys.argv) == 1:
-        versionen = {json.loads(p.read_text(encoding="utf-8")).get("version") for p in manifeste()}
-        print(", ".join(sorted(str(v) for v in versionen)))
-        return 0 if len(versionen) == 1 else 1
-    neu = sys.argv[1]
-    if not SEMVER.match(neu):
-        print(f"{neu} ist keine Version der Form 1.2.3.", file=sys.stderr)
+        versions = {json.loads(p.read_text(encoding="utf-8")).get("version") for p in manifests()}
+        print(", ".join(sorted(str(v) for v in versions)))
+        return 0 if len(versions) == 1 else 1
+    new = sys.argv[1]
+    if not SEMVER.match(new):
+        print(f"{new} is not a version of the form 1.2.3.", file=sys.stderr)
         return 1
-    for pfad in manifeste():
-        daten = json.loads(pfad.read_text(encoding="utf-8"))
-        daten["version"] = neu
-        pfad.write_text(json.dumps(daten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Version {neu} in {len(manifeste())} Manifesten gesetzt.")
+    for path in manifests():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["version"] = new
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Version {new} set in {len(manifests())} manifests.")
     return 0
 
 

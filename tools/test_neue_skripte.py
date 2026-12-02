@@ -117,6 +117,15 @@ class SitzungAuswerten(unittest.TestCase):
         text = self.bericht("--skill", "workflow:sitzung-auswerten")
         self.assertIn("in der Skill-Liste der Sitzung: nein", text)
 
+    def test_rollen_der_sitzung_mit_eigener_zeitleiste(self) -> None:
+        ordner = self.verlauf.parent / "sitzung" / "subagents"
+        ordner.mkdir(parents=True)
+        (ordner / "agent-1.jsonl").write_text(json.dumps(VERLAUF[3]) + "\n", encoding="utf-8")
+        (ordner / "agent-1.meta.json").write_text(json.dumps({"agentType": "workflow-betrieb:sre", "model": "m"}), encoding="utf-8")
+        text = self.bericht()
+        self.assertIn("## Rolle `workflow-betrieb:sre`", text)
+        self.assertIn("Fehler und Ablehnungen: 1.", text)
+
     def test_ohne_verlauf(self) -> None:
         e = lauf(SITZUNG, str(Path(self.tmp.name) / "fehlt.jsonl"))
         self.assertEqual(e.returncode, 2)

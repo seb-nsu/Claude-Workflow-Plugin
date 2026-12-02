@@ -985,5 +985,21 @@
  {
   "alt": "wird. Die Entscheidung über den Merge trifft der Mensch.",
   "neu": "wird. Die Entscheidung über den Merge trifft der Mensch. Danach führt"
+ },
+ {
+  "alt": "berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (Wert kurz ändern,",
+  "neu": "berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (in einer"
+ },
+ {
+  "alt": "rot, zurück). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu",
+  "neu": "Wegwerf-Kopie außerhalb des Projekts einen Wert ändern, rot; im Projekt keinen Code ändern). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu"
+ },
+ {
+  "alt": "dass er anschlägt: kurz einen Wert im Code ändern, Test rot, Änderung zurück. Ein Test,",
+  "neu": "einen Wert im Code ändern, Test rot. Im Projekt selbst ändert er keinen Code, auch nicht"
+ },
+ {
+  "alt": "der bei falschem Verhalten grün bleibt, hält nichts fest.",
+  "neu": "kurz (Schreibrecht nur für Tests). Ein Test, der bei falschem Verhalten grün bleibt,"
  }
 ]

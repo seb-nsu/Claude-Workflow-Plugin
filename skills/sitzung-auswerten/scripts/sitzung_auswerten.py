@@ -17,7 +17,8 @@ Aufruf:
     python3 sitzung_auswerten.py --liste [<projektordner>]
 
 Die Verlaufsdateien liegen unter ~/.claude/projects/<Projektpfad mit - statt />/<id>.jsonl;
-Rollen einer Sitzung, wenn vorhanden, unter <id>/subagents/. `--liste` zeigt die
+Rollen einer Sitzung stehen unter <id>/subagents/; das Skript wertet sie mit aus, je Rolle
+eine eigene Zeitleiste. `--liste` zeigt die
 letzten Sitzungen eines Projekts. Nur Standardbibliothek.
 """
 from __future__ import annotations
@@ -150,6 +151,23 @@ def bericht(datei: Path, ergebnis: dict) -> str:
     return "\n".join(zeilen) + "\n"
 
 
+def rollen_berichte(verlauf: Path) -> str:
+    """Verläufe der Rollen dieser Sitzung (<id>/subagents/*.jsonl), je Rolle eine Zeitleiste."""
+    teile = []
+    for datei in sorted((verlauf.parent / verlauf.stem / "subagents").glob("*.jsonl")):
+        meta = datei.with_suffix(".meta.json")
+        try:
+            angaben = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+        except json.JSONDecodeError:
+            angaben = {}
+        ergebnis = auswerten(lesen(datei))
+        teile += ["", f"## Rolle `{angaben.get('agentType', datei.stem)}` ({datei.name})", "",
+                  f"Modell: {angaben.get('model', 'unbekannt')}. Fehler und Ablehnungen: {ergebnis['fehler']}.", "",
+                  "| Zeile | Zeit | Art | Was |", "| --- | --- | --- | --- |"]
+        teile += [f"| {n} | {z} | {a} | {w.replace('|', '/')} |" for n, z, a, w in ergebnis["zeitleiste"]]
+    return "\n".join(teile) + ("\n" if teile else "")
+
+
 def liste(ordner: Path) -> int:
     dateien = sorted(ordner.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:10]
     if not dateien:
@@ -174,6 +192,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Verlaufsdatei fehlt. Mit --liste die letzten Sitzungen des Projekts anzeigen.")
         return 2
     text = bericht(args.verlauf, auswerten(lesen(args.verlauf), args.skill))
+    text += rollen_berichte(args.verlauf)
     if args.ziel:
         args.ziel.parent.mkdir(parents=True, exist_ok=True)
         args.ziel.write_text(text, encoding="utf-8")

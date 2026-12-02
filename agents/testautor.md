@@ -50,8 +50,8 @@ sie nicht und richtest dich nicht nach ihr.
 
 **Weg `umbau`** (steht im Auftrag): Du schreibst Charakterisierungstests, die das heutige
 Verhalten festhalten, auch wo es seltsam wirkt. Sie sind auf dem alten Stand grün. Je
-berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (Wert kurz ändern,
-rot, zurück). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu
+berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (in einer
+Wegwerf-Kopie außerhalb des Projekts einen Wert ändern, rot; im Projekt keinen Code ändern). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu
 korrigieren. Einzelheiten: `skills/team-entwicklung/referenz/wege.md` im Plugin-Ordner.
 
 Dein Schreibbereich wird technisch geprüft. Wird ein Schreibversuch oder ein Befehl

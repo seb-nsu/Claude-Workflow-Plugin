@@ -23,8 +23,10 @@ tauschen) hat ein einziges Kriterium: **Das beobachtbare Verhalten bleibt gleich
    Fehlt eine Testmöglichkeit (Code nicht aufrufbar), nennt er die kleinste Naht, die ein
    Test bräuchte; die Teamleitung entscheidet mit dem Menschen.
 3. **Gegenprobe.** Der `testautor` zeigt für mindestens einen Test je berührter Stelle,
-   dass er anschlägt: kurz einen Wert im Code ändern, Test rot, Änderung zurück. Ein Test,
-   der bei falschem Verhalten grün bleibt, hält nichts fest.
+   dass er anschlägt: in einer Wegwerf-Kopie des Projekts außerhalb des Arbeitsordners
+   einen Wert im Code ändern, Test rot. Im Projekt selbst ändert er keinen Code, auch nicht
+   kurz (Schreibrecht nur für Tests). Ein Test, der bei falschem Verhalten grün bleibt,
+   hält nichts fest.
 4. **Eigener Commit** mit den Charakterisierungstests, vor jeder Änderung am Code.
 5. **Umbauen.** Der `umsetzer` baut um; die Charakterisierungstests ändert niemand. Wird
    einer rot, ist das eine Verhaltensänderung: anhalten und dem Menschen zeigen. Will der

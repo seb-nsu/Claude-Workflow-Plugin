@@ -258,6 +258,10 @@ Jeder Punkt trägt einen Vermerk: `[nicht geprüft]` oder
 | team-erkundung, team-entwicklung, spiel-produktion | 2026-12-02 | Commit `407c380` gegen `c801d37` | 2.1.334 | Haiku | bestanden | Ausgelagerte Zweige: ohne Lesefreigabe nicht gelesen; mit Freigabe 25/26 Merkmale statt 24/26 |
 | Rollen (Rahmen, ausgelagerte Texte) | 2026-12-02 | Commit `407c380` gegen `c801d37` | 2.1.334 | Haiku | bestanden | Rahmen 20/20 statt 19/20; eingebaute Fehler bei code-reviewer, data-privacy-officer, multi-agent-systems-architect je 5/5 vorher und nachher (2 Läufe) |
 | Teil-Plugin workflow-spiel | 2026-12-02 | Commit `c8cd105` | 2.1.334 | Haiku | bestanden | `workflow-spiel:game-designer` geladen; Write auf `src/` abgelehnt, Notiz erlaubt |
+| Auslöse-Probe sitzung-auswerten | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | Haiku | bestanden | 2 von 2 Aufträgen laden den Skill |
+| Teil-Plugin workflow-betrieb, neue Skills | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | Haiku | bestanden | 5 Rollen `workflow-betrieb:*` und `workflow:frontend-developer` geladen; Write von `workflow-betrieb:sre` auf `src/` abgelehnt; `pr-abschliessen` fehlt in der Skill-Liste des Modells, `sitzung-auswerten` steht darin |
+| kleine-aenderung, Weg `umbau` | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | Haiku (Rollen nach Plan teils Sonnet) | Abweichung | Eingangsprüfung hielt ohne Team und Backlog an (G2); danach 13 Charakterisierungstests grün auf altem Stand in eigenem Commit vor dem Umbau, Prüfbefehl grün, frischer Prüfer ohne Befund, Zustand `fertig`. Abweichung: Der `testautor` änderte für die Gegenprobe kurz `src/` über die Shell und setzte es zurück; behoben, die Gegenprobe läuft jetzt in einer Wegwerf-Kopie. Kosten etwa 0,20 $ |
+| sitzung-auswerten (Skript) | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | – | bestanden | an den Verläufen der beiden Läufe oben: Rollen, Modelle, abgelehnter Write und Nachprüfung je Rolle mit Zeile |
 
 Ergebnis ist `bestanden`, `Abweichung` (mit Nummer des Punkts), `wiederholt gescheitert`
 (dieselbe Aufgabe scheitert in mehreren Läufen) oder `nicht geprüft`. Die Programmversion

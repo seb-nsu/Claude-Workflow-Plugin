@@ -1,67 +1,67 @@
-// PreToolUse-Hook für Bash: schreibt Befehle über rtk um, damit ihre Ausgabe gekürzt wird,
-// bevor ein Modell sie liest (https://github.com/rtk-ai/rtk).
+// PreToolUse hook for Bash: rewrites commands through rtk, so that their output is shortened
+// before a model reads it (https://github.com/rtk-ai/rtk).
 //
-// Ersetzt den Hook, den "rtk init -g" anlegt; beide zusammen schreiben doppelt um. Vorteile
-// gegenüber jenem: braucht weder Bash noch jq, und der Prüfbefehl des Projekts bleibt
-// ungekürzt, damit seine Ausgabe als Beleg taugt (im Workflow-Plugin: Bauplan, Regel 4).
+// Replaces the hook that "rtk init -g" creates; both together rewrite twice. Advantages
+// over that one: needs neither Bash nor jq, and the project's check command stays
+// unshortened, so that its output works as evidence (in the workflow plugin: blueprint, rule 4).
 //
-// Diese Datei ist im Daily-Plugin und im Workflow-Plugin gleich (Test:
-// tools/test_gleiche_teile.py). Sind beide aktiv, schreibt nur einer um (einmal.mjs).
+// This file is the same in the daily plugin and the workflow plugin (test:
+// tools/test_shared_parts.py). If both are active, only one rewrites (once.mjs).
 //
-// Ablauf:
-// - rtk nicht installiert oder "rtk": false in .claude/workflow.json: nichts.
-// - Befehl enthält "pruefbefehl" oder "vor_commit" aus .claude/workflow.json: nichts.
-// - Sonst "rtk rewrite <befehl>". Antwort nach dem Protokoll von rtk:
-//     0 + Ausgabe  umschreiben und erlauben (eine Allow-Regel des Menschen passt)
-//     3 + Ausgabe  umschreiben, Claude Code fragt wie sonst nach
-//     1, 2, sonst  unverändert lassen (2: eine Deny-Regel greift, die Claude Code selbst anwendet)
-// Erlaubt wird also nur, was die eigenen Allow-Regeln ohnehin erlauben. Die Schutzregeln für
-// Rollen im Workflow-Plugin (befehle.mjs) prüfen den ursprünglichen Befehl; eine Ablehnung
-// dort geht jeder Erlaubnis von hier vor.
+// Flow:
+// - rtk not installed or "rtk": false in .claude/workflow.json: nothing.
+// - Command contains "check_command" or "pre_commit" from .claude/workflow.json: nothing.
+// - Otherwise "rtk rewrite <command>". Answer according to rtk's protocol:
+//     0 + output   rewrite and allow (an allow rule of the human matches)
+//     3 + output   rewrite, Claude Code asks as usual
+//     1, 2, other  leave unchanged (2: a deny rule applies, which Claude Code applies itself)
+// So only what the human's own allow rules already allow is allowed. The guard rules for
+// roles in the workflow plugin (commands.mjs) check the original command; a denial
+// there takes precedence over any permission from here.
 
 import { spawnSync } from "node:child_process";
-import { einmal } from "./einmal.mjs";
-import { durchlassen, eingabeLesen, konfigLesen, warnen, wurzelFinden } from "./gemeinsam.mjs";
+import { once } from "./once.mjs";
+import { findRoot, passThrough, readConfig, readInput, warn } from "./common.mjs";
 
-export function ausgenommen(befehl, konfig) {
-  return ["pruefbefehl", "vor_commit"].some((schluessel) => {
-    const wert = konfig[schluessel];
-    return typeof wert === "string" && wert.trim() && befehl.includes(wert.trim());
+export function exempt(command, config) {
+  return ["check_command", "pre_commit"].some((key) => {
+    const value = config[key];
+    return typeof value === "string" && value.trim() && command.includes(value.trim());
   });
 }
 
 try {
-  const eingabe = eingabeLesen();
-  const befehl = eingabe?.tool_input?.command;
-  if (typeof befehl !== "string" || !befehl.trim() || /^\s*rtk\s/.test(befehl)) durchlassen();
+  const input = readInput();
+  const command = input?.tool_input?.command;
+  if (typeof command !== "string" || !command.trim() || /^\s*rtk\s/.test(command)) passThrough();
 
-  const wurzel = wurzelFinden(eingabe.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd());
-  const konfig = konfigLesen(wurzel);
-  if (konfig.rtk === false || ausgenommen(befehl, konfig)) durchlassen();
-  if (!einmal(eingabe, "rtk")) durchlassen();
+  const root = findRoot(input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd());
+  const config = readConfig(root);
+  if (config.rtk === false || exempt(command, config)) passThrough();
+  if (!once(input, "rtk")) passThrough();
 
-  const umgebung = { ...process.env };
-  // Dieser Kanal lockert die Freigabeprüfung von rtk; ein geerbter Wert darf nicht durchkommen.
-  delete umgebung.RTK_REWRITE_HOST;
-  const lauf = spawnSync("rtk", ["rewrite", befehl], {
-    encoding: "utf8", timeout: 5000, env: umgebung, cwd: wurzel || undefined, windowsHide: true,
+  const env = { ...process.env };
+  // This channel loosens rtk's permission check; an inherited value must not get through.
+  delete env.RTK_REWRITE_HOST;
+  const run = spawnSync("rtk", ["rewrite", command], {
+    encoding: "utf8", timeout: 5000, env, cwd: root || undefined, windowsHide: true,
   });
-  if (lauf.error) durchlassen(); // rtk nicht installiert oder nicht startbar
+  if (run.error) passThrough(); // rtk not installed or cannot start
 
-  const neu = (lauf.stdout || "").trim();
-  if (![0, 3].includes(lauf.status) || !neu || neu === befehl.trim()) durchlassen();
+  const rewritten = (run.stdout || "").trim();
+  if (![0, 3].includes(run.status) || !rewritten || rewritten === command.trim()) passThrough();
 
-  const ausgabe = {
+  const output = {
     hookEventName: "PreToolUse",
-    updatedInput: { ...eingabe.tool_input, command: neu },
+    updatedInput: { ...input.tool_input, command: rewritten },
   };
-  if (lauf.status === 0) {
-    ausgabe.permissionDecision = "allow";
-    ausgabe.permissionDecisionReason = "rtk: gekürzte Ausgabe (Allow-Regel passt)";
+  if (run.status === 0) {
+    output.permissionDecision = "allow";
+    output.permissionDecisionReason = "rtk: shortened output (allow rule matches)";
   }
-  process.stdout.write(JSON.stringify({ hookSpecificOutput: ausgabe }));
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: output }));
   process.exit(0);
-} catch (fehler) {
-  warnen(`rtk-Hook übersprungen (${fehler.message})`);
+} catch (error) {
+  warn(`rtk hook skipped (${error.message})`);
   process.exit(0);
 }

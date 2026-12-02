@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/schreibrecht.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/write-access.mjs\"",
             "timeout": 15
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/befehle.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/commands.mjs\"",
             "timeout": 1200
           },
           {
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/nachpruefung.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/post-check.mjs\"",
             "timeout": 30
           }
         ]
@@ -43,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/nachpruefung.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/post-check.mjs\"",
             "timeout": 30
           }
         ]

@@ -1,23 +1,23 @@
-// SessionStart-Hook: Gibt es im Projekt eine CLAUDE.md in genau dieser Schreibweise?
+// SessionStart hook: does the project have a CLAUDE.md spelled exactly like this?
 //
-// - Kein Git-Projekt: nichts.
-// - CLAUDE.md vorhanden: nichts, außer sie ist sehr lang (sie wird in jeder Sitzung geladen).
-//   Gemessen in Zeichen, weil die Kosten an der Textmenge hängen, nicht an der Zahl der Zeilen.
-// - Nur claude.md, Claude.md o. Ä.: Hinweis auf Umbenennen. Unter Windows und macOS findet
-//   Claude Code die Datei, unter Linux und in Cloud-Sitzungen nicht.
-// - Keine Datei: Hinweis, sie zuerst anzulegen.
+// - Not a git project: nothing.
+// - CLAUDE.md present: nothing, unless it is very long (it is loaded in every session).
+//   Measured in characters, because the cost depends on the amount of text, not the number of lines.
+// - Only claude.md, Claude.md or similar: hint to rename it. On Windows and macOS Claude Code
+//   finds the file, on Linux and in cloud sessions it does not.
+// - No file: hint to create it first.
 //
-// Die Ausgabe kommt als zusätzlicher Kontext in die Sitzung. Ist alles in Ordnung, gibt der
-// Hook nichts aus und kostet keine Tokens. Abschalten je Projekt: "claude_md_hinweis": false
+// The output goes into the session as additional context. If everything is fine, the hook
+// prints nothing and costs no tokens. Turn off per project: "claude_md_hint": false
 // in .claude/workflow.json.
 
 import fs from "node:fs";
 import path from "node:path";
-import { eingabeLesen, konfigLesen, warnen, wurzelFinden } from "./gemeinsam.mjs";
+import { findRoot, readConfig, readInput, warn } from "./common.mjs";
 
-export const GRENZE_ZEICHEN = 10000; // etwa 2.500 bis 3.000 Tokens
+export const LIMIT_CHARACTERS = 10000; // about 2,500 to 3,000 tokens
 
-function melden(text) {
+function report(text) {
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: text },
   }));
@@ -25,42 +25,42 @@ function melden(text) {
 }
 
 try {
-  const eingabe = eingabeLesen() || {};
-  const wurzel = wurzelFinden(eingabe.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd());
-  if (!wurzel) process.exit(0);
-  if (konfigLesen(wurzel).claude_md_hinweis === false) process.exit(0);
+  const input = readInput() || {};
+  const root = findRoot(input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd());
+  if (!root) process.exit(0);
+  if (readConfig(root).claude_md_hint === false) process.exit(0);
 
-  // Genaue Namen vergleichen: existsSync ist unter Windows und macOS unempfindlich für Groß- und Kleinschreibung.
-  const namen = fs.readdirSync(wurzel);
-  if (namen.includes("CLAUDE.md")) {
-    const zeichen = fs.readFileSync(path.join(wurzel, "CLAUDE.md"), "utf8").length;
-    if (zeichen > GRENZE_ZEICHEN) {
-      melden(
-        `Hinweis von daily: Die CLAUDE.md dieses Projekts hat ${zeichen} Zeichen (etwa ${Math.round(zeichen / 3.5)} Tokens) und wird in jeder Sitzung geladen. `
-        + "Schlage dem Menschen einmal vor, Details in docs/ auszulagern und dort zu verlinken. Nicht ungefragt ändern.",
+  // Compare exact names: existsSync is case-insensitive on Windows and macOS.
+  const names = fs.readdirSync(root);
+  if (names.includes("CLAUDE.md")) {
+    const characters = fs.readFileSync(path.join(root, "CLAUDE.md"), "utf8").length;
+    if (characters > LIMIT_CHARACTERS) {
+      report(
+        `Note from daily: this project's CLAUDE.md has ${characters} characters (about ${Math.round(characters / 3.5)} tokens) and is loaded in every session. `
+        + "Suggest to the human once to move details into docs/ and link them there. Do not change it unasked.",
       );
     }
     process.exit(0);
   }
 
-  const falsch = namen.find((n) => n.toLowerCase() === "claude.md");
-  if (falsch) {
-    melden(
-      `Hinweis von daily: Die Projektdatei heißt "${falsch}" statt "CLAUDE.md". `
-      + "Unter Linux und in Cloud-Sitzungen lädt Claude Code sie deshalb nicht. "
-      + `Schlage dem Menschen vor, sie umzubenennen (git mv "${falsch}" tmp.md && git mv tmp.md CLAUDE.md).`,
+  const wrong = names.find((n) => n.toLowerCase() === "claude.md");
+  if (wrong) {
+    report(
+      `Note from daily: the project file is called "${wrong}" instead of "CLAUDE.md". `
+      + "On Linux and in cloud sessions Claude Code therefore does not load it. "
+      + `Suggest to the human to rename it (git mv "${wrong}" tmp.md && git mv tmp.md CLAUDE.md).`,
     );
   }
 
-  const agents = namen.includes("AGENTS.md");
-  melden(
-    "Hinweis von daily: Dieses Projekt hat keine CLAUDE.md. "
+  const agents = names.includes("AGENTS.md");
+  report(
+    "Note from daily: this project has no CLAUDE.md. "
     + (agents
-      ? "Es gibt eine AGENTS.md. Schlage vor, eine CLAUDE.md mit der Zeile \"@AGENTS.md\" anzulegen. "
-      : "Schlage dem Menschen vor, sie zuerst anzulegen (/init oder von Hand): Zweck, Befehle zum Installieren und Prüfen, Aufbau, Regeln. ")
-    + "Nicht ungefragt anlegen.",
+      ? "There is an AGENTS.md. Suggest creating a CLAUDE.md with the line \"@AGENTS.md\". "
+      : "Suggest to the human to create it first (/init or by hand): purpose, commands to install and check, structure, rules. ")
+    + "Do not create it unasked.",
   );
-} catch (fehler) {
-  warnen(`CLAUDE.md-Hinweis übersprungen (${fehler.message})`);
+} catch (error) {
+  warn(`CLAUDE.md hint skipped (${error.message})`);
   process.exit(0);
 }

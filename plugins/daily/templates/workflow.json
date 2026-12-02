@@ -1,0 +1,9 @@
+{
+  "check_command": "npm test --silent",
+  "pre_commit": "npm test --silent",
+  "pre_commit_seconds": 600,
+  "notes_dir": "docs",
+  "rtk": true,
+  "claude_md_hint": true,
+  "checker": "always"
+}

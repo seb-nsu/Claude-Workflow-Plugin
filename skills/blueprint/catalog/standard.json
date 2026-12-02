@@ -1,0 +1,24 @@
+{
+  "_note": "The plugin's default. Do not change it here: your own values belong in the machine's catalog (~/.claude/workflow/catalog.json).",
+  "tiers": {
+    "strong": {
+      "model": "opus",
+      "effort": "high",
+      "fallback": ["standard"],
+      "note": "Judgement and cross-check: acceptance, review, reality check, concept critique"
+    },
+    "standard": {
+      "model": "sonnet",
+      "effort": "medium",
+      "fallback": ["strong"],
+      "note": "Implementation and specialist views"
+    },
+    "cheap": {
+      "model": "haiku",
+      "effort": "low",
+      "fallback": ["standard"],
+      "note": "Collecting, reconciling, retro"
+    }
+  },
+  "tools": {}
+}

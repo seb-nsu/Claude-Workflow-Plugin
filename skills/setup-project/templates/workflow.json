@@ -1,0 +1,47 @@
+{
+  "_note": "Settings of the workflow plugin for this project. Keys starting with _ are ignored.",
+
+  "workflow": "product",
+  "modules": [],
+
+  "_note_language": "Language of everything a run writes (notes, reports, handoffs, commit messages). Without it, the language of CLAUDE.md applies, otherwise English.",
+  "language": "en",
+
+  "_note_rigor": "How much effort each team spends: light, standard or full (table in the blueprint). Leaving it out means: as before, by occasion. A single phase can differ: \"phases\": { \"acceptance\": { \"rigor\": \"full\" } }.",
+  "rigor": "light",
+
+  "phases": {
+    "_note": "Per phase: false disables; otherwise tier (from the catalog: strong, standard, cheap or your own), thinking (true, false) and rigor (light, standard, full). Short form without catalog: model and effort directly.",
+    "backlog": { "tier": "standard" },
+    "acceptance": { "tier": "strong", "thinking": true },
+    "discovery": false
+  },
+  "capabilities": {
+    "_note": "Per phase, what is needed outside Claude Code. Name capabilities, not programs; the tool comes from the machine's catalog.",
+    "production": []
+  },
+  "guides": {
+    "_note": "Per phase, the documents in which the project records how it works with the tools. Read before the first step; they take precedence over the skills.",
+    "production": []
+  },
+
+  "check_command": "<full check as in CI, e.g. ruff check src tests && python3 -m pytest>",
+  "pre_commit": "<quick check before every commit, e.g. ruff check src tests && python3 -m pytest -m 'not slow' -q>",
+  "pre_commit_seconds": 600,
+
+  "backlog": "docs/backlog.csv",
+  "concept": "docs/concept/concept.md",
+  "notes_dir": "docs",
+  "traceability": "docs/traceability.md",
+  "id_pattern": "",
+
+  "write_paths": {
+    "tests": ["tests/**"],
+    "notes": [],
+    "implementer": ["src/**", "docs/**"]
+  },
+
+  "locked": [
+    { "path": "<generated/files/**>", "hint": "Regenerate with <command>." }
+  ]
+}

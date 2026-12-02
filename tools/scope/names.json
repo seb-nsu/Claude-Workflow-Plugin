@@ -1,5 +1,5 @@
 {
- "rollen": [
+ "roles": [
   "accessibility-auditor",
   "ai-generated-code-auditor",
   "api-tester",
@@ -93,7 +93,7 @@
   "weiter",
   "wer"
  ],
- "phasen": [
+ "phases": [
   "abnahme",
   "backlog",
   "balancing",
@@ -106,13 +106,13 @@
   "produktion",
   "review"
  ],
- "rollensets": [
+ "role_sets": [
   "godot-spiel",
   "konzept",
   "python-web",
   "wirtschaftssim"
  ],
- "skripte": [
+ "scripts": [
   "bauplan/eingang.py",
   "bauplan/katalog.py",
   "graph/rueckverfolgung.py",

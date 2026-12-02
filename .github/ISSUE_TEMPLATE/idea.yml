@@ -1,19 +1,19 @@
-name: Idee
-description: Vorschlag für einen neuen Skill, eine Rolle oder eine Verbesserung.
-labels: [idee]
+name: Idea
+description: Proposal for a new skill, a role or an improvement.
+labels: [idea]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Welches Problem löst die Idee, und für wen?
+      label: Which problem does the idea solve, and for whom?
     validations:
       required: true
   - type: textarea
-    id: vorschlag
+    id: proposal
     attributes:
-      label: Vorschlag
+      label: Proposal
   - type: textarea
-    id: quelle
+    id: source
     attributes:
-      label: Vorbild oder Quelle
-      description: Stammt die Idee aus einem anderen Projekt? Dann bitte mit Link und Lizenz.
+      label: Model or source
+      description: Does the idea come from another project? Then please with link and licence.

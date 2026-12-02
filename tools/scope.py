@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Umfang einfrieren: „kein Umfangsverlust“ wird geprüft, nicht behauptet.
+"""Freeze the scope: "no loss of scope" is checked, not claimed.
 
-Zwei Ebenen:
-1. Namen: alle Rollen, Skills, Phasen, Rollensets und Skripte stehen in tools/umfang/namen.json.
-   Jeder Name muss weiter vorhanden sein, im Plugin selbst oder in einem Teil-Plugin unter
-   plugins/<name>/. Neue Namen sind erlaubt.
-2. Inhalt: Jede Textzeile der von Hand geschriebenen Teile (Skills, Rollen, README, pruefung/)
-   steht als kurzer Hash in tools/umfang/zeilen.txt. Jede muss weiter irgendwo im Plugin
-   stehen, gleich in welcher Markdown-Datei. Verschieben und Auslagern ist also frei;
-   Löschen nicht. Wird eine Zeile umformuliert, steht das Paar in tools/umfang/ersetzt.json
-   ({"alt": "...", "neu": "..."}); die neue Fassung muss dann vorhanden sein. Soll der alte
-   Wortlaut nicht im Paket stehen bleiben (etwa ein persönlicher Bezug vor der Veröffentlichung),
-   steht statt "alt" sein Kurz-Hash unter "alt_kurz", mit einem "grund".
+Two levels:
+1. Names: all roles, skills, phases, role sets and scripts are in tools/scope/names.json.
+   Every name must still exist, in the plugin itself or in a sub-plugin under
+   plugins/<name>/. New names are allowed. A renamed name is in tools/scope/renamed.json
+   ({"old": "new"}); then the new name must exist.
+2. Content: every text line of the hand-written parts (skills, roles, README, evals/)
+   is in tools/scope/lines.txt as a short hash. Each one must still be somewhere in the plugin,
+   in whatever Markdown file. Moving and moving out is free; deleting is not. If a line
+   is reworded, the pair is in tools/scope/replaced.json ({"old": "...", "new": "..."}); the new
+   version must then be present. If the old wording should not stay in the package (for example a
+   personal reference before publication), its short hash is under "old_short" instead of "old",
+   with a "reason".
+   Translated lines (German 1.x to English 2.0) are in tools/scope/translated.txt, one line per old
+   hash: "<old hash> <new hash> …". The old line counts as present if one of its translations is
+   present ("-" marks a translation too short to count).
 
-Aufruf:
-    python3 tools/umfang.py              # prüfen, Exit 1 bei Verlust
-    python3 tools/umfang.py --schreiben  # Stand neu schreiben (nur wenn die Prüfung besteht)
-Nur Standardbibliothek.
+Usage:
+    python3 tools/scope.py           # check, exit 1 on a loss
+    python3 tools/scope.py --write   # write the state anew (only if the check passes)
+Standard library only.
 """
 from __future__ import annotations
 
@@ -27,124 +31,148 @@ import re
 import sys
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
-ABLAGE = WURZEL / "tools" / "umfang"
-NAMEN = ABLAGE / "namen.json"
-ZEILEN = ABLAGE / "zeilen.txt"
-ERSETZT = ABLAGE / "ersetzt.json"
+ROOT = Path(__file__).resolve().parent.parent
+STORE = ROOT / "tools" / "scope"
+NAMES = STORE / "names.json"
+LINES = STORE / "lines.txt"
+REPLACED = STORE / "replaced.json"
+RENAMED = STORE / "renamed.json"
+TRANSLATED = STORE / "translated.txt"
 
-# Was eingefroren wird (von Hand geschrieben oder Grundlage der Rollen).
-EINGEFROREN = ("skills/**/*.md", "agents/*.md", "plugins/*/skills/**/*.md", "plugins/*/agents/*.md",
-               "README.md", "pruefung/*.md")
-# Wo eine Zeile wieder auftauchen darf: jede Markdown-Datei des Plugins.
-FUNDORTE = ("**/*.md",)
-AUSGENOMMEN = ("docs/review/", "docs/erkundung/", ".git/")
+# What is frozen (written by hand or the basis of the roles).
+FROZEN = ("skills/**/*.md", "agents/*.md", "plugins/*/skills/**/*.md", "plugins/*/agents/*.md",
+          "README.md", "evals/*.md")
+# Where a line may show up again: every Markdown file of the plugin.
+FOUND_IN = ("**/*.md",)
+EXCLUDED = ("docs/review/", "docs/discovery/", "docs/erkundung/", ".git/")
 
-PLUGIN_WURZELN = lambda: [WURZEL, *sorted(p for p in (WURZEL / "plugins").glob("*") if p.is_dir())]
+PLUGIN_ROOTS = lambda: [ROOT, *sorted(p for p in (ROOT / "plugins").glob("*") if p.is_dir())]
 
 
-def norm(zeile: str) -> str:
-    z = re.sub(r"\s+", " ", zeile).strip()
-    z = re.sub(r"^(?:[-*>]|\d+\.)\s+", "", z)  # Aufzählungszeichen dürfen wechseln
+def norm(line: str) -> str:
+    z = re.sub(r"\s+", " ", line).strip()
+    z = re.sub(r"^(?:[-*>]|\d+\.)\s+", "", z)  # bullet characters may change
     return z
 
 
-def zaehlt(z: str) -> bool:
+def counts(z: str) -> bool:
     return len(z) >= 12 and not re.fullmatch(r"[|:\- `~#]*", z)
 
 
-def kurz(z: str) -> str:
+def short(z: str) -> str:
     return hashlib.sha1(z.encode("utf-8")).hexdigest()[:10]
 
 
-def dateien(muster: tuple[str, ...]) -> list[Path]:
-    gefunden: set[Path] = set()
-    for m in muster:
-        gefunden.update(p for p in WURZEL.glob(m) if p.is_file())
-    return sorted(p for p in gefunden if not any(a in p.relative_to(WURZEL).as_posix() for a in AUSGENOMMEN))
+def files(patterns: tuple[str, ...]) -> list[Path]:
+    found: set[Path] = set()
+    for m in patterns:
+        found.update(p for p in ROOT.glob(m) if p.is_file())
+    return sorted(p for p in found if not any(a in p.relative_to(ROOT).as_posix() for a in EXCLUDED))
 
 
-def zeilen(muster: tuple[str, ...]) -> set[str]:
-    menge: set[str] = set()
-    for datei in dateien(muster):
-        for zeile in datei.read_text(encoding="utf-8").splitlines():
-            z = norm(zeile)
-            if zaehlt(z):
-                menge.add(z)
-    return menge
+def lines(patterns: tuple[str, ...]) -> set[str]:
+    result: set[str] = set()
+    for path in files(patterns):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            z = norm(line)
+            if counts(z):
+                result.add(z)
+    return result
 
 
-def namen() -> dict[str, list[str]]:
-    rollen, skills, rollensets, skripte = set(), set(), set(), set()
-    for basis in PLUGIN_WURZELN():
-        rollen.update(p.stem for p in (basis / "agents").glob("*.md"))
-        skills.update(p.parent.name for p in (basis / "skills").glob("*/SKILL.md"))
-        rollensets.update(p.stem for p in (basis / "skills").glob("*/rollensets/*.md"))
-        skripte.update(f"{p.parent.parent.name}/{p.name}" for p in (basis / "skills").glob("*/scripts/*.py"))
-    text = (WURZEL / "hooks" / "gemeinsam.mjs").read_text(encoding="utf-8")
-    block = re.search(r"PHASEN = \[(.*?)\]", text, re.S).group(1)
-    phasen = re.findall(r'"([a-z]+)"', block)
-    return {"rollen": sorted(rollen), "skills": sorted(skills), "phasen": sorted(phasen),
-            "rollensets": sorted(rollensets), "skripte": sorted(skripte)}
+def names() -> dict[str, list[str]]:
+    roles, skills, role_sets, scripts = set(), set(), set(), set()
+    for base in PLUGIN_ROOTS():
+        roles.update(p.stem for p in (base / "agents").glob("*.md"))
+        skills.update(p.parent.name for p in (base / "skills").glob("*/SKILL.md"))
+        role_sets.update(p.stem for p in (base / "skills").glob("*/role-sets/*.md"))
+        scripts.update(f"{p.parent.parent.name}/{p.name}" for p in (base / "skills").glob("*/scripts/*.py"))
+    text = (ROOT / "hooks" / "common.mjs").read_text(encoding="utf-8")
+    block = re.search(r"PHASES = \[(.*?)\]", text, re.S).group(1)
+    phases = re.findall(r'"([a-z]+)"', block)
+    return {"roles": sorted(roles), "skills": sorted(skills), "phases": sorted(phases),
+            "role_sets": sorted(role_sets), "scripts": sorted(scripts)}
 
 
-def ersetzungen() -> list[dict[str, str]]:
-    return json.loads(ERSETZT.read_text(encoding="utf-8")) if ERSETZT.exists() else []
+def replacements() -> list[dict[str, str]]:
+    return json.loads(REPLACED.read_text(encoding="utf-8")) if REPLACED.exists() else []
 
 
-def pruefen() -> list[str]:
-    fehler: list[str] = []
-    jetzt = namen()
-    for art, liste in json.loads(NAMEN.read_text(encoding="utf-8")).items():
-        for name in liste:
-            if name not in jetzt.get(art, []):
-                fehler.append(f"{art}: {name} fehlt")
-    vorhanden = zeilen(FUNDORTE)
-    vorhanden_kurz = {kurz(z) for z in vorhanden}
-    ersetzt = {}
-    for paar in ersetzungen():
-        ersetzt[paar["alt_kurz"] if "alt_kurz" in paar else kurz(norm(paar["alt"]))] = paar
-        neu = [norm(z) for z in paar["neu"].splitlines() if zaehlt(norm(z))]
-        fehlend = [z for z in neu if z not in vorhanden]
-        if fehlend:
-            fehler.append(f"ersetzt.json: neue Fassung fehlt: {fehlend[0][:80]}")
-    for h in ZEILEN.read_text(encoding="utf-8").split():
-        if h not in vorhanden_kurz and h not in ersetzt:
-            fehler.append(f"Zeile {h} steht nirgends mehr im Plugin (welche: git diff; verschieben statt "
-                          "löschen, oder Umformulierung in tools/umfang/ersetzt.json eintragen)")
-    return fehler
+def renamed() -> dict[str, str]:
+    data = json.loads(RENAMED.read_text(encoding="utf-8")) if RENAMED.exists() else {}
+    return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def schreiben() -> None:
-    ABLAGE.mkdir(exist_ok=True)
-    alt = json.loads(NAMEN.read_text(encoding="utf-8")) if NAMEN.exists() else {}
-    neu = namen()
-    for art, liste in alt.items():
-        neu[art] = sorted(set(neu.get(art, [])) | set(liste))  # Namen gehen nie verloren
-    NAMEN.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    alt_h = set(ZEILEN.read_text(encoding="utf-8").split()) if ZEILEN.exists() else set()
-    h = alt_h | {kurz(z) for z in zeilen(EINGEFROREN)}
-    ZEILEN.write_text("\n".join(sorted(h)) + "\n", encoding="utf-8")
+def translations() -> dict[str, list[str]]:
+    result: dict[str, list[str]] = {}
+    if TRANSLATED.exists():
+        for row in TRANSLATED.read_text(encoding="utf-8").splitlines():
+            parts = row.split()
+            if len(parts) >= 2:
+                result[parts[0]] = parts[1:]
+    return result
+
+
+def check() -> list[str]:
+    errors: list[str] = []
+    now = names()
+    new_name = renamed()
+    for kind, names_of_kind in json.loads(NAMES.read_text(encoding="utf-8")).items():
+        for name in names_of_kind:
+            if new_name.get(name, name) not in now.get(kind, []):
+                errors.append(f"{kind}: {name} is missing")
+    present = lines(FOUND_IN)
+    present_short = {short(z) for z in present}
+    translated = translations()
+
+    def is_present(h: str) -> bool:
+        return h in present_short or any(t == "-" or t in present_short for t in translated.get(h, []))
+
+    replaced = {pair["old_short"] if "old_short" in pair else short(norm(pair["old"])): pair
+                for pair in replacements()}
+    for pair in replacements():
+        new = [norm(z) for z in pair["new"].splitlines() if counts(norm(z))]
+        # A new version that was itself reworded later counts through its own pair.
+        missing = [z for z in new if not is_present(short(z)) and short(z) not in replaced]
+        if missing:
+            errors.append(f"replaced.json: new version is missing: {missing[0][:80]}")
+    for h in LINES.read_text(encoding="utf-8").split():
+        if not is_present(h) and h not in replaced:
+            errors.append(f"line {h} is nowhere in the plugin any more (which: git diff; move instead of "
+                          "deleting, or enter the rewording in tools/scope/replaced.json)")
+    return errors
+
+
+def write() -> None:
+    STORE.mkdir(exist_ok=True)
+    old = json.loads(NAMES.read_text(encoding="utf-8")) if NAMES.exists() else {}
+    new = names()
+    for kind, names_of_kind in old.items():
+        new[kind] = sorted(set(new.get(kind, [])) | set(names_of_kind))  # names never get lost
+    NAMES.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    old_h = set(LINES.read_text(encoding="utf-8").split()) if LINES.exists() else set()
+    h = old_h | {short(z) for z in lines(FROZEN)}
+    LINES.write_text("\n".join(sorted(h)) + "\n", encoding="utf-8")
 
 
 def main() -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("--schreiben", action="store_true")
+    a.add_argument("--write", action="store_true")
     args = a.parse_args()
-    if args.schreiben:
-        if NAMEN.exists() and (fehler := pruefen()):
-            print("Stand nicht geschrieben, erst die Verluste klären:\n" + "\n".join(fehler[:40]))
+    if args.write:
+        if NAMES.exists() and (errors := check()):
+            print("State not written, clear up the losses first:\n" + "\n".join(errors[:40]))
             return 1
-        schreiben()
-        print(f"Stand geschrieben: {ZEILEN.relative_to(WURZEL)}, {NAMEN.relative_to(WURZEL)}")
+        write()
+        print(f"State written: {LINES.relative_to(ROOT)}, {NAMES.relative_to(ROOT)}")
         return 0
-    fehler = pruefen()
-    for f in fehler[:60]:
+    errors = check()
+    for f in errors[:60]:
         print(f)
-    if len(fehler) > 60:
-        print(f"… und {len(fehler) - 60} weitere")
-    print("Umfang vollständig." if not fehler else f"{len(fehler)} Verluste.")
-    return 1 if fehler else 0
+    if len(errors) > 60:
+        print(f"… and {len(errors) - 60} more")
+    print("Scope complete." if not errors else f"{len(errors)} losses.")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

@@ -1,49 +1,53 @@
-# Workflow-Plugin
+# Workflow plugin
 
-Claude-Code-Plugin, das Arbeit in Teams aus Rollen organisiert: von der Idee über Backlog,
-Entwicklung und Abnahme bis zum Review. Rollen laufen als Unteragenten mit eigener Sicht und
-festgelegtem Schreibrecht; Hooks setzen die Regeln durch. Das Repository ist zugleich der
-Marketplace für das ganze Paket: `daily` (schlankes Gegenstück für jede Sitzung, standardmäßig an),
-`workflow` (hängt von `daily` ab, standardmäßig aus), `spuernase`, `backlog-check`, `accessibility`
-und die Teil-Plugins.
+Claude Code plugin that organises work in teams of roles: from the idea through backlog,
+development and acceptance to the review. Roles run as subagents with their own view and
+fixed write access; hooks enforce the rules. The repository is also the
+marketplace for the whole package: `daily` (lean counterpart for every session, on by default),
+`workflow` (depends on `daily`, off by default), `spuernase`, `backlog-check`, `accessibility`
+and the sub-plugins.
 
-## Befehle
+## Commands
 
-- Prüfen: `python3 tools/team_uebersicht.py --pruefen && python3 -m unittest discover -s tools -p "test_*.py" && python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"`
-- Spürnase nachziehen: `python3 tools/spuernase_holen.py <pfad-zum-klon>`
-- Backlog-Check oder Accessibility nachziehen: `python3 tools/werkzeug_holen.py backlog-check|accessibility <pfad-zum-klon>`
-- Release: `python3 tools/version.py <x.y.z>` (alle Manifeste gleich); ohne neue Version kommt nichts an
-- Icons neu erzeugen: `python3 tools/icons.py` (Pillow)
-- Rückmelde-Block in allen Skills: `python3 tools/rueckmeldung.py` (mit `--schreiben` erneuern)
-- Probelauf: `pruefung/probelauf.md`
+- Check: `python3 tools/team_overview.py --check && python3 -m unittest discover -s tools -p "test_*.py" && python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"`
+- Update Spuernase: `python3 tools/fetch_spuernase.py <path-to-clone>`
+- Update Backlog Check or Accessibility: `python3 tools/fetch_tool.py backlog-check|accessibility <path-to-clone>`
+- Release: `python3 tools/version.py <x.y.z>` (all manifests the same); without a new version nothing arrives
+- Regenerate icons: `python3 tools/icons.py` (Pillow)
+- Feedback block in all skills: `python3 tools/feedback.py` (renew with `--write`)
+- Trial run: `evals/trial-run.md`
 
-## Aufbau
+## Structure
 
-- `skills/<name>/SKILL.md`: Skills; `skills/bauplan/`: gemeinsame Regeln, Katalog der Stufen
-- `agents/`: Kernrollen; `plugins/workflow-*/agents/`: Rollen für Spiel und Module als Teil-Plugins
-  (`workflow-ruhend` als Reserve). Alle 57 erzeugt aus agency-agents mit `tools/rollen_import.py`
-- `plugins/daily/`: Daily-Plugin mit eigenen Tests unter `plugins/daily/tests/`
-- `plugins/spuernase/`: Spürnase als Plugin; `quelle/` ist eine Kopie (nicht von Hand ändern), die
-  auch `.mcp.json` des Workflow-Plugins startet
-- `plugins/backlog-check/`, `plugins/accessibility/`: eigene Prüfwerkzeuge als Plugins; `quelle/` ist
-  eine Kopie (nicht von Hand ändern), die auch `team-backlog`, `team-abnahme` und `accessibility-auditor` nutzen
-- `rollen-referenz/`: ausgelagerte Teile der Rollentexte (erzeugt) und Begleitdateien `<rolle>-<thema>.md` (von Hand)
-- `hooks/`: Schreibrecht, Befehle, Pull-Request-Regeln, rtk (Node, nur Standardbibliothek)
-- `skills/wer/TEAM.md`: erzeugt aus den Kopfzeilen der Rollen
-- `quellen/`: Herkunft und Lizenzen; `docs/backlog.csv`: Backlog WP-xx
-- `docs/handbuch.md`: Einzelheiten für Menschen; das README bleibt Einstieg; `CONTRIBUTING.md` für Beitragende
-- `tools/umfang/`: eingefrorener Umfang (Namen, Zeilen-Hashes, `ersetzt.json`), geprüft von `tools/umfang.py`
+- `skills/<name>/SKILL.md`: skills; `skills/blueprint/`: shared rules, catalog of tiers
+- `agents/`: core roles; `plugins/workflow-*/agents/`: roles for game and modules as sub-plugins
+  (`workflow-dormant` as reserve). All 57 generated from agency-agents with `tools/role_import.py`
+- `plugins/daily/`: Daily plugin with its own tests under `plugins/daily/tests/`
+- `plugins/spuernase/`: Spuernase as a plugin; `source/` is a copy (do not change by hand) that
+  the Workflow plugin's `.mcp.json` also starts
+- `plugins/backlog-check/`, `plugins/accessibility/`: own check tools as plugins; `source/` is
+  a copy (do not change by hand) that `team-backlog`, `team-acceptance` and `accessibility-auditor` also use
+- `role-reference/`: moved-out parts of the role texts (generated) and companion files `<role>-<topic>.md` (by hand)
+- `hooks/`: write access, commands, pull request rules, rtk (Node, standard library only)
+- `skills/who/TEAM.md`: generated from the roles' header lines
+- `sources/`: origin and licences; `docs/backlog.csv`: backlog WP-xx
+- `docs/handbook.md`: details for humans; the README stays the entry point; `CONTRIBUTING.md` for contributors
+- `tools/scope/`: frozen scope (names, line hashes, `replaced.json`, `translated.json`), checked by `tools/scope.py`
+- German copies: `README.de.md`, `docs/handbook.de.md`, `evals/triggers.de.json`, `plugins/daily/README.de.md`,
+  `plugins/daily/templates/global-CLAUDE.de.md`; German 1.x names in `hooks/legacy-de.json`
 
-## Regeln
+## Rules
 
-- Rollen unter `agents/` und `TEAM.md` nicht von Hand ändern, sondern neu erzeugen.
-- Kein Umfang geht verloren: Text verschieben statt löschen; Umformulierungen in
-  `tools/umfang/ersetzt.json`, Neues mit `python3 tools/umfang.py --schreiben` aufnehmen.
-- Jede Rolle ist ein Unteragent und lädt ihren ganzen Text: Rollentexte kurz halten.
-- Hooks versagen bei eigenem Fehler offen, die Schutzregeln für Rollen geschlossen.
-- Neue Idee aus einem fremden Repo: Herkunft und Lizenz unter `quellen/` festhalten, eigener Text.
-- Format der Übergabe nur zusammen mit dem Daily-Plugin ändern (`tools/test_gleiche_teile.py` prüft es).
-- Gleich in Daily und Workflow: `abgleich.py`, `rtk.mjs`, `commitpruefung.mjs`, `einmal.mjs`. Die
-  Skills `weiter`, `uebergabe`, `kleine-aenderung`, `fehlersuche` sind bewusst verschiedene Fassungen.
-- Veröffentlicht: keine Namen, privaten Repositories, Pfade oder Adressen in Inhalten. Umformulierte
-  persönliche Zeilen stehen in `ersetzt.json` nur als `alt_kurz`.
+- Do not change roles under `agents/` and `TEAM.md` by hand, regenerate them instead.
+- No scope gets lost: move text instead of deleting it; rewordings in
+  `tools/scope/replaced.json`, new things recorded with `python3 tools/scope.py --write`.
+- Every role is a subagent and loads its whole text: keep role texts short.
+- Hooks fail open on an error of their own, the guard rules for roles fail closed.
+- New idea from someone else's repo: record origin and licence under `sources/`, own text.
+- Change the handoff format only together with the Daily plugin (`tools/test_shared_parts.py` checks it).
+- The same in Daily and Workflow: `reconcile.py`, `rtk.mjs`, `commit-check.mjs`, `once.mjs`, `legacy.mjs`,
+  `legacy-de.json`. The skills `resume`, `handoff`, `small-change`, `debugging` are deliberately different versions.
+- English is the primary language. German copies (`*.de.md`) follow the English text; one session
+  never loads both languages. Keep reading German 1.x names (config keys, folders, handoff lines).
+- Published: no names, private repositories, paths or addresses in content. Reworded
+  personal lines are in `replaced.json` only as `old_short`.

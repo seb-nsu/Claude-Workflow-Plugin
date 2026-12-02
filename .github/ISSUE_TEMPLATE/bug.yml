@@ -1,39 +1,39 @@
-name: Fehler
-description: Etwas funktioniert nicht wie beschrieben.
-labels: [fehler]
+name: Bug
+description: Something does not work as described.
+labels: [bug]
 body:
   - type: input
     id: version
     attributes:
       label: Version
-      description: Version des Pakets (im Menü `/plugin`) und von Claude Code (`claude --version`).
+      description: Version of the package (in the `/plugin` menu) and of Claude Code (`claude --version`).
     validations:
       required: true
   - type: dropdown
     id: plugin
     attributes:
       label: Plugin
-      options: [daily, workflow, spuernase, workflow-spiel, workflow-ki, workflow-app, workflow-finanzen, workflow-betrieb, workflow-ruhend]
+      options: [daily, workflow, spuernase, backlog-check, accessibility, workflow-game, workflow-ai, workflow-app, workflow-finance, workflow-ops, workflow-dormant]
     validations:
       required: true
   - type: input
-    id: befehl
+    id: command
     attributes:
-      label: Skill, Rolle oder Hook
-      placeholder: "/workflow:team-entwicklung, workflow:code-reviewer, rtk.mjs …"
+      label: Skill, role or hook
+      placeholder: "/workflow:team-development, workflow:code-reviewer, rtk.mjs …"
   - type: textarea
-    id: was
+    id: what
     attributes:
-      label: Was ist passiert, was hast du erwartet?
-      description: Bitte ohne Zugangsdaten und ohne vertrauliche Inhalte.
+      label: What happened, what did you expect?
+      description: Please without credentials and without confidential content.
     validations:
       required: true
   - type: textarea
-    id: schritte
+    id: steps
     attributes:
-      label: Schritte zum Nachstellen
+      label: Steps to reproduce
   - type: input
     id: system
     attributes:
-      label: Betriebssystem
+      label: Operating system
       placeholder: "Windows 11, macOS 15, Ubuntu 24.04 …"

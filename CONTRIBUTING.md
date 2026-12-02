@@ -18,6 +18,7 @@ also be in German (Beiträge auf Deutsch sind willkommen).
 
    ```
    python3 tools/team_overview.py --check
+   python3 tools/ports.py
    python3 -m unittest discover -s tools -p "test_*.py"
    python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"
    ```
@@ -33,8 +34,8 @@ The full rules are in [`CLAUDE.md`](CLAUDE.md). The most important ones:
   `python3 tools/scope.py` checks that.
 - **Do not change roles by hand.** They are generated with `tools/role_import.py`,
   `skills/who/TEAM.md` with `tools/team_overview.py`.
-- **Keep shared parts the same.** `reconcile.py`, `rtk.mjs`, `commit-check.mjs` and
-  `once.mjs` are in Daily and Workflow; a change belongs in both. The skills
+- **Keep shared parts the same.** `reconcile.py`, `rtk.mjs`, `commit-check.mjs`,
+  `once.mjs` and `adapter.mjs` are in Daily and Workflow; a change belongs in both. The skills
   `resume`, `handoff`, `small-change` and `debugging`, on the other hand, are deliberately
   different versions.
 - **Hooks** only with Node's standard library. On an error of their own they let the call through;

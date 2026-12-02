@@ -1,0 +1,12 @@
+{
+  "name": "workflow-app",
+  "description": "Module app for the Workflow plugin: roles for mobile apps and desktop apps. Needs the plugin workflow.",
+  "version": "2.0.0",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "agents": "./agents/"
+}

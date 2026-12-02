@@ -1,0 +1,66 @@
+{
+  "name": "seb-nsu",
+  "owner": {
+    "name": "seb-nsu"
+  },
+  "metadata": {
+    "description": "Daily, Workflow, Spuernase, Backlog Check and Accessibility: plugins for working with Claude Code, from the single session to teams of roles."
+  },
+  "plugins": [
+    {
+      "name": "daily",
+      "source": "./plugins/daily",
+      "description": "For every session, on by default: handoff and resume, small changes with a test, debugging, check command before commits, shorter command output via rtk."
+    },
+    {
+      "name": "workflow",
+      "source": "./",
+      "description": "Teams of roles for every phase from the idea to the review. Optional: enable per project, brings Daily and Spuernase along."
+    },
+    {
+      "name": "spuernase",
+      "source": "./plugins/spuernase",
+      "description": "Web research without API keys (MCP server, needs uv). Already included in the Workflow plugin; on its own for sessions with Daily only."
+    },
+    {
+      "name": "backlog-check",
+      "source": "./plugins/backlog-check",
+      "description": "Checks a backlog against fixed rules: missing or uncheckable acceptance criteria, stories that are too large, dependencies, duplicates. No AI, needs Python 3.11. Already included in the Workflow plugin."
+    },
+    {
+      "name": "accessibility",
+      "source": "./plugins/accessibility",
+      "description": "Accessibility supertest after WCAG 2.2 AA and EN 301 549 (BFSG) with axe-core and Playwright. Needs Node. Connected in the Workflow plugin through the role accessibility-auditor."
+    },
+    {
+      "name": "workflow-game",
+      "source": "./plugins/workflow-game",
+      "description": "Roles of the game workflow (design, balancing, production, Godot) for the Workflow plugin."
+    },
+    {
+      "name": "workflow-ai",
+      "source": "./plugins/workflow-ai",
+      "description": "Module ai for the Workflow plugin: roles for AI features, data pipelines, RAG, agents and MCP."
+    },
+    {
+      "name": "workflow-app",
+      "source": "./plugins/workflow-app",
+      "description": "Module app for the Workflow plugin: roles for mobile apps and desktop apps."
+    },
+    {
+      "name": "workflow-finance",
+      "source": "./plugins/workflow-finance",
+      "description": "Module finance for the Workflow plugin: controlling, cloud costs, financial model, securities analysis, payments."
+    },
+    {
+      "name": "workflow-ops",
+      "source": "./plugins/workflow-ops",
+      "description": "Module ops for the Workflow plugin: performance, CI and delivery, reliability, backup and incidents."
+    },
+    {
+      "name": "workflow-dormant",
+      "source": "./plugins/workflow-dormant",
+      "description": "Reserve of the Workflow plugin: roles that are dormant according to metrics. Install only when needed."
+    }
+  ]
+}

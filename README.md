@@ -281,16 +281,81 @@ Besides `.claude-plugin/plugin.json` the repository carries a second manifest in
 open plugin format (`plugin.json` in the root folder) and a second catalogue
 (`.agents/plugins/marketplace.json`), both with the name `workflow`. Skills and roles
 exist only once; nothing is maintained as a copy.
+For Cursor there is a third manifest (`.cursor-plugin/plugin.json`, one per plugin) and catalogue
+(`.cursor-plugin/marketplace.json`). `tools/ports.py` generates them, the hook files for Codex
+and Cursor and the rule for Cursor from the same sources; the check in CI fails if one is stale.
 
 | Program | Skills | Roles (`agents/`) | Hooks (write permissions, locks) |
 | --- | --- | --- | --- |
 | Claude Code | yes | yes | yes |
 | Programs with the open plugin format | probably yes [not checked] | probably no | no |
-| Codex | probably yes [not checked] | unclear whether `agents/` collides with its own roles | only after approval by the human; until then the write permissions do not apply |
+| Codex | yes, through the catalogue [not checked] | as Codex agents through `tools/ports.py install codex` [not checked] | through `hooks/codex-hooks.json` once the human trusts them with `/hooks` [not checked] |
+| Cursor | yes, through the plugin [not checked] | yes, from `agents/` of the plugin [not checked] | through `hooks/cursor-hooks.json` [not checked] |
 
 Skills that would be unsafe without hooks (`team-development`, `small-change`,
-`team-acceptance`, `review-team`, `finish-pr`) say so in their first line. Hooks for Codex are only built after
-explicit consent.
+`team-acceptance`, `review-team`, `finish-pr`) say so in their first line. Hooks for Codex run only after
+the human trusts them in Codex (`/hooks`); Codex asks again whenever a hook changes.
+
+#### Codex
+
+```
+codex plugin marketplace add seb-nsu/Claude-Workflow-Plugin
+```
+
+Then install `daily` and `workflow` from the catalogue `seb-nsu` in Codex (as needed also
+`spuernase`, `backlog-check`, `accessibility`) and trust their hooks with `/hooks`. Codex does not take
+roles from a plugin. They come from a clone of this repository:
+
+```
+python3 tools/ports.py install codex --project <your project>   # or --user for ~/.codex
+python3 tools/ports.py install codex --project <your project> --with game,ai
+```
+
+This writes every role as `.codex/agents/<role>.toml` (role text whole, plus the folder of the
+clone and the role's write access) and a marked block into the project's `AGENTS.md` that says how
+the skills name skills and roles. `--with` adds the modules (`ai`, `app`, `finance`, `game`, `ops`,
+`dormant`, or `all`), `--remove` takes out exactly what the installer put in, `--dry-run` only shows it.
+After an update of the clone, run the installer again.
+
+Spuernase as an MCP server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.spuernase]
+command = "uvx"
+args = ["--from", "<clone>/plugins/spuernase/source[pdf,ocr,mcp]", "spuernase", "mcp"]
+```
+
+#### Cursor
+
+In Cursor: Customize > Plugins > Import from Repo with the address of this repository, then install
+`daily` and `workflow` (and the modules as `workflow-<module>`). From a clone instead:
+
+```
+python3 tools/ports.py install cursor --with game,spuernase   # links into ~/.cursor/plugins/local/
+```
+
+The plugin brings skills, roles, hooks, Spuernase and the rule `ports/cursor/rules/workflow.mdc`, which
+says how the skills name skills and roles.
+
+#### What differs from Claude Code
+
+- Names: `/workflow:<skill>` is the skill `<skill>`, `workflow:<role>` and `workflow-<module>:<role>`
+  are the agent `<role>`. `${CLAUDE_PLUGIN_ROOT}` is the folder above `skills/` or `agents/`.
+  The rule for Cursor and the block in `AGENTS.md` say so.
+- Hooks: the same files as in Claude Code run through `hooks/adapter.mjs`, which translates the
+  input and the answer (write access, locks, guard rules, pull request rules, check command before the
+  commit, post-check of a role). Not carried over: `rtk.mjs` (Codex takes a rewritten command only
+  together with an approval, which would go past the approvals in Codex; Cursor has no channel for it)
+  and in Cursor the hint for `CLAUDE.md`. The adapter never passes on an approval.
+- Codex changes files as one patch: the adapter checks every file of it; a patch it cannot read is
+  denied for a role.
+- The role: Claude Code names it in every call of a role. Codex and Cursor name it at the start of
+  the role; the adapter remembers it by the role's id. Whether the later calls carry that id is not
+  checked yet. Until a trial run confirms it, the human reviews every change a role makes.
+- Model per role (`model:` in the header) and the tool list of a role are not carried over; the
+  program's own settings apply.
+- `daily` and `workflow` both bring `handoff`, `resume`, `small-change` and `debugging`. Claude Code keeps
+  them apart by the prefix; whether Codex and Cursor show both is not checked.
 
 ## Handbook
 

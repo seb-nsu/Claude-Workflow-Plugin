@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT:-.}/hooks/adapter.mjs\" cursor write-access.mjs",
+        "timeout": 15,
+        "matcher": "Write|Delete"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT:-.}/hooks/adapter.mjs\" cursor commands.mjs",
+        "timeout": 1200
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT:-.}/hooks/adapter.mjs\" cursor post-check.mjs",
+        "timeout": 30
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT:-.}/hooks/adapter.mjs\" cursor post-check.mjs",
+        "timeout": 30
+      }
+    ]
+  }
+}

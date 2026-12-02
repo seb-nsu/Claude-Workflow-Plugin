@@ -2,7 +2,8 @@
 
 Only the parts that do the same job must be identical:
 - `reconcile.py` of `resume` (reads the handoffs of both plugins),
-- `rtk.mjs`, the logic of the commit hook (`commit-check.mjs`), `once.mjs` and the legacy map.
+- `rtk.mjs`, the logic of the commit hook (`commit-check.mjs`), `once.mjs`, the legacy map and
+  the translator for Codex and Cursor (`adapter.mjs`).
 The skills are deliberately different versions (in the Workflow plugin with roles) and are not
 compared here. Instead the format is checked: what both `handoff` skills write,
 `reconcile.py` must be able to read.
@@ -31,6 +32,7 @@ SAME = [
     "hooks/commit-check.mjs",
     "hooks/legacy.mjs",
     "hooks/legacy-de.json",
+    "hooks/adapter.mjs",
     "skills/resume/scripts/reconcile.py",
 ]
 

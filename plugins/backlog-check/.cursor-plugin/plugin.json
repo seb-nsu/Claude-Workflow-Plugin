@@ -1,0 +1,18 @@
+{
+  "name": "backlog-check",
+  "description": "Checks a backlog against fixed rules before stories go into implementation: missing or uncheckable acceptance criteria, stories that are too large, dependencies, cycles, duplicates. No AI, needs Python 3.11.",
+  "version": "2.0.0",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "backlog",
+    "acceptance-criteria",
+    "stories",
+    "check"
+  ],
+  "skills": "./skills/"
+}

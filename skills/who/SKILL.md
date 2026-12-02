@@ -1,94 +1,94 @@
 ---
-name: wer
-description: Zeigt, welche Rollen, Teams und Workflows es in diesem Plugin gibt, gefiltert auf das aktuelle Projekt, und schlägt für eine beschriebene Aufgabe die passende Ebene vor (einzelne Rolle, Team einer Phase oder ganzer Workflow). Verwenden bei Fragen wie "wen gibt es", "wen nehme ich für X" oder "welches Team passt". Nicht für das Wiederaufnehmen einer unterbrochenen Arbeit: dafür weiter.
+name: who
+description: Shows which roles, teams and workflows this plugin has, filtered to the current project, and proposes the right level for a described task (single role, team of a phase or whole workflow). Use for questions like "who is there", "whom do I take for X" or "which team fits". Not for resuming interrupted work: use resume for that.
 ---
 
-# Wer macht was
+# Who does what
 
-1. Führe im Wurzelverzeichnis des Projekts `python3 <dieser Skill-Ordner>/scripts/ansicht.py`
-   aus. Es gibt aus `TEAM.md` (erzeugt aus den Kopfzeilen der Rollendateien, die
-   verlässliche Übersicht) nur den Teil aus, der zum Projekt gehört: den Workflow aus
-   `.claude/workflow.json` (ohne Angabe `produkt`), die Rollen der Module unter `module` und
-   je nicht zugeschaltetem Modul eine Zeile mit Zweck und Rollennamen. Die ganze Datei
-   liefert `--alles`, wenn der Mensch nach allem fragt.
-2. Lies in der `CLAUDE.md` den Abschnitt „Team“ und sieh nach, ob es eigene Rollen unter
-   `.claude/agents/` gibt; sie gehören dazu.
-3. **Zeige nur diese Rollen.** Weise in einem Satz darauf hin, wenn eine Aufgabe eine Rolle
-   aus einem nicht zugeschalteten Modul nahelegt. Meldet das Skript keinen Workflow
-   (außerhalb eines Projekts oder ohne `workflow.json`), frage, ob es um ein Produkt oder
-   ein Spiel geht, und rufe es mit `--workflow produkt` oder `--workflow spiel` erneut auf.
+1. Run `python3 <this skill folder>/scripts/view.py` in the project's root folder.
+   From `TEAM.md` (generated from the front matter of the role files, the
+   reliable overview) it prints only the part that belongs to the project: the workflow from
+   `.claude/workflow.json` (without a setting `product`), the roles of the modules under `modules` and
+   per module not switched on one line with purpose and role names. The whole file
+   comes with `--all` when the human asks for everything.
+2. Read the section "Team" in the `CLAUDE.md` and look whether there are own roles under
+   `.claude/agents/`; they belong to it.
+3. **Show only these roles.** Point out in one sentence when a task suggests a role
+   from a module that is not switched on. If the script reports no workflow
+   (outside a project or without `workflow.json`), ask whether it is about a product or
+   a game, and call it again with `--workflow product` or `--workflow game`.
 
-4. **Phasen:** Unter `phasen` abgeschaltete Phasen (`false`) lässt du in Übersicht,
-   Diagramm und Vorschlägen weg. Nenne bei den übrigen die eingestellte Stufe und, falls
-   gesetzt, die Strenge (`strenge` im Projekt oder in der Phase); was dahintersteht, zeigt
-   `scripts/katalog.py` im Skill `bauplan`.
+4. **Phases:** Phases disabled under `phases` (`false`) you leave out of overview,
+   diagram and proposals. For the others name the set tier and, if
+   set, the rigor (`rigor` in the project or in the phase); what stands behind it is shown by
+   `scripts/catalog.py` in the skill `blueprint`.
 
-## Ohne Aufgabe
+## Without a task
 
-Zeige das Diagramm des Workflows und die Rollen des Projekts als Tabelle, gruppiert nach
-Phase: Rolle, Kürzel, Sicht in einem Halbsatz. Nenne darunter die Team-Skills und die
-eigenen Rollen des Projekts.
+Show the diagram of the workflow and the roles of the project as a table, grouped by
+phase: role, abbreviation, view in half a sentence. Below it name the team skills and the
+project's own roles.
 
-## Mit Aufgabe
+## With a task
 
-Wähle zuerst die Ebene (siehe „Drei Ebenen“ im Skill `workflow:bauplan`):
+First choose the level (see "Three levels" in the skill `workflow:blueprint`):
 
-- **Eine Frage oder zweite Meinung** → eine Rolle direkt. Nenne die Rolle und formuliere
-  den Satz, mit dem der Mensch sie anspricht. Sag dazu, dass die Antwort nicht
-  gegengeprüft ist.
-- **Ein Ergebnis, auf das weitergebaut wird** → das Team der Phase. Nenne Phase, Skill,
-  Größe (kein Team, klein, voll) und die Rollen mit je einem Halbsatz, warum. Der
-  `reality-checker` ist bei jedem Team dabei.
-- **Ein neues Vorhaben** → der Workflow von vorn, also `workflow:team-erkundung` oder
-  `workflow:spiel-design`.
+- **A question or a second opinion** → one role directly. Name the role and word
+  the sentence with which the human addresses it. Add that the answer is not
+  cross-checked.
+- **A result that is built on** → the team of the phase. Name phase, skill,
+  size (no team, small, full) and the roles with half a sentence each on why. The
+  `reality-checker` is part of every team.
+- **A new project** → the workflow from the start, that is `workflow:team-discovery` or
+  `workflow:game-design`.
 
-Nenne außerdem, was fehlt: Rollen, die sinnvoll wären, aber weder im Plugin noch im
-Projekt vorhanden sind.
+Also name what is missing: roles that would make sense but exist neither in the plugin nor in the
+project.
 
-**Reife:** Passen mehrere Wege, schlage zuerst den erprobten vor (Spalte „Erprobt“ unten,
-Stand am Anfang jedes Rollensets). Bei einem unerprobten Skill oder Set sag dazu, dass es
-der erste echte Lauf ist und Abweichungen nach `pruefung/probelauf.md` gehören.
+**Maturity:** If several ways fit, propose the tried one first (column "Tried" below,
+state at the start of every role set). For an untried skill or set say that it is
+the first real run and that deviations belong in `evals/trial-run.md`.
 
-Halte den Vorschlag kurz und lass ihn bestätigen, bevor ein Team startet.
+Keep the proposal short and have it confirmed before a team starts.
 
-## Vorhandene Team-Skills
+## Existing team skills
 
-| Skill | Phase | Workflow | Erprobt |
+| Skill | Phase | Workflow | Tried |
 | --- | --- | --- | --- |
-| `workflow:team-erkundung` | Erkundung | produkt | nein |
-| `workflow:team-konzept` | Konzept | produkt | nein |
-| `workflow:spiel-design` | Design | spiel | nein |
-| `workflow:spiel-balancing` | Balancing | spiel | nein |
-| `/workflow:spiel-produktion` | Produktion | spiel | nein |
-| `workflow:team-backlog` | Backlog, Etappen | beide | nein |
-| `/workflow:team-entwicklung` | Entwicklung, Einbau | beide | nein |
-| `/workflow:kleine-aenderung` | kleine Änderung mit Kurzabnahme | beide | nein |
-| `workflow:team-abnahme` | Abnahme eines Pull Requests | beide | nein |
-| `/workflow:pr-abschliessen` | abgenommenen Pull Request bis zum Merge führen | beide | nein |
-| `/workflow:team-pilot` | Pilot, Spieltest | beide | nein |
-| `workflow:review-team` | Stand-Review, Konzept-Review | beide | Muster an einem Spielprojekt erprobt |
-| `workflow:nachziehen` | Nachziehen, Veröffentlichung | beide | nein |
+| `workflow:team-discovery` | Discovery | product | no |
+| `workflow:team-concept` | Concept | product | no |
+| `workflow:game-design` | Design | game | no |
+| `workflow:game-balancing` | Balancing | game | no |
+| `/workflow:game-production` | Production | game | no |
+| `workflow:team-backlog` | Backlog, stages | both | no |
+| `/workflow:team-development` | Development, build-in | both | no |
+| `/workflow:small-change` | small change with short acceptance | both | no |
+| `workflow:team-acceptance` | Acceptance of a pull request | both | no |
+| `/workflow:finish-pr` | take an accepted pull request to the merge | both | no |
+| `/workflow:team-pilot` | Pilot, play test | both | no |
+| `workflow:review-team` | State review, concept review | both | pattern tried on a game project |
+| `workflow:retro` | Retro, publication | both | no |
 
-Dazu `workflow:bauplan` (Regeln für alle Teams), `workflow:graph` (Rückverfolgung und
-Graphen) und `workflow:projekt-einrichten` (einmal je Repository).
+Plus `workflow:blueprint` (rules for all teams), `workflow:graph` (traceability and
+graphs) and `workflow:setup-project` (once per repository).
 
-Ohne Team, für den Anschluss zwischen Sitzungen: `workflow:uebergabe` (Stand am Ende
-festhalten) und `workflow:weiter` (in einer frischen Sitzung wieder aufnehmen). Fragt der
-Mensch „wo waren wir“ oder beginnt eine Sitzung ohne Auftrag, schlage `workflow:weiter` vor.
+Without a team, for the connection between sessions: `workflow:handoff` (record the state at the end)
+and `workflow:resume` (pick it up again in a fresh session). If the
+human asks "where were we" or a session starts without a task, propose `workflow:resume`.
 
-Ohne Team, bei einem Fehler mit unklarer Ursache: `workflow:fehlersuche` (erst eine Schleife,
-die den Fehler zeigt, dann Hypothesen einzeln prüfen, dann Fix mit Test).
+Without a team, for an error with an unclear cause: `workflow:debugging` (first a loop
+that shows the error, then check hypotheses one by one, then a fix with a test).
 
-Ohne Team, wenn ein Skill, eine Rolle oder ein Hook in einer Sitzung anders lief als
-beschrieben: `workflow:sitzung-auswerten` (Zeitleiste aus dem Verlauf mit Zeilenbelegen,
-Ursache, Rückmeldung).
+Without a team, when a skill, a role or a hook ran differently in a session than
+described: `workflow:session-audit` (timeline from the transcript with line evidence,
+cause, feedback).
 
-Soll vorhandener Code umgebaut oder schneller werden, gilt in `/workflow:team-entwicklung`
-und `/workflow:kleine-aenderung` der passende Weg aus
-`skills/team-entwicklung/referenz/wege.md`: erst das Verhalten mit Tests festhalten oder erst messen.
+If existing code is to be refactored or made faster, in `/workflow:team-development`
+and `/workflow:small-change` the matching route from
+`skills/team-development/reference/routes.md` applies: first pin down the behaviour with tests or measure first.
 
-Das Diagramm des Workflows steht in der Ausgabe des Skripts, das andere mit `--alles` in
-`TEAM.md`. Zeige das passende, wenn nach dem Überblick gefragt wird.
+The diagram of the workflow is in the script's output, the other one with `--all` in
+`TEAM.md`. Show the matching one when asked for the overview.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

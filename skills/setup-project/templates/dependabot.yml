@@ -1,12 +1,12 @@
-# Vorlage: Dependabot für Abhängigkeiten und GitHub Actions.
-# Kopieren nach .github/dependabot.yml. Nur die Ökosysteme behalten, die das Projekt hat:
+# Template: Dependabot for dependencies and GitHub Actions.
+# Copy to .github/dependabot.yml. Keep only the ecosystems the project has:
 #   npm (package-lock.json), pip (requirements*.txt, pyproject.toml), cargo (Cargo.toml),
 #   gomod (go.mod), nuget (*.csproj), docker (Dockerfile), github-actions (.github/workflows).
-# Liegt eine Lockdatei in einem Unterordner, dessen Pfad unter "directories" ergänzen.
+# If a lock file lies in a subfolder, add its path under "directories".
 #
-# Kleine Updates (minor, patch) kommen gesammelt in einem Pull Request je Ökosystem,
-# große einzeln. Sicherheitsupdates kommen unabhängig vom Zeitplan sofort; dafür in den
-# Repository-Einstellungen "Dependabot security updates" einschalten.
+# Small updates (minor, patch) come bundled in one pull request per ecosystem,
+# large ones individually. Security updates come immediately regardless of the schedule; for that, switch on
+# "Dependabot security updates" in the repository settings.
 
 version: 2
 updates:
@@ -21,7 +21,7 @@ updates:
     commit-message:
       prefix: deps
     groups:
-      npm-klein:
+      npm-small:
         update-types: [minor, patch]
 
   - package-ecosystem: pip
@@ -35,7 +35,7 @@ updates:
     commit-message:
       prefix: deps
     groups:
-      pip-klein:
+      pip-small:
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
@@ -48,5 +48,5 @@ updates:
     commit-message:
       prefix: ci
     groups:
-      actions-klein:
+      actions-small:
         update-types: [minor, patch]

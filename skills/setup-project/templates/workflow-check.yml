@@ -1,18 +1,18 @@
-# Vorlage: Prüfungen des Workflow-Plugins in der CI des Projekts.
-# Kopieren nach .github/workflows/workflow-pruefung.yml. Ändert nichts am Code, liest nur.
+# Template: checks of the workflow plugin in the project's CI.
+# Copy to .github/workflows/workflow-check.yml. Changes nothing in the code, only reads.
 #
-# - Geschwächte Prüfungen (schwaechen.py aus team-abnahme): nachträglich geänderte Tests,
-#   neue Skip-Marker, geänderte Prüfkonfiguration, maskierte CI-Befehle, schließende
-#   Schlüsselwörter im Text des Pull Requests. Ein Treffer lässt den Lauf scheitern, außer
-#   der Pull Request trägt das Label „schwaechung-begruendet“ (Entscheidung des Menschen).
-#   „nicht geprüft“ lässt den Lauf ebenfalls scheitern; es heißt nie „keine Schwächung“.
-# - Abgleich der neuesten Übergabe (abgleich.py aus weiter), nur als Hinweis.
+# - Weakened checks (weaknesses.py from team-acceptance): tests changed afterwards,
+#   new skip markers, changed check configuration, masked CI commands, closing
+#   keywords in the text of the pull request. A hit makes the run fail, unless
+#   the pull request carries the label "weakening-justified" (the human's decision).
+#   "not checked" also makes the run fail; it never means "no weakening".
+# - Reconciliation of the newest handoff (reconcile.py from resume), only as a hint.
 #
-# PLUGIN_REF auf einen festen Commit des Plugins setzen, damit sich die Prüfung nicht
-# unbemerkt ändert. Ist das Plugin-Repository privat, braucht der Checkout ein Token mit
-# Leserecht (Secret WORKFLOW_PLUGIN_TOKEN).
+# Set PLUGIN_REF to a fixed commit of the plugin so that the check does not change
+# unnoticed. If the plugin repository is private, the checkout needs a token with
+# read access (secret WORKFLOW_PLUGIN_TOKEN).
 
-name: Workflow-Prüfung
+name: Workflow check
 
 on:
   pull_request:
@@ -26,7 +26,7 @@ env:
   PLUGIN_REF: main
 
 jobs:
-  pruefen:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,20 +41,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Geschwächte Prüfungen
+      - name: Weakened checks
         env:
-          PR_TEXT: ${{ github.event.pull_request.body }}
-          BASIS: origin/${{ github.base_ref }}
-          BEGRUENDET: ${{ contains(github.event.pull_request.labels.*.name, 'schwaechung-begruendet') }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE: origin/${{ github.base_ref }}
+          JUSTIFIED: ${{ contains(github.event.pull_request.labels.*.name, 'weakening-justified') }}
         run: |
-          printf '%s' "$PR_TEXT" > "$RUNNER_TEMP/pr-text.md"
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
           code=0
-          python3 .workflow-plugin/skills/team-abnahme/scripts/schwaechen.py --basis "$BASIS" --pr-text "$RUNNER_TEMP/pr-text.md" || code=$?
-          if [ "$code" = "1" ] && [ "$BEGRUENDET" = "true" ]; then
-            echo "::warning::Schwächungen gefunden, vom Menschen als begründet markiert."
+          python3 .workflow-plugin/skills/team-acceptance/scripts/weaknesses.py --base "$BASE" --pr-body "$RUNNER_TEMP/pr-body.md" || code=$?
+          if [ "$code" = "1" ] && [ "$JUSTIFIED" = "true" ]; then
+            echo "::warning::Weakenings found, marked as justified by the human."
             exit 0
           fi
           exit "$code"
-      - name: Abgleich der Übergabe (Hinweis)
-        if: hashFiles('docs/uebergabe/AKTUELL.md') != ''
-        run: python3 .workflow-plugin/skills/weiter/scripts/abgleich.py
+      - name: Reconciliation of the handoff (hint)
+        if: hashFiles('docs/handoff/CURRENT.md', 'docs/uebergabe/AKTUELL.md') != ''
+        run: python3 .workflow-plugin/skills/resume/scripts/reconcile.py

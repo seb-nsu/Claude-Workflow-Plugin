@@ -1,16 +1,16 @@
-# Vorlage: Scan auf Geheimnisse bei jedem Push und Pull Request.
-# Kopieren nach .github/workflows/sicherheit.yml. Liest nur, ändert nichts.
+# Template: scan for secrets at every push and pull request.
+# Copy to .github/workflows/security.yml. Only reads, changes nothing.
 #
-# gitleaks durchsucht die ganze Historie nach Schlüsseln, Tokens und Passwörtern. Das
-# Programm wird mit fester Version und geprüfter SHA-256 geladen.
-# Bei einem Fund scheitert der Lauf; der Bericht liegt 7 Tage als Artefakt bereit, die
-# Werte selbst sind geschwärzt. Falschmeldungen gehören in eine .gitleaks.toml (allowlist)
-# mit Begründung, nicht in eine abgeschaltete Prüfung.
+# gitleaks searches the whole history for keys, tokens and passwords. The
+# program is loaded with a fixed version and a checked SHA-256.
+# On a finding the run fails; the report is kept as an artefact for 7 days, the
+# values themselves are redacted. False positives belong in a .gitleaks.toml (allowlist)
+# with a reason, not in a switched-off check.
 #
-# Neue Version: GITLEAKS_VERSION und GITLEAKS_SHA256 zusammen ändern (Prüfsumme aus
-# gitleaks_<version>_checksums.txt des Releases).
+# New version: change GITLEAKS_VERSION and GITLEAKS_SHA256 together (checksum from
+# gitleaks_<version>_checksums.txt of the release).
 
-name: Sicherheit
+name: Security
 
 on:
   push:
@@ -25,7 +25,7 @@ env:
   GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
 
 jobs:
-  geheimnisse:
+  secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,21 +33,21 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: gitleaks laden (Prüfsumme geprüft)
+      - name: Load gitleaks (checksum checked)
         run: |
           cd "$RUNNER_TEMP"
           curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
           tar -xzf gitleaks.tar.gz gitleaks
-      - name: Scan auf Geheimnisse
+      - name: Scan for secrets
         id: gitleaks
         run: |
-          konfig=""
-          [ -f .gitleaks.toml ] && konfig="--config .gitleaks.toml"
-          "$RUNNER_TEMP/gitleaks" git $konfig --redact --no-banner --report-format sarif --report-path "$RUNNER_TEMP/gitleaks.sarif" .
+          config=""
+          [ -f .gitleaks.toml ] && config="--config .gitleaks.toml"
+          "$RUNNER_TEMP/gitleaks" git $config --redact --no-banner --report-format sarif --report-path "$RUNNER_TEMP/gitleaks.sarif" .
       - if: failure() && steps.gitleaks.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
-          name: gitleaks-bericht
+          name: gitleaks-report
           path: ${{ runner.temp }}/gitleaks.sarif
           retention-days: 7

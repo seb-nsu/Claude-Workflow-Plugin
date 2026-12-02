@@ -1,48 +1,48 @@
-# CLAUDE.md – <Projektname>
+# CLAUDE.md – <project name>
 
-<Zwei Sätze: was das Projekt ist, für wen, mit welcher Technik.> Antworten und
-Dokumentation auf Deutsch.
+<Two sentences: what the project is, for whom, with which technology.> Answers and
+documentation in <language>.
 
-## Zuerst lesen
+## Read first
 
-- `<docs/konzept/…>`: Zielbild
-- `<docs/backlog.csv>`: Stories mit Akzeptanzkriterien und Status
-- `<docs/adr/>`: Architekturentscheidungen
-- `<docs/offene-fragen.md>`, `<docs/lessons-learned.md>`
+- `<docs/concept/…>`: target picture
+- `<docs/backlog.csv>`: stories with acceptance criteria and status
+- `<docs/adr/>`: architecture decisions
+- `<docs/open-questions.md>`, `<docs/lessons-learned.md>`
 
-## Befehle
+## Commands
 
 ```bash
-<installieren>
-<alle Prüfungen wie in der CI>
-<schnelle Prüfung>
-<Anwendung starten>
+<install>
+<all checks as in CI>
+<fast check>
+<start the application>
 ```
 
-## Regeln
+## Rules
 
-Jede Regel ist eine Aussage, die sich an einem Diff prüfen lässt. „Sauber arbeiten“ ist
-keine Regel; „Schemaänderungen nur als neue Migration unter `migrations/`“ ist eine.
+Every rule is a statement that can be checked against a diff. "Work cleanly" is
+not a rule; "schema changes only as a new migration under `migrations/`" is one.
 
-1. **<Kurzname>:** <prüfbare Aussage>.
-2. **<Kurzname>:** <prüfbare Aussage>.
-3. **Erzeugte Dateien** (`<pfad>`) nie von Hand bearbeiten, sondern mit `<befehl>` neu
-   erzeugen.
-4. **Tests:** <wo sie liegen, wie sie heißen, feste Testdaten, Abdeckung>.
-5. **IDs:** Jede Story hat eine ID (`<R1-03>`). Sie steht im Commit, im Namen oder
-   Kommentar des Tests und im Pull Request.
-6. **Unklarheiten:** nicht still entscheiden. Kleinste plausible Annahme treffen, im Code
-   mit `# ASSUMPTION:` markieren, in `<docs/offene-fragen.md>` eintragen.
+1. **<short name>:** <checkable statement>.
+2. **<short name>:** <checkable statement>.
+3. **Generated files** (`<path>`) are never edited by hand, but regenerated with
+   `<command>`.
+4. **Tests:** <where they are, what they are called, fixed test data, coverage>.
+5. **IDs:** Every story has an ID (`<R1-03>`). It appears in the commit, in the name or
+   comment of the test and in the pull request.
+6. **Unclear points:** do not decide silently. Make the smallest plausible assumption, mark it in the code
+   with `# ASSUMPTION:`, enter it in `<docs/open-questions.md>`.
 
-## Arbeitsweise
+## Way of working
 
-- Je Arbeitspaket ein Branch `<release/n-kurzname>` und ein Pull Request gegen `main`.
-- Die Akzeptanzkriterien sind die Checkliste im Pull Request. Ein Kriterium gilt erst mit
-  grünem Test als erfüllt; Kriterien mit „(manuell)“ bleiben offen.
-- Vor dem Merge nimmt ein unabhängiges Team den Pull Request ab
-  (`/workflow:team-abnahme`).
-- Commit-Nachrichten: `<ID>: <was>`.
+- Per work package a branch `<release/n-short-name>` and a pull request against `main`.
+- The acceptance criteria are the checklist in the pull request. A criterion only counts as met with
+  a green test; criteria marked "(manual)" stay open.
+- Before the merge an independent team accepts the pull request
+  (`/workflow:team-acceptance`).
+- Commit messages: `<ID>: <what>`.
 
 ## Team
 
-<aus vorlagen/team-abschnitt.md>
+<from templates/team-section.md>

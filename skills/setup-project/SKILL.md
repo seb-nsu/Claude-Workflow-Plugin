@@ -1,218 +1,218 @@
 ---
-name: projekt-einrichten
-description: Richtet ein Repository für die Arbeit mit den Teams dieses Plugins ein. Prüft die CLAUDE.md, legt den Abschnitt Team an, schlägt ein Rollenset vor, erstellt bei Bedarf eine eigene Fachrolle und zeigt, was dem Projekt noch fehlt. Verwenden einmal je Projekt oder wenn sich Rollenset oder Regeln ändern.
+name: setup-project
+description: Sets up a repository for working with the teams of this plugin. Checks the CLAUDE.md, creates the Team section, proposes a role set, creates a specialist role of its own if needed and shows what the project still lacks. Use once per project or when role set or rules change.
 ---
 
-# Projekt einrichten
+# Set up a project
 
-Arbeite die Punkte der Reihe nach ab. Ändere nichts ohne Bestätigung; zeige erst den
-Befund und den Vorschlag als Ganzes.
+Work through the points in order. Change nothing without confirmation; first show the
+finding and the proposal as a whole.
 
-## 1. Bestand aufnehmen
+## 1. Take stock
 
-Führe zuerst die Eingangsprüfung aus dem Skill `workflow:bauplan` aus
-(`scripts/eingang.py --phase entwicklung`). Ihre Fehler und Warnungen sind die Liste, die
-dieser Skill abarbeitet. Am Ende läuft sie noch einmal und muss ohne Fehler durchgehen.
+First run the entry check from the skill `workflow:blueprint`
+(`scripts/entry_check.py --phase development`). Its errors and warnings are the list that
+this skill works through. At the end it runs once more and must pass without errors.
 
-Ist das Repository neu und leer, lege zuerst das Gerüst an: `CLAUDE.md` nach
-`vorlagen/claude-md.vorlage.md`, die Ordner `docs/konzept/`, `docs/adr/`,
-`docs/offene-fragen.md`, `docs/lessons-learned.md`, `CHANGELOG.md`. Regeln und Backlog
-entstehen danach mit `workflow:team-konzept` und `workflow:team-backlog`; bis dahin
-bleiben die Platzhalter stehen und die Eingangsprüfung für die Entwicklung rot. Das ist
-gewollt.
+If the repository is new and empty, first create the scaffold: `CLAUDE.md` after
+`templates/claude-md.template.md`, the folders `docs/concept/`, `docs/adr/`,
+`docs/open-questions.md`, `docs/lessons-learned.md`, `CHANGELOG.md`. Rules and backlog
+come afterwards with `workflow:team-concept` and `workflow:team-backlog`; until then
+the placeholders stay and the entry check for development stays red. That is
+intended.
 
-- **`CLAUDE.md`:** Gibt es sie im Wurzelverzeichnis, genau in dieser Schreibweise? Eine
-  Datei `Claude.md` oder `claude.md` wird auf Systemen mit Unterscheidung von Groß- und
-  Kleinschreibung nicht geladen. Vorschlag: mit `git mv` umbenennen.
-- **Regeln:** Welche Abschnitte enthalten feste Regeln? Sind sie als prüfbare Aussagen
-  formuliert? Der `leitplanken-pruefer` kann nur prüfen, was dort steht.
-- **Prüfbefehle:** Welcher Befehl führt dieselben Prüfungen aus wie die CI? Gibt es
-  keinen einzelnen, schlage ein Skript vor.
-- **Orte:** Wo liegen Konzept, Backlog, Arbeitspakete, ADRs oder Entscheidungen, offene
-  Fragen, Lessons Learned, CHANGELOG? Was fehlt?
-- **IDs:** Tragen Stories, Regeln und Arbeitspakete stabile IDs, und stehen sie in
-  Commits und Testnamen?
-- **Art des Projekts:** Spiel, Web-Anwendung, Bibliothek, Kommandozeile; Oberfläche,
-  Anmeldung, Personendaten, API, Datenbank?
+- **`CLAUDE.md`:** Is it in the root folder, spelled exactly like this? A
+  file `Claude.md` or `claude.md` is not loaded on systems that distinguish upper and
+  lower case. Proposal: rename it with `git mv`.
+- **Rules:** Which sections hold fixed rules? Are they worded as checkable statements?
+  The `guardrails-reviewer` can only check what is written there.
+- **Check commands:** Which command runs the same checks as CI? If there is
+  no single one, propose a script.
+- **Places:** Where are concept, backlog, work packages, ADRs or decisions, open
+  questions, lessons learned, CHANGELOG? What is missing?
+- **IDs:** Do stories, rules and work packages carry stable IDs, and do they appear in
+  commits and test names?
+- **Kind of project:** game, web application, library, command line; user interface,
+  sign-in, personal data, API, database?
 
-## 2. Workflow und Module wählen
+## 2. Choose workflow and modules
 
-Schlage aus dem Bestand vor und lass bestätigen:
+Propose from what exists and have it confirmed:
 
-- **`workflow`:** `spiel`, wenn das Projekt ein Spiel oder ein Mod ist, sonst `produkt`.
-- **`module`:**
-  - `ki` bei Sprachmodellen, RAG, Agenten, Evals oder einem MCP-Server,
-  - `app` bei mobilen Apps (Expo, React Native) oder Desktop-Apps (Electron, Tauri),
-  - `finanzen` bei Kosten-, Controlling-, Finanz- oder Anlagethemen,
-  - `betrieb`, wenn das Projekt ausgeliefert und betrieben wird (Deployment, Server,
-    Datenbank im Betrieb) oder Leistung ein Kriterium ist,
-  - `godot` bei Spielen mit Godot,
-  - weitere Sets nach Bedarf, etwa `web` für ein Spiel mit Web-Oberfläche oder
-    `erkundung` für die Marktrecherche zu einem Spiel.
+- **`workflow`:** `game` if the project is a game or a mod, otherwise `product`.
+- **`modules`:**
+  - `ai` with language models, RAG, agents, evals or an MCP server,
+  - `app` with mobile apps (Expo, React Native) or desktop apps (Electron, Tauri),
+  - `finance` with cost, controlling, finance or investment topics,
+  - `ops` when the project is shipped and operated (deployment, servers,
+    database in operation) or performance is a criterion,
+  - `godot` for games with Godot,
+  - further sets as needed, for example `web` for a game with a web interface or
+    `discovery` for market research on a game.
 
-Beides kommt in `.claude/workflow.json` (Schritt 4). `/workflow:wer` zeigt danach nur die
-Rollen, die zum Projekt gehören.
+Both go into `.claude/workflow.json` (step 4). `/workflow:who` then shows only the
+roles that belong to the project.
 
-Die Rollen des Spiel-Workflows und der Module liegen in eigenen Plugins, damit eine Sitzung
-nur die Rollen lädt, die das Projekt braucht: `workflow-spiel` (Spiel und `godot`),
-`workflow-ki`, `workflow-app`, `workflow-finanzen`, `workflow-betrieb`. Nenne dem Menschen die passenden
-(`/plugin install <name>@seb-nsu`) und schlage vor, sie in `.claude/settings.json` des
-Projekts unter `enabledPlugins` einzutragen (Schritt 8), damit sie nur dort aktiv sind.
+The roles of the game workflow and of the modules live in plugins of their own, so that a session
+only loads the roles the project needs: `workflow-game` (game and `godot`),
+`workflow-ai`, `workflow-app`, `workflow-finance`, `workflow-ops`. Name the matching ones to the human
+(`/plugin install <name>@seb-nsu`) and propose entering them in the project's `.claude/settings.json`
+under `enabledPlugins` (step 8), so that they are only active there.
 
-## 3. Abschnitt „Team“ vorschlagen
+## 3. Propose the section "Team"
 
-Schlage nach `vorlagen/team-abschnitt.md` einen Abschnitt für die `CLAUDE.md` vor:
+Propose a section for the `CLAUDE.md` after `templates/team-section.md`:
 
-- **Rollenset:** aus den Sets unter `rollensets/` des Skills `review-team`, gekürzt auf
-  die Rollen, die zur Art des Projekts passen. Lieber fünf passende als zehn mögliche.
-- **Beleg:** was in diesem Projekt als Beleg zählt.
-- **Schreibbereiche:** je Rolle, mit den echten Ordnernamen des Projekts.
-- **Prüfbefehle.**
-- **Nicht anfassen:** erzeugte Dateien, gemeinsame Pfade mit anderen Repositories.
+- **Role set:** from the sets under `role-sets/` of the skill `review-team`, cut down to
+  the roles that fit the kind of project. Better five that fit than ten that might.
+- **Evidence:** what counts as evidence in this project.
+- **Write areas:** per role, with the real folder names of the project.
+- **Check commands.**
+- **Do not touch:** generated files, paths shared with other repositories.
 
 ## 4. `.claude/workflow.json`
 
-Lege die Datei nach `vorlagen/workflow.json` an. Sie ist die maschinenlesbare Seite des
-Abschnitts „Team“; die Hooks des Plugins und die Eingangsprüfung lesen sie.
+Create the file after `templates/workflow.json`. It is the machine-readable side of the
+section "Team"; the plugin's hooks and the entry check read it.
 
-- `workflow`, `module`: aus Schritt 2.
-- `id_muster`: regulärer Ausdruck für die IDs von Stories oder Regeln, wenn das Projekt
-  kein Backlog als CSV führt (zum Beispiel `[A-Z]{2,4}-R[0-9]+`).
-- `strenge`: Frage einmal, wie viel Aufwand die Teams treiben sollen: `leicht` (üblich für
-  ein Projekt, das ein Mensch allein abnimmt), `standard` oder `voll`. Die Tabelle steht
-  im Bauplan. Soll nur ein heikler Teil streng geprüft werden, bekommt die Phase einen
-  eigenen Wert (`"abnahme": { "strenge": "voll" }`). Ohne Wunsch bleibt der Eintrag weg.
-- `phasen`: Frage, welche Phasen das Projekt nicht braucht (ein Werkzeug für den
-  Eigenbedarf zum Beispiel weder `erkundung` noch `pilot`) und trage sie mit `false` ein.
-  Frage, ob einzelne Phasen eine bestimmte Stufe bekommen sollen; ohne Wunsch bleibt der
-  Eintrag weg. Übliche Wahl: `stark` für `abnahme` und `review`, `guenstig` für
-  `nachziehen`.
-- `faehigkeiten`: je Phase, was außerhalb von Claude Code gebraucht wird (bei Spielen
-  meist `produktion` mit Bild, Pixelgrafik, Ton; `entwicklung` mit `code-entwurf`, wenn
-  ein Modell außerhalb von Claude Entwürfe schreiben soll; `abnahme` mit `zweitpruefung`,
-  wenn ein Modell einer anderen Familie jeden Pull Request mitliest). Nenne Fähigkeiten, keine
-  Programme; die üblichen Namen stehen in `referenz/phasen-und-katalog.md` des Bauplans.
-- `anleitungen`: je Phase die Dokumente, in denen das Projekt sein Vorgehen mit diesen
-  Werkzeugen schon festhält (Lessons Learned, Pipeline). Frage danach, wenn das Projekt
-  schon Grafik oder Ton erzeugt hat; Abschnitte mit `#` dürfen angegeben werden.
-- `pruefbefehl`: vollständige Prüfung wie in der CI.
-- `messbefehl`: nur wenn Leistung ein Kriterium ist. Ein Befehl, der die Kennzahl
-  ausgibt (Ladezeit, Antwortzeit, Speicher), lokal oder gegen eine Testumgebung, nie gegen
-  Produktion. Ihn nutzt der Weg `leistung` in der Entwicklung und die Abnahme.
-- `vor_commit`: Prüfung vor jedem Commit. Wähle einen Befehl, der in höchstens ein bis
-  zwei Minuten durchläuft (Lint und schnelle Tests), sonst wird jeder Commit zur Geduldsprobe.
-  Weglassen, wenn es keinen schnellen Befehl gibt.
-- `backlog`, `konzept`, `kriterien`: Pfade. `kriterien` nur, wenn die Akzeptanzkriterien
-  in einem Dokument statt in einer CSV stehen.
-- `schreibpfade`: nur eintragen, was von den Standardwerten abweicht. `tests` für
-  ungewöhnliche Testordner, `notizen` für zusätzliche Schreibziele der Prüfrollen (zum
-  Beispiel eigene Prüfskripte nach einem festen Namensmuster), `umsetzer` um den Umsetzer
-  auf Bereiche zu begrenzen.
-- `gesperrt`: erzeugte Dateien mit dem Befehl, der sie neu erzeugt. Übernimm dafür jede
-  Regel der `CLAUDE.md`, die „nie von Hand bearbeiten“ sagt.
+- `workflow`, `modules`: from step 2.
+- `id_pattern`: regular expression for the IDs of stories or rules, if the project
+  keeps no backlog as CSV (for example `[A-Z]{2,4}-R[0-9]+`).
+- `rigor`: Ask once how much effort the teams should make: `light` (usual for
+  a project one human accepts alone), `standard` or `full`. The table is
+  in the blueprint. If only a delicate part is to be checked strictly, the phase gets its
+  own value (`"acceptance": { "rigor": "full" }`). Without a wish the entry stays out.
+- `phases`: Ask which phases the project does not need (a tool for
+  one's own use, for example, neither `discovery` nor `pilot`) and enter them with `false`.
+  Ask whether individual phases should get a particular tier; without a wish the
+  entry stays out. Usual choice: `strong` for `acceptance` and `review`, `cheap` for
+  `retro`.
+- `capabilities`: per phase what is needed outside Claude Code (for games
+  mostly `production` with image, pixel graphics, sound; `development` with `code-draft` if
+  a model outside Claude is to write drafts; `acceptance` with `second-opinion`
+  if a model of another family is to read every pull request too). Name capabilities, not
+  programs; the usual names are in `reference/phases-and-catalog.md` of the blueprint.
+- `guides`: per phase the documents in which the project already records its procedure with these
+  tools (lessons learned, pipeline). Ask about them if the project has
+  already produced graphics or sound; sections with `#` may be given.
+- `check_command`: the complete check as in CI.
+- `measure_command`: only if performance is a criterion. A command that prints the metric
+  (load time, response time, memory), locally or against a test environment, never against
+  production. It is used by the route `performance` in development and by acceptance.
+- `pre_commit`: check before every commit. Choose a command that runs through in at most one to
+  two minutes (lint and fast tests), otherwise every commit becomes a test of patience.
+  Leave it out if there is no fast command.
+- `backlog`, `concept`, `criteria`: paths. `criteria` only if the acceptance criteria
+  are in a document instead of a CSV.
+- `write_paths`: only enter what differs from the defaults. `tests` for
+  unusual test folders, `notes` for additional write targets of the review roles (for
+  example own check scripts after a fixed name pattern), `implementer` to limit the implementer
+  to areas.
+- `locked`: generated files with the command that regenerates them. Take over every
+  rule of the `CLAUDE.md` that says "never edit by hand".
 
-Zeige dem Menschen nach dem Anlegen, was jetzt technisch durchgesetzt wird und was nicht
-(Abschnitt „Was technisch durchgesetzt wird“ in `referenz/technik-und-projekt.md` des Bauplans).
+After creating it, show the human what is now enforced technically and what is not
+(section "What is enforced technically" in `reference/enforcement-and-project.md` of the blueprint).
 
-### Katalog des Rechners
+### Catalog of the machine
 
-Führe `scripts/katalog.py` aus dem Skill `workflow:bauplan` aus und zeige das Ergebnis.
-Der Katalog gilt für alle Projekte auf diesem Gerät und wird nicht versioniert.
+Run `scripts/catalog.py` from the skill `workflow:blueprint` and show the result.
+The catalog applies to all projects on this device and is not versioned.
 
-- Fehlt eine Fähigkeit, die das Projekt braucht, frage, womit der Mensch sie auf diesem
-  Rechner erledigt, und schlage den Eintrag vor (Vorlage:
-  `katalog/rechner.beispiel.json` im Skill `bauplan`). Schreibe die Datei außerhalb des
-  Projekts nur nach ausdrücklicher Zustimmung.
-- Zugangsdaten gehören nie in den Katalog, nur der Name der Umgebungsvariable.
-- In einer Sitzung ohne den Rechner des Menschen (Cloud) gibt es meist keinen eigenen
-  Katalog. Dann gelten die Vorgaben des Plugins, und Fähigkeiten ohne Werkzeug werden zur
-  Liste für den Menschen. Das ist richtig so.
+- If a capability the project needs is missing, ask what the human does it with on this
+  machine, and propose the entry (template:
+  `catalog/machine.example.json` in the skill `blueprint`). Write the file outside the
+  project only after explicit consent.
+- Credentials never belong in the catalog, only the name of the environment variable.
+- In a session without the human's machine (cloud) there is usually no catalog of its own.
+  Then the plugin's defaults apply, and capabilities without a tool become a
+  list for the human. That is right.
 
-## 5. Fachrolle
+## 5. Specialist role
 
-Frage, ob das Projekt eine Sicht braucht, die keine Rolle des Plugins abdeckt: jemand, der
-gegen das Fachkonzept prüft (Controller, Produktverantwortung, Pflegeplanung, Spielleitung).
-Das Modul `finanzen` bringt vier fertige Fachsichten mit (`fpa-analyst`, `finops-engineer`,
-`financial-analyst`, `investment-researcher`); prüfe zuerst, ob eine davon genügt. Die
-eigene Fachrolle bleibt nötig, wenn gegen ein bestimmtes Dokument des Projekts geprüft
-werden soll. Wenn ja, lege `.claude/agents/<name>.md` nach `vorlagen/fachrolle.md` an. Die Rolle nennt
-die Dokumente, gegen die sie prüft, mit Pfad.
+Ask whether the project needs a view no role of the plugin covers: someone who
+checks against the domain concept (controller, product owner, care planning, game master).
+The module `finance` brings four ready-made specialist views (`fpa-analyst`, `finops-engineer`,
+`financial-analyst`, `investment-researcher`); check first whether one of them is enough. A
+specialist role of its own stays necessary when checking against a particular document of the project.
+If yes, create `.claude/agents/<name>.md` after `templates/specialist-role.md`. The role names
+the documents it checks against, with path.
 
-## 6. Weitere automatische Prüfungen
+## 6. Further automatic checks
 
-Schreibrechte, gesperrte Pfade und die Prüfung vor dem Commit deckt das Plugin ab. Gehe
-die übrigen Regeln der `CLAUDE.md` durch: Was sich als Test, Prüfskript oder CI-Schritt
-prüfen lässt, ist dort verlässlicher aufgehoben als bei einer Rolle. Schlage das je Regel
-vor. Für einen eigenen Hook in `.claude/settings.json` lies die aktuelle Hook-Dokumentation
-von Claude Code und teste ihn einmal mit einer absichtlich fehlerhaften Änderung.
+Write access, locked paths and the check before commit are covered by the plugin. Go
+through the other rules of the `CLAUDE.md`: what can be checked as a test, check script or CI step
+is kept more reliably there than with a role. Propose that per rule.
+For a hook of your own in `.claude/settings.json` read Claude Code's current hook documentation
+and test it once with a deliberately faulty change.
 
-**Prüfungen des Plugins in der CI.** Biete an, `vorlagen/workflow-pruefung.yml` nach
-`.github/workflows/` zu kopieren. Dann prüft bei jedem Pull Request die Maschine, was
-sonst nur als Anweisung im Skill steht: geschwächte Prüfungen und schließende
-Schlüsselwörter (`schwaechen.py`) und den Abgleich der Übergabe (`abgleich.py`). Den
-Commit des Plugins in `PLUGIN_REF` festschreiben und das Label `schwaechung-begruendet`
-im Repository anlegen; es setzt nur der Mensch. Hat das Projekt GitHub nicht, nenne die
-beiden Befehle für seine CI.
+**The plugin's checks in CI.** Offer to copy `templates/workflow-check.yml` to
+`.github/workflows/`. Then at every pull request the machine checks what
+otherwise only stands as an instruction in the skill: weakened checks and closing
+keywords (`weaknesses.py`) and the reconciliation of the handoff (`reconcile.py`). Pin the
+plugin's commit in `PLUGIN_REF` and create the label `weakening-justified`
+in the repository; only the human sets it. If the project does not have GitHub, name the
+two commands for its CI.
 
-**Sicherheit in der CI.** Prüfe, ob `.github/dependabot.yml` und ein Scan auf Geheimnisse
-(gitleaks oder vergleichbar) vorhanden sind. Fehlt etwas, biete an:
+**Security in CI.** Check whether `.github/dependabot.yml` and a scan for secrets
+(gitleaks or comparable) exist. If something is missing, offer:
 
-- `vorlagen/dependabot.yml` nach `.github/dependabot.yml`, nur mit den Ökosystemen, deren
-  Dateien es im Projekt gibt (Lockdateien und `.github/workflows/` nachsehen), Unterordner
-  mit eigener Lockdatei unter `directories` ergänzen. Den Menschen bitten, in den
-  Einstellungen des Repositorys „Dependabot security updates“ einzuschalten.
-- `vorlagen/sicherheit.yml` nach `.github/workflows/sicherheit.yml` (gitleaks über die ganze
-  Historie, feste Version mit Prüfsumme). Meldet der erste Lauf Funde, zeige sie dem
-  Menschen: Ein echtes Geheimnis wird beim Anbieter ungültig gemacht, nicht nur gelöscht.
+- `templates/dependabot.yml` to `.github/dependabot.yml`, only with the ecosystems whose
+  files exist in the project (check lock files and `.github/workflows/`), add subfolders
+  with a lock file of their own under `directories`. Ask the human to switch on "Dependabot security updates" in the
+  repository's settings.
+- `templates/security.yml` to `.github/workflows/security.yml` (gitleaks over the whole
+  history, fixed version with checksum). If the first run reports findings, show them to the
+  human: a real secret is invalidated at the provider, not just deleted.
 
-## 7. Graph und Rückverfolgung
+## 7. Graph and traceability
 
-Lade den Skill `workflow:graph`.
+Load the skill `workflow:graph`.
 
-- **Rückverfolgung:** Trägt das Projekt IDs im Backlog, erzeuge `docs/rueckverfolgung.md`
-  einmal und zeige die Lücken. Schlage vor, den Befehl in das Prüfskript oder die CI
-  aufzunehmen.
-- **Code- und Wissensgraph:** Empfiehl nach der Tabelle im Skill ein Werkzeug oder keins.
-  Richte es nur nach Bestätigung ein und trage Befehl und Ausgabeordner in den Abschnitt
-  „Team“ ein.
+- **Traceability:** If the project carries IDs in the backlog, generate `docs/traceability.md`
+  once and show the gaps. Propose adding the command to the check script or
+  CI.
+- **Code and knowledge graph:** Recommend a tool or none after the table in the skill.
+  Set it up only after confirmation and enter command and output folder in the section
+  "Team".
 
-## 8. Plugin für alle Sitzungen des Projekts
+## 8. Plugin for all sessions of the project
 
-Damit das Plugin auch in Sitzungen verfügbar ist, die nicht auf dem eigenen Rechner
-laufen, kann das Projekt Marketplace und Plugin in `.claude/settings.json` eintragen
-(`extraKnownMarketplaces`, `enabledPlugins`). Prüfe die genaue Form in der aktuellen
-Dokumentation und teste es in einer frischen Sitzung. Funktioniert es in einer Umgebung
-nicht, kopiere die benötigten Rollen nach `.claude/agents/` des Projekts.
+So that the plugin is also available in sessions that do not run on one's own
+machine, the project can enter marketplace and plugin in `.claude/settings.json`
+(`extraKnownMarketplaces`, `enabledPlugins`). Check the exact form in the current
+documentation and test it in a fresh session. If it does not work in an environment,
+copy the needed roles to the project's `.claude/agents/`.
 
-Das Plugin `workflow` ist nach der Installation aus und wird je Projekt eingeschaltet; `daily`
-ist immer an und kommt als Abhängigkeit mit. Die übliche Form, mit den Teil-Plugins aus
-Schritt 2:
+The plugin `workflow` is off after installation and is switched on per project; `daily`
+is always on and comes along as a dependency. The usual form, with the sub-plugins from
+step 2:
 
 ```json
 {
   "extraKnownMarketplaces": {
     "seb-nsu": { "source": { "source": "github", "repo": "seb-nsu/Claude-Workflow-Plugin" } }
   },
-  "enabledPlugins": { "workflow@seb-nsu": true, "workflow-spiel@seb-nsu": true }
+  "enabledPlugins": { "workflow@seb-nsu": true, "workflow-game@seb-nsu": true }
 }
 ```
 
-Ein Eintrag in den Projekteinstellungen installiert nichts: Wer im Projekt mitarbeitet,
-installiert die Plugins einmal selbst (`/plugin install workflow@seb-nsu`).
+An entry in the project settings installs nothing: whoever works on the project
+installs the plugins once themselves (`/plugin install workflow@seb-nsu`).
 
-**Lesefreigabe für die Dateien des Plugins:** Skills und Rollen lesen Begleitdateien im
-Ordner des Plugins (`referenz/`, `rollen-referenz/`, `pruefung/rueckmeldung.md`). Er liegt
-außerhalb des Projekts; ohne Freigabe fragt Claude Code bei jedem Lesen nach, und in
-Sitzungen ohne Oberfläche wird das Lesen abgelehnt (Probelauf 2.12.2026). Schlage dem
-Menschen vor, in `.claude/settings.json` unter `permissions.allow` die Regel
-`Read(~/.claude/plugins/**)` einzutragen, und trage sie nur mit seiner Zustimmung ein.
+**Read permission for the plugin's files:** Skills and roles read companion files in the
+plugin's folder (`reference/`, `role-reference/`, `evals/feedback.md`). It lies
+outside the project; without permission Claude Code asks at every read, and in
+sessions without a user interface reading is refused (trial run 2026-12-02). Propose to the
+human to enter the rule `Read(~/.claude/plugins/**)` in `.claude/settings.json` under `permissions.allow`,
+and enter it only with their consent.
 
-## 9. Abschluss
+## 9. Closing
 
-Nach der Bestätigung: Änderungen in einem eigenen Branch committen, Eingangsprüfung noch
-einmal ausführen, Pull Request öffnen.
-Nenne zum Schluss, was dem Projekt für die einzelnen Phasen noch fehlt (zum Beispiel
-„kein Backlog mit Akzeptanzkriterien, `team-entwicklung` hat keine Grundlage“).
+After confirmation: commit the changes on a branch of their own, run the entry check once
+more, open a pull request.
+At the end name what the project still lacks for the individual phases (for example
+"no backlog with acceptance criteria, `team-development` has no basis").
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

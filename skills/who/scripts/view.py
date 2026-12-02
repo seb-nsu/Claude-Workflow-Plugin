@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Ausschnitt aus TEAM.md für das aktuelle Projekt.
+"""Excerpt from TEAM.md for the current project.
 
-Aufruf im Wurzelverzeichnis des Projekts:
-    python3 ansicht.py                     # Workflow und Module aus .claude/workflow.json
-    python3 ansicht.py --workflow spiel    # Workflow vorgeben (ohne workflow.json)
-    python3 ansicht.py --alles             # ganze TEAM.md
+Run in the project's root folder:
+    python3 view.py                    # workflow and modules from .claude/workflow.json
+    python3 view.py --workflow game    # set the workflow (without workflow.json)
+    python3 view.py --all              # the whole TEAM.md
 
-Gibt den Kopf, den Abschnitt des Workflows und die zugeschalteten Module aus. Für jedes
-nicht zugeschaltete Modul steht eine Zeile mit Zweck und Rollennamen da, damit `wer`
-darauf hinweisen kann. Ohne workflow.json und ohne --workflow kommt nur der Kopf mit der
-Bitte, nach Produkt oder Spiel zu fragen. Ändert nichts. Nur Standardbibliothek.
+Prints the head, the section of the workflow and the switched-on modules. For every
+module not switched on there is one line with purpose and role names, so that `who`
+can point to it. Without workflow.json and without --workflow only the head comes, with the
+request to ask about product or game. A workflow.json with the German names of version 1.x
+is read too. Changes nothing. Standard library only.
 """
 from __future__ import annotations
 
@@ -19,88 +20,91 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "blueprint" / "scripts"))
+from legacy import from_legacy  # noqa: E402
+
 TEAM = Path(__file__).resolve().parent.parent / "TEAM.md"
 WORKFLOW = re.compile(r"^## Workflow `([a-z]+)`", re.M)
-MODUL = re.compile(r"^### Modul `([a-z]+)`: (.+?) \(\d+\)$", re.M)
-ROLLE = re.compile(r"^\| `([a-z0-9-]+)` \|", re.M)
-TEIL = re.compile(r"Teil-Plugin `(workflow-[a-z]+)`")
+MODULE = re.compile(r"^### Module `([a-z]+)`: (.+?) \(\d+\)$", re.M)
+ROLE = re.compile(r"^\| `([a-z0-9-]+)` \|", re.M)
+SUB_PLUGIN = re.compile(r"sub-plugin `(workflow-[a-z]+)`")
 
 
-def teile(text: str) -> tuple[str, dict[str, str], dict[str, tuple[str, str]], str]:
-    """Kopf, Workflows {name: abschnitt}, Module {name: (zweck, abschnitt)}, Schluss."""
-    erster = WORKFLOW.search(text)
-    module_start = text.index("## Module")
-    kopf = text[: erster.start()] if erster else text[:module_start]
+def parts(text: str) -> tuple[str, dict[str, str], dict[str, tuple[str, str]], str]:
+    """Head, workflows {name: section}, modules {name: (purpose, section)}, end."""
+    first = WORKFLOW.search(text)
+    modules_start = text.index("## Modules")
+    head = text[: first.start()] if first else text[:modules_start]
     workflows: dict[str, str] = {}
-    treffer = list(WORKFLOW.finditer(text[:module_start]))
-    for i, t in enumerate(treffer):
-        ende = treffer[i + 1].start() if i + 1 < len(treffer) else module_start
-        workflows[t.group(1)] = text[t.start():ende]
-    rest = text[module_start:]
-    module: dict[str, tuple[str, str]] = {}
-    mt = list(MODUL.finditer(rest))
-    schluss_start = len(rest)
+    matches = list(WORKFLOW.finditer(text[:modules_start]))
+    for i, t in enumerate(matches):
+        end = matches[i + 1].start() if i + 1 < len(matches) else modules_start
+        workflows[t.group(1)] = text[t.start():end]
+    rest = text[modules_start:]
+    modules: dict[str, tuple[str, str]] = {}
+    mt = list(MODULE.finditer(rest))
+    end_start = len(rest)
     if mt:
-        # Der Schluss beginnt nach der letzten Tabellenzeile des letzten Moduls.
-        letzter = rest[mt[-1].end():]
-        tabelle = list(re.finditer(r"^\|.*\|$", letzter, re.M))
-        ende = tabelle[-1].end() if tabelle else 0
-        schluss_start = mt[-1].end() + ende
+        # The end starts after the last table row of the last module.
+        last = rest[mt[-1].end():]
+        table = list(re.finditer(r"^\|.*\|$", last, re.M))
+        end = table[-1].end() if table else 0
+        end_start = mt[-1].end() + end
     for i, t in enumerate(mt):
-        ende = mt[i + 1].start() if i + 1 < len(mt) else schluss_start
-        module[t.group(1)] = (t.group(2), rest[t.start():ende])
-    return kopf, workflows, module, rest[schluss_start:]
+        end = mt[i + 1].start() if i + 1 < len(mt) else end_start
+        modules[t.group(1)] = (t.group(2), rest[t.start():end])
+    return head, workflows, modules, rest[end_start:]
 
 
-def konfig_lesen() -> tuple[dict | None, str]:
-    datei = Path.cwd() / ".claude" / "workflow.json"
-    if not datei.exists():
-        return None, "keine `.claude/workflow.json`"
+def read_config() -> tuple[dict | None, str]:
+    path = Path.cwd() / ".claude" / "workflow.json"
+    if not path.exists():
+        return None, "no `.claude/workflow.json`"
     try:
-        daten = json.loads(datei.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as fehler:
-        return None, f"`.claude/workflow.json` nicht lesbar ({fehler})"
-    return (daten if isinstance(daten, dict) else None), "`.claude/workflow.json` ist kein Objekt"
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return None, f"`.claude/workflow.json` not readable ({error})"
+    return (from_legacy(data) if isinstance(data, dict) else None), "`.claude/workflow.json` is not an object"
 
 
 def main() -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("--workflow", choices=("produkt", "spiel"))
-    a.add_argument("--alles", action="store_true")
+    a.add_argument("--workflow", choices=("product", "game"))
+    a.add_argument("--all", action="store_true")
     args = a.parse_args()
     text = TEAM.read_text(encoding="utf-8")
-    if args.alles:
+    if args.all:
         print(text)
         return 0
-    kopf, workflows, module, schluss = teile(text)
-    konfig, grund = konfig_lesen()
-    workflow = args.workflow or (konfig or {}).get("workflow") or ("produkt" if konfig is not None else None)
+    head, workflows, modules, end = parts(text)
+    config, reason = read_config()
+    workflow = args.workflow or (config or {}).get("workflow") or ("product" if config is not None else None)
     if workflow not in workflows:
-        print(kopf.rstrip())
-        print(f"\nKein Workflow bekannt ({grund}). Frage, ob es um ein Produkt oder ein Spiel geht, "
-              "und rufe dann mit `--workflow produkt` oder `--workflow spiel` erneut auf.")
+        print(head.rstrip())
+        print(f"\nNo workflow known ({reason}). Ask whether it is about a product or a game, "
+              "and then call again with `--workflow product` or `--workflow game`.")
         return 0
-    gewaehlt = [m for m in (konfig or {}).get("module", []) if isinstance(m, str)]
-    print(kopf.rstrip(), end="\n\n")
-    print(f"Ausschnitt für dieses Projekt: Workflow `{workflow}`, Module: "
-          f"{', '.join(f'`{m}`' for m in gewaehlt) or 'keine'}. Ganze Übersicht: `--alles`.\n")
+    chosen = [m for m in (config or {}).get("modules", []) if isinstance(m, str)]
+    print(head.rstrip(), end="\n\n")
+    print(f"Excerpt for this project: workflow `{workflow}`, modules: "
+          f"{', '.join(f'`{m}`' for m in chosen) or 'none'}. Whole overview: `--all`.\n")
     print(workflows[workflow].rstrip(), end="\n\n")
-    unbekannt = [m for m in gewaehlt if m not in module]
-    if unbekannt:
-        print(f"Unbekannte Module in workflow.json: {', '.join(unbekannt)}.\n")
-    for name in gewaehlt:
-        if name in module:
-            print(module[name][1].rstrip(), end="\n\n")
-    aus = [m for m in module if m not in gewaehlt]
-    if aus:
-        print("## Nicht zugeschaltete Module\n")
-        for name in aus:
-            zweck, abschnitt = module[name]
-            teil = TEIL.search(abschnitt)
-            plugin = f" (Plugin `{teil.group(1)}`)" if teil else ""
-            print(f"- `{name}`: {zweck}{plugin}. Rollen: {', '.join(ROLLE.findall(abschnitt))}")
+    unknown = [m for m in chosen if m not in modules]
+    if unknown:
+        print(f"Unknown modules in workflow.json: {', '.join(unknown)}.\n")
+    for name in chosen:
+        if name in modules:
+            print(modules[name][1].rstrip(), end="\n\n")
+    off = [m for m in modules if m not in chosen]
+    if off:
+        print("## Modules not switched on\n")
+        for name in off:
+            purpose, section = modules[name]
+            part = SUB_PLUGIN.search(section)
+            plugin = f" (plugin `{part.group(1)}`)" if part else ""
+            print(f"- `{name}`: {purpose}{plugin}. Roles: {', '.join(ROLE.findall(section))}")
         print()
-    print(schluss.strip())
+    print(end.strip())
     return 0
 
 

@@ -1,0 +1,18 @@
+{
+  "repository": "Backlog-Check",
+  "commit": "8693807cf23754e31247b3393786847400d3d335",
+  "clean": true,
+  "version": "0.2.0",
+  "licence": "LICENSE",
+  "adjusted": [
+    "docs/KONZEPT.md: section \"Verwendung durch…\" removed (private project)",
+    "LICENSE: rights holder as seb-nsu (the same holder, without the full name)"
+  ],
+  "parts": [
+    "LICENSE",
+    "README.md",
+    "pyproject.toml",
+    "src",
+    "docs/KONZEPT.md"
+  ]
+}

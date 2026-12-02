@@ -1,54 +1,54 @@
-# Rollenset: Web-Anwendung (Python oder TypeScript)
+# Role set: web application (Python or TypeScript)
 
-**Stand: noch nicht in einem echten Review erprobt.**
+**State: not yet tried in a real review.**
 
-| Rolle | Kürzel | Sicht | Wann |
+| Role | Abbrev. | View | When |
 | --- | --- | --- | --- |
-| `leitplanken-pruefer` | LP | Regeln der `CLAUDE.md` | immer |
-| `code-reviewer` | CR | Korrektheit, Lesbarkeit, Fehlerbehandlung | immer |
-| `backend-architect` | BA | Schnitt, Schnittstellen, Datenfluss | ab mittlerer Größe |
-| `database-optimizer` | DB | Datenmodell, Abfragen, Migrationen | bei eigener Datenbank |
-| `appsec-engineer` | SE | Rechte, Eingaben, Geheimnisse, Abhängigkeiten | bei Anmeldung, Mandanten, API |
-| `privacy-engineer` | DS | Personendaten, Löschung, Protokolle | bei Personendaten |
-| `accessibility-auditor` | AC | Bedienbarkeit, WCAG | bei Oberfläche |
-| `api-tester` | AT | Verträge, Fehlerfälle | bei API |
-| `ux-researcher` | UX | Aufgabenfluss je Persona | bei Oberfläche |
-| `ai-generated-code-auditor` | KA | Geheimnisse, Zeilenrechte, Prompt-Injection | bei Supabase, bei KI-Funktionen |
-| `test-automation-engineer` | TM | Ende-zu-Ende-Tests | bei Playwright oder Cypress |
-| `ui-finish-gate-reviewer` | UF | Zustände der Oberfläche, Beliebigkeit | bei Oberfläche |
-| `frontend-developer` | FE | Komponenten, Zustand, Datenfluss, Bundle-Größe | bei eigenem Frontend-Code |
-| `persona-walkthrough` | PW | Durchgang je Persona (Hypothesen) | wenn Personas und Aufgaben vorliegen |
-| `codebase-archaeologist` | AR | Abweichungen zwischen Doku und Code | Stand-Review |
-| `secrets-credential-engineer` | SC | Geheimnisse in Code und Historie | vor einer Veröffentlichung |
-| `workflow-optimizer` | WF | Entwicklungs-Workflow | Stand-Review |
-| `evidence-collector` | BE | Belege zu jedem Fund | immer |
-| `reality-checker` | RC | prüft den fertigen Bericht | immer |
+| `guardrails-reviewer` | LP | Rules of the `CLAUDE.md` | always |
+| `code-reviewer` | CR | Correctness, readability, error handling | always |
+| `backend-architect` | BA | Boundaries, interfaces, data flow | from medium size |
+| `database-optimizer` | DB | Data model, queries, migrations | with its own database |
+| `appsec-engineer` | SE | Permissions, inputs, secrets, dependencies | with sign-in, tenants, API |
+| `privacy-engineer` | DS | Personal data, deletion, logs | with personal data |
+| `accessibility-auditor` | AC | Usability, WCAG | with a user interface |
+| `api-tester` | AT | Contracts, error cases | with an API |
+| `ux-researcher` | UX | Task flow per persona | with a user interface |
+| `ai-generated-code-auditor` | KA | Secrets, row-level permissions, prompt injection | with Supabase, with AI features |
+| `test-automation-engineer` | TM | End-to-end tests | with Playwright or Cypress |
+| `ui-finish-gate-reviewer` | UF | States of the user interface, genericness | with a user interface |
+| `frontend-developer` | FE | Components, state, data flow, bundle size | with its own frontend code |
+| `persona-walkthrough` | PW | Walkthrough per persona (hypotheses) | when personas and tasks exist |
+| `codebase-archaeologist` | AR | Drift between docs and code | state review |
+| `secrets-credential-engineer` | SC | Secrets in code and history | before a publication |
+| `workflow-optimizer` | WF | Development workflow | state review |
+| `evidence-collector` | BE | Evidence for every finding | always |
+| `reality-checker` | RC | Checks the finished report | always |
 
-Aus den Modulen, wenn zugeschaltet:
+From the modules, when switched on:
 
-| Modul | Rollen |
+| Module | Roles |
 | --- | --- |
-| ki | `prompt-engineer`, `rag-pipeline-engineer`, `model-qa`, `multi-agent-systems-architect`, `mcp-builder` |
+| ai | `prompt-engineer`, `rag-pipeline-engineer`, `model-qa`, `multi-agent-systems-architect`, `mcp-builder` |
 | app | `mobile-app-builder`, `mobile-release-engineer`, `desktop-app-engineer` |
-| finanzen | `fpa-analyst`, `finops-engineer`, `financial-analyst`, `investment-researcher` |
-| betrieb | `performance-benchmarker`, `devops-automator`, `sre`, `database-reliability-engineer`, `incident-response-commander` |
+| finance | `fpa-analyst`, `finops-engineer`, `financial-analyst`, `investment-researcher` |
+| ops | `performance-benchmarker`, `devops-automator`, `sre`, `database-reliability-engineer`, `incident-response-commander` |
 
-Ebenfalls aus Modulen: `data-engineer` (ki) bei Datenpipelines, `payments-billing-engineer`
-(finanzen), sobald das Produkt Geld annimmt.
+Also from modules: `data-engineer` (ai) with data pipelines, `payments-billing-engineer`
+(finance) as soon as the product takes money.
 
-Dazu je Projekt eine eigene Fachrolle unter `.claude/agents/`, die gegen das Fachkonzept
-prüft (zum Beispiel Controller, Produktverantwortung). Vorlage im Skill
-`projekt-einrichten`.
+Plus per project a specialist role of its own under `.claude/agents/` that checks against the
+domain concept (for example controller, product owner). Template in the skill
+`setup-project`.
 
-Für ein volles Review reichen meist fünf bis sechs Fachrollen. Welche, steht im Abschnitt
-„Team“ der `CLAUDE.md` des Projekts.
+For a full review five to six specialist roles are usually enough. Which ones is in the section
+"Team" of the project's `CLAUDE.md`.
 
-**Beleg:** fehlschlagender oder grüner Test, Ergebnis einer Abfrage als Datei, Aufnahme
-aus dem Browser, Datei mit Zeile, Stelle im Pflichtenheft oder ADR.
+**Evidence:** failing or green test, result of a query as a file, recording
+from the browser, file with line, location in the specification or ADR.
 
-**Gemeinsame Belege vor dem Start:** Testlauf mit Abdeckung, Ausgabe von Lint und
-Typprüfung, Aufnahmen aller Seiten je Rolle des Rechtemodells, Diff seit dem letzten
-Review, Rückverfolgung der Story-IDs.
+**Shared evidence before the start:** test run with coverage, output of lint and
+type check, recordings of all pages per role of the permission model, diff since the last
+review, traceability of the story IDs.
 
-**Kategorien:** Fachlogik, Rechte, Sicherheit, Datenschutz, Daten, Schnittstelle,
-Oberfläche, Barrierefreiheit, Betrieb, Tests, Dokumentation, Workflow, Sonstiges.
+**Categories:** domain logic, permissions, security, privacy, data, interface,
+user interface, accessibility, operations, tests, documentation, workflow, other.

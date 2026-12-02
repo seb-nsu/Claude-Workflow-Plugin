@@ -1,4 +1,4 @@
-> **Kopie im Workflow-Paket.** Installation als Plugin für Claude Code: siehe [`../README.md`](../README.md) (`/plugin install spuernase@seb-nsu`). Die Befehle unten mit `git+https://github.com/seb-nsu/Spuernase` setzen Zugriff auf das Spürnase-Repository voraus; aus diesem Ordner geht es auch mit `uvx --from "<pfad-zu-quelle>[all]" spuernase …`.
+> **Copy in the workflow package.** Installation as a plugin for Claude Code: see [`../README.md`](../README.md) (`/plugin install spuernase@seb-nsu`). The commands below with `git+https://github.com/seb-nsu/Spuernase` assume access to the Spürnase repository; from this folder it also works with `uvx --from "<path-to-source>[all]" spuernase …`.
 
 # Spürnase
 

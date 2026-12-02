@@ -1,26 +1,26 @@
-# Rollenset: Konzept-Review
+# Role set: concept review
 
-**Stand: noch nicht in einem echten Review erprobt.**
+**State: not yet tried in a real review.**
 
-| Rolle | Kürzel | Sicht | Wann |
+| Role | Abbrev. | View | When |
 | --- | --- | --- | --- |
-| `product-manager` | PM | Problem, Zielgruppe, Nutzen, Umfang | immer |
-| `software-architect` | SA | Machbarkeit, Architektur, Alternativen | immer |
-| `trend-researcher` | TR | Markt, Wettbewerb | bei neuen Produkten |
-| `ux-researcher` | UX | Personas, Aufgabenfluss | bei Oberfläche |
-| `appsec-engineer` | SE | Bedrohungen, Rechte, Schutzbedarf | bei Anmeldung, Mandanten, API |
-| `privacy-engineer` | DS | Personendaten, Zweck, Löschung | bei Personendaten |
-| `sprint-prioritizer` | SP | Umsetzbarkeit des Vorgehens in Releases | bei großem Umfang |
-| `master-plan-architect` | MP | Schwachstellen des Plans gegen den Bestand | immer |
-| `business-strategist` | BS | Geschäftsmodell, Verzichtsentscheidungen | bei Geschäftsabsicht |
-| `data-privacy-officer` | DP | Rechtsgrundlage, Folgenabschätzung | bei Personendaten |
-| `research-synthesist` | RS | prüft Quellen und Zahlen nach | immer |
-| `reality-checker` | RC | prüft den fertigen Bericht | immer |
+| `product-manager` | PM | Problem, target group, value, scope | always |
+| `software-architect` | SA | Feasibility, architecture, alternatives | always |
+| `trend-researcher` | TR | Market, competition | for new products |
+| `ux-researcher` | UX | Personas, task flow | with a user interface |
+| `appsec-engineer` | SE | Threats, permissions, protection needs | with sign-in, tenants, API |
+| `privacy-engineer` | DS | Personal data, purpose, deletion | with personal data |
+| `sprint-prioritizer` | SP | Whether the approach can be implemented in releases | with a large scope |
+| `master-plan-architect` | MP | Weak points of the plan against what exists | always |
+| `business-strategist` | BS | Business model, decisions on what not to do | with business intent |
+| `data-privacy-officer` | DP | Legal basis, impact assessment | with personal data |
+| `research-synthesist` | RS | Checks sources and numbers | always |
+| `reality-checker` | RC | Checks the finished report | always |
 
-Dazu die Fachrolle des Projekts, sobald es eine gibt.
+Plus the project's specialist role as soon as there is one.
 
-**Beleg:** Stelle im Konzept (Abschnitt, Zeile) und Quelle oder Gegenquelle mit Link.
-Aussagen ohne Quelle heißen Annahme.
+**Evidence:** location in the concept (section, line) and source or counter-source with link.
+Statements without a source are called assumptions.
 
-**Kategorien:** Ziel, Umfang, Nutzer, Markt, Architektur, Sicherheit, Datenschutz,
-Betrieb, Vorgehen, Widerspruch, Lücke, Sonstiges.
+**Categories:** goal, scope, users, market, architecture, security, privacy,
+operations, approach, contradiction, gap, other.

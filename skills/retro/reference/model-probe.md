@@ -1,47 +1,47 @@
-# Modellprobe: günstigere Stufe für eine Rolle, je Projekt geprüft
+# Model probe: a cheaper tier for a role, checked per project
 
-Gehört zu Schritt 3 im Skill `nachziehen`. Ziel: Rollen, bei denen eine günstigere Stufe
-dasselbe liefert, laufen in diesem Projekt künftig günstiger. Ohne bestandene Probe in
-diesem Projekt ändert sich nichts.
+Belongs to step 3 in the skill `retro`. Goal: roles for which a cheaper tier
+delivers the same run cheaper in this project from now on. Without a passed probe in
+this project nothing changes.
 
-## Kandidaten
+## Candidates
 
-Die Teamleitung schlägt eine Rolle vor, wenn ihre Arbeit vor allem sammelt, abgleicht oder
-nachzieht und sie in mindestens zwei Läufen dieses Projekts eigene Funde hatte. Typisch:
-`evidence-collector`, `doku-nachzieher`, `feedback-synthesizer`, `research-synthesist`,
-`trend-researcher`, die Käufer des Panels (`kaeufer`). Nie Kandidat sind `reality-checker`,
-`umsetzer`, `testautor` und Rollen, deren Urteil die Abnahme trägt (Sicherheit, Datenschutz,
-Code-Review), solange der Mensch es nicht ausdrücklich will.
+The team lead proposes a role when its work mainly collects, reconciles or
+brings things up to date and it had findings of its own in at least two runs of this project. Typical:
+`evidence-collector`, `docs-updater`, `feedback-synthesizer`, `research-synthesist`,
+`trend-researcher`, the buyers of the panel (`buyer`). Never candidates are `reality-checker`,
+`implementer`, `test-author` and roles whose judgement acceptance rests on (security, privacy,
+code review), unless the human explicitly wants it.
 
-## Ablauf
+## Procedure
 
-1. **Referenz:** ein abgeschlossener Lauf dieses Projekts mit der Rolle auf der bisherigen
-   Stufe, mit gemeinsamem Auftrag, Commit und Notizdatei.
-2. **Probe:** dieselbe Rolle mit demselben Auftrag auf demselben Commit noch einmal starten,
-   mit Modell und Aufwand der günstigeren Stufe aus dem Katalog. Notizen in
-   `docs/nachziehen/<JJJJ-MM-TT>/modellprobe/<rolle>.md`. Kosten vorher nennen.
-3. **Vergleich** durch den `reality-checker` auf der bisherigen Stufe: Jeder bestätigte Fund
-   der Referenz mit Priorität kritisch oder wichtig muss in der Probe mit Beleg vorkommen.
-   Ergebnis je Fund: gefunden, teilweise, fehlt. Dazu neue Funde der Probe mit Beleg.
-4. **Bestanden** heißt: kein kritischer oder wichtiger Fund fehlt, und die Probe hat keinen
-   Fund ohne Beleg. Sonst nicht bestanden; die Rolle bleibt, wie sie ist.
+1. **Reference:** a finished run of this project with the role on the previous
+   tier, with shared brief, commit and notes file.
+2. **Probe:** start the same role with the same brief on the same commit once more,
+   with model and effort of the cheaper tier from the catalog. Notes in
+   `docs/retro/<YYYY-MM-DD>/model-probe/<role>.md`. Name the costs beforehand.
+3. **Comparison** by the `reality-checker` on the previous tier: every confirmed finding
+   of the reference with priority critical or major must appear in the probe with evidence.
+   Result per finding: found, partly, missing. Plus new findings of the probe with evidence.
+4. **Passed** means: no critical or major finding is missing, and the probe has no
+   finding without evidence. Otherwise not passed; the role stays as it is.
 
-Ergebnis als `docs/nachziehen/<JJJJ-MM-TT>/modellprobe.md`: Rolle, Stufen, Commit, Tabelle
-der Funde, Urteil, Kosten beider Läufe.
+Result as `docs/retro/<YYYY-MM-DD>/model-probe.md`: role, tiers, commit, table
+of findings, verdict, costs of both runs.
 
-## Eintragen
+## Entering it
 
-Bei „bestanden“ trägt die Teamleitung die Stufe ohne Rückfrage in `.claude/workflow.json` ein
-und nennt es dem Menschen in einem Satz mit dem Beleg:
+On "passed" the team lead enters the tier into `.claude/workflow.json` without asking
+and tells the human in one sentence with the evidence:
 
 ```json
-"rollen_stufen": {
-  "evidence-collector": { "stufe": "guenstig", "geprueft": "2026-12-02",
-                          "beleg": "docs/nachziehen/2026-12-02/modellprobe.md" }
+"role_tiers": {
+  "evidence-collector": { "tier": "cheap", "checked": "2026-12-02",
+                          "evidence": "docs/retro/2026-12-02/model-probe.md" }
 }
 ```
 
-Die Eingangsprüfung übernimmt nur Einträge mit `geprueft` und `beleg`; ein Eintrag ohne
-beides gilt nicht und wird als Hinweis gemeldet. Zurücknehmen heißt: Eintrag löschen.
-Fällt die Rolle später auf der günstigen Stufe auf (fehlender Fund, den der Mensch oder
-eine andere Rolle findet), nimmt `nachziehen` den Eintrag zurück und hält den Grund fest.
+The entry check only adopts entries with `checked` and `evidence`; an entry without
+both does not count and is reported as a hint. Taking it back means: delete the entry.
+If the role later stands out on the cheap tier (a missing finding that the human or
+another role finds), `retro` takes the entry back and records the reason.

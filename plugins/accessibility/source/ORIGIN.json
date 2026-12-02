@@ -1,14 +1,14 @@
 {
   "repository": "Accessibility",
   "commit": "6ceda7e8605bbc5148dd5dee41419e70df3130eb",
-  "sauber": true,
+  "clean": true,
   "version": "0.2.0",
-  "lizenz": "LICENSE (MIT, im Paket ergänzt; das Repository hat keine)",
-  "angepasst": [
-    "„@beispiel.de“ durch „@example.org“ ersetzt in 7 Dateien (keine echten Domains)",
-    "„example.de“ durch „example.org“ ersetzt in 3 Dateien (keine echten Domains)"
+  "licence": "LICENSE (MIT, added in the package; the repository has none)",
+  "adjusted": [
+    "\"@beispiel.de\" replaced by \"@example.org\" in 7 files (no real domains)",
+    "\"example.de\" replaced by \"example.org\" in 3 files (no real domains)"
   ],
-  "teile": [
+  "parts": [
     "README.md",
     "package.json",
     "package-lock.json",

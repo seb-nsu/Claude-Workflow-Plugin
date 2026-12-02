@@ -7,23 +7,23 @@ description: Barrierefreiheits-Supertest nach WCAG 2.2 AA / EN 301 549 (BFSG) f�
 
 Prüft Websites gegen **WCAG 2.2 Stufe AA** und ordnet jeden Befund zusätzlich der **EN 301 549**-Klausel zu (Web = Kapitel 9, gleiche Nummer mit „9.“ davor: 1.4.3 → 9.1.4.3).
 
-## Im Paket
+## In the package
 
-Der Supertest liegt als Kopie in diesem Plugin unter `quelle/` (zwei Ebenen über diesem
-Skill-Ordner; im Workflow-Plugin unter `${CLAUDE_PLUGIN_ROOT}/plugins/accessibility/quelle/`).
-Alle Pfade unten (`docs/`, `tests/`, `a11y.config.ts`, `npm run …`) beziehen sich auf eine
-Arbeitskopie davon, nie auf den Plugin-Ordner selbst.
+The supertest lies as a copy in this plugin under `source/` (two levels above this
+skill folder; in the workflow plugin under `${CLAUDE_PLUGIN_ROOT}/plugins/accessibility/source/`).
+All paths below (`docs/`, `tests/`, `a11y.config.ts`, `npm run …`) refer to a
+working copy of it, never to the plugin folder itself.
 
-- **Einrichten (einmal je Projekt, mit Zustimmung des Menschen):** `quelle/` ohne
-  `HERKUNFT.json` nach `<projekt>/barrierefreiheit/` kopieren und dort `npm ci` und
-  `npx playwright install chromium` ausführen. Voraussetzung: Node 22.18 oder neuer.
-  `node_modules/` und `reports/` gehören in die `.gitignore`.
-- **Schon eingerichtet:** Gibt es `barrierefreiheit/a11y.config.ts`, diese Kopie benutzen und
-  nicht neu kopieren; Seiten, Zustände und Baseline darin gehören dem Projekt.
-- **CI:** Die Vorlage liegt in `barrierefreiheit/.github/workflows/barrierefreiheit.yml`. Sie wirkt
-  erst unter `.github/workflows/` des Projekts, mit `working-directory: barrierefreiheit`.
-- **Im Workflow-Plugin:** Die Rolle `accessibility-auditor` liest `reports/ergebnis.json` und
-  den Bericht und bewertet die Kandidaten und die Liste „Bleibt manuell“ (Phase 4).
+- **Set up (once per project, with the human's consent):** copy `source/` without
+  `ORIGIN.json` to `<project>/barrierefreiheit/` and run `npm ci` and
+  `npx playwright install chromium` there. Requirement: Node 22.18 or newer.
+  `node_modules/` and `reports/` belong in the `.gitignore`.
+- **Already set up:** If `barrierefreiheit/a11y.config.ts` exists, use this copy and do
+  not copy again; pages, states and baseline in it belong to the project.
+- **CI:** The template is in `barrierefreiheit/.github/workflows/barrierefreiheit.yml`. It only takes effect
+  under the project's `.github/workflows/`, with `working-directory: barrierefreiheit`.
+- **In the workflow plugin:** The role `accessibility-auditor` reads `reports/ergebnis.json` and
+  the report and judges the candidates and the list "Bleibt manuell" (phase 4).
 
 Grundlagen in diesem Repository:
 

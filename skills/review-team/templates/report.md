@@ -1,54 +1,54 @@
-# Review <Gegenstand> (<TT. Monat JJJJ>)
+# Review <subject> (<DD Month YYYY>)
 
-Geprüft wurde `<branch>` auf Commit `<sha>` in <Umgebung>. Am Projekt wurde nichts
-geändert. Neu sind nur dieser Bericht, die Rollen-Notizen unter [`notizen/`](notizen/) und
-die Belege unter [`belege/`](belege/). Alle Pfade sind relativ zu diesem Ordner.
+Checked was `<branch>` on commit `<sha>` in <environment>. Nothing was changed in the
+project. New are only this report, the role notes under [`notes/`](notes/) and
+the evidence under [`evidence/`](evidence/). All paths are relative to this folder.
 
-## 1. Kurzfazit
+## 1. Short summary
 
-<Zwei bis drei Absätze: Zustand, größte Baustellen, was gut ist.>
+<Two to three paragraphs: state, biggest construction sites, what is good.>
 
-**Zählung (nach Zusammenführung):** <n> Funde, davon <k> kritisch, <w> wichtig, <c>
-kosmetisch. Dazu <n> Workflow-Funde (Kapitel <x>) und <n> Vorschläge für die Lessons
-Learned (Kapitel <y>).
+**Count (after merging):** <n> findings, of which <k> critical, <w> major, <c>
+minor. Plus <n> workflow findings (chapter <x>) and <n> proposals for the lessons
+learned (chapter <y>).
 
-## 2. Wie geprüft wurde
+## 2. How it was checked
 
-- **Gemeinsame Belege:** <was, womit erzeugt, wo abgelegt, mit welchen Einschränkungen>
-- **Rollen:** je Rolle ein Punkt mit Kürzel, Sicht, eigenen Messungen und Belegordner.
-- **Gegenprüfung:** Ergebnis des Evidence Collectors (bestätigt, teilweise, nicht prüfbar,
-  falsch).
+- **Shared evidence:** <what, made with what, stored where, with which limitations>
+- **Roles:** one item per role with abbreviation, view, own measurements and evidence folder.
+- **Cross-check:** result of the evidence collector (confirmed, partial, unverifiable,
+  wrong).
 
-**Prioritäten:** kritisch = …; wichtig = …; kosmetisch = …. Regel für gleichartige Fälle:
-<Regel>. In Klammern steht die ID aus den Rollen-Notizen.
+**Priorities:** critical = …; major = …; minor = …. Rule for similar cases:
+<rule>. In brackets is the ID from the role notes.
 
-## 3. Übergreifende Funde
+## 3. Cross-cutting findings
 
-| Nr. | Prio | Kategorie | Fund | Beleg | Vorschlag |
+| No. | Prio | Category | Finding | Evidence | Proposal |
 | --- | --- | --- | --- | --- | --- |
 
-## 4. Funde je Bereich
+## 4. Findings per area
 
-### 4.1 <Gegenstand>
+### 4.1 <subject>
 
-| Nr. | Prio | Kategorie | Fund | Beleg | Vorschlag |
+| No. | Prio | Category | Finding | Evidence | Proposal |
 | --- | --- | --- | --- | --- | --- |
 
-## 5. Lessons Learned – Vorschläge
+## 5. Lessons learned – proposals
 
 ## 6. Workflow
 
-## 7. Reality-Check
+## 7. Reality check
 
-<Gesamturteil des Reality Checkers, was eingearbeitet wurde, was bewusst nicht und warum.
-Verweis auf `notizen/reality-check.md`.>
+<Overall verdict of the reality checker, what was worked in, what deliberately not and why.
+Pointer to `notes/reality-check.md`.>
 
-## 8. Die wichtigsten Baustellen
+## 8. The most important construction sites
 
-## Anhang A: Frühere Funde, Stand heute
+## Appendix A: Earlier findings, state today
 
-## Anhang B: Gut gelöst
+## Appendix B: Done well
 
-## Anhang C: Nicht geprüft
+## Appendix C: Not checked
 
-<Abdeckungstabelle Rolle × Gegenstand und alle Lücken mit Grund.>
+<Coverage table role × subject and all gaps with reason.>

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Spürnase ins Paket holen: Quelltext aus einem Klon nach plugins/spuernase/quelle/ kopieren.
+"""Fetch Spürnase into the package: copy the source from a clone to plugins/spuernase/source/.
 
-Spürnase wird als MCP-Server mit `uvx` aus diesem Ordner gestartet, damit das Paket ohne Zugriff
-auf ein weiteres Repository auskommt. Neue Version holen:
+Spürnase is started as an MCP server with `uvx` from this folder, so that the package manages without
+access to a further repository. Fetch a new version:
 
-    python3 tools/spuernase_holen.py <pfad-zum-spuernase-klon>
+    python3 tools/fetch_spuernase.py <path-to-spuernase-clone>
 
-Kopiert werden nur die Teile, die zum Bauen und Lesen nötig sind (siehe TEILE); Tests und
-Entwicklungsdateien bleiben im Spürnase-Repository. Der Commit landet in quelle/HERKUNFT.json,
-die Anleitung für die CLI als Skill unter plugins/spuernase/skills/spuernase/.
-Nur Standardbibliothek.
+Only the parts needed to build and read are copied (see PARTS); tests and
+development files stay in the Spürnase repository. The commit ends up in source/ORIGIN.json,
+the instructions for the CLI as a skill under plugins/spuernase/skills/spuernase/.
+The copy keeps the language of its repository. Standard library only.
 """
 from __future__ import annotations
 
@@ -21,55 +21,57 @@ import subprocess
 import sys
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
-ZIEL = WURZEL / "plugins" / "spuernase"
-QUELLE = ZIEL / "quelle"
-TEILE = ("LICENSE", "README.md", "pyproject.toml", "spuernase")
-UNNOETIG = shutil.ignore_patterns("__pycache__", "*.pyc")
-HINWEIS = ("> **Kopie im Workflow-Paket.** Installation als Plugin für Claude Code: siehe "
-           "[`../README.md`](../README.md) (`/plugin install spuernase@seb-nsu`). Die Befehle unten mit "
-           "`git+https://github.com/seb-nsu/Spuernase` setzen Zugriff auf das Spürnase-Repository voraus; "
-           "aus diesem Ordner geht es auch mit `uvx --from \"<pfad-zu-quelle>[all]\" spuernase …`.\n\n")
+ROOT = Path(__file__).resolve().parent.parent
+TARGET = ROOT / "plugins" / "spuernase"
+SOURCE = TARGET / "source"
+PARTS = ("LICENSE", "README.md", "pyproject.toml", "spuernase")
+NOT_NEEDED = shutil.ignore_patterns("__pycache__", "*.pyc")
+NOTE = ("> **Copy in the workflow package.** Installation as a plugin for Claude Code: see "
+        "[`../README.md`](../README.md) (`/plugin install spuernase@seb-nsu`). The commands below with "
+        "`git+https://github.com/seb-nsu/Spuernase` assume access to the Spürnase repository; "
+        "from this folder it also works with `uvx --from \"<path-to-source>[all]\" spuernase …`.\n\n")
+# Note line of version 1.x, replaced when the copy is renewed.
+OLD_NOTE = re.compile(r"\A> \*\*Kopie im Workflow-Paket\.\*\*.*?\n\n", re.S)
 
 
 def version(pyproject: Path) -> str:
-    treffer = re.search(r'^version\s*=\s*"([^"]+)"', pyproject.read_text(encoding="utf-8"), re.M)
-    return treffer.group(1) if treffer else ""
+    match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject.read_text(encoding="utf-8"), re.M)
+    return match.group(1) if match else ""
 
 
 def main() -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("klon", help="Ordner eines Spürnase-Klons auf dem gewünschten Stand")
-    klon = Path(a.parse_args().klon).resolve()
-    if not (klon / "pyproject.toml").exists() or not (klon / "spuernase").is_dir():
-        print(f"{klon} ist kein Spürnase-Klon.", file=sys.stderr)
+    a.add_argument("clone", help="folder of a Spürnase clone at the wanted state")
+    clone = Path(a.parse_args().clone).resolve()
+    if not (clone / "pyproject.toml").exists() or not (clone / "spuernase").is_dir():
+        print(f"{clone} is not a Spürnase clone.", file=sys.stderr)
         return 1
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=klon, capture_output=True, text=True).stdout.strip()
-    sauber = not subprocess.run(["git", "status", "--porcelain"], cwd=klon, capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=clone, capture_output=True, text=True).stdout.strip()
+    clean = not subprocess.run(["git", "status", "--porcelain"], cwd=clone, capture_output=True, text=True).stdout.strip()
 
-    if QUELLE.exists():
-        shutil.rmtree(QUELLE)
-    QUELLE.mkdir(parents=True)
-    for teil in TEILE:
-        quelle = klon / teil
-        if quelle.is_dir():
-            shutil.copytree(quelle, QUELLE / teil, ignore=UNNOETIG)
+    if SOURCE.exists():
+        shutil.rmtree(SOURCE)
+    SOURCE.mkdir(parents=True)
+    for part in PARTS:
+        start = clone / part
+        if start.is_dir():
+            shutil.copytree(start, SOURCE / part, ignore=NOT_NEEDED)
         else:
-            shutil.copy2(quelle, QUELLE / teil)
-    # Das Spürnase-Repository ist nicht öffentlich: Wer die Kopie liest, soll den Weg über das Plugin finden.
-    readme = QUELLE / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    # Der Abschnitt "Eingebunden in" nennt Projekte, die nicht öffentlich sind; im Paket entfällt er.
+            shutil.copy2(start, SOURCE / part)
+    # The Spürnase repository is not public: whoever reads the copy should find the way through the plugin.
+    readme = SOURCE / "README.md"
+    text = OLD_NOTE.sub("", readme.read_text(encoding="utf-8"))
+    # The section "Eingebunden in" names projects that are not public; it is dropped in the package.
     text = re.sub(r"^## Eingebunden in\n.*?(?=^## )", "", text, flags=re.S | re.M)
-    readme.write_text(HINWEIS + text, encoding="utf-8")
-    (ZIEL / "skills" / "spuernase").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(klon / "SKILL.md", ZIEL / "skills" / "spuernase" / "SKILL.md")
-    herkunft = {"repository": "Spuernase", "commit": commit or None, "sauber": sauber,
-                "version": version(QUELLE / "pyproject.toml"), "teile": list(TEILE) + ["SKILL.md"]}
-    (QUELLE / "HERKUNFT.json").write_text(json.dumps(herkunft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Spürnase {herkunft['version']} ({(commit or '?')[:8]}) nach {QUELLE.relative_to(WURZEL)} geholt.")
-    if not sauber:
-        print("Achtung: Der Klon hatte nicht committete Änderungen.", file=sys.stderr)
+    readme.write_text(NOTE + text, encoding="utf-8")
+    (TARGET / "skills" / "spuernase").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(clone / "SKILL.md", TARGET / "skills" / "spuernase" / "SKILL.md")
+    origin = {"repository": "Spuernase", "commit": commit or None, "clean": clean,
+              "version": version(SOURCE / "pyproject.toml"), "parts": list(PARTS) + ["SKILL.md"]}
+    (SOURCE / "ORIGIN.json").write_text(json.dumps(origin, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Spürnase {origin['version']} ({(commit or '?')[:8]}) fetched to {SOURCE.relative_to(ROOT)}.")
+    if not clean:
+        print("Note: the clone had uncommitted changes.", file=sys.stderr)
     return 0
 
 

@@ -4,7 +4,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "${CLAUDE_PLUGIN_ROOT}/plugins/spuernase/quelle[pdf,ocr,mcp]",
+        "${CLAUDE_PLUGIN_ROOT}/plugins/spuernase/source[pdf,ocr,mcp]",
         "spuernase",
         "mcp"
       ],

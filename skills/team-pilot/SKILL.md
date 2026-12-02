@@ -1,112 +1,112 @@
 ---
 name: team-pilot
-description: Bereitet einen Test mit echten Nutzern oder Spielern vor und wertet ihn aus. Vorher findet ein simulierter Durchgang je Persona die offensichtlichen Hürden, danach werden die echten Rückmeldungen zu Befunden mit IDs gebündelt und Stories zugeordnet. Verwenden nach dem ersten Release, vor und nach einem Nutzertest, Pilot oder Spieltest.
+description: Prepares a test with real users or players and evaluates it. Before, a simulated walkthrough per persona finds the obvious obstacles; afterwards the real feedback is grouped into findings with IDs and assigned to stories. Use after the first release, before and after a user test, pilot or play test.
 disable-model-invocation: true
 ---
 
-# Team Pilot
+# Team pilot
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig.
+Load the skill `workflow:blueprint` first. It applies completely.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase pilot`.
+**First the entry check** from the blueprint with `--phase pilot`.
 
-Diese Phase gibt es, weil „gebaut“ nicht „abgenommen“ ist: Grüne Tests zeigen, dass der
-Code tut, was die Kriterien sagen. Ob Menschen damit zurechtkommen oder Spaß haben, zeigt
-nur ein Test mit Menschen. Das Team ersetzt diesen Test nicht. Es sorgt dafür, dass er
-sich lohnt und dass seine Ergebnisse nicht verloren gehen.
+This phase exists because "built" is not "accepted": green tests show that the
+code does what the criteria say. Whether people cope with it or have fun, only
+a test with people shows. The team does not replace this test. It makes sure it
+is worth it and that its results are not lost.
 
-**Regel des Bauplans:** Nach dem ersten Release wird kein zweites gebaut, bevor der Pilot
-ausgewertet ist.
+**Rule of the blueprint:** After the first release no second one is built before the pilot
+has been evaluated.
 
-**Ergebnis:** `docs/pilot/<JJJJ-MM-TT>/` mit Leitfaden, Vorab-Durchgang und, nach dem
-Test, dem Auswertungsbericht. **Schreibrecht:** nur Notizen und Belege.
+**Result:** `docs/pilot/<YYYY-MM-DD>/` with guide, preliminary walkthrough and, after the
+test, the evaluation report. **Write access:** only notes and evidence.
 
-## Teil A: Vor dem Test
+## Part A: Before the test
 
-### A1. Rahmen
+### A1. Frame
 
-- **Personas und Aufgaben** aus dem Projekt (Konzept, Nutzertest-Leitfaden, Spieltest-
-  Plan). Gibt es keine, schreibe mit dem Menschen zwei bis drei Personas mit je drei
-  Aufgaben; erfinde sie nicht allein.
-- **Stand:** der Commit, den die Testpersonen sehen werden, lauffähig gestartet.
-- **Was der Test klären soll:** die Annahmen aus Erkundung und Konzept (A-IDs), dazu
-  Werte, die nur Nutzer klären (Schwellen, Fristen, Balancing).
+- **Personas and tasks** from the project (concept, user test guide, play test
+  plan). If there are none, write two to three personas with three tasks each together with the human;
+  do not invent them alone.
+- **State:** the commit the test persons will see, started and running.
+- **What the test is to clarify:** the assumptions from discovery and concept (A-IDs), plus
+  values only users can clarify (thresholds, deadlines, balancing).
 
-### A2. Vorab-Durchgang
+### A2. Preliminary walkthrough
 
-| Rolle | Aufgabe |
+| Role | Task |
 | --- | --- |
-| `persona-walkthrough` | je Persona die Aufgaben in der laufenden Anwendung durchgehen, eine Notizdatei je Persona |
-| `evidence-collector` | Aufnahme zu jeder gemeldeten Hürde |
-| `ux-researcher` | Leitfaden prüfen: Sind die Aufgaben neutral formuliert, messbar, in der Zeit machbar? |
-| `accessibility-auditor` | nur bei Zielgruppen mit Einschränkungen oder Pflicht zur Barrierefreiheit |
-| `mobile-release-engineer` (Modul `app`) | nur wenn der Pilot über einen App-Store oder TestFlight läuft |
-| `reality-checker` | prüft die Liste der Hürden |
+| `persona-walkthrough` | go through the tasks per persona in the running application, one notes file per persona |
+| `evidence-collector` | recording of every reported obstacle |
+| `ux-researcher` | check the guide: are the tasks worded neutrally, measurable, doable in the time? |
+| `accessibility-auditor` | only for target groups with impairments or a duty of accessibility |
+| `mobile-release-engineer` (module `app`) | only if the pilot runs through an app store or TestFlight |
+| `reality-checker` | checks the list of obstacles |
 
-Bei Spielen spielt `persona-walkthrough` als Spieler-Persona („spielt zum ersten Mal,
-kennt das Genre nicht“) den Anfang; `game-designer` ersetzt den `ux-researcher`.
+For games `persona-walkthrough` plays the start as a player persona ("plays for the first time,
+does not know the genre"); `game-designer` replaces the `ux-researcher`.
 
-Ergebnis ist `vorab.md`: Hürden, die vor dem Test behoben werden sollten (jede mit
-Aufnahme), und Hürden, die bewusst für den Test stehen bleiben. Alle heißen **Hypothese**.
-Sie zählen nicht für ein Gate und nicht als Testergebnis.
+The result is `preliminary.md`: obstacles that should be fixed before the test (each with
+a recording), and obstacles that deliberately stay for the test. All are called **hypotheses**.
+They do not count for a gate and not as a test result.
 
-### A3. Leitfaden
+### A3. Guide
 
-Schreibe oder ergänze den Leitfaden für den Menschen, der den Test leitet: Aufgaben je
-Persona, was beobachtet und notiert wird, wann geholfen werden darf, ein Protokollblatt
-je Person mit festen Feldern (Aufgabe, geschafft ja/nein, Zeit, Zitat, Beobachtung).
-Das feste Format ist die Voraussetzung für Teil B.
+Write or extend the guide for the human who leads the test: tasks per
+persona, what is observed and noted, when help is allowed, a log sheet
+per person with fixed fields (task, managed yes/no, time, quote, observation).
+The fixed format is the prerequisite for part B.
 
-## Teil B: Nach dem Test
+## Part B: After the test
 
 ### B1. Material
 
-Die ausgefüllten Protokolle liegen im Repository (ohne Klarnamen: „Person 1“). Fehlen
-sie, endet der Lauf hier mit der Bitte darum. Es wird nichts aus dem Gedächtnis oder aus
-dem Vorab-Durchgang rekonstruiert.
+The filled-in logs are in the repository (without real names: "Person 1"). If they are missing,
+the run ends here with a request for them. Nothing is reconstructed from memory or from
+the preliminary walkthrough.
 
-### B2. Auswertung
+### B2. Evaluation
 
-| Rolle | Aufgabe |
+| Role | Task |
 | --- | --- |
-| `feedback-synthesizer` | Rückmeldungen zu Befunden bündeln, jeder mit ID (`F-01`), Zahl der Personen und Zitat |
-| `statistician` | nur bei Messwerten: Was lässt sich bei dieser Personenzahl sagen, was nicht? |
-| `product-manager` oder `game-designer` | Befunde Stories, Regeln oder Annahmen zuordnen |
-| `reality-checker` | prüft den Bericht gegen die Protokolle |
+| `feedback-synthesizer` | group feedback into findings, each with ID (`F-01`), number of persons and quote |
+| `statistician` | only with measured values: what can be said with this number of persons, what not? |
+| `product-manager` or `game-designer` | assign findings to stories, rules or assumptions |
+| `reality-checker` | checks the report against the logs |
 
-### B3. Bericht
+### B3. Report
 
 ```markdown
-# Pilot <Datum>: <n> Personen, Stand <sha>
+# Pilot <date>: <n> persons, state <sha>
 
-## Ergebnis je Aufgabe
-| Persona | Aufgabe | geschafft | Zeit (Median) | Beobachtung |
+## Result per task
+| Persona | Task | managed | Time (median) | Observation |
 
-## Befunde
-| ID | Befund | Personen | Beleg (Protokoll, Zitat) | betrifft (Story, Regel, Annahme) | Vorschlag |
+## Findings
+| ID | Finding | Persons | Evidence (log, quote) | concerns (story, rule, assumption) | Proposal |
 
-## Annahmen
-| A-ID | bestätigt / widerlegt / offen | Beleg |
+## Assumptions
+| A-ID | confirmed / refuted / open | Evidence |
 
-## Vorab-Hypothesen
-| Hypothese | eingetreten? |
+## Preliminary hypotheses
+| Hypothesis | occurred? |
 
-## Folgen für das nächste Release
+## Consequences for the next release
 ```
 
-- Jeder Befund nennt, wie viele von wie vielen Personen ihn zeigten. Bei zwei bis fünf
-  Personen gibt es keine Prozentwerte.
-- Die Tabelle „Vorab-Hypothesen“ zeigt, wie gut der simulierte Durchgang war. Treffen
-  seine Hypothesen über mehrere Piloten nicht ein, wird die Rolle gestrichen.
-- Hat das Projekt eigene Messgrößen für den Test (zum Beispiel Aufgabenerfolg und SUS je
-  Persona als Gate), trägt der Mensch die Werte dort ein. Das Team rechnet sie nicht aus
-  simulierten Durchgängen.
+- Every finding names how many of how many persons showed it. With two to five
+  persons there are no percentages.
+- The table "Preliminary hypotheses" shows how good the simulated walkthrough was. If
+  its hypotheses do not occur over several pilots, the role is dropped.
+- If the project has its own measures for the test (for example task success and SUS per
+  persona as a gate), the human enters the values there. The team does not compute them from
+  simulated walkthroughs.
 
-### B4. Übergabe
+### B4. Handoff
 
-An `workflow:team-backlog`: Befunde mit F-IDs. Stories, die aus einem Befund entstehen,
-nennen die F-ID; so zeigt die Rückverfolgung, welche Rückmeldung zu welcher Änderung
-geführt hat. Bei Spielen gehen Befunde zu Werten an `workflow:spiel-balancing`.
+To `workflow:team-backlog`: findings with F-IDs. Stories that arise from a finding
+name the F-ID; that way traceability shows which feedback led to which change.
+For games, findings on values go to `workflow:game-balancing`.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

@@ -1,34 +1,34 @@
-# Rollenset: Wirtschaftssimulation und Mods
+# Role set: economy simulation and mods
 
-Workflow `spiel`. **Stand: noch nicht in einem echten Review erprobt.** Gedacht für Spiele
-mit Spezifikation in Regel-IDs, Datenblatt und Simulationsläufen, auch als Mod für ein
-fremdes Spiel.
+Workflow `game`. **State: not yet tried in a real review.** Meant for games
+with a specification in rule IDs, a data sheet and simulation runs, also as a mod for someone
+else's game.
 
-| Rolle | Kürzel | Sicht | Wann |
+| Role | Abbrev. | View | When |
 | --- | --- | --- | --- |
-| `game-designer` | GD | Systeme, Kernschleife, dominante Strategien | immer |
-| `economy-designer` | EC | Quellen und Senken, Begründung der Werte | immer |
-| `statistician` | ST | Aussagekraft der Simulationsläufe | bei Balancing-Fragen |
-| `leitplanken-pruefer` | LP | Regeln der `CLAUDE.md` (Determinismus, Werte nur in Konfiguration, Regel-IDs) | immer |
-| `code-reviewer` | CR | Korrektheit, Trennung von Logik und Darstellung | immer |
-| `narrative-designer` | ND | Spieltexte, Ton | bei vielen Texten |
-| `historian` | HI | Epochen, Technikgeschichte | bei historischem Rahmen |
-| `game-audio-engineer` | AU | Ton | wenn das Spiel Ton hat |
-| `desktop-app-engineer` | DE | Electron oder Tauri (Modul `app`) | bei Desktop-Ausgabe |
-| `codebase-archaeologist` | AR | Spezifikation gegen Code | Stand-Review |
-| `workflow-optimizer` | WF | Entwicklungs-Workflow | Stand-Review |
-| `evidence-collector` | BE | Belege zu jedem Fund | immer |
-| `reality-checker` | RC | prüft den fertigen Bericht | immer |
+| `game-designer` | GD | Systems, core loop, dominant strategies | always |
+| `economy-designer` | EC | Sources and sinks, reasons for the values | always |
+| `statistician` | ST | How meaningful the simulation runs are | for balancing questions |
+| `guardrails-reviewer` | LP | Rules of the `CLAUDE.md` (determinism, values only in configuration, rule IDs) | always |
+| `code-reviewer` | CR | Correctness, separation of logic and presentation | always |
+| `narrative-designer` | ND | Game texts, tone | with many texts |
+| `historian` | HI | Periods, history of technology | with a historical setting |
+| `game-audio-engineer` | AU | Sound | if the game has sound |
+| `desktop-app-engineer` | DE | Electron or Tauri (module `app`) | for desktop output |
+| `codebase-archaeologist` | AR | Specification against code | state review |
+| `workflow-optimizer` | WF | Development workflow | state review |
+| `evidence-collector` | BE | Evidence for every finding | always |
+| `reality-checker` | RC | Checks the finished report | always |
 
-Für einen Mod gibt es im Plugin keine Rolle, die das fremde Spiel kennt (Einstiegspunkte,
-Versionsprüfung, Verträglichkeit mit anderen Mods). Das gehört in eine eigene Fachrolle
-des Projekts.
+For a mod the plugin has no role that knows the other game (entry points,
+version check, compatibility with other mods). That belongs in a specialist role
+of the project.
 
-**Beleg:** Regel-ID mit Fundstelle in der Spezifikation, Simulationsergebnis mit Seed und
-Befehl, Golden-Test, Datei mit Zeile, Aufnahme aus dem Spiel.
+**Evidence:** rule ID with its location in the specification, simulation result with seed and
+command, golden test, file with line, recording from the game.
 
-**Gemeinsame Belege vor dem Start:** Simulationsläufe über die volle Spielzeit je
-Spielertyp, Testlauf, Rückverfolgung der Regel-IDs (`id_muster`).
+**Shared evidence before the start:** simulation runs over the full play time per
+player type, test run, traceability of the rule IDs (`id_pattern`).
 
-**Kategorien:** Regel, Balancing, Wirtschaft, Fortschritt, Bedienung, Texte, Technik,
-Leistung, Ton, Dokumentation, Workflow, Sonstiges.
+**Categories:** rule, balancing, economy, progression, controls, texts, technology,
+performance, sound, documentation, workflow, other.

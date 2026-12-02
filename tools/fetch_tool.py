@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Backlog-Check und Accessibility ins Paket holen: Quelltext aus einem Klon nach
-plugins/<plugin>/quelle/ kopieren.
+"""Fetch Backlog-Check and Accessibility into the package: copy the source from a clone to
+plugins/<plugin>/source/.
 
-Beide Werkzeuge liegen als Kopie im Paket, damit Fremde ohne Zugriff auf weitere Repositories
-auskommen und die Team-Skills sie aus dem Plugin-Ordner aufrufen können. Neue Version holen:
+Both tools lie in the package as a copy, so that others manage without access to further repositories
+and the team skills can call them from the plugin folder. Fetch a new version:
 
-    python3 tools/werkzeug_holen.py backlog-check <pfad-zum-backlog-check-klon>
-    python3 tools/werkzeug_holen.py accessibility <pfad-zum-accessibility-klon>
+    python3 tools/fetch_tool.py backlog-check <path-to-backlog-check-clone>
+    python3 tools/fetch_tool.py accessibility <path-to-accessibility-clone>
 
-Kopiert wird, was zum Ausführen und Lesen nötig ist (siehe WERKZEUGE); Tests der Werkzeuge,
-Entwicklungsdateien und die Regeln ihrer Repositories (CLAUDE.md) bleiben dort. Der Commit
-landet in quelle/HERKUNFT.json. Beim Accessibility-Werkzeug wird dessen Skill mit einem
-Abschnitt zum Einrichten aus dem Paket nach plugins/accessibility/skills/ geschrieben; der
-Wortlaut des Originals bleibt vollständig. Nur Standardbibliothek.
+Copied is what is needed to run and read (see TOOLS); tests of the tools,
+development files and the rules of their repositories (CLAUDE.md) stay there. The commit
+ends up in source/ORIGIN.json. For the accessibility tool, its skill is written with a
+section on setting it up from the package to plugins/accessibility/skills/; the
+wording of the original stays complete. The copies keep the language of their repositories.
+Standard library only.
 """
 from __future__ import annotations
 
@@ -24,9 +25,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
-UNNOETIG = shutil.ignore_patterns("__pycache__", "*.pyc", "node_modules", "reports", "test-results",
-                                  "playwright-report", ".DS_Store")
+ROOT = Path(__file__).resolve().parent.parent
+NOT_NEEDED = shutil.ignore_patterns("__pycache__", "*.pyc", "node_modules", "reports", "test-results",
+                                    "playwright-report", ".DS_Store")
 
 MIT = """MIT License
 
@@ -51,131 +52,131 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-# Abschnitt, der im Skill des Accessibility-Werkzeugs nach der ersten Überschrift eingefügt wird.
-A11Y_EINRICHTEN = """## Im Paket
+# Section that is inserted into the accessibility tool's skill after the first heading.
+A11Y_SETUP = """## In the package
 
-Der Supertest liegt als Kopie in diesem Plugin unter `quelle/` (zwei Ebenen über diesem
-Skill-Ordner; im Workflow-Plugin unter `${CLAUDE_PLUGIN_ROOT}/plugins/accessibility/quelle/`).
-Alle Pfade unten (`docs/`, `tests/`, `a11y.config.ts`, `npm run …`) beziehen sich auf eine
-Arbeitskopie davon, nie auf den Plugin-Ordner selbst.
+The supertest lies as a copy in this plugin under `source/` (two levels above this
+skill folder; in the workflow plugin under `${CLAUDE_PLUGIN_ROOT}/plugins/accessibility/source/`).
+All paths below (`docs/`, `tests/`, `a11y.config.ts`, `npm run …`) refer to a
+working copy of it, never to the plugin folder itself.
 
-- **Einrichten (einmal je Projekt, mit Zustimmung des Menschen):** `quelle/` ohne
-  `HERKUNFT.json` nach `<projekt>/barrierefreiheit/` kopieren und dort `npm ci` und
-  `npx playwright install chromium` ausführen. Voraussetzung: Node 22.18 oder neuer.
-  `node_modules/` und `reports/` gehören in die `.gitignore`.
-- **Schon eingerichtet:** Gibt es `barrierefreiheit/a11y.config.ts`, diese Kopie benutzen und
-  nicht neu kopieren; Seiten, Zustände und Baseline darin gehören dem Projekt.
-- **CI:** Die Vorlage liegt in `barrierefreiheit/.github/workflows/barrierefreiheit.yml`. Sie wirkt
-  erst unter `.github/workflows/` des Projekts, mit `working-directory: barrierefreiheit`.
-- **Im Workflow-Plugin:** Die Rolle `accessibility-auditor` liest `reports/ergebnis.json` und
-  den Bericht und bewertet die Kandidaten und die Liste „Bleibt manuell“ (Phase 4).
+- **Set up (once per project, with the human's consent):** copy `source/` without
+  `ORIGIN.json` to `<project>/barrierefreiheit/` and run `npm ci` and
+  `npx playwright install chromium` there. Requirement: Node 22.18 or newer.
+  `node_modules/` and `reports/` belong in the `.gitignore`.
+- **Already set up:** If `barrierefreiheit/a11y.config.ts` exists, use this copy and do
+  not copy again; pages, states and baseline in it belong to the project.
+- **CI:** The template is in `barrierefreiheit/.github/workflows/barrierefreiheit.yml`. It only takes effect
+  under the project's `.github/workflows/`, with `working-directory: barrierefreiheit`.
+- **In the workflow plugin:** The role `accessibility-auditor` reads `reports/ergebnis.json` and
+  the report and judges the candidates and the list "Bleibt manuell" (phase 4).
 """
 
-WERKZEUGE = {
+TOOLS = {
     "backlog-check": {
         "repository": "Backlog-Check",
-        "pruefen": ("pyproject.toml", "src/backlog_check"),
-        "teile": ("LICENSE", "README.md", "pyproject.toml", "src", "docs/KONZEPT.md"),
+        "check": ("pyproject.toml", "src/backlog_check"),
+        "parts": ("LICENSE", "README.md", "pyproject.toml", "src", "docs/KONZEPT.md"),
         "version": ("pyproject.toml", r'^version\s*=\s*"([^"]+)"'),
-        # Veröffentlicht: keine Namen und keine privaten Repositories im Paket.
-        "streichen": {"docs/KONZEPT.md": "## Verwendung durch "},
+        # Published: no names and no private repositories in the package.
+        "drop": {"docs/KONZEPT.md": "## Verwendung durch "},
     },
     "accessibility": {
         "repository": "Accessibility",
-        "pruefen": ("package.json", "tests/supertest.spec.ts"),
-        "teile": ("README.md", "package.json", "package-lock.json", "a11y.config.ts", "a11y-baseline.json",
+        "check": ("package.json", "tests/supertest.spec.ts"),
+        "parts": ("README.md", "package.json", "package-lock.json", "a11y.config.ts", "a11y-baseline.json",
                   "playwright.config.ts", "tsconfig.json", "supertest.sh", "supertest.bat", ".gitignore",
                   "demo", "docs", "scripts", "templates", "tests", ".github/workflows/barrierefreiheit.yml"),
         "version": ("package.json", r'"version"\s*:\s*"([^"]+)"'),
-        # Veröffentlicht: keine echten Domains in Demodaten (Regel 3 des Bauplans).
-        "ersetzen": {"@beispiel.de": "@example.org", "example.de": "example.org"},
+        # Published: no real domains in demo data (rule 3 of the blueprint).
+        "replace": {"@beispiel.de": "@example.org", "example.de": "example.org"},
     },
 }
 
 
-def git(klon: Path, *befehl: str) -> str:
-    return subprocess.run(["git", *befehl], cwd=klon, capture_output=True, text=True).stdout.strip()
+def git(clone: Path, *command: str) -> str:
+    return subprocess.run(["git", *command], cwd=clone, capture_output=True, text=True).stdout.strip()
 
 
 def a11y_skill(original: str) -> str:
-    """Original-Skill mit dem Abschnitt zum Einrichten nach der ersten Überschrift."""
-    teile = re.split(r"(?m)^(# .+\n)", original, maxsplit=1)
-    if len(teile) != 3:
-        return original.rstrip("\n") + "\n\n" + A11Y_EINRICHTEN
-    vorne, titel, rest = teile
-    absatz, _, danach = rest.lstrip("\n").partition("\n\n")
-    return f"{vorne}{titel}\n{absatz}\n\n{A11Y_EINRICHTEN}\n{danach}"
+    """Original skill with the setup section after the first heading."""
+    parts = re.split(r"(?m)^(# .+\n)", original, maxsplit=1)
+    if len(parts) != 3:
+        return original.rstrip("\n") + "\n\n" + A11Y_SETUP
+    front, title, rest = parts
+    paragraph, _, after = rest.lstrip("\n").partition("\n\n")
+    return f"{front}{title}\n{paragraph}\n\n{A11Y_SETUP}\n{after}"
 
 
 def main() -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("werkzeug", choices=sorted(WERKZEUGE))
-    a.add_argument("klon", help="Ordner eines Klons auf dem gewünschten Stand")
+    a.add_argument("tool", choices=sorted(TOOLS))
+    a.add_argument("clone", help="folder of a clone at the wanted state")
     args = a.parse_args()
-    art = WERKZEUGE[args.werkzeug]
-    klon = Path(args.klon).resolve()
-    if not all((klon / p).exists() for p in art["pruefen"]):
-        print(f"{klon} ist kein Klon von {art['repository']}.", file=sys.stderr)
+    kind = TOOLS[args.tool]
+    clone = Path(args.clone).resolve()
+    if not all((clone / p).exists() for p in kind["check"]):
+        print(f"{clone} is not a clone of {kind['repository']}.", file=sys.stderr)
         return 1
-    commit = git(klon, "rev-parse", "HEAD")
-    sauber = not git(klon, "status", "--porcelain")
+    commit = git(clone, "rev-parse", "HEAD")
+    clean = not git(clone, "status", "--porcelain")
 
-    ziel = WURZEL / "plugins" / args.werkzeug
-    quelle = ziel / "quelle"
-    if quelle.exists():
-        shutil.rmtree(quelle)
-    quelle.mkdir(parents=True)
-    for teil in art["teile"]:
-        von, nach = klon / teil, quelle / teil
-        nach.parent.mkdir(parents=True, exist_ok=True)
-        if von.is_dir():
-            shutil.copytree(von, nach, ignore=UNNOETIG)
+    target = ROOT / "plugins" / args.tool
+    source = target / "source"
+    if source.exists():
+        shutil.rmtree(source)
+    source.mkdir(parents=True)
+    for part in kind["parts"]:
+        start, end = clone / part, source / part
+        end.parent.mkdir(parents=True, exist_ok=True)
+        if start.is_dir():
+            shutil.copytree(start, end, ignore=NOT_NEEDED)
         else:
-            shutil.copy2(von, nach)
-    angepasst = []
-    for datei, ueberschrift in art.get("streichen", {}).items():
-        pfad = quelle / datei
-        text = pfad.read_text(encoding="utf-8")
-        neu = re.sub(rf"(?ms)^{re.escape(ueberschrift)}.*?(?=^## |\Z)", "", text)
-        if neu != text:
-            pfad.write_text(neu.rstrip("\n") + "\n", encoding="utf-8")
-            angepasst.append(f"{datei}: Abschnitt „{ueberschrift.strip('# ')}…“ entfernt (privates Projekt)")
-    for alt, neu in art.get("ersetzen", {}).items():
-        geaendert = 0
-        for pfad in sorted(quelle.rglob("*")):
+            shutil.copy2(start, end)
+    adjusted = []
+    for name, heading in kind.get("drop", {}).items():
+        path = source / name
+        text = path.read_text(encoding="utf-8")
+        new = re.sub(rf"(?ms)^{re.escape(heading)}.*?(?=^## |\Z)", "", text)
+        if new != text:
+            path.write_text(new.rstrip("\n") + "\n", encoding="utf-8")
+            adjusted.append(f"{name}: section \"{heading.strip('# ')}…\" removed (private project)")
+    for old, new in kind.get("replace", {}).items():
+        changed = 0
+        for path in sorted(source.rglob("*")):
             try:
-                text = pfad.read_text(encoding="utf-8") if pfad.is_file() else None
+                text = path.read_text(encoding="utf-8") if path.is_file() else None
             except UnicodeDecodeError:
                 continue
-            if text and alt in text:
-                pfad.write_text(text.replace(alt, neu), encoding="utf-8")
-                geaendert += 1
-        if geaendert:
-            angepasst.append(f"„{alt}“ durch „{neu}“ ersetzt in {geaendert} Dateien (keine echten Domains)")
-    lizenz = "LICENSE"
-    if (quelle / "LICENSE").exists():
-        text = (quelle / "LICENSE").read_text(encoding="utf-8")
-        neu = re.sub(r"(?m)^(Copyright \(c\) \d{4}) .+$", r"\1 seb-nsu", text)
-        if neu != text:
-            (quelle / "LICENSE").write_text(neu, encoding="utf-8")
-            angepasst.append("LICENSE: Rechteinhaber als seb-nsu (derselbe Inhaber, ohne vollen Namen)")
-    if not (quelle / "LICENSE").exists():
-        # Das Accessibility-Repository hat (Stand 2026-12-02) keine Lizenzdatei; im Paket gilt MIT.
-        (quelle / "LICENSE").write_text(MIT, encoding="utf-8")
-        lizenz = "LICENSE (MIT, im Paket ergänzt; das Repository hat keine)"
-    if args.werkzeug == "accessibility":
-        original = (klon / ".claude" / "skills" / "a11y-supertest" / "SKILL.md").read_text(encoding="utf-8")
-        (ziel / "skills" / "a11y-supertest").mkdir(parents=True, exist_ok=True)
-        (ziel / "skills" / "a11y-supertest" / "SKILL.md").write_text(a11y_skill(original), encoding="utf-8")
+            if text and old in text:
+                path.write_text(text.replace(old, new), encoding="utf-8")
+                changed += 1
+        if changed:
+            adjusted.append(f"\"{old}\" replaced by \"{new}\" in {changed} files (no real domains)")
+    licence = "LICENSE"
+    if (source / "LICENSE").exists():
+        text = (source / "LICENSE").read_text(encoding="utf-8")
+        new = re.sub(r"(?m)^(Copyright \(c\) \d{4}) .+$", r"\1 seb-nsu", text)
+        if new != text:
+            (source / "LICENSE").write_text(new, encoding="utf-8")
+            adjusted.append("LICENSE: rights holder as seb-nsu (the same holder, without the full name)")
+    if not (source / "LICENSE").exists():
+        # The accessibility repository has no licence file (state 2026-12-02); MIT applies in the package.
+        (source / "LICENSE").write_text(MIT, encoding="utf-8")
+        licence = "LICENSE (MIT, added in the package; the repository has none)"
+    if args.tool == "accessibility":
+        original = (clone / ".claude" / "skills" / "a11y-supertest" / "SKILL.md").read_text(encoding="utf-8")
+        (target / "skills" / "a11y-supertest").mkdir(parents=True, exist_ok=True)
+        (target / "skills" / "a11y-supertest" / "SKILL.md").write_text(a11y_skill(original), encoding="utf-8")
 
-    datei, muster = art["version"]
-    treffer = re.search(muster, (quelle / datei).read_text(encoding="utf-8"), re.M)
-    herkunft = {"repository": art["repository"], "commit": commit or None, "sauber": sauber,
-                "version": treffer.group(1) if treffer else "", "lizenz": lizenz, "angepasst": angepasst, "teile": list(art["teile"])}
-    (quelle / "HERKUNFT.json").write_text(json.dumps(herkunft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{art['repository']} {herkunft['version']} ({(commit or '?')[:8]}) nach {quelle.relative_to(WURZEL)} geholt.")
-    if not sauber:
-        print("Achtung: Der Klon hatte nicht committete Änderungen.", file=sys.stderr)
+    name, pattern = kind["version"]
+    match = re.search(pattern, (source / name).read_text(encoding="utf-8"), re.M)
+    origin = {"repository": kind["repository"], "commit": commit or None, "clean": clean,
+              "version": match.group(1) if match else "", "licence": licence, "adjusted": adjusted, "parts": list(kind["parts"])}
+    (source / "ORIGIN.json").write_text(json.dumps(origin, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{kind['repository']} {origin['version']} ({(commit or '?')[:8]}) fetched to {source.relative_to(ROOT)}.")
+    if not clean:
+        print("Note: the clone had uncommitted changes.", file=sys.stderr)
     return 0
 
 

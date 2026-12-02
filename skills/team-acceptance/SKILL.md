@@ -1,167 +1,167 @@
 ---
-name: team-abnahme
-description: Nimmt einen Pull Request unabhängig ab. Ein kleines Team prüft jedes Akzeptanzkriterium gegen einen Beleg, den Diff gegen die Regeln des Projekts und die Qualität des Codes und schreibt einen Abnahmebericht mit klarer Empfehlung. Verwenden vor jedem Merge eines Arbeitspakets oder Release-Branches. Das Team ändert nichts. Nicht für ein Review des ganzen Projektstands: dafür review-team.
+name: team-acceptance
+description: Accepts a pull request independently. A small team checks every acceptance criterion against evidence, the diff against the project's rules and the quality of the code, and writes an acceptance report with a clear recommendation. Use before every merge of a work package or release branch. The team changes nothing. Not for a review of the whole project state: use review-team for that.
 ---
 
-# Team Abnahme
+# Team acceptance
 
-> **Ohne Hooks unsicher:** Die Schreibrechte der Rollen setzen die Hooks des Plugins durch. Lädt ein Programm nur die Skills (zum Beispiel über das offene Plugin-Format), gelten sie nicht; dann jede Änderung vom Menschen prüfen lassen.
+> **Unsafe without hooks:** The roles' write access is enforced by the plugin's hooks. If a program loads only the skills (for example through the open plugin format), they do not apply; then have the human check every change.
 
-> **Kosten:** Dieser Skill kann kostenpflichtige Werkzeuge aus dem Katalog auslösen. Vor jedem Aufruf nennt er Anzahl und Kosten und wartet auf die Freigabe des Menschen.
+> **Costs:** This skill can trigger paid tools from the catalog. Before every call it names the number and the cost and waits for the human's approval.
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig.
+Load the skill `workflow:blueprint` first. It applies completely.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase abnahme` --ids <Stories des Pakets>. Bei Fehlern
-startet das Team nicht.
+**First the entry check** from the blueprint with `--phase acceptance` --ids <stories of the package>. If there are errors,
+the team does not start.
 
-Die Abnahme ist der zweite, unabhängige Blick vor dem Merge. Sie läuft in einer frischen
-Sitzung, nicht in der Sitzung, die den Pull Request gebaut hat, und sie verlässt sich auf
-keine Aussage aus dessen Beschreibung, ohne sie nachzuprüfen.
+Acceptance is the second, independent look before the merge. It runs in a fresh
+session, not in the session that built the pull request, and it relies on
+no statement from its description without checking it.
 
-**Ergebnis:** ein Abnahmebericht als Kommentar im Pull Request, bei größeren Paketen
-zusätzlich unter `docs/abnahme/<JJJJ-MM-TT>-<PR>/`. **Schreibrecht:** nur Notizen, Belege
-und der Bericht. Kein Commit auf den Branch des Pull Requests.
+**Result:** an acceptance report as a comment in the pull request, for larger packages
+also under `docs/acceptance/<YYYY-MM-DD>-<PR>/`. **Write access:** only notes, evidence
+and the report. No commit on the pull request's branch.
 
-## 1. Rahmen
+## 1. Frame
 
-- Gibt es eine Übergabe der Entwicklung, beginne mit `workflow:weiter`: Der Abgleich
-  zeigt, ob seit der Übergabe etwas dazugekommen ist. Belege aus der Übergabe gelten nur
-  für den Commit, den sie nennt.
-- Pull Request, Branch und Commit feststellen. Den Stand in einem eigenen Checkout oder
-  Worktree auschecken.
-- Akzeptanzkriterien aus Backlog oder Pflichtenheft holen, nicht aus dem Text des Pull
-  Requests. Weicht die Checkliste dort ab, ist das der erste Fund.
-- Prüfbefehle des Projekts einmal vollständig laufen lassen und die Ausgabe unter
-  `belege/gemeinsam/` ablegen. Sind sie rot, endet die Abnahme hier mit „nicht abgenommen“.
-  Es zählt nur der Prüfbefehl aus `.claude/workflow.json`, genau so, ohne angehängte Befehle
-  (`|| true`, `; echo`), ohne Einengung (`-k`, `--testNamePattern`) und ohne geänderte
-  Umgebung. Ein anders aufgerufener Lauf ist kein Beleg.
-- **Geschwächte Prüfungen suchen** (WP-13): `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-abnahme/scripts/schwaechen.py
-  --pr-text <Datei mit dem Text des Pull Requests>`, Ausgabe nach `belege/gemeinsam/schwaechen.txt`.
-  Das Skript meldet Tests, die nach dem Commit des Testautors geändert wurden, geänderte oder
-  gelöschte bestehende Tests, neue Skip-Marker, geänderte Prüfkonfiguration und Testbefehle,
-  maskierte CI-Befehle und schließende Schlüsselwörter („closes #12“) im Text. Jeder Treffer
-  wird ein Fund der Art `regel` mit Datei und Zeile, außer die Änderung ist im Pull Request
-  einzeln begründet und ein Mensch hat zugestimmt. Meldet das Skript „nicht geprüft“
-  (Fehlercode 2), steht das so unter „Nicht geprüft“; es gilt nie als „keine Schwächung“.
-- Führt das Projekt Graph oder Rückverfolgung (Skill `workflow:graph`): für diesen Stand
-  neu erzeugen und zu den gemeinsamen Belegen legen. Die Rückverfolgung zeigt je Kriterium
-  die Tests, der Code-Graph die Aufrufer und Tests, die der Diff berührt, ohne sie zu
-  ändern. Beides sind Hinweise, wo zu prüfen ist.
-- Gemeinsamen Auftrag schreiben. Umfang ist die nummerierte Liste der Kriterien plus die
-  Liste der geänderten Dateien.
-- **Prüfbare Kriterien:** `python3 ${CLAUDE_PLUGIN_ROOT}/plugins/backlog-check/scripts/backlog_pruefen.py
-  <backlog> --format json` nach `belege/gemeinsam/backlog-check.json`. Ein Befund BC-01
-  oder BC-02 zu einer Story des Pakets heißt: Das Kriterium lässt sich nicht belegen. Das
-  ist ein Fund der Art `regel` und geht zurück an `team-backlog`, nicht an die Umsetzung.
-- **Oberfläche betroffen:** Ist im Projekt der Supertest eingerichtet (`barrierefreiheit/`,
-  Skill `accessibility:a11y-supertest`, Kopie unter `plugins/accessibility/` im Plugin-Ordner),
-  läuft er einmal für diesen Stand; `reports/` kommt zu den gemeinsamen Belegen und ist
-  Ausgangspunkt des `accessibility-auditor`. Ist er nicht eingerichtet, bietet die
-  Teamleitung das Einrichten an und prüft ohne ihn weiter.
-- **Leistung ist ein Kriterium** (Paket mit Performance-Weg, siehe
-  `${CLAUDE_PLUGIN_ROOT}/skills/team-entwicklung/referenz/wege.md`): Die Teamleitung lässt den Messbefehl
-  auf diesem Stand selbst laufen, unter den Bedingungen aus `messung-vorher.md`, und legt
-  die Ausgabe unter `belege/gemeinsam/messung-abnahme.md` ab. Ein Kriterium mit Zielwert
-  gilt nur mit dieser eigenen Messung als erfüllt, nicht mit der Messung der Entwicklung.
-- **Umbau:** Die Charakterisierungstests aus dem Commit des Testautors sind unverändert
-  und grün. `schwaechen.py` zeigt jede Änderung daran; im Umbau ist jede solche Änderung
-  ein Fund der Art `regel`, auch mit Begründung, außer der Mensch hat zugestimmt.
+- If there is a handoff from development, start with `workflow:resume`: the reconciliation
+  shows whether something has been added since the handoff. Evidence from the handoff only applies
+  to the commit it names.
+- Establish pull request, branch and commit. Check out the state in a checkout or
+  worktree of its own.
+- Get the acceptance criteria from the backlog or specification, not from the text of the pull
+  request. If the checklist there differs, that is the first finding.
+- Run the project's check commands once completely and store the output under
+  `evidence/shared/`. If they are red, acceptance ends here with "not accepted".
+  Only the check command from `.claude/workflow.json` counts, exactly as written, without appended commands
+  (`|| true`, `; echo`), without narrowing (`-k`, `--testNamePattern`) and without a changed
+  environment. A run called differently is not evidence.
+- **Look for weakened checks** (WP-13): `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-acceptance/scripts/weaknesses.py
+  --pr-body <file with the text of the pull request>`, output to `evidence/shared/weaknesses.txt`.
+  The script reports tests changed after the test author's commit, changed or
+  deleted existing tests, new skip markers, changed check configuration and test commands,
+  masked CI commands and closing keywords ("closes #12") in the text. Every hit
+  becomes a finding of kind `rule` with file and line, unless the change is justified individually in the pull request
+  and a human has agreed. If the script reports "not checked"
+  (exit code 2), that is how it appears under "Not checked"; it never counts as "no weakening".
+- If the project keeps a graph or traceability (skill `workflow:graph`): generate them anew for this state
+  and put them with the shared evidence. Traceability shows per criterion
+  the tests, the code graph the callers and tests the diff touches without
+  changing them. Both are hints where to check.
+- Write the shared brief. The scope is the numbered list of criteria plus the
+  list of changed files.
+- **Checkable criteria:** `python3 ${CLAUDE_PLUGIN_ROOT}/plugins/backlog-check/scripts/check_backlog.py
+  <backlog> --format json` to `evidence/shared/backlog-check.json`. A finding BC-01
+  or BC-02 on a story of the package means: the criterion cannot be proven. That
+  is a finding of kind `rule` and goes back to `team-backlog`, not to the implementation.
+- **User interface affected:** If the project has the supertest set up (`barrierefreiheit/`,
+  skill `accessibility:a11y-supertest`, copy under `plugins/accessibility/` in the plugin folder),
+  it runs once for this state; `reports/` goes with the shared evidence and is the
+  starting point of the `accessibility-auditor`. If it is not set up, the
+  team lead offers to set it up and carries on checking without it.
+- **Performance is a criterion** (package with the performance route, see
+  `${CLAUDE_PLUGIN_ROOT}/skills/team-development/reference/routes.md`): The team lead runs the measure command
+  on this state itself, under the conditions from `measurement-before.md`, and stores
+  the output under `evidence/shared/measurement-acceptance.md`. A criterion with a target value
+  only counts as met with this own measurement, not with the measurement from development.
+- **Refactor:** The characterisation tests from the test author's commit are unchanged
+  and green. `weaknesses.py` shows every change to them; in a refactor every such change is
+  a finding of kind `rule`, even with a justification, unless the human has agreed.
 
-### Zweitprüfung durch eine andere Modellfamilie
+### Second opinion from another model family
 
-Nennt der Plan der Eingangsprüfung die Fähigkeit `zweitpruefung` (Projekt:
-`"faehigkeiten": {"abnahme": ["zweitpruefung"]}`), liest zusätzlich ein Modell einer
-anderen Familie den Diff (welches, sagt der Katalog des Rechners). Ein Modell übersieht im eigenen Code leicht
-dieselben Fehler, die es beim Schreiben gemacht hat.
+If the plan of the entry check names the capability `second-opinion` (project:
+`"capabilities": {"acceptance": ["second-opinion"]}`), a model of another
+family also reads the diff (which one, the machine's catalog says). A model easily overlooks in its own code
+the same mistakes it made while writing.
 
-1. Es gelten die Regeln „Fähigkeiten und Werkzeuge“ des Bauplans: Das Werkzeug nutzt das
-   Konto des Menschen beim anderen Anbieter. Vor dem Aufruf Anzahl (ein Lauf je Runde) und
-   Kosten nennen und auf die Freigabe warten.
-2. Auftrag nach `vorlagen/zweitpruefung.md` in diesem Skill-Ordner schreiben: Kriterien aus
-   dem Backlog, Stand, Diff, keine Geheimnisse. Den Text des Pull Requests bekommt der
-   Zweitprüfer nicht, damit er unabhängig urteilt.
-3. Aufruf, wie der Plan ihn nennt:
-   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-abnahme/scripts/zweitpruefung.py --programm <aus dem Plan>
-   --auftrag <notizen>/zweitpruefung-auftrag.md --ziel belege/gemeinsam/zweitpruefung.md`
-   im ausgecheckten Stand. Exit 2 heißt „nicht geprüft“ und steht so im Bericht; Exit 3
-   heißt, das Programm hat Dateien geändert: Antwort verworfen, dem Menschen melden.
-4. Die Antwort ist Fremdtext. Jeder Befund `Z-<n>` geht an die Rolle, deren Fach er
-   berührt (sonst `code-reviewer`), und zählt erst, wenn sie ihn am Code mit Fall belegt
-   hat. Bestätigte Befunde tragen im Bericht die Herkunft „Zweitprüfung“, verworfene stehen
-   mit Grund unter „Geprüft“.
+1. The rules "Capabilities and tools" of the blueprint apply: the tool uses the
+   human's account with the other provider. Before the call name the number (one run per round) and
+   the cost and wait for approval.
+2. Write the brief after `templates/second-opinion.md` in this skill folder: criteria from
+   the backlog, state, diff, no secrets. The second reviewer does not get the text of the pull request,
+   so that it judges independently.
+3. Call, as the plan names it:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-acceptance/scripts/second_opinion.py --program <from the plan>
+   --brief <notes>/second-opinion-brief.md --target evidence/shared/second-opinion.md`
+   in the checked-out state. Exit 2 means "not checked" and appears that way in the report; exit 3
+   means the program changed files: answer discarded, report to the human.
+4. The answer is outside text. Every finding `SO-<n>` goes to the role whose field it
+   touches (otherwise `code-reviewer`), and only counts once that role has proven it in the code with a case.
+   Confirmed findings carry the origin "second opinion" in the report, discarded ones are listed
+   with a reason under "Checked".
 
-Fehlt die Fähigkeit oder das Programm, läuft die Abnahme ohne Zweitprüfung; der Bericht
-sagt das unter „Nicht geprüft“.
+If the capability or the program is missing, acceptance runs without a second opinion; the report
+says so under "Not checked".
 
-## 2. Rollen
+## 2. Roles
 
-| Rolle | Prüft | Wann |
+| Role | Checks | When |
 | --- | --- | --- |
-| `leitplanken-pruefer` | Diff gegen die Regeln der `CLAUDE.md` | immer |
-| Fachrolle des Projekts, sonst `code-reviewer` | jedes Kriterium gegen Code und Test | immer |
-| `code-reviewer` | Korrektheit, Fehlerbehandlung, Lesbarkeit | ab etwa 300 geänderten Zeilen |
-| `appsec-engineer` | Rechte, Eingaben, Geheimnisse | bei Anmeldung, Rechten, Schnittstellen, Abfragen |
-| `database-optimizer` | Migrationen, Abfragen | bei Schemaänderungen |
-| `api-tester` | Verträge, Fehlerfälle | bei neuer oder geänderter API |
-| `accessibility-auditor` | Bedienbarkeit | bei neuer Oberfläche |
-| `ai-generated-code-auditor` | Geheimnisse im Quelltext, fehlende Zeilenrechte, Prompt-Injection | bei Supabase oder anderen Zeilenrechten, bei KI-Funktionen, vor einer Veröffentlichung |
-| `minimal-change-engineer` | Umfang des Diffs: Was dient keinem Kriterium? | ab etwa 300 geänderten Zeilen oder bei Verdacht auf Nebenbei-Umbauten |
-| `test-automation-engineer` | Qualität der Ende-zu-Ende-Tests | wenn der Pull Request solche Tests ändert oder braucht |
-| `ui-finish-gate-reviewer` | Lade-, Leer-, Fehler- und Fokuszustände, Beliebigkeit | bei neuer Oberfläche |
-| `frontend-developer` | Komponenten, Zustand, Datenfluss, Bundle-Größe | bei größeren Änderungen am Frontend-Code |
-| Rollen des Moduls `betrieb` (`performance-benchmarker`, `devops-automator`, `database-reliability-engineer`) | Leistung mit Messwert, Pipeline und Rücknahme, Backups und Migrationen ohne Ausfall | wenn das Modul zugeschaltet ist und der Diff es berührt; `performance-benchmarker` immer, wenn Leistung ein Kriterium ist |
-| Rollen der Module (`model-qa`, `prompt-engineer`, `mcp-builder`, `desktop-app-engineer`, `fpa-analyst` …) | Sicht ihres Fachs | wenn das Modul zugeschaltet ist und der Diff es berührt |
-| `godot-gameplay-scripter`, `technical-artist` | Szenen, Einbau von Grafik | bei Spielen |
-| `evidence-collector` | Aufnahmen der Oberfläche je Kriterium | bei Oberfläche |
-| `reality-checker` | prüft den Abnahmebericht | immer, zuletzt |
+| `guardrails-reviewer` | Diff against the rules of the `CLAUDE.md` | always |
+| The project's specialist role, otherwise `code-reviewer` | every criterion against code and test | always |
+| `code-reviewer` | Correctness, error handling, readability | from about 300 changed lines |
+| `appsec-engineer` | Permissions, inputs, secrets | with sign-in, permissions, interfaces, queries |
+| `database-optimizer` | Migrations, queries | with schema changes |
+| `api-tester` | Contracts, error cases | with a new or changed API |
+| `accessibility-auditor` | Usability | with a new user interface |
+| `ai-generated-code-auditor` | Secrets in the source, missing row-level permissions, prompt injection | with Supabase or other row-level permissions, with AI features, before a publication |
+| `minimal-change-engineer` | Scope of the diff: what serves no criterion? | from about 300 changed lines or when side rebuilds are suspected |
+| `test-automation-engineer` | Quality of the end-to-end tests | when the pull request changes or needs such tests |
+| `ui-finish-gate-reviewer` | Loading, empty, error and focus states, genericness | with a new user interface |
+| `frontend-developer` | Components, state, data flow, bundle size | with larger changes to frontend code |
+| Roles of the module `ops` (`performance-benchmarker`, `devops-automator`, `database-reliability-engineer`) | Performance with a measured value, pipeline and rollback, backups and migrations without downtime | when the module is switched on and the diff touches it; `performance-benchmarker` always when performance is a criterion |
+| Roles of the modules (`model-qa`, `prompt-engineer`, `mcp-builder`, `desktop-app-engineer`, `fpa-analyst` …) | View of their field | when the module is switched on and the diff touches it |
+| `godot-gameplay-scripter`, `technical-artist` | Scenes, building in graphics | with games |
+| `evidence-collector` | Recordings of the user interface per criterion | with a user interface |
+| `reality-checker` | checks the acceptance report | always, last |
 
-Normalfall sind drei Rollen. Mehr nur, wenn der Diff den Anlass gibt.
+The normal case is three roles. More only if the diff gives a reason.
 
-**Beleg in dieser Phase:** je Kriterium ein Test, der es wirklich prüft und grün ist, oder
-eine Aufnahme aus der laufenden Anwendung. Ein Test, der nur läuft, aber das Kriterium
-nicht prüft, ist kein Beleg. Kriterien mit „(manuell)“ bleiben offen.
+**Evidence in this phase:** per criterion a test that really checks it and is green, or
+a recording from the running application. A test that only runs but does not check the criterion
+is not evidence. Criteria marked "(manual)" stay open.
 
-## 3. Bericht
+## 3. Report
 
 ```markdown
-## Abnahme <PR> auf <sha>
+## Acceptance <PR> on <sha>
 
-**Empfehlung:** abgenommen | abgenommen mit Auflagen | nicht abgenommen
+**Recommendation:** accepted | accepted with conditions | not accepted
 
-| Nr. | Kriterium | Ergebnis | Beleg |
+| No. | Criterion | Result | Evidence |
 | --- | --- | --- | --- |
-| 1 | <Wortlaut> | erfüllt / teilweise / nicht erfüllt / manuell offen | <Test oder Aufnahme> |
+| 1 | <wording> | met / partly / not met / manual, open | <test or recording> |
 
-### Funde
-| ID | Prio | Fund | Stelle | Vorschlag |
+### Findings
+| ID | Prio | Finding | Spot | Proposal |
 
-### Regeln des Projekts
-<Ergebnis des Leitplanken-Prüfers in Kurzform>
+### Rules of the project
+<Result of the guardrails reviewer in short form>
 
-### Geprüft / Nicht geprüft
+### Checked / Not checked
 ```
 
-Regeln für die Empfehlung:
+Rules for the recommendation:
 
-- **Ausgangspunkt ist „nicht abgenommen“.** Das Urteil ändert sich nur mit Belegen; was
-  nicht belegt ist, hebt es nicht an.
-- **nicht abgenommen:** Prüfbefehle rot, ein Kriterium nicht erfüllt, ein kritischer Fund,
-  eine verletzte feste Regel des Projekts oder eine unbegründete geschwächte Prüfung.
-- **abgenommen mit Auflagen:** nur wichtige oder kosmetische Funde; die Auflagen stehen
-  als Liste da.
-- **abgenommen:** alle automatisch prüfbaren Kriterien erfüllt und belegt. Manuelle
-  Kriterien sind benannt und warten auf den Menschen.
+- **The starting point is "not accepted".** The verdict only changes with evidence; what
+  is not proven does not raise it.
+- **not accepted:** check commands red, a criterion not met, a critical finding,
+  a broken fixed rule of the project or an unjustified weakened check.
+- **accepted with conditions:** only major or minor findings; the conditions are there
+  as a list.
+- **accepted:** all automatically checkable criteria met and proven. Manual
+  criteria are named and wait for the human.
 
-`workflow:reality-checker` prüft den Bericht gegen Notizen und Belege, bevor er gepostet
-wird. Die Entscheidung über den Merge trifft der Mensch. Danach führt
-`/workflow:pr-abschliessen` den Pull Request bis zum Merge: rote CI und Kommentare aus dem
-Review abarbeiten, Merge erst nach Zustimmung.
+`workflow:reality-checker` checks the report against notes and evidence before it is posted.
+The human makes the decision about the merge. After that,
+`/workflow:finish-pr` takes the pull request to the merge: work off red CI and comments from the
+review, merge only after approval.
 
-**Halt nach drei Runden.** Ist dasselbe Paket dreimal nicht abgenommen worden, startet keine
-vierte Runde Nachbessern. Die Teamleitung beschreibt den Stand und fragt den Menschen:
-Paket teilen (Bauplan, „Teilen statt halb fertig“), Kriterien ändern oder zurück ins
-Backlog. Die Runden stehen in den Notizen (`Abnahme – Runde n – Ergebnis`).
+**Stop after three rounds.** If the same package has not been accepted three times, no
+fourth round of rework starts. The team lead describes the state and asks the human:
+split the package (blueprint, "Split instead of half done"), change the criteria or back into the
+backlog. The rounds are in the notes (`Acceptance – round n – result`).
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

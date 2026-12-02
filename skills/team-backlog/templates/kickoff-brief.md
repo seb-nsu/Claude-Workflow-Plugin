@@ -1,20 +1,20 @@
-## <Arbeitspaket oder Release>: <Kurzname>
+## <Work package or release>: <short name>
 
 ```
-Lies CLAUDE.md, <Konzept oder Pflichtenheft> und <Arbeitspakete> vollständig.
-Setze <Arbeitspaket> mit dem Skill /workflow:team-entwicklung um.
+Read CLAUDE.md, <concept or specification> and <work packages> completely.
+Implement <work package> with the skill /workflow:team-development.
 
 Stories: <IDs>
-Reihenfolge: 1. <…>, 2. <…>, 3. <…>
-Betroffene Bereiche: <Module oder Ordner>
-Nicht anfassen: <gemeinsame Pfade, erzeugte Dateien, fremde Bereiche>
+Order: 1. <…>, 2. <…>, 3. <…>
+Affected areas: <modules or folders>
+Do not touch: <shared paths, generated files, other areas>
 
-Bestehende Tests und Golden Cases müssen ohne Änderung der Erwartungswerte grün bleiben.
-Arbeite im Branch <release/n-kurzname>.
-Stoppe, wenn alle automatisch prüfbaren Akzeptanzkriterien erfüllt und die Prüfbefehle
-des Projekts grün sind. Öffne dann einen Pull Request gegen main mit den
-Akzeptanzkriterien als Checkliste; markiere manuelle Kriterien als offen.
+Existing tests and golden cases must stay green without changing the expected values.
+Work on the branch <release/n-short-name>.
+Stop when all automatically checkable acceptance criteria are met and the project's
+check commands are green. Then open a pull request against main with the
+acceptance criteria as a checklist; mark manual criteria as open.
 ```
 
-Das nächste Paket erst beauftragen, wenn der Pull Request dieses Pakets abgenommen
-(`workflow:team-abnahme`) und gemergt ist.
+Brief the next package only when the pull request of this package has been accepted
+(`workflow:team-acceptance`) and merged.

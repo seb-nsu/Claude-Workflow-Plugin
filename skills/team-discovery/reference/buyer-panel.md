@@ -1,41 +1,41 @@
-# Käuferpanel: Ablauf
+# Buyer panel: procedure
 
-Gehört zu Schritt 2a im Skill `team-erkundung`. Gilt erst nach der Freigabe durch den
-Menschen.
+Belongs to step 2a in the skill `team-discovery`. Applies only after the human's
+approval.
 
-Das Werkzeug: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-erkundung/scripts/kaeuferpanel.py`,
-im Folgenden `PANEL`. Der Ordner ist `docs/erkundung/<JJJJ-MM-TT>/panel`.
+The tool: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-discovery/scripts/buyer_panel.py`,
+called `PANEL` below. The folder is `docs/discovery/<YYYY-MM-DD>/panel`.
 
-1. **Zielkunde** als `panel/kunde.json` (Form: `vorlagen/kunde.beispiel.json` in diesem
-   Skill): Zielkunde in einem Satz, zwei bis vier Segmente mit Anteil, Einkommen und Alter,
-   vier bis acht Kaufverhalten mit Anteil, vier bis acht echte Einwände, wahlweise
-   Alltagszeilen. Stütze das Profil auf das, was der Mensch weiß, und auf die Befunde des
-   `trend-researcher`; was geraten ist, heißt Annahme (`A-`). Zeig dem Menschen das Profil
-   in wenigen Zeilen und lass es berichtigen: Ein falscher Zielkunde macht das ganze Panel
-   falsch.
-2. **Angebot** als `panel/angebot.md` (Form: `vorlagen/angebot.beispiel.md`): drei bis
-   sechs schlichte Zeilen, die ein Käufer wirklich sähe, mit Preis. Nichts, was das
-   Vorhaben nicht liefern kann.
-3. **Karten und Aufträge:** `PANEL anlegen --ordner <panel> --kunde <panel>/kunde.json
-   --angebot <panel>/angebot.md --anzahl 20`, dann `PANEL auftraege --ordner <panel>`.
-   Der Seed steht in `karten.json`; derselbe Seed zieht dieselben Karten.
-4. **Wellen:** Je Welle eine Nachricht mit einem Aufruf von `workflow:kaeufer` je Karte,
-   Auftrag: „Lies `<Pfad des Auftrags>` und folge ihm genau. Er ist dein ganzer Auftrag.“
-   Warte die Welle ab, bevor die nächste startet.
-5. **Nacharbeit:** `PANEL pruefen --ordner <panel>`, für Fehlende noch einmal `auftraege`
-   und eine Welle. Hat ein Käufer sein JSON in die Antwort statt in die Datei geschrieben,
-   lege es mit `PANEL speichern --ordner <panel> <ID>` ab (die Antwort auf der
-   Standardeingabe); ungültige Antworten lehnt das Skript ab. Wer zweimal scheitert, fällt
-   aus und wird als ausgefallen gezählt.
-6. **Auszählen:** `PANEL auszaehlen --ordner <panel>` schreibt `ergebnis.md`. Der
-   `pricing-analyst` wertet die Preisantworten mit `preisspanne.py` aus.
+1. **Target customer** as `panel/customer.json` (form: `templates/customer.example.json` in this
+   skill): target customer in one sentence, two to four segments with share, income and age,
+   four to eight buying behaviours with share, four to eight real objections, optionally
+   lines from daily life. Base the profile on what the human knows and on the findings of the
+   `trend-researcher`; what is guessed is called an assumption (`A-`). Show the human the profile
+   in a few lines and let them correct it: a wrong target customer makes the whole panel
+   wrong.
+2. **Offer** as `panel/offer.md` (form: `templates/offer.example.md`): three to
+   six plain lines a buyer would really see, with the price. Nothing the
+   project cannot deliver.
+3. **Cards and briefs:** `PANEL create --folder <panel> --customer <panel>/customer.json
+   --offer <panel>/offer.md --count 20`, then `PANEL briefs --folder <panel>`.
+   The seed is in `cards.json`; the same seed draws the same cards.
+4. **Waves:** Per wave one message with one call of `workflow:buyer` per card,
+   brief: "Read `<path of the brief>` and follow it exactly. It is your whole brief."
+   Wait for the wave before the next one starts.
+5. **Rework:** `PANEL check --folder <panel>`, for the missing ones `briefs` once more
+   and a wave. If a buyer wrote its JSON into its reply instead of the file,
+   store it with `PANEL save --folder <panel> <ID>` (the reply on
+   standard input); the script rejects invalid answers. Whoever fails twice drops
+   out and is counted as dropped out.
+6. **Count:** `PANEL count --folder <panel>` writes `result.md`. The
+   `pricing-analyst` evaluates the price answers with `price_range.py`.
 
-**Nie für einen Käufer antworten.** Die Teamleitung schreibt und ändert keine
-Antwortdatei und keinen einzelnen Auftrag. Fehlt eine Antwort, fehlt sie.
+**Never answer for a buyer.** The team lead writes and changes no
+answer file and no single brief. If an answer is missing, it is missing.
 
-**Was das Panel belegt:** Einwände und Gründe sind Hinweise für Angebot, Preis und
-Ansprache. Die Kaufquote ist eine Obergrenze, weil Sprachmodelle eher freundlich
-antworten, und zählt nie als Beleg für Nachfrage, nur als Annahme (`A-`) mit dem Zusatz
-„simuliert“. Panelzitate sind keine Kundenstimmen und kommen nie in Werbung oder Konzept
-als solche vor. Was das Panel nahelegt, prüft der kleinste erste Schritt mit echten
-Menschen (Warteliste, Vorverkauf, Seite mit Preis).
+**What the panel proves:** objections and reasons are hints for offer, price and
+approach. The buy rate is an upper bound, because language models tend to answer
+kindly, and never counts as evidence of demand, only as an assumption (`A-`) with the addition
+"simulated". Panel quotes are not customer voices and never appear in advertising or the concept
+as such. What the panel suggests, the smallest first step checks with real
+people (waiting list, pre-sale, page with price).

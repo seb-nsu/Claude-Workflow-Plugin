@@ -1,148 +1,148 @@
 ---
-name: nachziehen
-description: Schließt ein Arbeitspaket, ein Release oder ein Review ab und prüft ein Repository vor der Veröffentlichung. Zieht die Dokumentation nach, sammelt Lessons Learned, schlägt Änderungen an CLAUDE.md, Rollen und Prüfwerkzeugen vor und wertet aus, welche Rollen etwas gebracht haben. Verwenden nach einem Merge, nach einem Review oder wenn etwas mehrere Runden gebraucht hat. Nicht für eine kurze Übergabe zwischen zwei Sitzungen: dafür uebergabe.
+name: retro
+description: Closes a work package, a release or a review and checks a repository before publication. Brings the documentation up to date, collects lessons learned, proposes changes to CLAUDE.md, roles and check tools and evaluates which roles were worth it. Use after a merge, after a review or when something took several rounds. Not for a short handoff between two sessions: use handoff for that.
 ---
 
-# Nachziehen
+# Retro
 
-Lade zuerst den Skill `workflow:bauplan`. Für diese Phase reichen zwei Rollen; ein
-größeres Team bringt hier nichts.
+Load the skill `workflow:blueprint` first. Two roles are enough for this phase; a
+larger team brings nothing here.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase nachziehen`. Bei Fehlern
-startet das Team nicht.
+**First the entry check** from the blueprint with `--phase retro`. If there are errors,
+the team does not start.
 
-**Ergebnis:** aktuelle Dokumentation, neue Einträge in den Lessons Learned und eine kurze
-Liste von Vorschlägen, über die der Mensch entscheidet. **Schreibrecht:** nur
-Dokumentation. Die `CLAUDE.md` und alles in diesem Plugin wird nur vorgeschlagen, nicht
-geändert.
+**Result:** current documentation, new entries in the lessons learned and a short
+list of proposals the human decides on. **Write access:** only
+documentation. The `CLAUDE.md` and everything in this plugin is only proposed, not
+changed.
 
-## 1. Anlass und Material
+## 1. Occasion and material
 
-Stelle zusammen, was seit dem letzten Nachziehen passiert ist:
+Put together what has happened since the last retro:
 
-- gemergte Pull Requests und ihre Commits,
-- Notizordner der Läufe (`docs/review/`, `docs/abnahme/`, `docs/entwicklung/`,
-  `docs/backlog/`, `docs/konzept/`),
-- offene Fragen und `# ASSUMPTION:`-Stellen im Code,
-- was der Mensch korrigiert oder zurückgegeben hat.
+- merged pull requests and their commits,
+- notes folders of the runs (`docs/review/`, `docs/acceptance/`, `docs/development/`,
+  `docs/backlog/`, `docs/concept/`),
+- open questions and `# ASSUMPTION:` spots in the code,
+- what the human corrected or gave back.
 
-## 2. Rollen
+## 2. Roles
 
-- `workflow:doku-nachzieher`: Status im Backlog, CHANGELOG, ADRs, Runbooks, offene Fragen.
-- `workflow:workflow-optimizer`: Wo gab es mehrere Runden, doppelte Arbeit oder Funde, die
-  eine automatische Prüfung hätte fangen können? Auswertung nach Schritt 3.
+- `workflow:docs-updater`: status in the backlog, CHANGELOG, ADRs, runbooks, open questions.
+- `workflow:workflow-optimizer`: Where were there several rounds, duplicate work or findings that
+  an automatic check could have caught? Evaluation after step 3.
 
-- `workflow:codebase-archaeologist` (bei größeren Abschlüssen): Wo weichen Dokumentation
-  und Code voneinander ab, wo liegt toter Code, wo widersprechen sich Annahmen aus
-  verschiedenen Sitzungen? README-Angaben mit Zahlen und Stand werden nachgeprüft.
-- `workflow:feedback-synthesizer`: nur wenn Rückmeldungen von Nutzern vorliegen, die noch
-  in keinem Pilot-Bericht stehen.
+- `workflow:codebase-archaeologist` (for larger closings): Where do documentation
+  and code drift apart, where is dead code, where do assumptions from
+  different sessions contradict each other? README statements with numbers and state are checked.
+- `workflow:feedback-synthesizer`: only if there is feedback from users that is not yet
+  in any pilot report.
 
-## 3. Auswertung der Läufe
+## 3. Evaluation of the runs
 
-Grundlage sind die Kennzahlen, die jedes Team nach seinem Lauf erhebt. Fehlt ein Lauf,
-erhebe ihn nach:
+The basis is the metrics every team collects after its run. If a run is missing,
+collect it afterwards:
 
 ```
-python3 <dieser Skill-Ordner>/scripts/kennzahlen.py erheben <Ordner des Laufs> --paket <ID>
-python3 <dieser Skill-Ordner>/scripts/kennzahlen.py auswerten
+python3 <this skill folder>/scripts/metrics.py collect <folder of the run> --package <ID>
+python3 <this skill folder>/scripts/metrics.py evaluate
 ```
 
-`auswerten` zeigt je Rolle Läufe, Funde und Läufe ohne eigenen Fund, je Paket
-Abnahme-Runden, höchste Anläufe und Kosten, soweit erhoben. Die Zahlen sind gezählt, nicht
-bewertet: Ob ein Fund bestätigt oder umgesetzt wurde, ergänzt der `workflow-optimizer`.
+`evaluate` shows per role runs, findings and runs without a finding of its own, per package
+acceptance rounds, highest attempts and costs, as far as collected. The numbers are counted, not
+judged: whether a finding was confirmed or implemented, the `workflow-optimizer` adds.
 
-Der `workflow-optimizer` schreibt je Lauf seit dem letzten Nachziehen:
+The `workflow-optimizer` writes per run since the last retro:
 
-| Rolle | eigene Funde | davon bestätigt | davon umgesetzt | Bemerkung |
+| Role | own findings | of which confirmed | of which implemented | Remark |
 
-und daraus:
+and from that:
 
-- **Rollen ohne eigene Funde** über mehrere Läufe: Vorschlag, sie aus dem Rollenset des
-  Projekts zu nehmen.
-- **Funde, die immer wiederkehren:** Vorschlag für eine automatische Prüfung (Test,
-  Prüfskript, Hook) statt einer Rolle.
-- **Lücken in der Abdeckung,** die erst der Mensch gefunden hat: Vorschlag für gemeinsame
-  Belege oder eine zusätzliche Rolle.
-- **Prüfwerkzeuge,** die in einem Lauf entstanden und nicht übernommen sind.
-- **Werkzeuge außerhalb von Claude Code:** geschätzte gegen tatsächliche Kosten, und bei
-  Code-Entwürfen, wie viel übernommen, geändert und verworfen wurde. Spart ein Entwurf
-  über mehrere Pakete keine Zeit, Vorschlag: `code-entwurf` im Projekt abschalten.
-- **Günstigere Stufe je Rolle:** Für Rollen, die vor allem sammeln oder abgleichen, eine
-  Modellprobe nach `referenz/modellprobe.md` in diesem Skill-Ordner. Nur bestanden in diesem
-  Projekt wird sie unter `rollen_stufen` eingetragen.
+- **Roles without findings of their own** over several runs: proposal to take them out of the
+  project's role set.
+- **Findings that keep coming back:** proposal for an automatic check (test,
+  check script, hook) instead of a role.
+- **Gaps in coverage** that only the human found: proposal for shared
+  evidence or an additional role.
+- **Check tools** that were created in a run and not adopted.
+- **Tools outside Claude Code:** estimated against actual costs, and for
+  code drafts, how much was adopted, changed and discarded. If a draft saves
+  no time over several packages, proposal: switch off `code-draft` in the project.
+- **Cheaper tier per role:** For roles that mainly collect or reconcile, a
+  model probe after `reference/model-probe.md` in this skill folder. Only when passed in this
+  project is it entered under `role_tiers`.
 
-## 4. Lessons Learned
+## 4. Lessons learned
 
-Neue Einträge in `docs/lessons-learned.md` (oder der Ort des Projekts), je Eintrag: was
-passiert ist, was geholfen hat, was künftig gilt, Verweis auf Fund oder Commit. Keine
-Wiederholung vorhandener Einträge; ein bestätigter alter Eintrag bekommt nur den neuen
-Verweis.
+New entries in `docs/lessons-learned.md` (or the project's place), per entry: what
+happened, what helped, what applies from now on, pointer to finding or commit. No
+repetition of existing entries; a confirmed old entry only gets the new
+pointer.
 
-## 5. Vorschläge
+## 5. Proposals
 
-Lege dem Menschen eine kurze Liste vor, je Punkt mit Anlass und konkreter Änderung:
+Put a short list in front of the human, per item with occasion and concrete change:
 
-- neue oder geänderte Regel in der `CLAUDE.md` des Projekts,
-- Regel, die in mehreren Projekten gilt: Vorschlag für den Bauplan oder eine Rolle in
-  diesem Plugin (als Issue oder Pull Request im Plugin-Repository),
-- Änderung am Rollenset des Projekts,
-- neue automatische Prüfung.
+- new or changed rule in the project's `CLAUDE.md`,
+- a rule that applies in several projects: proposal for the blueprint or a role in
+  this plugin (as an issue or pull request in the plugin repository),
+- change to the project's role set,
+- new automatic check.
 
-Setze nur um, was der Mensch bestätigt.
+Implement only what the human confirms.
 
-### Verbesserungen mit Maß
+### Improvements with a measure
 
-Vorschläge allein ändern nichts. Deshalb hält das Nachziehen höchstens drei Verbesserungen
-am Ablauf fest, an denen sich der nächste Lauf messen lässt, in
-`<notizordner>/verbesserungen.md`:
+Proposals alone change nothing. That is why the retro records at most three improvements
+to the procedure by which the next run can be measured, in
+`<notes_dir>/improvements.md`:
 
-| Datum | Verbesserung | woran man sie erkennt | prüfen bis | Ergebnis |
+| Date | Improvement | how it is recognised | check by | Result |
 | --- | --- | --- | --- | --- |
 
-- **Zuerst die alten prüfen.** Bevor neue dazukommen, bekommt jede offene Zeile ein
-  Ergebnis: `gewirkt`, `nicht gewirkt`, `nicht geprüft` (mit Grund). Was nicht gewirkt hat,
-  wird gestrichen oder ersetzt, nicht stillschweigend weitergeführt.
-- **Messbar heißt beobachtbar,** zum Beispiel „höchstens eine Runde Nachbessern je Scheibe“
-  oder „kein Fund der Abnahme, den der Prüfbefehl hätte fangen können“. Zahlen, die niemand
-  erhoben hat, werden nicht erfunden.
-- **Widerlegte Annahmen** (`A-`) aus Erkundung, Konzept oder Design werden hier genannt,
-  mit dem Befund (`F-`), der sie widerlegt hat. Sie gehen an `workflow:team-konzept` oder
-  `workflow:spiel-design` zurück, nicht nur ins Backlog.
-- **Umfang:** Stelle aus `<notizordner>/umfang.md` den Ausgangswert und den Stand je
-  Release nebeneinander. Ist ein Release gewachsen, nenne die Zahl und die Gründe aus der
-  Datei, ohne Wertung. Jede Änderungszeile nennt Datum, Grund und `zugestimmt: …`. Zeilen
-  ohne Zustimmenden meldest du als offene Frage an den Menschen, nicht als Fehler.
-- **Abschluss je Story:** Die Statusnotiz einer Story, die du nachziehst, beginnt mit einem
-  der fünf Wörter aus dem Bauplan (`Erledigt`, `Teilweise erledigt`, `Nicht erledigt`,
-  `Schon erledigt`, `Doppelt`), danach Beleg oder Grund. Blockiertes steht als
-  `blockiert: <Grund>, braucht: <was freischaltet>` da und wird ohne diese Freischaltung
-  nicht wieder aufgenommen.
+- **Check the old ones first.** Before new ones are added, every open row gets a
+  result: `worked`, `did not work`, `not checked` (with reason). What did not work
+  is dropped or replaced, not silently carried on.
+- **Measurable means observable,** for example "at most one round of rework per slice"
+  or "no acceptance finding the check command could have caught". Numbers nobody
+  collected are not made up.
+- **Refuted assumptions** (`A-`) from discovery, concept or design are named here,
+  with the finding (`F-`) that refuted them. They go back to `workflow:team-concept` or
+  `workflow:game-design`, not only into the backlog.
+- **Scope:** Put the baseline and the current state per release from `<notes_dir>/scope.md`
+  side by side. If a release has grown, name the number and the reasons from the
+  file, without judgement. Every change line names date, reason and `approved: …`. Lines
+  without an approver you report as an open question to the human, not as an error.
+- **Closing per story:** The status note of a story you bring up to date starts with one
+  of the five words from the blueprint (`Done`, `Partly done`, `Not done`,
+  `Already done`, `Duplicate`), then evidence or reason. Something blocked appears as
+  `blocked: <reason>, needs: <what unblocks it>` and is not picked up again
+  without that unblocking.
 
-## 6. Graph und Rückverfolgung
+## 6. Graph and traceability
 
-Führt das Projekt beides (Skill `workflow:graph`), erzeuge es nach dem Nachziehen neu und
-committe die Rückverfolgung. Nenne auffällige Lücken: Stories ohne Test, als erledigt
-geführte Stories ohne Fundstelle, Module ohne Story, Entscheidungen, auf die nichts
-verweist. Aktualisiere Diagramme in der Dokumentation, die aus dem Graphen stammen, und
-ihr Datum.
+If the project keeps both (skill `workflow:graph`), generate them anew after the retro and
+commit the traceability. Name conspicuous gaps: stories without a test, stories marked
+done without a location, modules without a story, decisions nothing
+refers to. Update diagrams in the documentation that come from the graph, and
+their date.
 
-## 7. Vor einer Veröffentlichung
+## 7. Before a publication
 
-Soll das Repository öffentlich werden oder eine Version an Dritte gehen, läuft zusätzlich
-(Regel 3 in `referenz/release-regeln.md` des Bauplans):
+If the repository is to become public or a version is to go to third parties, the following also runs
+(rule 3 in `reference/release-rules.md` of the blueprint):
 
-- `workflow:secrets-credential-engineer`: Geheimnisse und Zugangsdaten in Code,
-  Konfiguration und Git-Historie. Ein Fund in der Historie ist erst erledigt, wenn der
-  Wert beim Anbieter erneuert ist.
-- `workflow:ai-generated-code-auditor`: Geheimnisse im ausgelieferten Code, Zeilenrechte.
-- Die Teamleitung sucht selbst nach persönlichen Angaben (Namen, E-Mail-Adressen,
-  Pfade mit Benutzernamen), echten Domains und Demodaten mit Bezug zu echten
-  Organisationen, in Dateien und in Commit-Nachrichten.
+- `workflow:secrets-credential-engineer`: secrets and credentials in code,
+  configuration and git history. A finding in the history is only done when the
+  value has been renewed at the provider.
+- `workflow:ai-generated-code-auditor`: secrets in the shipped code, row-level permissions.
+- The team lead itself looks for personal details (names, e-mail addresses,
+  paths with user names), real domains and demo data related to real
+  organisations, in files and in commit messages.
 
-Ergebnis ist eine Liste: was ersetzt werden muss, was in der Historie steckt, und ob die
-Historie erhalten bleiben kann. Die Historie wird nie ohne ausdrückliche Entscheidung des
-Menschen umgeschrieben; sie ist der Beleg für das Vorgehen.
+The result is a list: what must be replaced, what is in the history, and whether the
+history can be kept. The history is never rewritten without the human's explicit
+decision; it is the evidence of the procedure.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

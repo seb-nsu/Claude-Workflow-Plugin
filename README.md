@@ -1,80 +1,79 @@
-# Workflow-Plugin
+# Workflow plugin
 
-Ein Plugin für Claude Code, das Arbeit in Teams aus Rollen organisiert: von der Idee über
-Backlog, Entwicklung und Abnahme bis zum Review. Jede Rolle läuft als eigener Unteragent
-mit eigener Sicht, eigener Notizdatei und festgelegtem Schreibrecht.
+A plugin for Claude Code that organises work in teams of roles: from the idea through
+backlog, development and acceptance to the review. Every role runs as a subagent of its own
+with its own view, its own notes file and fixed write access.
 
-Vorbild ist das Review eines Spielprojekts: sieben Fachrollen, eine
-Gegenprüfung der Belege und ein Reality-Check des fertigen Berichts.
+The model is the review of a game project: seven specialist roles, a
+cross-check of the evidence and a reality check of the finished report.
 
-![Prozessbild: die Plugins daily und workflow, ihre Skills, Rollen, Hooks und Werkzeuge und wie sie angesprochen werden](docs/bilder/prozessbild.svg)
+![Process diagram: the plugins daily and workflow, their skills, roles, hooks and tools and how to address them](docs/images/process.svg)
 
-Das Bild zeigt das ganze Paket: welche Skills es gibt, welche Rollen jeder Team-Skill startet,
-welche Hooks von selbst laufen und welche Befehle nur der Mensch startet. Es wird mit
-`python3 tools/prozessbild.py` aus den Kopfzeilen der Rollen erzeugt.
+The diagram shows the whole package: which skills there are, which roles every team skill starts,
+which hooks run on their own and which commands only the human starts. It is generated with
+`python3 tools/process_diagram.py` from the header lines of the roles.
 
-## Das Paket
+## The package
 
-Dieses Repository ist ein Marketplace für Claude Code mit fünf Plugins, die zusammen gehören:
+This repository is a marketplace for Claude Code with five plugins that belong together:
 
-| Plugin | Wofür | Nach der Installation |
+| Plugin | What for | After installation |
 | --- | --- | --- |
-| `daily` | jede Sitzung: Übergabe und Wiederaufnahme, kleine Änderungen mit Test, Fehlersuche, Prüfbefehl vor Commits, kürzere Befehlsausgaben über rtk ([Einzelheiten](plugins/daily/README.md)) | an |
-| `workflow` | Teams aus Rollen von der Idee bis zum Review (alles ab hier) | aus, bis man es im Projekt einschaltet; bringt Daily und Spürnase mit |
-| `spuernase` | Web-Recherche ohne API-Schlüssel als MCP-Server ([Einzelheiten](plugins/spuernase/README.md)) | an; nur nötig, wenn Workflow aus ist |
-| `backlog-check` | Backlog gegen feste Regeln prüfen, ohne KI ([Einzelheiten](plugins/backlog-check/README.md)) | aus; nur nötig, wenn Workflow aus ist |
-| `accessibility` | Barrierefreiheits-Supertest nach WCAG 2.2 AA und EN 301 549 ([Einzelheiten](plugins/accessibility/README.md)) | aus; Workflow nutzt ihn in der Abnahme |
+| `daily` | every session: handoff and resume, small changes with a test, debugging, check command before commits, shorter command output via rtk ([details](plugins/daily/README.md)) | on |
+| `workflow` | teams of roles from the idea to the review (everything from here on) | off until you enable it in the project; brings Daily and Spuernase along |
+| `spuernase` | web research without API keys as an MCP server ([details](plugins/spuernase/README.md)) | on; only needed when Workflow is off |
+| `backlog-check` | check a backlog against fixed rules, without AI ([details](plugins/backlog-check/README.md)) | off; only needed when Workflow is off |
+| `accessibility` | accessibility supertest after WCAG 2.2 AA and EN 301 549 ([details](plugins/accessibility/README.md)) | off; Workflow uses it in acceptance |
 
-Dazu kommen die Teil-Plugins `workflow-spiel`, `workflow-ki`, `workflow-app`,
-`workflow-finanzen`, `workflow-betrieb` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“).
+On top come the sub-plugins `workflow-game`, `workflow-ai`, `workflow-app`,
+`workflow-finance`, `workflow-ops` and `workflow-dormant` with further roles (see "Install").
 
-**In English:** A Claude Code marketplace with five plugins. `daily` is a lightweight
-companion for every session (hand-over notes, resuming work, small changes with a test first,
-debugging with a feedback loop, a check command before each commit, shorter command output
-via rtk). `workflow` organises work in teams of roles, each running as a subagent with its
-own view and write permissions enforced by hooks, from idea to review; switch it on per
-project and it brings `daily` along. `spuernase` is a web research MCP server that needs no
-API keys. `backlog-check` checks a backlog against fixed rules (no AI), `accessibility` runs a
-WCAG 2.2 AA test with axe-core and Playwright. All texts, skills and role frames are in German; most role bodies are English.
-Install with `/plugin marketplace add seb-nsu/Claude-Workflow-Plugin`, then
-`/plugin install daily@seb-nsu` and optionally `/plugin install workflow@seb-nsu`.
+**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook
+messages, documentation) are English. German stays an option: everything a run writes
+(notes, reports, handoffs, commit messages, questions) follows `language` in
+`.claude/workflow.json`, otherwise the language of the project's `CLAUDE.md`. Set
+`"language": "de"` and the teams write German. German copies of this README and of the
+handbook: [`README.de.md`](README.de.md), [`docs/handbook.de.md`](docs/handbook.de.md).
+The German names of version 1.x keep working: config keys such as `pruefbefehl`,
+folders such as `docs/uebergabe/` and `docs/abnahme/` are still read. Only one language
+is loaded per session, so German costs no extra tokens.
 
-## Die fünf wichtigsten Befehle
+## The five most important commands
 
-| Befehl | Wofür |
+| Command | What for |
 | --- | --- |
-| `/workflow:projekt-einrichten` | einmal je Repository: prüft die CLAUDE.md, legt Rollenset und Workflow fest |
-| `/workflow:team-erkundung <Idee>` | lohnt sich die Idee? Markt, Preis, Datenschutz mit Quellen, Empfehlung |
-| `/workflow:team-entwicklung <Story-IDs>` | baut Stories auf einem Branch mit Tests und öffnet einen Pull Request |
-| `/workflow:kleine-aenderung <was>` | kurzer Weg für Kleinigkeiten (Tippfehler, eindeutiger Fehler) |
-| `/workflow:weiter` | neue Sitzung: wo stand ich, was ist der nächste Schritt? |
+| `/workflow:setup-project` | once per repository: checks the CLAUDE.md, sets role set and workflow |
+| `/workflow:team-discovery <idea>` | is the idea worth it? Market, price, data protection with sources, recommendation |
+| `/workflow:team-development <story IDs>` | builds stories on a branch with tests and opens a pull request |
+| `/workflow:small-change <what>` | short route for small things (typo, clear bug) |
+| `/workflow:resume` | new session: where was I, what is the next step? |
 
-Nicht sicher, welche Rolle oder welcher Skill passt? `/workflow:wer` zeigt die Übersicht für das
-aktuelle Projekt.
+Not sure which role or skill fits? `/workflow:who` shows the overview for the
+current project.
 
-### Beispiel: von der Idee zum Pull Request
+### Example: from the idea to the pull request
 
 ```
-/workflow:projekt-einrichten
-/workflow:team-erkundung Ein Abo für Fahrradreparatur beim Kunden zu Hause
-   → Bericht mit Quellen, Empfehlung „weiter“
-/workflow:team-konzept
+/workflow:setup-project
+/workflow:team-discovery A subscription for bicycle repair at the customer's home
+   → report with sources, recommendation "go"
+/workflow:team-concept
 /workflow:team-backlog
-   → docs/backlog.csv mit Stories R1-01 … R1-12
-/workflow:team-entwicklung R1-01 R1-02
-   → Branch, Tests grün, Pull Request mit belegter Checkliste
-/workflow:uebergabe          (am Ende der Sitzung)
-/workflow:weiter             (am nächsten Tag)
+   → docs/backlog.csv with stories R1-01 … R1-12
+/workflow:team-development R1-01 R1-02
+   → branch, tests green, pull request with a checklist backed by evidence
+/workflow:handoff          (at the end of the session)
+/workflow:resume             (the next day)
 ```
 
-Jeder Team-Skill startet mit einer Eingangsprüfung. Sie sagt, was dem Projekt für diese Phase
-fehlt, und warnt auch, wenn `uv` für die Web-Recherche nicht installiert ist.
+Every team skill starts with an entry check. It says what the project lacks for this phase,
+and also warns if `uv` is not installed for web research.
 
-## Installieren
+## Install
 
-Voraussetzungen: eine aktuelle Version von Claude Code (für `dependencies` und
-`defaultEnabled` in den Manifesten), Node.js für die Hooks, Python 3 für die Skripte der
-Skills, Git und für Spürnase [`uv`](https://docs.astral.sh/uv/).
+Requirements: a current version of Claude Code (for `dependencies` and
+`defaultEnabled` in the manifests), Node.js for the hooks, Python 3 for the scripts of the
+skills, Git and, for Spuernase, [`uv`](https://docs.astral.sh/uv/).
 
 In Claude Code:
 
@@ -84,308 +83,308 @@ In Claude Code:
 /plugin install workflow@seb-nsu
 ```
 
-`daily` ist danach in jeder Sitzung an. `workflow` ist installiert, aber aus, bis du es
-einschaltet: im Menü `/plugin` unter „Installed“ oder nur für ein Projekt in dessen
+`daily` is then on in every session. `workflow` is installed but off until you
+enable it: in the menu `/plugin` under "Installed", or for one project only in its
 `.claude/settings.json`:
 
 ```json
 { "enabledPlugins": { "workflow@seb-nsu": true } }
 ```
 
-Dasselbe von der Kommandozeile: `claude plugin enable workflow@seb-nsu --scope project`.
-Ein Teil-Plugin so eingeschaltet (etwa `workflow-spiel@seb-nsu`) schaltet `workflow` und `daily`
-für das Projekt gleich mit ein.
+The same from the command line: `claude plugin enable workflow@seb-nsu --scope project`.
+A sub-plugin enabled this way (for example `workflow-game@seb-nsu`) enables `workflow` and `daily`
+for the project as well.
 
-Ist `workflow` an, ist auch `daily` an (Abhängigkeit), und Spürnase kommt mit. Beide
-bringen gleiche Hooks mit (rtk, Prüfbefehl vor dem Commit); sie laufen trotzdem nur einmal je
-Befehl. Die Skills `weiter`, `uebergabe`, `kleine-aenderung` und `fehlersuche` gibt es in
-beiden Fassungen: `/daily:…` kurz und ohne Rollen, `/workflow:…` mit Rollen. Beide schreiben
-dasselbe Übergabeformat; `weiter` liest die Übergabe der jeweils anderen Seite.
+If `workflow` is on, `daily` is on too (dependency), and Spuernase comes along. Both
+bring the same hooks (rtk, check command before the commit); they still run only once per
+command. The skills `resume`, `handoff`, `small-change` and `debugging` exist in
+both versions: `/daily:…` short and without roles, `/workflow:…` with roles. Both write
+the same handoff format; `resume` reads the handoff of the other side.
 
-Wer bisher das Daily-Plugin aus dem eigenen Marketplace `seb-nsu-daily` nutzt, entfernt es
-(`/plugin uninstall daily@seb-nsu-daily`). Sonst laufen dessen Hooks zusätzlich.
-Wer den Marketplace `seb-nsu` noch aus dem früheren privaten Repository eingetragen hat, entfernt
-ihn vorher (`/plugin marketplace remove seb-nsu`) und fügt ihn mit der neuen Adresse wieder hinzu.
+Whoever used the Daily plugin from the separate marketplace `seb-nsu-daily` so far removes it
+(`/plugin uninstall daily@seb-nsu-daily`). Otherwise its hooks run in addition.
+Whoever still has the marketplace `seb-nsu` registered from the earlier private repository removes
+it first (`/plugin marketplace remove seb-nsu`) and adds it again with the new address.
 
-Danach stehen die Skills als `/workflow:<name>` und die Rollen als `workflow:<rolle>` zur
-Verfügung. Alle Plugins des Pakets tragen dieselbe Version (`version` in `plugin.json`,
-gesetzt mit `python3 tools/version.py <x.y.z>`). Beim Aktualisieren kommt ein neuer Stand nur an,
-wenn die Version steigt; Commits auf `main` ohne neue Version erreichen die Nutzer nicht.
+Then the skills are available as `/workflow:<name>` and the roles as `workflow:<role>`.
+All plugins of the package carry the same version (`version` in `plugin.json`,
+set with `python3 tools/version.py <x.y.z>`). When updating, a new state only arrives
+if the version rises; commits on `main` without a new version do not reach the users.
 
-Rollen für den Spiel-Workflow und die Module liegen in eigenen kleinen Plugins, damit jede
-Sitzung nur die Rollen lädt, die das Projekt braucht. Bei Bedarf dazu installieren:
+Roles for the game workflow and the modules are in small plugins of their own, so that every
+session only loads the roles the project needs. Install them in addition when needed:
 
 ```
-/plugin install workflow-spiel@seb-nsu      # Spiel-Workflow und Modul godot
-/plugin install workflow-ki@seb-nsu         # Modul ki
-/plugin install workflow-app@seb-nsu        # Modul app
-/plugin install workflow-finanzen@seb-nsu   # Modul finanzen
-/plugin install workflow-betrieb@seb-nsu    # Modul betrieb
+/plugin install workflow-game@seb-nsu       # game workflow and module godot
+/plugin install workflow-ai@seb-nsu         # module ai
+/plugin install workflow-app@seb-nsu        # module app
+/plugin install workflow-finance@seb-nsu    # module finance
+/plugin install workflow-ops@seb-nsu        # module ops
 ```
 
-Sie heißen dann `workflow-spiel:<rolle>` usw. Jedes Teil-Plugin hängt von `workflow` ab:
-Wer eines im Projekt einschaltet, bekommt `workflow` und `daily` mit. `workflow-ruhend` ist die Reserve für Rollen,
-die laut `nachziehen` über mehrere Läufe nichts beigetragen haben; derzeit ist es leer und wird nur bei Bedarf
-installiert.
+They are then called `workflow-game:<role>` and so on. Every sub-plugin depends on `workflow`:
+whoever enables one in a project gets `workflow` and `daily` along. `workflow-dormant` is the reserve for roles
+that according to `retro` contributed nothing over several runs; it is currently empty and is only
+installed when needed.
 
-Skills und Rollen lesen Begleitdateien im Ordner des Plugins. Damit Claude Code dafür
-nicht jedes Mal nachfragt (und Sitzungen ohne Oberfläche das Lesen nicht ablehnen), gehört
-in die eigenen Einstellungen oder die `.claude/settings.json` des Projekts:
+Skills and roles read companion files in the plugin's folder. So that Claude Code does not
+ask every time (and sessions without a user interface do not deny the reading), add
+to your own settings or to the project's `.claude/settings.json`:
 
 ```json
 { "permissions": { "allow": ["Read(~/.claude/plugins/**)"] } }
 ```
 
-`/workflow:projekt-einrichten` schlägt das vor.
+`/workflow:setup-project` suggests that.
 
-### Web-Recherche mit Spürnase
+### Web research with Spuernase
 
-Das Plugin bringt den MCP-Server [Spürnase](plugins/spuernase/README.md) mit (`.mcp.json`):
-Meta-Suche über Suchmaschinen und Communities, Lesen jeder URL samt PDF, Suche innerhalb einer
-Website. Die Rollen mit Web-Recherche (`business-strategist`, `data-privacy-officer`, `historian`,
+The plugin brings the MCP server [Spuernase](plugins/spuernase/README.md) (`.mcp.json`):
+meta search across search engines and communities, reading any URL including PDF, search within a
+website. The roles with web research (`business-strategist`, `data-privacy-officer`, `historian`,
 `investment-researcher`, `pricing-analyst`, `product-manager`, `research-synthesist`,
-`trend-researcher`, `ux-researcher`) nutzen ihn zuerst; WebSearch und WebFetch bleiben als Ersatz.
+`trend-researcher`, `ux-researcher`) use it first; WebSearch and WebFetch remain as a fallback.
 
-- Voraussetzung: [`uv`](https://docs.astral.sh/uv/) auf dem Rechner. Spürnase wird beim ersten Start
-  aus dem Quelltext im Paket gebaut (`plugins/spuernase/quelle/`); nichts muss von Hand installiert werden.
-- Zugriffsmodus für gesperrte Seiten über die Umgebungsvariable `SPUERNASE_MODE`: `full` (Standard:
-  AMP, Jina, Wayback), `extended` (nur AMP und Wayback) oder `strict` (keine Umwege). `stealth`
-  (getarnter Abruf gegen Bot-Prüfungen) braucht zusätzlich das Extra `stealth` in `.mcp.json`.
-- Die Werkzeuge geben knappes Markdown zurück. Feeds, Sitemap und Crawl laufen über `explore`.
-- Neue Spürnase-Version: `python3 tools/spuernase_holen.py <pfad-zum-klon>` kopiert den Quelltext
-  ins Paket und hält den Commit in `quelle/HERKUNFT.json` fest. Die Werkzeugnamen der Rollen erzeugt
-  `tools/rollen_import.py`.
-- Ohne Workflow, nur mit Daily: `/plugin install spuernase@seb-nsu`. Ist `workflow` an, ist das
-  eigene Plugin unnötig; beide zusammen starten den Server zweimal.
+- Requirement: [`uv`](https://docs.astral.sh/uv/) on the machine. Spuernase is built at the first start
+  from the source in the package (`plugins/spuernase/source/`); nothing must be installed by hand.
+- Access mode for blocked pages via the environment variable `SPUERNASE_MODE`: `full` (default:
+  AMP, Jina, Wayback), `extended` (only AMP and Wayback) or `strict` (no detours). `stealth`
+  (disguised fetch against bot checks) additionally needs the extra `stealth` in `.mcp.json`.
+- The tools return short Markdown. Feeds, sitemap and crawl run via `explore`.
+- New Spuernase version: `python3 tools/fetch_spuernase.py <path-to-clone>` copies the source
+  into the package and records the commit in `source/ORIGIN.json`. The tool names of the roles are generated by
+  `tools/role_import.py`.
+- Without Workflow, with Daily only: `/plugin install spuernase@seb-nsu`. If `workflow` is on, the
+  separate plugin is unnecessary; both together start the server twice.
 
-### Backlog-Check und Barrierefreiheit
+### Backlog Check and accessibility
 
-Zwei eigene Prüfwerkzeuge liegen als Kopie im Paket und werden von den Team-Skills aufgerufen:
+Two own check tools are kept as a copy in the package and are called by the team skills:
 
-- [Backlog-Check](plugins/backlog-check/README.md) prüft das Backlog gegen die Regeln BC-01 bis
-  BC-18 (fehlende oder nicht prüfbare Kriterien, zu große Stories, Zyklen, Dubletten).
-  `team-backlog` lässt es vor dem `reality-checker` laufen, `team-abnahme` legt die Ausgabe als
-  Beleg ab. Braucht Python 3.11; das Format von `docs/backlog.csv` wird erkannt.
-- Der [Barrierefreiheits-Supertest](plugins/accessibility/README.md) prüft nach WCAG 2.2 AA und
-  EN 301 549. `team-abnahme` lässt ihn bei neuer Oberfläche laufen, wenn er im Projekt
-  eingerichtet ist; der `accessibility-auditor` bewertet dann nur Kandidaten und Restliste.
-  Braucht Node 22.18 und Playwright.
-- Neue Version: `python3 tools/werkzeug_holen.py backlog-check|accessibility <pfad-zum-klon>`
-  kopiert den Quelltext und hält den Commit in `quelle/HERKUNFT.json` fest.
+- [Backlog Check](plugins/backlog-check/README.md) checks the backlog against the rules BC-01 to
+  BC-18 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).
+  `team-backlog` runs it before the `reality-checker`, `team-acceptance` stores the output as
+  evidence. Needs Python 3.11; the format of `docs/backlog.csv` is recognised.
+- The [accessibility supertest](plugins/accessibility/README.md) checks after WCAG 2.2 AA and
+  EN 301 549. `team-acceptance` runs it for a new user interface if it is set up in the
+  project; the `accessibility-auditor` then only judges candidates and the remaining list.
+  Needs Node 22.18 and Playwright.
+- New version: `python3 tools/fetch_tool.py backlog-check|accessibility <path-to-clone>`
+  copies the source and records the commit in `source/ORIGIN.json`.
 
-## Aufbau
+## Structure
 
-Drei Ebenen, jede einzeln nutzbar:
+Three levels, each usable on its own:
 
-| Ebene | Beispiel | Wann |
+| Level | Example | When |
 | --- | --- | --- |
-| **Rolle** | „Lass den `pricing-analyst` den Preis für X prüfen“ | eine Frage, eine zweite Meinung; ohne Gegenprüfung |
-| **Team** | `/workflow:team-erkundung <Idee>` | ein belegtes Ergebnis für die nächste Phase |
-| **Workflow** | Phasen in Reihenfolge | ein Vorhaben von Anfang bis Ende |
+| **Role** | "Have the `pricing-analyst` check the price for X" | one question, a second opinion; without cross-check |
+| **Team** | `/workflow:team-discovery <idea>` | a result backed by evidence for the next phase |
+| **Workflow** | phases in order | a project from start to end |
 
-Zwei Workflows, je Projekt gewählt in `.claude/workflow.json`:
+Two workflows, chosen per project in `.claude/workflow.json`:
 
-**`produkt`** – Produktentwicklung
+**`product`** – product development
 
-| Phase | Skill | Ergebnis |
+| Phase | Skill | Result |
 | --- | --- | --- |
-| Erkundung | `/workflow:team-erkundung` | Markt, Geschäftsmodell, Preis, Datenschutz, wahlweise ein simuliertes Käuferpanel; Empfehlung weiter, Stopp oder Kurswechsel |
-| Konzept | `/workflow:team-konzept` | Konzept, offene Fragen |
-| Backlog | `/workflow:team-backlog` | Backlog mit Kriterien, Arbeitspakete, ADRs, Startaufträge |
-| Entwicklung | `/workflow:team-entwicklung` | Branch mit Tests, Code, Doku; Pull Request mit belegter Checkliste |
-| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung; wahlweise Zweitprüfung durch eine andere Modellfamilie |
-| Abschluss | `/workflow:pr-abschliessen` | Pull Request mit grüner CI und beantworteten Kommentaren, Merge nach Zustimmung |
-| Pilot | `/workflow:team-pilot` | Vorab-Durchgang je Persona, Auswertung echter Rückmeldungen |
-| Stand-Review | `/workflow:review-team` | Bericht mit Arbeitspaketen |
-| Nachziehen | `/workflow:nachziehen` | Doku, Lessons Learned, Prüfung vor Veröffentlichung |
+| Discovery | `/workflow:team-discovery` | market, business model, price, data protection, optionally a simulated buyer panel; recommendation go, stop or change course |
+| Concept | `/workflow:team-concept` | concept, open questions |
+| Backlog | `/workflow:team-backlog` | backlog with criteria, work packages, ADRs, kickoff briefs |
+| Development | `/workflow:team-development` | branch with tests, code, docs; pull request with a checklist backed by evidence |
+| Acceptance | `/workflow:team-acceptance` | acceptance report with recommendation; optionally a second opinion by another model family |
+| Finish | `/workflow:finish-pr` | pull request with green CI and answered comments, merge after consent |
+| Pilot | `/workflow:team-pilot` | dry run per persona, evaluation of real feedback |
+| State review | `/workflow:review-team` | report with work packages |
+| Retro | `/workflow:retro` | docs, lessons learned, check before publication |
 
-**`spiel`** – Spieleentwicklung
+**`game`** – game development
 
-| Phase | Skill | Ergebnis |
+| Phase | Skill | Result |
 | --- | --- | --- |
-| Design | `/workflow:spiel-design` | Design-Dokument, Spezifikation mit Regel-IDs |
-| Balancing | `/workflow:spiel-balancing` | begründete Werte mit Simulationsbeleg |
-| Produktion | `/workflow:spiel-produktion` | Aufträge, Erzeugen aus Startbildern (Posen, Bewegungen, Sprite-Sheets) und Prüfung für Grafik, Ton, Texte |
-| Einbau, Abnahme, Spieltest, Stand-Review, Nachziehen | wie oben | wie oben |
+| Design | `/workflow:game-design` | design document, specification with rule IDs |
+| Balancing | `/workflow:game-balancing` | values with reasons and evidence from a simulation |
+| Production | `/workflow:game-production` | briefs, generation from start images (poses, motions, sprite sheets) and checks for graphics, sound, texts |
+| Integration, acceptance, playtest, state review, retro | as above | as above |
 
-**Module** (zuschaltbar je Projekt): `ki` (Prompts, RAG, Modellprüfung, Agenten, MCP),
-`app` (Mobile, Desktop), `finanzen` (Controlling, Cloud-Kosten, Finanzmodell,
-Wertpapieranalyse), `godot`.
-Dazu `betrieb` (Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung,
-Störungen); `ki` umfasst auch Datenpipelines, `finanzen` auch Zahlungen und Abos.
+**Modules** (can be switched on per project): `ai` (prompts, RAG, model evaluation, agents, MCP),
+`app` (mobile, desktop), `finance` (controlling, cloud costs, financial model,
+securities analysis), `godot`.
+In addition `ops` (performance, CI and delivery, reliability, backups,
+incidents); `ai` also covers data pipelines, `finance` also payments and subscriptions.
 
-**Wege in der Entwicklung:** Für einen Umbau hält der `testautor` zuerst das heutige
-Verhalten mit Tests fest, die auf dem alten Stand grün sind; für eine Leistungsverbesserung
-wird vorher und nachher unter gleichen Bedingungen gemessen
-([`skills/team-entwicklung/referenz/wege.md`](skills/team-entwicklung/referenz/wege.md)).
+**Routes in development:** For a refactoring the `test-author` first pins down today's
+behaviour with tests that are green on the old state; for a performance improvement
+measurements are taken before and after under the same conditions
+([`skills/team-development/reference/routes.md`](skills/team-development/reference/routes.md)).
 
-Dazu `/workflow:bauplan` (Regeln für alle Teams), `/workflow:wer` (Übersicht, gefiltert
-auf das Projekt), `/workflow:graph` (Rückverfolgung und Graphen) und
-`/workflow:projekt-einrichten` (einmal je Repository).
+In addition `/workflow:blueprint` (rules for all teams), `/workflow:who` (overview, filtered
+to the project), `/workflow:graph` (traceability and graphs) and
+`/workflow:setup-project` (once per repository).
 
-Für den Anschluss zwischen Sitzungen, ohne Team: `/workflow:uebergabe` hält am Ende den
-Stand fest (Commit, geänderte Pfade, Belege, Entscheidungen, Offenes, nächster Schritt),
-`/workflow:weiter` gleicht diese Übergabe in einer frischen Sitzung mit dem echten Stand
-des Repositorys ab und nennt den nächsten Schritt.
+For continuity between sessions, without a team: `/workflow:handoff` records the state at the
+end (commit, changed paths, evidence, decisions, open points, next step),
+`/workflow:resume` reconciles this handoff in a fresh session with the real state
+of the repository and names the next step.
 
-Die Diagramme beider Workflows und alle 65 Rollen stehen in
-[`skills/wer/TEAM.md`](skills/wer/TEAM.md), erzeugt aus den Kopfzeilen unter `agents/`.
+The diagrams of both workflows and all 65 roles are in
+[`skills/who/TEAM.md`](skills/who/TEAM.md), generated from the header lines under `agents/`.
 
-## Verwenden
+## Usage
 
 ```
-/workflow:projekt-einrichten          einmal je Repository: Workflow, Module, Team
-/workflow:wer                         Übersicht: wen gibt es für dieses Projekt
-/workflow:wer Preis für die App festlegen
-/workflow:team-erkundung <Idee>       Idee prüfen
-/workflow:team-entwicklung            Arbeitspaket laut Startauftrag umsetzen
-/workflow:kleine-aenderung            kleine Änderung: eine Rolle, Prüfbefehl, Kurzabnahme
-/workflow:team-abnahme                Pull Request abnehmen (frische Sitzung)
-/workflow:pr-abschliessen              abgenommenen Pull Request bis zum Merge führen
-/workflow:team-pilot                  Nutzertest vorbereiten oder auswerten
-/workflow:review-team                 Review des aktuellen Stands
-/workflow:uebergabe                   Stand am Ende der Sitzung festhalten
-/workflow:weiter                      in einer frischen Sitzung wieder aufnehmen
-/workflow:fehlersuche                 Ursache eines Fehlers finden, bevor etwas geändert wird
-/workflow:sitzung-auswerten           belegen, warum ein Skill in einer Sitzung falsch lief
+/workflow:setup-project               once per repository: workflow, modules, team
+/workflow:who                         overview: who is there for this project
+/workflow:who set the price for the app
+/workflow:team-discovery <idea>       check an idea
+/workflow:team-development            implement a work package as the kickoff brief says
+/workflow:small-change                small change: one role, check command, short acceptance
+/workflow:team-acceptance             accept a pull request (fresh session)
+/workflow:finish-pr                   take an accepted pull request to the merge
+/workflow:team-pilot                  prepare or evaluate a user test
+/workflow:review-team                 review of the current state
+/workflow:handoff                     record the state at the end of the session
+/workflow:resume                      pick up again in a fresh session
+/workflow:debugging                   find the cause of a bug before changing anything
+/workflow:session-audit               show with evidence why a skill went wrong in a session
 ```
 
-Alle Skills: `/workflow:bauplan`, `/workflow:wer`, `/workflow:graph`,
-`/workflow:projekt-einrichten`, `/workflow:team-erkundung`, `/workflow:team-konzept`,
-`/workflow:team-backlog`, `/workflow:team-entwicklung`, `/workflow:kleine-aenderung`, `/workflow:team-abnahme`,
-`/workflow:team-pilot`, `/workflow:review-team`, `/workflow:nachziehen`,
-`/workflow:spiel-design`, `/workflow:spiel-balancing`, `/workflow:spiel-produktion`,
-`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`,
-`/workflow:pr-abschliessen`, `/workflow:sitzung-auswerten`.
+All skills: `/workflow:blueprint`, `/workflow:who`, `/workflow:graph`,
+`/workflow:setup-project`, `/workflow:team-discovery`, `/workflow:team-concept`,
+`/workflow:team-backlog`, `/workflow:team-development`, `/workflow:small-change`, `/workflow:team-acceptance`,
+`/workflow:team-pilot`, `/workflow:review-team`, `/workflow:retro`,
+`/workflow:game-design`, `/workflow:game-balancing`, `/workflow:game-production`,
+`/workflow:handoff`, `/workflow:resume`, `/workflow:debugging`,
+`/workflow:finish-pr`, `/workflow:session-audit`.
 
-### Nur vom Menschen gestartet
+### Started only by the human
 
-Diese Skills tragen `disable-model-invocation: true`. Sie kosten viel oder wirken nach
-außen und starten nie von selbst; andere Skills und Rollen nennen sie nur als
-Slash-Befehl, den der Mensch eingibt:
+These skills carry `disable-model-invocation: true`. They cost a lot or act
+outside and never start on their own; other skills and roles only name them as a
+slash command that the human types:
 
-- `/workflow:team-entwicklung`
-- `/workflow:kleine-aenderung`
+- `/workflow:team-development`
+- `/workflow:small-change`
 - `/workflow:team-pilot`
-- `/workflow:spiel-produktion`
-- `/workflow:pr-abschliessen`
+- `/workflow:game-production`
+- `/workflow:finish-pr`
 
-`/workflow:wer`, `/workflow:bauplan` und `/workflow:team-abnahme` bleiben vom Modell
-aufrufbar. Laut Dokumentation von Claude Code nimmt das Feld die Beschreibung des Skills aus
-dem Kontext; als Slash-Befehl bleibt er aufrufbar. In einer Sitzung beobachtet ist das noch nicht.
-`tools/test_skills.py` prüft die Liste, das Feld und dass niemand einen dieser Skills als
-`workflow:<name>` ohne Schrägstrich aufruft.
+`/workflow:who`, `/workflow:blueprint` and `/workflow:team-acceptance` stay callable by the
+model. According to the Claude Code documentation the field takes the skill's description out of
+the context; as a slash command it stays callable. This has not yet been observed in a session.
+`tools/test_skills.py` checks the list, the field and that nobody calls one of these skills as
+`workflow:<name>` without a slash.
 
-### In anderen Agenten-Programmen
+### In other agent programs
 
-Neben `.claude-plugin/plugin.json` trägt das Repository ein zweites Manifest nach dem
-offenen Plugin-Format (`plugin.json` im Wurzelverzeichnis) und einen zweiten Katalog
-(`.agents/plugins/marketplace.json`), beide mit dem Namen `workflow`. Skills und Rollen
-gibt es nur einmal; nichts wird als Kopie gepflegt.
+Besides `.claude-plugin/plugin.json` the repository carries a second manifest in the
+open plugin format (`plugin.json` in the root folder) and a second catalogue
+(`.agents/plugins/marketplace.json`), both with the name `workflow`. Skills and roles
+exist only once; nothing is maintained as a copy.
 
-| Programm | Skills | Rollen (`agents/`) | Hooks (Schreibrechte, Sperren) |
+| Program | Skills | Roles (`agents/`) | Hooks (write permissions, locks) |
 | --- | --- | --- | --- |
-| Claude Code | ja | ja | ja |
-| Programme mit offenem Plugin-Format | voraussichtlich ja [nicht geprüft] | voraussichtlich nein | nein |
-| Codex | voraussichtlich ja [nicht geprüft] | unklar, ob `agents/` mit eigenen Rollen kollidiert | erst nach Freigabe durch den Menschen; bis dahin greifen die Schreibrechte nicht |
+| Claude Code | yes | yes | yes |
+| Programs with the open plugin format | probably yes [not checked] | probably no | no |
+| Codex | probably yes [not checked] | unclear whether `agents/` collides with its own roles | only after approval by the human; until then the write permissions do not apply |
 
-Skills, die ohne Hooks unsicher wären (`team-entwicklung`, `kleine-aenderung`,
-`team-abnahme`, `review-team`, `pr-abschliessen`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach
-ausdrücklicher Zustimmung gebaut.
+Skills that would be unsafe without hooks (`team-development`, `small-change`,
+`team-acceptance`, `review-team`, `finish-pr`) say so in their first line. Hooks for Codex are only built after
+explicit consent.
 
-## Handbuch
+## Handbook
 
-Einzelheiten stehen in [`docs/handbuch.md`](docs/handbuch.md): Katalog der Stufen,
-Strenge, Regeln über alle Phasen, Prüfungen in der CI, Kennzahlen, Graphen, was das
-Projekt beisteuert, Rollen pflegen, Eingangsprüfung, technische Durchsetzung und
-Schreibrechte. Maßgeblich für Teams ist der Skill `bauplan`; das Handbuch beschreibt
-ihn für Menschen.
+Details are in [`docs/handbook.md`](docs/handbook.md): catalogue of tiers,
+rigor, rules across all phases, checks in CI, metrics, graphs, what the
+project contributes, maintaining roles, entry check, technical enforcement and
+write permissions. Authoritative for teams is the skill `blueprint`; the handbook describes
+it for humans.
 
-## Erprobung
+## Trial runs
 
-Die Tests unter `tools/` lesen Dateien: Aufbau der Skills, Verweise auf Rollen, Skripte
-und Phasen, die Skripte selbst. Ob eine Sitzung den Anweisungen folgt, zeigt nur ein
-echter Lauf. Dafür gibt es [`pruefung/probelauf.md`](pruefung/probelauf.md) mit den
-Punkten je Skill und einem Protokoll. Bisher ist nur das Muster von `review-team` an einem
-echten Projekt erprobt.
+The tests under `tools/` read files: structure of the skills, references to roles, scripts
+and phases, the scripts themselves. Whether a session follows the instructions only a
+real run shows. For that there is [`evals/trial-run.md`](evals/trial-run.md) with the
+points per skill and a log. So far only the pattern of `review-team` has been tried on a
+real project.
 
-Zwei Läufer helfen dabei, beide von Hand gestartet und nur beratend:
+Two runners help with it, both started by hand and only advisory:
 
-- `tools/probe.py ausloesen`: Auslöse-Probe. Je Skill zwei bis drei deutsche Aufträge aus
-  `pruefung/ausloesen.json`, die den Skill nicht nennen. Je Auftrag eine Sitzung ohne
-  Oberfläche in einem leeren Wegwerfordner; gezählt wird am Werkzeugaufruf, ob der
-  erwartete Skill geladen wurde. Ergebnis unter `pruefung/ergebnisse/`.
-- `tools/probe.py vergleich --basis main`: Vergleichslauf. Die festen Aufgaben aus
-  `pruefung/vergleich/` laufen einmal mit dem Hauptzweig und einmal mit dem aktuellen
-  Stand. Vier Ergebnisse: `bestanden`, `nicht bestanden`, `nicht anwendbar`,
-  `nicht ausgeführt` mit Grund.
+- `tools/probe.py trigger`: trigger probe. Per skill two to three requests from
+  `evals/triggers.json` (German: `triggers.de.json`) that do not name the skill. Per request one session without a
+  user interface in an empty throwaway folder; the tool call shows whether the
+  expected skill was loaded. Result under `evals/results/`.
+- `tools/probe.py compare --base main`: comparison run. The fixed tasks from
+  `evals/comparison/` run once with the main branch and once with the current
+  state. Four results: `passed`, `failed`, `not applicable`,
+  `not run` with a reason.
 
-Beide setzen voraus, dass `claude -p --plugin-dir … --output-format stream-json` das Plugin
-lädt und die Skill-Aufrufe ausgibt. Geprüft mit Claude Code 2.1.334: Es lädt, wenn `plugins/daily`
-als zweites `--plugin-dir` dabei ist (Abhängigkeit); `probe.py` gibt beide mit. Lädt das Plugin nicht oder
-ist eine installierte Kopie gleichen Namens aktiv, steht „nicht ausgeführt“ da, nie
-0 Prozent. Jeder Lauf kostet Tokens nach Preisliste.
+Both assume that `claude -p --plugin-dir … --output-format stream-json` loads the plugin
+and outputs the skill calls. Checked with Claude Code 2.1.334: it loads when `plugins/daily`
+is passed as a second `--plugin-dir` (dependency); `probe.py` passes both. If the plugin does not load or
+an installed copy of the same name is active, the result says "not run", never
+0 percent. Every run costs tokens at list price.
 
-Lief ein Skill in einer echten Sitzung anders als beschrieben, belegt
-`/workflow:sitzung-auswerten` aus dem Verlauf der Sitzung mit Zeilen, was geschah (Skill
-gelistet und aufgerufen, Rollen, Hooks, Fehler), und ordnet die Abweichung einer Ursache zu.
+If a skill ran differently than described in a real session,
+`/workflow:session-audit` shows from the session transcript with lines what happened (skill
+listed and called, roles, hooks, errors) and assigns the deviation to a cause.
 
-Jeder Skill endet mit einem festen Block „Rückmeldung zum Skill“, den
-`tools/rueckmeldung.py --schreiben` erzeugt und `tools/test_skills.py` wörtlich prüft.
+Every skill ends with a fixed block "Feedback on the skill" that
+`tools/feedback.py --write` generates and `tools/test_skills.py` checks word for word.
 
 ## Backlog
 
-Offene Erweiterungen des Plugins stehen in [`docs/backlog.csv`](docs/backlog.csv), im selben
-Format, das `team-backlog` für Projekte anlegt.
+Open extensions of the plugin are in [`docs/backlog.csv`](docs/backlog.csv), in the same
+format that `team-backlog` creates for projects.
 
-## Quellen
+## Sources
 
-Die meisten Rollen stammen aus agency-agents (`quellen/agency-agents.json`). Ideen und
-Aufbau einzelner Teile stammen aus ponytail, Claude-Code-Game-Studios und scrum-skill;
-was genau und was bewusst nicht, steht in
-[`quellen/weitere-quellen.md`](quellen/weitere-quellen.md).
+Most roles come from agency-agents (`sources/agency-agents.json`). Ideas and
+structure of single parts come from ponytail, Claude-Code-Game-Studios and scrum-skill;
+what exactly and what deliberately not is in
+[`sources/other-sources.md`](sources/other-sources.md).
 
-## Stand und nächste Schritte
+## State and next steps
 
-Alle Phasen beider Workflows haben einen Skill. Erprobt ist bisher nur das Muster des
-Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist
-aus der Arbeitsweise der vorhandenen Projekte abgeleitet und muss sich im ersten echten
-Lauf bewähren. `nachziehen` wertet aus, welche Rollen eigene Funde liefern; was über
-mehrere Läufe nichts beiträgt, wird ruhend gestellt: Die Rolle wandert ins Plugin
-`workflow-ruhend` und bleibt dort abrufbar.
+Every phase of both workflows has a skill. So far only the pattern of the
+review team has been tried (on a game project) with eight of today's 65 roles. Everything else is
+derived from the way of working of the existing projects and has to prove itself in the first real
+run. `retro` evaluates which roles deliver findings of their own; what contributes nothing over
+several runs is made dormant: the role moves into the plugin
+`workflow-dormant` and stays available there.
 
-Empfohlene Reihenfolge zum Erproben:
+Recommended order for trying it out:
 
-1. `review-team` in einem Projekt mit früherem Review, Vergleich mit dem damaligen Bericht.
-2. `projekt-einrichten` und `graph` in einem Projekt mit Backlog als CSV.
-3. `team-entwicklung` und `team-abnahme` an einem kleinen Arbeitspaket.
-4. `team-pilot` für ein Projekt, das gebaut, aber noch nicht benutzt ist.
-5. `team-erkundung` bei der nächsten neuen Idee.
+1. `review-team` in a project with an earlier review, compared with the report from then.
+2. `setup-project` and `graph` in a project with a backlog as CSV.
+3. `team-development` and `team-acceptance` on a small work package.
+4. `team-pilot` for a project that is built but not used yet.
+5. `team-discovery` with the next new idea.
 
-Nicht enthalten: die Graph-Werkzeuge selbst. Die Hooks sind mit Tests abgedeckt. In echten
-Sitzungen mit Claude Code liefen: die git-status-Prüfung nach Rollen, die Teil-Plugins, die
-Abhängigkeiten zwischen den Plugins, der Prüfbefehl vor dem Commit (einmal, auch wenn Daily
-und Workflow aktiv sind) und der Start von Spürnase aus dem Paket.
+Not included: the graph tools themselves. The hooks are covered by tests. In real
+sessions with Claude Code these ran: the git status check after roles, the sub-plugins, the
+dependencies between the plugins, the check command before the commit (once, even when Daily
+and Workflow are active) and the start of Spuernase from the package.
 
-Die übernommenen Rollen sind englisch und teils auf US-Verhältnisse ausgelegt. Rollen zu
-Recht, Finanzen und Geldanlage ersetzen keine Beratung; ihr Rahmen sagt das.
+The adopted roles are in English and partly geared to US conditions. Roles on
+law, finance and investing do not replace advice; their frame says so.
 
-## Sicherheit
+## Security
 
-- Die Hooks führen den Befehl aus, den `.claude/workflow.json` des Projekts unter `vor_commit`
-  nennt. Öffnest du ein fremdes Repository, lies diese Datei, bevor Claude dort committet.
-- Spürnase liest nur öffentliche Seiten: kein Login, keine Cookies, nichts wird gepostet.
-- Schreibrechte und Sperren für Rollen setzen die Hooks durch; bei einem eigenen Fehler lassen
-  Hooks durch, die Schutzregeln für Rollen lehnen ab.
+- The hooks run the command that the project's `.claude/workflow.json` names under `pre_commit`.
+  If you open a foreign repository, read this file before Claude commits there.
+- Spuernase reads only public pages: no login, no cookies, nothing is posted.
+- The hooks enforce write permissions and locks for roles; on an error of their own
+  hooks let the call through, the guard rules for roles refuse.
 
-## Quellen und Lizenz
+## Sources and licence
 
-Mitmachen: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Das Paket steht unter der MIT-Lizenz ([`LICENSE`](LICENSE)). Spürnase bringt seine eigene
-MIT-Lizenz mit (`plugins/spuernase/quelle/LICENSE`), ebenso Backlog-Check und der
-Barrierefreiheits-Supertest (`plugins/backlog-check/quelle/LICENSE`, `plugins/accessibility/quelle/LICENSE`).
+The package is under the MIT licence ([`LICENSE`](LICENSE)). Spuernase brings its own
+MIT licence (`plugins/spuernase/source/LICENSE`), as do Backlog Check and the
+accessibility supertest (`plugins/backlog-check/source/LICENSE`, `plugins/accessibility/source/LICENSE`).
 
-Die Rollen mit `quelle: agency-agents/…` stammen aus
-[msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (MIT), Stand
-siehe `quellen/agency-agents.json`, Lizenztext unter `quellen/LICENSE-agency-agents`.
+The roles with `source: agency-agents/…` come from
+[msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (MIT), state
+see `sources/agency-agents.json`, licence text under `sources/LICENSE-agency-agents`.

@@ -1,28 +1,28 @@
 {
-  "zielkunde": "Selbstständige Handwerker mit ein bis fünf Angestellten, die Angebote und Rechnungen noch in Word schreiben",
-  "waehrung": "Euro",
-  "einkommen_einheit": "Euro Gewinn im Monat",
-  "segmente": [
-    { "name": "Ein-Personen-Betrieb", "anteil": 0.5, "einkommen": [2500, 4500], "alter": [28, 60] },
-    { "name": "Kleiner Betrieb mit Büro", "anteil": 0.3, "einkommen": [4000, 8000], "alter": [35, 64] },
-    { "name": "Übernahme vom Vater", "anteil": 0.2, "einkommen": [3000, 6000], "alter": [26, 40] }
+  "target_customer": "Self-employed tradespeople with one to five employees who still write quotes and invoices in Word",
+  "currency": "Euro",
+  "income_unit": "Euro profit per month",
+  "segments": [
+    { "name": "One-person business", "share": 0.5, "income": [2500, 4500], "age": [28, 60] },
+    { "name": "Small business with office", "share": 0.3, "income": [4000, 8000], "age": [35, 64] },
+    { "name": "Took over from father", "share": 0.2, "income": [3000, 6000], "age": [26, 40] }
   ],
-  "verhalten": [
-    { "name": "Macht alles abends", "anteil": 0.35, "wie": "schreibt Rechnungen nach Feierabend und will schnell fertig sein" },
-    { "name": "Fragt den Steuerberater", "anteil": 0.25, "wie": "kauft nur, was der Steuerberater kennt" },
-    { "name": "Probiert gern aus", "anteil": 0.2, "wie": "testet neue Apps, kündigt aber schnell wieder" },
-    { "name": "Bleibt beim Bewährten", "anteil": 0.2, "wie": "wechselt nur, wenn das Alte nicht mehr geht" }
+  "behaviour": [
+    { "name": "Does everything in the evening", "share": 0.35, "how": "writes invoices after work and wants to be done fast" },
+    { "name": "Asks the tax adviser", "share": 0.25, "how": "only buys what the tax adviser knows" },
+    { "name": "Likes to try things", "share": 0.2, "how": "tests new apps, but cancels quickly" },
+    { "name": "Sticks with what works", "share": 0.2, "how": "only switches when the old way stops working" }
   ],
-  "einwaende": [
-    "Noch ein Abo, das jeden Monat abgeht",
-    "Meine Daten sollen nicht irgendwo in einer Cloud liegen",
-    "Das Einrichten kostet mich ein Wochenende",
-    "Mein Steuerberater kennt das nicht",
-    "Word reicht doch eigentlich"
+  "objections": [
+    "Yet another subscription that comes off every month",
+    "My data should not sit somewhere in a cloud",
+    "Setting it up costs me a weekend",
+    "My tax adviser does not know it",
+    "Word is really enough"
   ],
-  "alltag": [
-    "steht ab sieben auf der Baustelle",
-    "hat zwei Kinder und wenig Abende frei",
-    "macht die Buchhaltung mit der Partnerin zusammen"
+  "daily_life": [
+    "is on the building site from seven",
+    "has two children and few free evenings",
+    "does the bookkeeping together with their partner"
   ]
 }

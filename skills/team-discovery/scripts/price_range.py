@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""Preisspanne nach Van Westendorp aus vier Preisantworten je Person.
+"""Price range after Van Westendorp from four price answers per person.
 
-Aufruf im Wurzelverzeichnis des Projekts:
-    python3 preisspanne.py --antworten docs/erkundung/2026-11-26/panel/antworten [--preis 9.90] [--json]
-    python3 preisspanne.py --csv umfrage.csv [--preis 9.90] [--json]
+Run in the project's root folder:
+    python3 price_range.py --answers docs/discovery/2026-11-26/panel/answers [--price 9.90] [--json]
+    python3 price_range.py --csv survey.csv [--price 9.90] [--json]
 
-Jede Person nennt vier Preise: zu billig (Zweifel an der Qualität), günstig (gutes Angebot),
-teuer (noch denkbar) und zu teuer (kommt nicht in Frage). Quelle sind die Antworten des
-Käuferpanels (`preis` in jeder JSON-Datei) oder eine CSV-Datei einer echten Umfrage mit den
-Spalten zu_billig, guenstig, teuer, zu_teuer (Trenner Semikolon oder Komma).
+Every person names four prices: too cheap (doubts about quality), cheap (a good deal),
+expensive (still conceivable) and too expensive (out of the question). The source is the
+answers of the buyer panel (`price` in every JSON file) or a CSV file of a real survey with the
+columns too_cheap, cheap, expensive, too_expensive (separator semicolon or comma). The German
+columns of version 1.x (zu_billig, guenstig, teuer, zu_teuer) are read too.
 
-Aus den Antworten entstehen vier Anteilskurven über dem Preis. Ihre Schnittpunkte:
-  - Untergrenze:      „zu billig“  schneidet „nicht günstig“
-  - Optimaler Preis:  „zu billig“  schneidet „zu teuer“
-  - Indifferenzpreis: „günstig“    schneidet „teuer“
-  - Obergrenze:       „zu teuer“   schneidet „nicht teuer“
-Zwischen Unter- und Obergrenze liegt die akzeptable Spanne. Schnittpunkte werden zwischen
-zwei genannten Preisen linear eingesetzt. Gibt es keinen Schnitt, heißt der Wert „keiner“.
+The answers give four share curves over the price. Their intersections:
+  - Lower bound:        "too cheap"     crosses "not cheap"
+  - Optimal price:      "too cheap"     crosses "too expensive"
+  - Indifference price: "cheap"         crosses "expensive"
+  - Upper bound:        "too expensive" crosses "not expensive"
+Between lower and upper bound lies the acceptable range. Intersections are interpolated
+linearly between two named prices. Where there is no intersection, the value is "none".
 
-Antworten mit fehlenden Zahlen oder falscher Reihenfolge zählen nicht und werden genannt.
-Unter 30 gültigen Antworten steht ein Hinweis, dass die Spanne grob ist. Panelantworten
-sind simuliert; die Spanne ist dann eine Hypothese für eine echte Umfrage.
+Answers with missing numbers or the wrong order do not count and are named.
+Below 30 valid answers a note says that the range is rough. Panel answers are
+simulated; the range is then a hypothesis for a real survey.
 
-Nur Standardbibliothek. Fehlercode 0: gelaufen. 1: keine gültige Antwort oder Fehler.
+Standard library only. Exit code 0: ran. 1: no valid answer or an error.
 """
 from __future__ import annotations
 
@@ -32,148 +33,153 @@ import json
 import sys
 from pathlib import Path
 
-FELDER = ("zu_billig", "guenstig", "teuer", "zu_teuer")
-WENIG = 30
+FIELDS = ("too_cheap", "cheap", "expensive", "too_expensive")
+LEGACY_FIELDS = ("zu_billig", "guenstig", "teuer", "zu_teuer")
+FEW = 30
 
 
-def zahl(wert) -> float | None:
-    if isinstance(wert, bool):
+def number(value) -> float | None:
+    if isinstance(value, bool):
         return None
-    if isinstance(wert, (int, float)):
-        return float(wert)
-    if isinstance(wert, str) and wert.strip():
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str) and value.strip():
         try:
-            return float(wert.strip().replace(",", "."))
+            return float(value.strip().replace(",", "."))
         except ValueError:
             return None
     return None
 
 
-def einordnen(roh: list[tuple[str, dict]]) -> tuple[list[tuple[float, ...]], list[str]]:
-    gueltig, verworfen = [], []
-    for herkunft, preis in roh:
-        werte = tuple(zahl(preis.get(f)) if isinstance(preis, dict) else None for f in FELDER)
-        if any(w is None or w < 0 for w in werte) or list(werte) != sorted(werte):
-            verworfen.append(herkunft)
+def field(price: dict, i: int):
+    return price.get(FIELDS[i], price.get(LEGACY_FIELDS[i]))
+
+
+def classify(raw: list[tuple[str, dict]]) -> tuple[list[tuple[float, ...]], list[str]]:
+    valid, rejected = [], []
+    for origin, price in raw:
+        values = tuple(number(field(price, i)) if isinstance(price, dict) else None for i in range(4))
+        if any(w is None or w < 0 for w in values) or list(values) != sorted(values):
+            rejected.append(origin)
         else:
-            gueltig.append(werte)
-    return gueltig, verworfen
+            valid.append(values)
+    return valid, rejected
 
 
-def aus_antworten(ordner: Path) -> list[tuple[str, dict]]:
-    if not ordner.is_dir():
-        raise SystemExit(f"Fehler: {ordner} ist kein Ordner")
-    roh = []
-    for pfad in sorted(ordner.glob("*.json")):
+def from_answers(folder: Path) -> list[tuple[str, dict]]:
+    if not folder.is_dir():
+        raise SystemExit(f"Error: {folder} is not a folder")
+    raw = []
+    for path in sorted(folder.glob("*.json")):
         try:
-            daten = json.loads(pfad.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
-            roh.append((pfad.name, {}))
+            raw.append((path.name, {}))
             continue
-        roh.append((pfad.name, daten.get("preis", {}) if isinstance(daten, dict) else {}))
-    return roh
+        raw.append((path.name, data.get("price", data.get("preis", {})) if isinstance(data, dict) else {}))
+    return raw
 
 
-def aus_csv(pfad: Path) -> list[tuple[str, dict]]:
-    text = pfad.read_text(encoding="utf-8-sig")
-    trenner = ";" if text.splitlines()[0].count(";") >= text.splitlines()[0].count(",") else ","
-    zeilen = list(csv.DictReader(text.splitlines(), delimiter=trenner))
-    if zeilen and not set(FELDER) <= set(zeilen[0]):
-        raise SystemExit(f"Fehler: {pfad} braucht die Spalten {', '.join(FELDER)}")
-    return [(f"Zeile {i}", z) for i, z in enumerate(zeilen, start=2)]
+def from_csv(path: Path) -> list[tuple[str, dict]]:
+    text = path.read_text(encoding="utf-8-sig")
+    separator = ";" if text.splitlines()[0].count(";") >= text.splitlines()[0].count(",") else ","
+    rows = list(csv.DictReader(text.splitlines(), delimiter=separator))
+    if rows and not (set(FIELDS) <= set(rows[0]) or set(LEGACY_FIELDS) <= set(rows[0])):
+        raise SystemExit(f"Error: {path} needs the columns {', '.join(FIELDS)}")
+    return [(f"Row {i}", z) for i, z in enumerate(rows, start=2)]
 
 
-def kurven(antworten: list[tuple[float, ...]], preis: float) -> dict[str, float]:
-    n = len(antworten)
+def curves(answers: list[tuple[float, ...]], price: float) -> dict[str, float]:
+    n = len(answers)
     return {
-        "zu_billig": sum(a[0] >= preis for a in antworten) / n,
-        "guenstig": sum(a[1] >= preis for a in antworten) / n,
-        "teuer": sum(a[2] <= preis for a in antworten) / n,
-        "zu_teuer": sum(a[3] <= preis for a in antworten) / n,
+        "too_cheap": sum(a[0] >= price for a in answers) / n,
+        "cheap": sum(a[1] >= price for a in answers) / n,
+        "expensive": sum(a[2] <= price for a in answers) / n,
+        "too_expensive": sum(a[3] <= price for a in answers) / n,
     }
 
 
-def schnitt(punkte: list[float], werte: list[dict], erste, zweite) -> float | None:
-    """Erster Preis, an dem `erste` nicht mehr über `zweite` liegt (linear zwischen zwei Punkten).
+def intersection(points: list[float], values: list[dict], first, second) -> float | None:
+    """First price at which `first` no longer lies above `second` (linear between two points).
 
-    Liegen beide Kurven über mehrere Preise gleich auf, gilt die Mitte dieses Abschnitts.
+    If both curves are equal over several prices, the middle of that stretch applies.
     """
-    vorher = None
-    differenzen = [erste(w) - zweite(w) for w in werte]
-    for i, (preis, d) in enumerate(zip(punkte, differenzen)):
+    before = None
+    differences = [first(w) - second(w) for w in values]
+    for i, (price, d) in enumerate(zip(points, differences)):
         if d == 0:
-            ende = i
-            while ende + 1 < len(punkte) and differenzen[ende + 1] == 0:
-                ende += 1
-            return round((preis + punkte[ende]) / 2, 2)
-        if vorher is not None and (vorher[1] > 0) != (d > 0):
-            p0, d0 = vorher
-            return round(p0 + (preis - p0) * d0 / (d0 - d), 2)
-        vorher = (preis, d)
+            end = i
+            while end + 1 < len(points) and differences[end + 1] == 0:
+                end += 1
+            return round((price + points[end]) / 2, 2)
+        if before is not None and (before[1] > 0) != (d > 0):
+            p0, d0 = before
+            return round(p0 + (price - p0) * d0 / (d0 - d), 2)
+        before = (price, d)
     return None
 
 
-def berechnen(antworten: list[tuple[float, ...]]) -> dict:
-    punkte = sorted({w for a in antworten for w in a})
-    werte = [kurven(antworten, p) for p in punkte]
+def calculate(answers: list[tuple[float, ...]]) -> dict:
+    points = sorted({w for a in answers for w in a})
+    values = [curves(answers, p) for p in points]
     return {
-        "untergrenze": schnitt(punkte, werte, lambda w: w["zu_billig"], lambda w: 1 - w["guenstig"]),
-        "optimal": schnitt(punkte, werte, lambda w: w["zu_billig"], lambda w: w["zu_teuer"]),
-        "indifferenz": schnitt(punkte, werte, lambda w: w["guenstig"], lambda w: w["teuer"]),
-        "obergrenze": schnitt(punkte, werte, lambda w: 1 - w["zu_teuer"], lambda w: w["teuer"]),
+        "lower_bound": intersection(points, values, lambda w: w["too_cheap"], lambda w: 1 - w["cheap"]),
+        "optimal": intersection(points, values, lambda w: w["too_cheap"], lambda w: w["too_expensive"]),
+        "indifference": intersection(points, values, lambda w: w["cheap"], lambda w: w["expensive"]),
+        "upper_bound": intersection(points, values, lambda w: 1 - w["too_expensive"], lambda w: w["expensive"]),
     }
 
 
-def preis_einordnen(antworten: list[tuple[float, ...]], ergebnis: dict, preis: float) -> dict:
-    w = kurven(antworten, preis)
-    unten, oben = ergebnis["untergrenze"], ergebnis["obergrenze"]
-    if unten is None or oben is None:
-        lage = "nicht bestimmbar (Spanne unvollständig)"
-    elif preis < unten:
-        lage = "unter der Spanne"
-    elif preis > oben:
-        lage = "über der Spanne"
+def place_price(answers: list[tuple[float, ...]], result: dict, price: float) -> dict:
+    w = curves(answers, price)
+    low, high = result["lower_bound"], result["upper_bound"]
+    if low is None or high is None:
+        position = "cannot be placed (range incomplete)"
+    elif price < low:
+        position = "below the range"
+    elif price > high:
+        position = "above the range"
     else:
-        lage = "in der Spanne"
-    return {"preis": preis, "lage": lage, "anteil_zu_billig": round(w["zu_billig"], 3),
-            "anteil_zu_teuer": round(w["zu_teuer"], 3)}
+        position = "in the range"
+    return {"price": price, "position": position, "share_too_cheap": round(w["too_cheap"], 3),
+            "share_too_expensive": round(w["too_expensive"], 3)}
 
 
-def text(ergebnis: dict) -> str:
-    def f(wert):
-        return "keiner" if wert is None else f"{wert:.2f}"
-    z = [f"Gültige Antworten: {ergebnis['gueltig']}"]
-    if ergebnis["verworfen"]:
-        z.append(f"Nicht gezählt ({len(ergebnis['verworfen'])}): {', '.join(ergebnis['verworfen'])}")
-    if ergebnis["gueltig"] < WENIG:
-        z.append(f"Hinweis: weniger als {WENIG} Antworten, die Spanne ist grob.")
-    z += ["", "| Punkt | Preis |", "| --- | --- |",
-          f"| Untergrenze | {f(ergebnis['untergrenze'])} |", f"| Optimaler Preis | {f(ergebnis['optimal'])} |",
-          f"| Indifferenzpreis | {f(ergebnis['indifferenz'])} |", f"| Obergrenze | {f(ergebnis['obergrenze'])} |"]
-    if "geplant" in ergebnis:
-        g = ergebnis["geplant"]
-        z += ["", f"Geplanter Preis {g['preis']:.2f}: {g['lage']}. Zu billig für {g['anteil_zu_billig']:.0%}, "
-                  f"zu teuer für {g['anteil_zu_teuer']:.0%}."]
+def text(result: dict) -> str:
+    def f(value):
+        return "none" if value is None else f"{value:.2f}"
+    z = [f"Valid answers: {result['valid']}"]
+    if result["rejected"]:
+        z.append(f"Not counted ({len(result['rejected'])}): {', '.join(result['rejected'])}")
+    if result["valid"] < FEW:
+        z.append(f"Note: fewer than {FEW} answers, the range is rough.")
+    z += ["", "| Point | Price |", "| --- | --- |",
+          f"| Lower bound | {f(result['lower_bound'])} |", f"| Optimal price | {f(result['optimal'])} |",
+          f"| Indifference price | {f(result['indifference'])} |", f"| Upper bound | {f(result['upper_bound'])} |"]
+    if "planned" in result:
+        g = result["planned"]
+        z += ["", f"Planned price {g['price']:.2f}: {g['position']}. Too cheap for {g['share_too_cheap']:.0%}, "
+                  f"too expensive for {g['share_too_expensive']:.0%}."]
     return "\n".join(z)
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    quelle = p.add_mutually_exclusive_group(required=True)
-    quelle.add_argument("--antworten", help="Ordner mit den Antworten des Käuferpanels")
-    quelle.add_argument("--csv", help="CSV einer echten Umfrage")
-    p.add_argument("--preis", type=float, help="geplanter Preis, der eingeordnet wird")
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--answers", help="folder with the answers of the buyer panel")
+    source.add_argument("--csv", help="CSV of a real survey")
+    p.add_argument("--price", type=float, help="planned price to place in the range")
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
-    roh = aus_antworten(Path(a.antworten)) if a.antworten else aus_csv(Path(a.csv))
-    antworten, verworfen = einordnen(roh)
-    if not antworten:
-        print("Fehler: keine gültige Antwort mit vier Preisen", file=sys.stderr)
+    raw = from_answers(Path(a.answers)) if a.answers else from_csv(Path(a.csv))
+    answers, rejected = classify(raw)
+    if not answers:
+        print("Error: no valid answer with four prices", file=sys.stderr)
         return 1
-    ergebnis = {"gueltig": len(antworten), "verworfen": verworfen, **berechnen(antworten)}
-    if a.preis is not None:
-        ergebnis["geplant"] = preis_einordnen(antworten, ergebnis, a.preis)
-    print(json.dumps(ergebnis, ensure_ascii=False, indent=2) if a.json else text(ergebnis))
+    result = {"valid": len(answers), "rejected": rejected, **calculate(answers)}
+    if a.price is not None:
+        result["planned"] = place_price(answers, result, a.price)
+    print(json.dumps(result, ensure_ascii=False, indent=2) if a.json else text(result))
     return 0
 
 

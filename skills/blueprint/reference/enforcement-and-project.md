@@ -1,62 +1,62 @@
-<!-- Begleitdatei des Skills bauplan. Der Kern steht in ../SKILL.md und gilt immer. -->
+<!-- Companion file of the skill blueprint. The core is in ../SKILL.md and always applies. -->
 
-# Bauplan: Technik und Projekt
+# Blueprint: enforcement and project
 
-## Graphen
+## Graphs
 
-Führt das Projekt einen Graphen oder eine Rückverfolgung (Skill `workflow:graph`), bringt
-die Teamleitung beides vor dem Start auf den geprüften Stand und nennt im gemeinsamen
-Auftrag, wo es liegt. Rollen nutzen den Graphen, um Stellen zu finden. Als Beleg nennen sie
-die Datei mit Zeile, nicht den Graphen.
+If the project keeps a graph or traceability (skill `workflow:graph`), the
+team lead brings both to the checked state before the start and names in the shared
+brief where they are. Roles use the graph to find places. As evidence they name
+the file with line, not the graph.
 
-Alles, worauf später verwiesen wird, trägt eine ID: Quellen `Q-`, Annahmen `A-`, Stories
-und Regeln nach dem Muster des Projekts, Befunde aus dem Pilot `F-`. Die Rückverfolgung
-verbindet sie von der Erkundung bis zum Test.
+Everything referred to later carries an ID: sources `Q-`, assumptions `A-`, stories
+and rules after the project's pattern, findings from the pilot `F-`. Traceability
+connects them from discovery to the test.
 
-## Was technisch durchgesetzt wird
+## What is enforced technically
 
-Das Plugin bringt zwei Hooks mit, die bei jedem Werkzeugaufruf laufen:
+The plugin brings two hooks that run at every tool call:
 
-- **Schreibrecht:** Jede Rolle hat in ihren Kopfzeilen ein Feld `schreibrecht`
-  (`notizen`, `tests`, `doku`, `code`). Ein Schreibversuch außerhalb des Bereichs wird
-  abgelehnt, und die Rolle bekommt den Grund genannt. Prüfrollen können also keinen Code
-  ändern, der Umsetzer keine Tests, niemand außer der Teamleitung die `CLAUDE.md`.
-- **Gesperrte Pfade:** Was das Projekt in `.claude/workflow.json` unter `gesperrt`
-  einträgt (erzeugte Dateien), kann niemand von Hand ändern, auch die Hauptsitzung nicht.
-- **git:** Prüfrollen, Testautor und Doku-Nachzieher können nicht committen, zurücksetzen
-  oder pushen. Der Umsetzer committet, pusht aber nicht.
-- **Prüfung vor Commit:** Nennt das Projekt unter `vor_commit` einen Befehl, läuft er vor
-  jedem `git commit`. Schlägt er fehl, findet der Commit nicht statt.
-- **Feste Sperren für jede Rolle** (`hooks/schutz.mjs`): kein Code aus dem Netz in einen
-  Interpreter, kein Schreiben auf Einstellungen, Projektdatei, Git-Hooks und
-  Shell-Startdateien (auch nicht über die Shell), nichts dauerhaft einrichten. Rollen mit
-  `schreibrecht: code` ändern keine Testkonfiguration. Diese Sperren versagen geschlossen.
-- **Pull Requests:** `gh pr create` und `gh api …/pulls` laufen nur als Entwurf, mit dem
-  Text aus einer Datei und ohne schließende Schlüsselwörter (`closes #12`). Das gilt auch
-  für die Hauptsitzung.
+- **Write access:** Every role has a field `write_access` in its front matter
+  (`notes`, `tests`, `docs`, `code`). A write outside the area is
+  refused, and the role is told the reason. Review roles therefore cannot change
+  code, the implementer cannot change tests, nobody except the team lead the `CLAUDE.md`.
+- **Locked paths:** What the project enters in `.claude/workflow.json` under `locked`
+  (generated files) nobody can change by hand, not even the main session.
+- **git:** Review roles, test author and docs updater cannot commit, reset
+  or push. The implementer commits but does not push.
+- **Check before commit:** If the project names a command under `pre_commit`, it runs before
+  every `git commit`. If it fails, the commit does not happen.
+- **Fixed locks for every role** (`hooks/guard.mjs`): no code from the network into an
+  interpreter, no writing to settings, the project file, git hooks and
+  shell startup files (not through the shell either), nothing set up permanently. Roles with
+  `write_access: code` do not change test configuration. These locks fail closed.
+- **Pull requests:** `gh pr create` and `gh api …/pulls` only run as a draft, with the
+  text from a file and without closing keywords (`closes #12`). This also applies
+  to the main session.
 
-Sonstige Schreibzugriffe über die Shell (Umleitungen, `sed -i`) hält vorher kein Hook auf.
-Sie fängt die **Nachprüfung** (`hooks/nachpruefung.mjs`): Beim Start einer Rolle mit
-`schreibrecht` hält sie den Stand von `git status` fest, beim Ende vergleicht sie. Liegt eine
-geänderte Datei außerhalb des Bereichs, endet die Rolle noch nicht, sondern macht ihre eigene
-Änderung rückgängig; was sie nicht selbst geändert hat, nennt sie im Bericht. Beim zweiten
-Ende meldet der Hook verbliebene Dateien der Hauptsitzung. Ohne Git prüft er nichts.
-Die Kontrolle mit `git status` nach dem Lauf bleibt. Wird ein Aufruf abgelehnt, sucht die Rolle
-keinen Umweg, sondern meldet der Teamleitung, was sie gebraucht hätte.
+Other writes through the shell (redirects, `sed -i`) no hook stops beforehand.
+They are caught by the **post-check** (`hooks/post-check.mjs`): when a role with
+`write_access` starts, it records the state of `git status`, at the end it compares. If a
+changed file lies outside the area, the role does not end yet, but undoes its own
+change; what it did not change itself it names in the report. At the second
+end the hook reports remaining files to the main session. Without git it checks nothing.
+The check with `git status` after the run stays. If a call is refused, the role looks for
+no way around it, but tells the team lead what it would have needed.
 
-## Was das Projekt beisteuert
+## What the project contributes
 
-In der `CLAUDE.md` des Projekts steht ein Abschnitt „Team“ mit:
+The project's `CLAUDE.md` has a section "Team" with:
 
-- dem Rollenset (Name eines Sets aus diesem Plugin oder eine eigene Liste),
-- der Definition von „Beleg“ für dieses Projekt,
-- den Schreibbereichen je Rolle,
-- den Prüfbefehlen, die vor jedem Ergebnis laufen müssen,
-- eigenen Fachrollen unter `.claude/agents/`, falls vorhanden,
-- Graph und Rückverfolgung, falls vorhanden, mit dem Befehl zum Neubauen.
+- the role set (name of a set from this plugin or a list of its own),
+- the definition of "evidence" for this project,
+- the write areas per role,
+- the check commands that must run before every result,
+- its own specialist roles under `.claude/agents/`, if there are any,
+- graph and traceability, if there are any, with the command to rebuild them.
 
-Was Maschinen lesen müssen, steht zusätzlich in `.claude/workflow.json`: Prüfbefehl,
-Prüfung vor Commit, Pfad des Backlogs, abweichende Schreibbereiche, gesperrte Pfade.
+What machines must read is also in `.claude/workflow.json`: check command,
+check before commit, path of the backlog, differing write areas, locked paths.
 
-Fehlt der Abschnitt, schlägt die Teamleitung Werte vor, lässt sie bestätigen und verweist
-auf `workflow:projekt-einrichten`.
+If the section is missing, the team lead proposes values, has them confirmed and points
+to `workflow:setup-project`.

@@ -1,4 +1,4 @@
-"""Tests für skills/team-erkundung/scripts/kaeuferpanel.py in Wegwerf-Ordnern."""
+"""Tests for skills/team-discovery/scripts/buyer_panel.py in throwaway folders."""
 from __future__ import annotations
 
 import json
@@ -9,119 +9,129 @@ import tempfile
 import unittest
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
-SKRIPT = WURZEL / "skills" / "team-erkundung" / "scripts" / "kaeuferpanel.py"
-VORLAGEN = WURZEL / "skills" / "team-erkundung" / "vorlagen"
-PANEL = "docs/erkundung/2026-11-26/panel"
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "skills" / "team-discovery" / "scripts" / "buyer_panel.py"
+TEMPLATES = ROOT / "skills" / "team-discovery" / "templates"
+PANEL = "docs/discovery/2026-11-26/panel"
 
 
-def antwort(kid: str, kauft: bool, grund: str = "preis", preis=(5, 10, 20, 30)) -> dict:
-    return {"id": kid, "kauft": kauft, "kaeufe_erster_monat": 1 if kauft else 0,
-            "grund": "nutzen" if kauft else grund, "in_eigenen_worten": f"Satz von {kid}",
-            "haupteinwand": "Abo", "was_wuerde_umstimmen": "billiger",
-            "preis": dict(zip(("zu_billig", "guenstig", "teuer", "zu_teuer"), preis))}
+def answer(cid: str, buys: bool, reason: str = "price", price=(5, 10, 20, 30)) -> dict:
+    return {"id": cid, "buys": buys, "purchases_first_month": 1 if buys else 0,
+            "reason": "value" if buys else reason, "in_own_words": f"Sentence from {cid}",
+            "main_objection": "subscription", "what_would_change_mind": "cheaper",
+            "price": dict(zip(("too_cheap", "cheap", "expensive", "too_expensive"), price))}
 
 
-class Kaeuferpanel(unittest.TestCase):
+class BuyerPanel(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
-        self.ordner = Path(self._tmp.name)
-        shutil.copy(VORLAGEN / "kunde.beispiel.json", self.ordner / "kunde.json")
-        shutil.copy(VORLAGEN / "angebot.beispiel.md", self.ordner / "angebot.md")
+        self.folder = Path(self._tmp.name)
+        shutil.copy(TEMPLATES / "customer.example.json", self.folder / "customer.json")
+        shutil.copy(TEMPLATES / "offer.example.md", self.folder / "offer.md")
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def aufruf(self, *argumente: str, eingabe: str | None = None) -> subprocess.CompletedProcess:
-        return subprocess.run([sys.executable, str(SKRIPT), *argumente], cwd=self.ordner, input=eingabe,
+    def run_script(self, *args: str, stdin: str | None = None) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.folder, input=stdin,
                               capture_output=True, text=True)
 
-    def anlegen(self, anzahl: int = 10, seed: int = 7, ordner: str = PANEL) -> dict:
-        lauf = self.aufruf("anlegen", "--ordner", ordner, "--kunde", "kunde.json", "--angebot", "angebot.md",
-                           "--anzahl", str(anzahl), "--seed", str(seed))
-        self.assertEqual(lauf.returncode, 0, lauf.stderr)
-        return json.loads((self.ordner / ordner / "karten.json").read_text(encoding="utf-8"))
+    def create(self, count: int = 10, seed: int = 7, folder: str = PANEL) -> dict:
+        run = self.run_script("create", "--folder", folder, "--customer", "customer.json", "--offer", "offer.md",
+                              "--count", str(count), "--seed", str(seed))
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads((self.folder / folder / "cards.json").read_text(encoding="utf-8"))
 
-    def schreiben(self, daten: dict) -> None:
-        ziel = self.ordner / PANEL / "antworten"
-        ziel.mkdir(parents=True, exist_ok=True)
-        (ziel / f"{daten['id']}.json").write_text(json.dumps(daten), encoding="utf-8")
+    def write(self, data: dict) -> None:
+        target = self.folder / PANEL / "answers"
+        target.mkdir(parents=True, exist_ok=True)
+        (target / f"{data['id']}.json").write_text(json.dumps(data), encoding="utf-8")
 
-    def test_gleicher_seed_gleiche_karten_und_anteile_nach_profil(self) -> None:
-        erste = self.anlegen(anzahl=10, seed=7)
-        zweite = self.anlegen(anzahl=10, seed=7, ordner="andere")
-        self.assertEqual(erste["karten"], zweite["karten"])
-        segmente = [k["segment"] for k in erste["karten"]]
-        self.assertEqual((segmente.count("Ein-Personen-Betrieb"), segmente.count("Kleiner Betrieb mit Büro"),
-                          segmente.count("Übernahme vom Vater")), (5, 3, 2))
-        self.assertNotEqual(erste["karten"], self.anlegen(anzahl=10, seed=8, ordner="dritte")["karten"])
+    def test_same_seed_same_cards_and_shares_by_profile(self) -> None:
+        first = self.create(count=10, seed=7)
+        second = self.create(count=10, seed=7, folder="other")
+        self.assertEqual(first["cards"], second["cards"])
+        segments = [k["segment"] for k in first["cards"]]
+        self.assertEqual((segments.count("One-person business"), segments.count("Small business with office"),
+                          segments.count("Took over from father")), (5, 3, 2))
+        self.assertNotEqual(first["cards"], self.create(count=10, seed=8, folder="third")["cards"])
 
-    def test_vorhandenes_panel_wird_nicht_ueberschrieben(self) -> None:
-        self.anlegen()
-        lauf = self.aufruf("anlegen", "--ordner", PANEL, "--kunde", "kunde.json", "--angebot", "angebot.md")
-        self.assertEqual(lauf.returncode, 1)
-        self.assertIn("gibt es schon", lauf.stderr)
+    def test_german_profile_from_version_1_is_read(self) -> None:
+        customer = json.loads((self.folder / "customer.json").read_text(encoding="utf-8"))
+        german = {"zielkunde": customer["target_customer"], "einwaende": customer["objections"],
+                  "segmente": [{"name": s["name"], "anteil": s["share"], "einkommen": s["income"]}
+                               for s in customer["segments"]],
+                  "verhalten": [{"name": b["name"], "anteil": b["share"], "wie": b["how"]}
+                                for b in customer["behaviour"]]}
+        (self.folder / "customer.json").write_text(json.dumps(german), encoding="utf-8")
+        self.assertEqual(len(self.create(count=4)["cards"]), 4)
 
-    def test_falsche_anteile_werden_abgelehnt(self) -> None:
-        kunde = json.loads((self.ordner / "kunde.json").read_text(encoding="utf-8"))
-        kunde["segmente"][0]["anteil"] = 0.9
-        (self.ordner / "kunde.json").write_text(json.dumps(kunde), encoding="utf-8")
-        lauf = self.aufruf("anlegen", "--ordner", PANEL, "--kunde", "kunde.json", "--angebot", "angebot.md")
-        self.assertEqual(lauf.returncode, 1)
-        self.assertIn("ergeben nicht 1", lauf.stderr)
+    def test_existing_panel_is_not_overwritten(self) -> None:
+        self.create()
+        run = self.run_script("create", "--folder", PANEL, "--customer", "customer.json", "--offer", "offer.md")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("already exists", run.stderr)
 
-    def test_auftraege_nur_fuer_fehlende_antworten_in_wellen(self) -> None:
-        self.anlegen(anzahl=12)
-        self.schreiben(antwort("K-001", True))
-        lauf = self.aufruf("auftraege", "--ordner", PANEL)
-        self.assertEqual(lauf.returncode, 0, lauf.stderr)
-        self.assertIn("Welle 2:", lauf.stdout)
-        self.assertNotIn("K-001", lauf.stdout)
-        auftrag = (self.ordner / PANEL / "auftraege" / "K-002.md").read_text(encoding="utf-8")
-        self.assertIn("19 Euro im Monat", auftrag)
-        self.assertIn(f"{PANEL}/antworten/K-002.json", auftrag)
-        self.assertIn("Sei nicht gefällig", auftrag)
+    def test_wrong_shares_are_rejected(self) -> None:
+        customer = json.loads((self.folder / "customer.json").read_text(encoding="utf-8"))
+        customer["segments"][0]["share"] = 0.9
+        (self.folder / "customer.json").write_text(json.dumps(customer), encoding="utf-8")
+        run = self.run_script("create", "--folder", PANEL, "--customer", "customer.json", "--offer", "offer.md")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("do not add up to 1", run.stderr)
 
-    def test_pruefen_meldet_fehlende_und_ungueltige(self) -> None:
-        self.anlegen(anzahl=3)
-        self.schreiben(antwort("K-001", True))
-        falsch = antwort("K-002", False, preis=(30, 10, 20, 5))
-        self.schreiben(falsch)
-        lauf = self.aufruf("pruefen", "--ordner", PANEL)
-        self.assertEqual(lauf.returncode, 1)
-        self.assertIn("K-002: preis: es muss", lauf.stdout)
-        self.assertIn("K-003: fehlt", lauf.stdout)
+    def test_briefs_only_for_missing_answers_in_waves(self) -> None:
+        self.create(count=12)
+        self.write(answer("B-001", True))
+        run = self.run_script("briefs", "--folder", PANEL)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("Wave 2:", run.stdout)
+        self.assertNotIn("B-001", run.stdout)
+        brief = (self.folder / PANEL / "briefs" / "B-002.md").read_text(encoding="utf-8")
+        self.assertIn("19 Euro per month", brief)
+        self.assertIn(f"{PANEL}/answers/B-002.json", brief)
+        self.assertIn("Do not be agreeable", brief)
 
-    def test_speichern_nimmt_json_aus_einer_antwort_und_lehnt_falsches_ab(self) -> None:
-        self.anlegen(anzahl=3)
-        gut = "Hier meine Antwort:\n```json\n" + json.dumps(antwort("K-002", False)) + "\n```"
-        self.assertEqual(self.aufruf("speichern", "--ordner", PANEL, "K-002", eingabe=gut).returncode, 0)
-        self.assertTrue((self.ordner / PANEL / "antworten" / "K-002.json").exists())
-        falsch = json.dumps(antwort("K-001", False))  # falsche ID für K-003
-        lauf = self.aufruf("speichern", "--ordner", PANEL, "K-003", eingabe=falsch)
-        self.assertEqual(lauf.returncode, 1)
-        self.assertFalse((self.ordner / PANEL / "antworten" / "K-003.json").exists())
+    def test_check_reports_missing_and_invalid(self) -> None:
+        self.create(count=3)
+        self.write(answer("B-001", True))
+        wrong = answer("B-002", False, price=(30, 10, 20, 5))
+        self.write(wrong)
+        run = self.run_script("check", "--folder", PANEL)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("B-002: price: it must hold", run.stdout)
+        self.assertIn("B-003: missing", run.stdout)
 
-    def test_auszaehlen_quote_gruppen_gruende_und_ausfaelle(self) -> None:
-        self.anlegen(anzahl=5)
-        self.schreiben(antwort("K-001", True))
-        self.schreiben(antwort("K-002", False, "preis"))
-        self.schreiben(antwort("K-003", False, "preis"))
-        self.schreiben(antwort("K-004", False, "vertrauen"))
-        lauf = self.aufruf("auszaehlen", "--ordner", PANEL, "--json")
-        self.assertEqual(lauf.returncode, 0, lauf.stderr)
-        e = json.loads(lauf.stdout)
-        self.assertEqual((e["kauft"], e["gueltig"], e["ausgefallen"]), (1, 4, ["K-005"]))
-        self.assertEqual(e["kaufquote"], 0.25)
-        self.assertEqual(e["gruende_nein"], {"preis": 2, "vertrauen": 1})
-        self.assertEqual(sum(g["gesamt"] for g in e["nach_segment"].values()), 4)
-        bericht = (self.ordner / PANEL / "ergebnis.md").read_text(encoding="utf-8")
-        self.assertIn("Obergrenze", bericht)
-        self.assertIn("K-005", bericht)
+    def test_save_takes_json_from_a_reply_and_rejects_wrong_input(self) -> None:
+        self.create(count=3)
+        good = "Here is my answer:\n```json\n" + json.dumps(answer("B-002", False)) + "\n```"
+        self.assertEqual(self.run_script("save", "--folder", PANEL, "B-002", stdin=good).returncode, 0)
+        self.assertTrue((self.folder / PANEL / "answers" / "B-002.json").exists())
+        wrong = json.dumps(answer("B-001", False))  # wrong ID for B-003
+        run = self.run_script("save", "--folder", PANEL, "B-003", stdin=wrong)
+        self.assertEqual(run.returncode, 1)
+        self.assertFalse((self.folder / PANEL / "answers" / "B-003.json").exists())
 
-    def test_auszaehlen_ohne_antworten_bricht_ab(self) -> None:
-        self.anlegen(anzahl=2)
-        self.assertEqual(self.aufruf("auszaehlen", "--ordner", PANEL).returncode, 1)
+    def test_count_rate_groups_reasons_and_dropouts(self) -> None:
+        self.create(count=5)
+        self.write(answer("B-001", True))
+        self.write(answer("B-002", False, "price"))
+        self.write(answer("B-003", False, "price"))
+        self.write(answer("B-004", False, "trust"))
+        run = self.run_script("count", "--folder", PANEL, "--json")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        e = json.loads(run.stdout)
+        self.assertEqual((e["buys"], e["valid"], e["dropped"]), (1, 4, ["B-005"]))
+        self.assertEqual(e["buy_rate"], 0.25)
+        self.assertEqual(e["reasons_no"], {"price": 2, "trust": 1})
+        self.assertEqual(sum(g["total"] for g in e["by_segment"].values()), 4)
+        report = (self.folder / PANEL / "result.md").read_text(encoding="utf-8")
+        self.assertIn("upper bound", report)
+        self.assertIn("B-005", report)
+
+    def test_count_without_answers_stops(self) -> None:
+        self.create(count=2)
+        self.assertEqual(self.run_script("count", "--folder", PANEL).returncode, 1)
 
 
 if __name__ == "__main__":

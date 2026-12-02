@@ -1,17 +1,17 @@
-<!-- Begleitdatei des Skills bauplan. Der Kern steht in ../SKILL.md und gilt immer. -->
+<!-- Companion file of the skill blueprint. The core is in ../SKILL.md and always applies. -->
 
-# Bauplan: Abschluss und Teilen
+# Blueprint: closing and splitting
 
-**Teilen statt halb fertig.** Ist eine Story nur zum Teil geliefert, kann der Mensch sie
-teilen: Die Story behält ihre ID mit gekürzten Kriterien für das, was geliefert und belegt
-ist; der Rest wird eine neue Story mit Verweis auf die alte („Rest von R1-04“). Geteilt
-wird nur auf Entscheidung des Menschen. Jede Teilung steht als datierte Zeile mit Grund
-und Zustimmendem in der Umfangsdatei. Ohne diese Entscheidung geht die unfertige Story
-ungeteilt zurück ins Backlog. Eine Story, von der nichts geliefert ist, wird nicht geteilt.
+**Split instead of half done.** If a story is only partly delivered, the human can
+split it: the story keeps its ID with shortened criteria for what is delivered and proven;
+the rest becomes a new story with a pointer to the old one ("rest of R1-04"). A split
+happens only on the human's decision. Every split is a dated line with reason
+and approver in the scope file. Without that decision the unfinished story goes back
+into the backlog unsplit. A story of which nothing is delivered is not split.
 
-**Abschluss einer Story.** Die Statusnotiz einer Story und ihre Zeile im Abschnitt
-„Abschluss“ einer Übergabe beginnen mit genau einem dieser Wörter: `Erledigt`,
-`Teilweise erledigt`, `Nicht erledigt`, `Schon erledigt`, `Doppelt`. Danach folgt der
-Beleg oder der Grund, bei `Nicht erledigt` auch, wer das entschieden hat. Blockiertes hat
-die Form `blockiert: <Grund>, braucht: <was freischaltet>` und wird ohne diese
-Freischaltung nicht wieder aufgenommen.
+**Closing a story.** The status note of a story and its line in the section
+"Outcome" of a handoff start with exactly one of these words: `Done`,
+`Partly done`, `Not done`, `Already done`, `Duplicate`. Then follows the
+evidence or the reason, with `Not done` also who decided it. Something blocked has
+the form `blocked: <reason>, needs: <what unblocks it>` and is not picked up again
+without that unblocking.

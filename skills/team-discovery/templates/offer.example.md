@@ -1,4 +1,4 @@
-Rechnung und Angebot vom Handy aus, in fünf Minuten statt einer Stunde am Abend.
-Vorlagen für Ihr Gewerk, Export für den Steuerberater mit einem Klick.
-19 Euro im Monat, monatlich kündbar, die ersten 30 Tage kostenlos.
-Ihre Daten liegen auf Servern in Deutschland.
+Invoice and quote from your phone, in five minutes instead of an hour in the evening.
+Templates for your trade, export for the tax adviser with one click.
+19 Euro per month, cancel monthly, the first 30 days free.
+Your data stays on servers in Germany.

@@ -1,4 +1,4 @@
-"""Tests für skills/team-erkundung/scripts/preisspanne.py."""
+"""Tests for skills/team-discovery/scripts/price_range.py."""
 from __future__ import annotations
 
 import json
@@ -8,78 +8,78 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKRIPT = Path(__file__).resolve().parent.parent / "skills" / "team-erkundung" / "scripts" / "preisspanne.py"
-sys.path.insert(0, str(SKRIPT.parent))
-import preisspanne  # noqa: E402
+SCRIPT = Path(__file__).resolve().parent.parent / "skills" / "team-discovery" / "scripts" / "price_range.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import price_range  # noqa: E402
 
-# Vier gleiche Gruppen: die Kurven sind symmetrisch um 15.
-SYMMETRISCH = [(5, 10, 20, 25), (8, 12, 18, 22), (6, 11, 19, 24), (9, 13, 17, 21)]
+# Four equal groups: the curves are symmetric around 15.
+SYMMETRIC = [(5, 10, 20, 25), (8, 12, 18, 22), (6, 11, 19, 24), (9, 13, 17, 21)]
 
 
-class Berechnung(unittest.TestCase):
-    def test_symmetrische_antworten_treffen_die_mitte(self) -> None:
-        e = preisspanne.berechnen(SYMMETRISCH)
+class Calculation(unittest.TestCase):
+    def test_symmetric_answers_hit_the_middle(self) -> None:
+        e = price_range.calculate(SYMMETRIC)
         self.assertEqual(e["optimal"], 15)
-        self.assertEqual(e["indifferenz"], 15)
-        self.assertLess(e["untergrenze"], e["optimal"])
-        self.assertGreater(e["obergrenze"], e["indifferenz"])
-        self.assertAlmostEqual(e["untergrenze"] + e["obergrenze"], 30, places=1)
+        self.assertEqual(e["indifference"], 15)
+        self.assertLess(e["lower_bound"], e["optimal"])
+        self.assertGreater(e["upper_bound"], e["indifference"])
+        self.assertAlmostEqual(e["lower_bound"] + e["upper_bound"], 30, places=1)
 
-    def test_falsche_reihenfolge_und_luecken_zaehlen_nicht(self) -> None:
-        roh = [("a", {"zu_billig": 5, "guenstig": 10, "teuer": 20, "zu_teuer": 30}),
-               ("b", {"zu_billig": 30, "guenstig": 10, "teuer": 20, "zu_teuer": 5}),
-               ("c", {"zu_billig": 5, "guenstig": "", "teuer": 20, "zu_teuer": 30}),
+    def test_wrong_order_and_gaps_do_not_count(self) -> None:
+        raw = [("a", {"too_cheap": 5, "cheap": 10, "expensive": 20, "too_expensive": 30}),
+               ("b", {"too_cheap": 30, "cheap": 10, "expensive": 20, "too_expensive": 5}),
+               ("c", {"too_cheap": 5, "cheap": "", "expensive": 20, "too_expensive": 30}),
                ("d", {"zu_billig": "4,50", "guenstig": "9", "teuer": "15", "zu_teuer": "20"})]
-        gueltig, verworfen = preisspanne.einordnen(roh)
-        self.assertEqual(verworfen, ["b", "c"])
-        self.assertEqual(gueltig[1], (4.5, 9.0, 15.0, 20.0))
+        valid, rejected = price_range.classify(raw)
+        self.assertEqual(rejected, ["b", "c"])
+        self.assertEqual(valid[1], (4.5, 9.0, 15.0, 20.0))
 
-    def test_geplanter_preis_wird_eingeordnet(self) -> None:
-        e = preisspanne.berechnen(SYMMETRISCH)
-        self.assertEqual(preisspanne.preis_einordnen(SYMMETRISCH, e, 15)["lage"], "in der Spanne")
-        hoch = preisspanne.preis_einordnen(SYMMETRISCH, e, 24)
-        self.assertEqual(hoch["lage"], "über der Spanne")
-        self.assertEqual(hoch["anteil_zu_teuer"], 0.75)
-        self.assertEqual(preisspanne.preis_einordnen(SYMMETRISCH, e, 4)["lage"], "unter der Spanne")
+    def test_planned_price_is_placed(self) -> None:
+        e = price_range.calculate(SYMMETRIC)
+        self.assertEqual(price_range.place_price(SYMMETRIC, e, 15)["position"], "in the range")
+        high = price_range.place_price(SYMMETRIC, e, 24)
+        self.assertEqual(high["position"], "above the range")
+        self.assertEqual(high["share_too_expensive"], 0.75)
+        self.assertEqual(price_range.place_price(SYMMETRIC, e, 4)["position"], "below the range")
 
 
-class Aufruf(unittest.TestCase):
+class Run(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
-        self.ordner = Path(self._tmp.name)
+        self.folder = Path(self._tmp.name)
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def aufruf(self, *argumente: str) -> subprocess.CompletedProcess:
-        return subprocess.run([sys.executable, str(SKRIPT), *argumente], cwd=self.ordner, capture_output=True, text=True)
+    def run_script(self, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.folder, capture_output=True, text=True)
 
-    def test_panelantworten_mit_hinweis_bei_wenigen(self) -> None:
-        antworten = self.ordner / "antworten"
-        antworten.mkdir()
-        for i, werte in enumerate(SYMMETRISCH, start=1):
-            preis = dict(zip(preisspanne.FELDER, werte))
-            (antworten / f"K-00{i}.json").write_text(json.dumps({"id": f"K-00{i}", "preis": preis}), encoding="utf-8")
-        (antworten / "K-009.json").write_text("kaputt", encoding="utf-8")
-        lauf = self.aufruf("--antworten", "antworten", "--preis", "15")
-        self.assertEqual(lauf.returncode, 0, lauf.stderr)
-        self.assertIn("| Optimaler Preis | 15.00 |", lauf.stdout)
-        self.assertIn("weniger als 30", lauf.stdout)
-        self.assertIn("K-009.json", lauf.stdout)
-        self.assertIn("in der Spanne", lauf.stdout)
+    def test_panel_answers_with_note_when_few(self) -> None:
+        answers = self.folder / "answers"
+        answers.mkdir()
+        for i, values in enumerate(SYMMETRIC, start=1):
+            price = dict(zip(price_range.FIELDS, values))
+            (answers / f"B-00{i}.json").write_text(json.dumps({"id": f"B-00{i}", "price": price}), encoding="utf-8")
+        (answers / "B-009.json").write_text("broken", encoding="utf-8")
+        run = self.run_script("--answers", "answers", "--price", "15")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("| Optimal price | 15.00 |", run.stdout)
+        self.assertIn("fewer than 30", run.stdout)
+        self.assertIn("B-009.json", run.stdout)
+        self.assertIn("in the range", run.stdout)
 
-    def test_csv_mit_semikolon(self) -> None:
-        zeilen = ["zu_billig;guenstig;teuer;zu_teuer"] + [";".join(str(w) for w in a) for a in SYMMETRISCH]
-        (self.ordner / "umfrage.csv").write_text("\n".join(zeilen), encoding="utf-8")
-        lauf = self.aufruf("--csv", "umfrage.csv", "--json")
-        self.assertEqual(lauf.returncode, 0, lauf.stderr)
-        self.assertEqual(json.loads(lauf.stdout)["gueltig"], 4)
+    def test_csv_with_semicolon(self) -> None:
+        rows = ["too_cheap;cheap;expensive;too_expensive"] + [";".join(str(w) for w in a) for a in SYMMETRIC]
+        (self.folder / "survey.csv").write_text("\n".join(rows), encoding="utf-8")
+        run = self.run_script("--csv", "survey.csv", "--json")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout)["valid"], 4)
 
-    def test_csv_ohne_spalten_und_ohne_gueltige_antwort(self) -> None:
-        (self.ordner / "falsch.csv").write_text("a;b\n1;2\n", encoding="utf-8")
-        self.assertNotEqual(self.aufruf("--csv", "falsch.csv").returncode, 0)
-        (self.ordner / "leer").mkdir()
-        self.assertEqual(self.aufruf("--antworten", "leer").returncode, 1)
+    def test_csv_without_columns_and_without_valid_answer(self) -> None:
+        (self.folder / "wrong.csv").write_text("a;b\n1;2\n", encoding="utf-8")
+        self.assertNotEqual(self.run_script("--csv", "wrong.csv").returncode, 0)
+        (self.folder / "empty").mkdir()
+        self.assertEqual(self.run_script("--answers", "empty").returncode, 1)
 
 
 if __name__ == "__main__":

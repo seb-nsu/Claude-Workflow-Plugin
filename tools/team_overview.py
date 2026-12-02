@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Erzeugt skills/wer/TEAM.md aus den Kopfzeilen der Rollendateien unter agents/.
+"""Generates skills/who/TEAM.md from the front matter of the role files under agents/.
 
-Aufruf:
-    python3 tools/team_uebersicht.py            # Übersicht neu schreiben
-    python3 tools/team_uebersicht.py --pruefen  # nur prüfen, Fehlercode 1 bei Abweichung
+Usage:
+    python3 tools/team_overview.py          # write the overview anew
+    python3 tools/team_overview.py --check  # check only, exit code 1 on a difference
 
-Geprüft wird außerdem, dass jede Rolle die Pflichtfelder hat, dass Namen und Kürzel
-eindeutig sind und dass die Rollensets nur vorhandene Rollen als vorhanden ausweisen.
+It also checks that every role has the required fields, that names and abbreviations are
+unique and that the role sets only list roles that exist.
 """
 from __future__ import annotations
 
@@ -15,253 +15,255 @@ import re
 import sys
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
-ROLLEN = WURZEL / "agents"
-# Rollen der Module und des Spiel-Workflows liegen in Teil-Plugins unter plugins/<name>/agents/.
-# Eine Sitzung lädt nur die Rollen der Plugins, die installiert und aktiv sind; das hält die
-# Rollenliste klein. Angesprochen werden sie als <plugin>:<rolle>.
-TEIL_PLUGINS = {"spiel": "workflow-spiel", "godot": "workflow-spiel", "ki": "workflow-ki",
-                "app": "workflow-app", "finanzen": "workflow-finanzen",
-                "betrieb": "workflow-betrieb"}
-RUHEND = "workflow-ruhend"
+ROOT = Path(__file__).resolve().parent.parent
+ROLES = ROOT / "agents"
+# Roles of the modules and of the game workflow live in sub-plugins under plugins/<name>/agents/.
+# A session only loads the roles of plugins that are installed and active; that keeps the
+# role list small. They are addressed as <plugin>:<role>.
+SUB_PLUGINS = {"game": "workflow-game", "godot": "workflow-game", "ai": "workflow-ai",
+               "app": "workflow-app", "finance": "workflow-finance",
+               "ops": "workflow-ops"}
+DORMANT = "workflow-dormant"
 
 
-def rollen_pfade() -> list[Path]:
-    """Alle Rollendateien: Kern unter agents/, Teil-Plugins unter plugins/workflow-*/agents/."""
-    return sorted([*ROLLEN.glob("*.md"), *WURZEL.glob("plugins/workflow-*/agents/*.md")], key=lambda p: p.name)
+def role_paths() -> list[Path]:
+    """All role files: core under agents/, sub-plugins under plugins/workflow-*/agents/."""
+    return sorted([*ROLES.glob("*.md"), *ROOT.glob("plugins/workflow-*/agents/*.md")], key=lambda p: p.name)
 
 
-def plugin_von(pfad: Path) -> str:
-    return pfad.parent.parent.name if pfad.parent.parent.parent.name == "plugins" else "workflow"
-ZIEL = WURZEL / "skills" / "wer" / "TEAM.md"
-PFLICHT = ("name", "description", "tools", "kuerzel", "phase", "set", "workflow", "schreibt", "schreibrecht", "quelle")
-SCHREIBRECHTE = ("notizen", "tests", "code", "doku")
-# Alle Phasen, die eine Rolle nennen darf.
-PHASEN = ("erkundung", "konzept", "backlog", "entwicklung", "abnahme", "pilot", "review", "nachziehen",
-          "design", "balancing", "produktion")
-WORKFLOW_WERTE = ("produkt", "spiel", "modul")
-# Sets, die ein Projekt als Modul zuschaltet, mit Kurzbeschreibung.
-MODULE = {
-    "ki": "KI-Funktionen, Datenpipelines, RAG, Agenten, MCP",
-    "app": "Mobile Apps und Desktop-Apps",
-    "finanzen": "Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen",
-    "betrieb": "Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung, Störungen",
-    "godot": "Spiele mit der Godot-Engine",
+def plugin_of(path: Path) -> str:
+    return path.parent.parent.name if path.parent.parent.parent.name == "plugins" else "workflow"
+
+
+TARGET = ROOT / "skills" / "who" / "TEAM.md"
+REQUIRED = ("name", "description", "tools", "abbrev", "phase", "set", "workflow", "writes", "write_access", "source")
+WRITE_ACCESS = ("notes", "tests", "code", "docs")
+# All phases a role may name.
+PHASES = ("discovery", "concept", "backlog", "development", "acceptance", "pilot", "review", "retro",
+          "design", "balancing", "production")
+WORKFLOW_VALUES = ("product", "game", "module")
+# Sets that a project switches on as a module, with a short description.
+MODULES = {
+    "ai": "AI features, data pipelines, RAG, agents, MCP",
+    "app": "Mobile apps and desktop apps",
+    "finance": "Specialist views on controlling, cloud costs, financial models, securities analysis, payments",
+    "ops": "Performance, CI and delivery, reliability, backups, incidents",
+    "godot": "Games with the Godot engine",
 }
 
 
-def kopf_lesen(pfad: Path) -> dict[str, str]:
-    text = pfad.read_text(encoding="utf-8")
+def read_front_matter(path: Path) -> dict[str, str]:
+    text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
-        raise ValueError(f"{pfad.name}: Kopfzeilen fehlen")
-    ende = text.find("\n---", 4)
-    if ende == -1:
-        raise ValueError(f"{pfad.name}: Kopfzeilen nicht abgeschlossen")
-    kopf: dict[str, str] = {}
-    for nummer, zeile in enumerate(text[4:ende].splitlines(), start=2):
-        if not zeile.strip():
+        raise ValueError(f"{path.name}: front matter missing")
+    end = text.find("\n---", 4)
+    if end == -1:
+        raise ValueError(f"{path.name}: front matter not closed")
+    head: dict[str, str] = {}
+    for number, line in enumerate(text[4:end].splitlines(), start=2):
+        if not line.strip():
             continue
-        if ":" not in zeile:
-            raise ValueError(f"{pfad.name} Zeile {nummer}: kein 'schluessel: wert'")
-        schluessel, wert = zeile.split(":", 1)
-        wert = wert.strip()
-        if wert.startswith('"'):
-            wert = json.loads(wert)
-        elif ": " in wert or wert.endswith(":"):
-            # Ein unmaskierter Doppelpunkt mit Leerzeichen bricht YAML.
+        if ":" not in line:
+            raise ValueError(f"{path.name} line {number}: no 'key: value'")
+        key, value = line.split(":", 1)
+        value = value.strip()
+        if value.startswith('"'):
+            value = json.loads(value)
+        elif ": " in value or value.endswith(":"):
+            # An unquoted colon followed by a space breaks YAML.
             raise ValueError(
-                f"{pfad.name} Zeile {nummer}: Wert mit ': ' muss in Anführungszeichen stehen"
+                f"{path.name} line {number}: a value with ': ' must be in quotation marks"
             )
-        kopf[schluessel.strip()] = wert
-    return kopf
+        head[key.strip()] = value
+    return head
 
 
-def rollen_laden() -> tuple[list[dict[str, str]], list[str]]:
-    fehler: list[str] = []
-    rollen: list[dict[str, str]] = []
-    for pfad in rollen_pfade():
+def load_roles() -> tuple[list[dict[str, str]], list[str]]:
+    errors: list[str] = []
+    roles: list[dict[str, str]] = []
+    for path in role_paths():
         try:
-            kopf = kopf_lesen(pfad)
-        except ValueError as grund:
-            fehler.append(str(grund))
+            head = read_front_matter(path)
+        except ValueError as reason:
+            errors.append(str(reason))
             continue
-        for feld in PFLICHT:
-            if not kopf.get(feld):
-                fehler.append(f"{pfad.name}: Feld '{feld}' fehlt")
-        if kopf.get("name") != pfad.stem:
-            fehler.append(f"{pfad.name}: name '{kopf.get('name')}' passt nicht zum Dateinamen")
-        for phase in (p.strip() for p in kopf.get("phase", "").split(",")):
-            if phase and phase not in PHASEN:
-                fehler.append(f"{pfad.name}: unbekannte Phase '{phase}'")
-        for wert in (w.strip() for w in kopf.get("workflow", "").split(",")):
-            if wert and wert not in WORKFLOW_WERTE:
-                fehler.append(f"{pfad.name}: unbekannter Workflow '{wert}'")
-        if kopf.get("workflow", "").strip() == "modul" and kopf.get("set") not in MODULE:
-            fehler.append(f"{pfad.name}: workflow 'modul' braucht ein Set aus {sorted(MODULE)}")
-        if kopf.get("schreibrecht") and kopf["schreibrecht"] not in SCHREIBRECHTE:
-            fehler.append(f"{pfad.name}: unbekanntes Schreibrecht '{kopf['schreibrecht']}'")
-        kopf["plugin"] = plugin_von(pfad)
-        if kopf["plugin"] != RUHEND and kopf["plugin"] != TEIL_PLUGINS.get(kopf.get("set", ""), "workflow"):
-            fehler.append(f"{pfad.name}: liegt in {kopf['plugin']}, gehört nach "
-                          f"{TEIL_PLUGINS.get(kopf.get('set', ''), 'workflow')}")
-        rollen.append(kopf)
-    for feld in ("name", "kuerzel"):
-        werte = [r.get(feld, "") for r in rollen]
-        for doppelt in sorted({w for w in werte if w and werte.count(w) > 1}):
-            fehler.append(f"{feld} '{doppelt}' ist mehrfach vergeben")
-    return rollen, fehler
+        for field in REQUIRED:
+            if not head.get(field):
+                errors.append(f"{path.name}: field '{field}' missing")
+        if head.get("name") != path.stem:
+            errors.append(f"{path.name}: name '{head.get('name')}' does not match the file name")
+        for phase in (p.strip() for p in head.get("phase", "").split(",")):
+            if phase and phase not in PHASES:
+                errors.append(f"{path.name}: unknown phase '{phase}'")
+        for value in (w.strip() for w in head.get("workflow", "").split(",")):
+            if value and value not in WORKFLOW_VALUES:
+                errors.append(f"{path.name}: unknown workflow '{value}'")
+        if head.get("workflow", "").strip() == "module" and head.get("set") not in MODULES:
+            errors.append(f"{path.name}: workflow 'module' needs a set from {sorted(MODULES)}")
+        if head.get("write_access") and head["write_access"] not in WRITE_ACCESS:
+            errors.append(f"{path.name}: unknown write access '{head['write_access']}'")
+        head["plugin"] = plugin_of(path)
+        if head["plugin"] != DORMANT and head["plugin"] != SUB_PLUGINS.get(head.get("set", ""), "workflow"):
+            errors.append(f"{path.name}: lies in {head['plugin']}, belongs in "
+                          f"{SUB_PLUGINS.get(head.get('set', ''), 'workflow')}")
+        roles.append(head)
+    for field in ("name", "abbrev"):
+        values = [r.get(field, "") for r in roles]
+        for double in sorted({w for w in values if w and values.count(w) > 1}):
+            errors.append(f"{field} '{double}' is used more than once")
+    return roles, errors
 
 
-def rollensets_pruefen(namen: set[str]) -> list[str]:
-    """Rollen in Backticks in der ersten Tabellenspalte müssen vorhanden sein."""
-    fehler: list[str] = []
-    for pfad in sorted(WURZEL.glob("skills/*/rollensets/*.md")):
-        for zeile in pfad.read_text(encoding="utf-8").splitlines():
-            treffer = re.match(r"\|\s*`([a-z0-9-]+)`\s*\|", zeile)
-            if treffer and treffer.group(1) not in namen:
-                fehler.append(f"{pfad.relative_to(WURZEL)}: Rolle '{treffer.group(1)}' gibt es nicht")
-    return fehler
+def check_role_sets(names: set[str]) -> list[str]:
+    """Roles in backticks in the first table column must exist."""
+    errors: list[str] = []
+    for path in sorted(ROOT.glob("skills/*/role-sets/*.md")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = re.match(r"\|\s*`([a-z0-9-]+)`\s*\|", line)
+            if match and match.group(1) not in names:
+                errors.append(f"{path.relative_to(ROOT)}: role '{match.group(1)}' does not exist")
+    return errors
 
 
-def zelle(text: str) -> str:
+def cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-# Je Workflow die Phasen in Reihenfolge: (Phase der Rollen, Überschrift, Skill, Übergabe).
+# Per workflow the phases in order: (phase of the roles, heading, skill, handover).
 WORKFLOWS = {
-    "produkt": {
-        "titel": "Produktentwicklung",
-        "phasen": [
-            ("erkundung", "Erkundung", "team-erkundung", "Empfehlung: weiter, Stopp oder Kurswechsel"),
-            ("konzept", "Konzept", "team-konzept", "Konzept, offene Fragen"),
-            ("backlog", "Backlog", "team-backlog", "Backlog, Arbeitspakete, Startauftrag"),
-            ("entwicklung", "Entwicklung", "team-entwicklung", "Pull Request mit Checkliste"),
-            ("abnahme", "Abnahme", "team-abnahme", "Abnahmebericht, Merge"),
-            ("pilot", "Pilot", "team-pilot", "Befunde echter Nutzer"),
-            ("review", "Stand-Review", "review-team", "Bericht, Arbeitspakete"),
-            ("nachziehen", "Nachziehen", "nachziehen", "Lessons Learned, Vorschläge"),
+    "product": {
+        "title": "Product development",
+        "phases": [
+            ("discovery", "Discovery", "team-discovery", "Recommendation: go, stop or change course"),
+            ("concept", "Concept", "team-concept", "Concept, open questions"),
+            ("backlog", "Backlog", "team-backlog", "Backlog, work packages, kickoff brief"),
+            ("development", "Development", "team-development", "Pull request with checklist"),
+            ("acceptance", "Acceptance", "team-acceptance", "Acceptance report, merge"),
+            ("pilot", "Pilot", "team-pilot", "Findings from real users"),
+            ("review", "State review", "review-team", "Report, work packages"),
+            ("retro", "Retro", "retro", "Lessons learned, proposals"),
         ],
-        "rueckwege": [("abnahme", "entwicklung", "nicht abgenommen"), ("pilot", "backlog", "Befunde ändern das nächste Release"),
-                      ("review", "entwicklung", "Arbeitspakete"), ("nachziehen", "erkundung", "Lessons Learned")],
+        "loops": [("acceptance", "development", "not accepted"), ("pilot", "backlog", "findings change the next release"),
+                  ("review", "development", "work packages"), ("retro", "discovery", "lessons learned")],
     },
-    "spiel": {
-        "titel": "Spieleentwicklung",
-        "phasen": [
-            ("design", "Design", "spiel-design", "Design-Dokument, Spezifikation mit Regel-IDs"),
-            ("balancing", "Balancing", "spiel-balancing", "Begründete Startwerte, Simulationsbericht"),
-            ("produktion", "Produktion", "spiel-produktion", "Geprüfte Grafiken, Ton, Texte"),
-            ("entwicklung", "Einbau", "team-entwicklung", "Pull Request mit Checkliste"),
-            ("abnahme", "Abnahme", "team-abnahme", "Abnahmebericht, Merge"),
-            ("pilot", "Spieltest", "team-pilot", "Befunde echter Spieler"),
-            ("review", "Stand-Review", "review-team", "Bericht, Arbeitspakete"),
-            ("nachziehen", "Nachziehen", "nachziehen", "Lessons Learned, Vorschläge"),
+    "game": {
+        "title": "Game development",
+        "phases": [
+            ("design", "Design", "game-design", "Design document, specification with rule IDs"),
+            ("balancing", "Balancing", "game-balancing", "Justified start values, simulation report"),
+            ("production", "Production", "game-production", "Checked graphics, sound, texts"),
+            ("development", "Build-in", "team-development", "Pull request with checklist"),
+            ("acceptance", "Acceptance", "team-acceptance", "Acceptance report, merge"),
+            ("pilot", "Play test", "team-pilot", "Findings from real players"),
+            ("review", "State review", "review-team", "Report, work packages"),
+            ("retro", "Retro", "retro", "Lessons learned, proposals"),
         ],
-        "rueckwege": [("abnahme", "entwicklung", "nicht abgenommen"), ("pilot", "balancing", "Werte nachstellen"),
-                      ("review", "entwicklung", "Arbeitspakete"), ("nachziehen", "design", "Lessons Learned")],
+        "loops": [("acceptance", "development", "not accepted"), ("pilot", "balancing", "adjust values"),
+                  ("review", "development", "work packages"), ("retro", "design", "lessons learned")],
     },
 }
 
 
-def liste(wert: str) -> list[str]:
-    return [w.strip() for w in wert.split(",") if w.strip()]
+def split_list(value: str) -> list[str]:
+    return [w.strip() for w in value.split(",") if w.strip()]
 
 
-def rollen_der_phase(rollen: list[dict[str, str]], phase: str, workflow: str | None = None) -> list[str]:
-    """Rollen einer Phase; mit workflow nur die Kernrollen dieses Workflows (ohne Module)."""
-    return [r["name"] for r in rollen
-            if phase in liste(r["phase"]) and (workflow is None or workflow in liste(r["workflow"]))]
+def roles_of_phase(roles: list[dict[str, str]], phase: str, workflow: str | None = None) -> list[str]:
+    """Roles of a phase; with workflow only the core roles of that workflow (without modules)."""
+    return [r["name"] for r in roles
+            if phase in split_list(r["phase"]) and (workflow is None or workflow in split_list(r["workflow"]))]
 
 
-def diagramm(rollen: list[dict[str, str]], workflow: str) -> list[str]:
-    """Mermaid-Diagramm eines Workflows: Phasen mit Skill, Kernrollen und Übergaben."""
-    daten = WORKFLOWS[workflow]
-    zeilen = ["```mermaid", "flowchart TB"]
-    for phase, titel, skill, _ in daten["phasen"]:
-        namen = "<br/>".join(rollen_der_phase(rollen, phase, workflow)) or "–"
-        zeilen.append(f'  {phase}["{titel.upper()}<br/>/workflow:{skill}<br/>———<br/>{namen}"]')
-    phasen = daten["phasen"]
-    for (von, _, _, uebergabe), (nach, _, _, _) in zip(phasen, phasen[1:]):
-        zeilen.append(f'  {von} -->|"{uebergabe}"| {nach}')
-    for von, nach, text in daten["rueckwege"]:
-        zeilen.append(f'  {von} -.->|"{text}"| {nach}')
-    zeilen.append("```")
-    return zeilen
+def diagram(roles: list[dict[str, str]], workflow: str) -> list[str]:
+    """Mermaid diagram of a workflow: phases with skill, core roles and handovers."""
+    data = WORKFLOWS[workflow]
+    lines = ["```mermaid", "flowchart TB"]
+    for phase, title, skill, _ in data["phases"]:
+        names = "<br/>".join(roles_of_phase(roles, phase, workflow)) or "–"
+        lines.append(f'  {phase}["{title.upper()}<br/>/workflow:{skill}<br/>———<br/>{names}"]')
+    phases = data["phases"]
+    for (start, _, _, handover), (end, _, _, _) in zip(phases, phases[1:]):
+        lines.append(f'  {start} -->|"{handover}"| {end}')
+    for start, end, text in data["loops"]:
+        lines.append(f'  {start} -.->|"{text}"| {end}')
+    lines.append("```")
+    return lines
 
 
-def rollenzeile(r: dict[str, str]) -> str:
-    return (f"| `{r['name']}` | {r['kuerzel']} | {r['phase']} | {zelle(r['description'])} "
-            f"| {r['schreibt']} | {zelle(r['quelle'].split('@')[0])} |")
+def role_row(r: dict[str, str]) -> str:
+    return (f"| `{r['name']}` | {r['abbrev']} | {r['phase']} | {cell(r['description'])} "
+            f"| {r['writes']} | {cell(r['source'].split('@')[0])} |")
 
 
-KOPF = ["| Rolle | Kürzel | Phasen | Wofür | Schreibt | Quelle |", "| --- | --- | --- | --- | --- | --- |"]
+HEADER = ["| Role | Abbrev. | Phases | Purpose | Writes | Source |", "| --- | --- | --- | --- | --- | --- |"]
 
 
-def teil_hinweis(plugins: set[str]) -> list[str]:
-    teile = sorted(p for p in plugins if p != "workflow")
-    if not teile:
+def sub_plugin_note(plugins: set[str]) -> list[str]:
+    parts = sorted(p for p in plugins if p != "workflow")
+    if not parts:
         return []
-    namen = ", ".join(f"`{p}`" for p in teile)
-    return [f"Rollen aus dem Teil-Plugin {namen} (installieren mit `/plugin install {teile[0]}@seb-nsu`) "
-            f"heißen `{teile[0]}:<rolle>`, die übrigen `workflow:<rolle>`.", ""]
+    names = ", ".join(f"`{p}`" for p in parts)
+    return [f"Roles from the sub-plugin {names} (install with `/plugin install {parts[0]}@seb-nsu`) "
+            f"are called `{parts[0]}:<role>`, the others `workflow:<role>`.", ""]
 
 
-def uebersicht(rollen: list[dict[str, str]]) -> str:
-    zeilen = [
+def overview(roles: list[dict[str, str]]) -> str:
+    lines = [
         "# Team",
         "",
-        "<!-- Erzeugt von tools/team_uebersicht.py aus agents/*.md und plugins/workflow-*/agents/*.md. Nicht von Hand bearbeiten. -->",
+        "<!-- Generated by tools/team_overview.py from agents/*.md and plugins/workflow-*/agents/*.md. Do not edit by hand. -->",
         "",
-        f"{len(rollen)} Rollen in zwei Workflows und {len(MODULE)} Modulen. Jede Rolle lässt sich auf drei",
-        "Ebenen nutzen: einzeln ansprechen („lass den `pricing-analyst` …“), über den Team-Skill",
-        "einer Phase oder im ganzen Workflow. Welchen Workflow und welche Module ein Projekt",
-        "nutzt, steht in seiner `.claude/workflow.json` (`workflow`, `module`).",
+        f"{len(roles)} roles in two workflows and {len(MODULES)} modules. Every role can be used on three",
+        "levels: addressed on its own (\"let the `pricing-analyst` …\"), through the team skill",
+        "of a phase or in the whole workflow. Which workflow and which modules a project",
+        "uses is set in its `.claude/workflow.json` (`workflow`, `modules`).",
         "",
     ]
-    for name, daten in WORKFLOWS.items():
-        kern = [r for r in rollen if name in liste(r["workflow"])]
-        zeilen += [
-            f"## Workflow `{name}`: {daten['titel']}",
+    for name, data in WORKFLOWS.items():
+        core = [r for r in roles if name in split_list(r["workflow"])]
+        lines += [
+            f"## Workflow `{name}`: {data['title']}",
             "",
-            "Durchgezogene Pfeile sind Übergaben, gestrichelte Rückwege. In jedem Kasten stehen",
-            "der Skill der Phase und die Kernrollen; Rollen aus Modulen kommen je Projekt dazu.",
+            "Solid arrows are handovers, dashed ones are loops back. Every box holds",
+            "the skill of the phase and the core roles; roles from modules join per project.",
             "",
-            *diagramm(rollen, name),
+            *diagram(roles, name),
             "",
-            f"### Kernrollen ({len(kern)})",
+            f"### Core roles ({len(core)})",
             "",
-            *teil_hinweis({r["plugin"] for r in kern}),
-            *KOPF,
-            *[rollenzeile(r) for r in sorted(kern, key=lambda r: (r["set"] != "fest", r["set"], r["name"]))],
+            *sub_plugin_note({r["plugin"] for r in core}),
+            *HEADER,
+            *[role_row(r) for r in sorted(core, key=lambda r: (r["set"] != "core", r["set"], r["name"]))],
             "",
         ]
-    zeilen += ["## Module", ""]
-    for modul, text in MODULE.items():
-        dabei = [r for r in rollen if r["set"] == modul]
-        zeilen += [f"### Modul `{modul}`: {text} ({len(dabei)})", "", *teil_hinweis({r["plugin"] for r in dabei}), *KOPF,
-                   *[rollenzeile(r) for r in sorted(dabei, key=lambda r: r["name"])], ""]
-    zeilen += [
-        "Rollen mit Set `fest` sind in jedem Team dabei. Welche Rollen zu welcher Art Projekt",
-        "passen, steht unter `rollensets/` im Skill `review-team`.",
+    lines += ["## Modules", ""]
+    for module, text in MODULES.items():
+        members = [r for r in roles if r["set"] == module]
+        lines += [f"### Module `{module}`: {text} ({len(members)})", "", *sub_plugin_note({r["plugin"] for r in members}),
+                  *HEADER, *[role_row(r) for r in sorted(members, key=lambda r: r["name"])], ""]
+    lines += [
+        "Roles with set `core` are part of every team. Which roles fit which kind of project",
+        "is listed under `role-sets/` in the skill `review-team`.",
         "",
     ]
-    return "\n".join(zeilen)
+    return "\n".join(lines)
 
 
 def main() -> int:
-    rollen, fehler = rollen_laden()
-    fehler += rollensets_pruefen({r.get("name", "") for r in rollen})
-    if fehler:
-        print("\n".join(fehler))
+    roles, errors = load_roles()
+    errors += check_role_sets({r.get("name", "") for r in roles})
+    if errors:
+        print("\n".join(errors))
         return 1
-    text = uebersicht(rollen)
-    if "--pruefen" in sys.argv:
-        if not ZIEL.exists() or ZIEL.read_text(encoding="utf-8") != text:
-            print("skills/wer/TEAM.md ist nicht aktuell. Bitte tools/team_uebersicht.py ausführen.")
+    text = overview(roles)
+    if "--check" in sys.argv:
+        if not TARGET.exists() or TARGET.read_text(encoding="utf-8") != text:
+            print("skills/who/TEAM.md is not up to date. Please run tools/team_overview.py.")
             return 1
-        print(f"TEAM.md aktuell, {len(rollen)} Rollen.")
+        print(f"TEAM.md up to date, {len(roles)} roles.")
         return 0
-    ZIEL.write_text(text, encoding="utf-8")
-    print(f"skills/wer/TEAM.md geschrieben, {len(rollen)} Rollen.")
+    TARGET.write_text(text, encoding="utf-8")
+    print(f"skills/who/TEAM.md written, {len(roles)} roles.")
     return 0
 
 

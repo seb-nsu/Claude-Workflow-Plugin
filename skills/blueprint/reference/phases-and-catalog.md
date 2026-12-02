@@ -1,172 +1,172 @@
-<!-- Begleitdatei des Skills bauplan. Der Kern steht in ../SKILL.md und gilt immer. -->
+<!-- Companion file of the skill blueprint. The core is in ../SKILL.md and always applies. -->
 
-# Bauplan: Phasen und Katalog
+# Blueprint: phases and catalog
 
-## Drei Ebenen
+## Three levels
 
-| Ebene | Was | Wann |
+| Level | What | When |
 | --- | --- | --- |
-| **Rolle** | eine Rolle direkt ansprechen („lass den `pricing-analyst` …“) | eine Frage, eine zweite Meinung |
-| **Team** | der Skill einer Phase startet mehrere Rollen mit Gegenprüfung | ein Ergebnis, auf das die nächste Phase baut |
-| **Workflow** | die Phasen in Reihenfolge | ein Vorhaben von Anfang bis Ende |
+| **Role** | address a role directly ("let the `pricing-analyst` …") | a question, a second opinion |
+| **Team** | the skill of a phase starts several roles with a cross-check | a result the next phase builds on |
+| **Workflow** | the phases in order | a project from start to end |
 
-Eine direkt angesprochene Rolle arbeitet im Einzelmodus: Sie antwortet im Gespräch, ändert
-nichts und sagt am Ende, dass ihre Sicht nicht gegengeprüft ist. Die zehn Regeln gelten
-für Teams.
+A role addressed directly works in single mode: it answers in the conversation, changes
+nothing and says at the end that its view is not cross-checked. The ten rules apply
+to teams.
 
-## Workflows und Phasen
+## Workflows and phases
 
-Ein Projekt wählt in `.claude/workflow.json` einen Workflow (`workflow`) und Module
-(`module`). Ohne Angabe gilt `produkt`.
+A project chooses a workflow (`workflow`) and modules (`modules`) in
+`.claude/workflow.json`. Without a setting, `product` applies.
 
-**Workflow `produkt`**
+**Workflow `product`**
 
-| Phase | Skill | Übergabe an die nächste Phase |
+| Phase | Skill | Handoff to the next phase |
 | --- | --- | --- |
-| Erkundung | `workflow:team-erkundung` | Empfehlung weiter, Stopp oder Kurswechsel; Quellen und Annahmen mit IDs |
-| Konzept | `workflow:team-konzept` | Konzept, offene Fragen |
-| Backlog | `workflow:team-backlog` | Backlog, Arbeitspakete, ADRs, Startaufträge |
-| Entwicklung | `/workflow:team-entwicklung` | Pull Request mit belegter Checkliste |
-| Abnahme | `workflow:team-abnahme` | Abnahmebericht, Entscheidung über den Merge |
-| Pilot | `/workflow:team-pilot` | Befunde echter Nutzer mit IDs |
-| Stand-Review | `workflow:review-team` | Bericht, Arbeitspakete |
-| Nachziehen | `workflow:nachziehen` | Lessons Learned, Vorschläge |
+| Discovery | `workflow:team-discovery` | Recommendation go, stop or change course; sources and assumptions with IDs |
+| Concept | `workflow:team-concept` | Concept, open questions |
+| Backlog | `workflow:team-backlog` | Backlog, work packages, ADRs, kickoff briefs |
+| Development | `/workflow:team-development` | Pull request with a checklist backed by evidence |
+| Acceptance | `workflow:team-acceptance` | Acceptance report, decision on the merge |
+| Pilot | `/workflow:team-pilot` | Findings from real users with IDs |
+| State review | `workflow:review-team` | Report, work packages |
+| Retro | `workflow:retro` | Lessons learned, proposals |
 
-**Workflow `spiel`**
+**Workflow `game`**
 
-| Phase | Skill | Übergabe an die nächste Phase |
+| Phase | Skill | Handoff to the next phase |
 | --- | --- | --- |
-| Design | `workflow:spiel-design` | Design-Dokument, Spezifikation mit Regel-IDs |
-| Balancing | `workflow:spiel-balancing` | begründete Werte, Simulationsbericht |
-| Produktion | `/workflow:spiel-produktion` | geprüfte Grafiken, Ton und Texte |
-| Einbau | `/workflow:team-entwicklung` | Pull Request mit belegter Checkliste |
-| Abnahme | `workflow:team-abnahme` | Abnahmebericht |
-| Spieltest | `/workflow:team-pilot` | Befunde echter Spieler mit IDs |
-| Stand-Review | `workflow:review-team` | Bericht, Arbeitspakete |
-| Nachziehen | `workflow:nachziehen` | Lessons Learned, Vorschläge |
+| Design | `workflow:game-design` | Design document, specification with rule IDs |
+| Balancing | `workflow:game-balancing` | justified values, simulation report |
+| Production | `/workflow:game-production` | checked graphics, sound and texts |
+| Build-in | `/workflow:team-development` | Pull request with a checklist backed by evidence |
+| Acceptance | `workflow:team-acceptance` | Acceptance report |
+| Play test | `/workflow:team-pilot` | Findings from real players with IDs |
+| State review | `workflow:review-team` | Report, work packages |
+| Retro | `workflow:retro` | Lessons learned, proposals |
 
-Etappen und Startaufträge eines Spiels schneidet `workflow:team-backlog` wie bei einem
-Produkt. Eine Marktrecherche für ein Spiel läuft über `workflow:team-erkundung`.
+Stages and kickoff briefs of a game are cut by `workflow:team-backlog` as for a
+product. Market research for a game runs through `workflow:team-discovery`.
 
-**Module** bringen weitere Rollen in die Phasen: `ki`, `app`, `finanzen`, `godot`. Auch
-jedes andere Set lässt sich als Modul zuschalten, zum Beispiel `erkundung` in einem
-Spielprojekt. Die Diagramme und alle Rollen stehen in `TEAM.md` des Skills `wer`. Ein
-Projekt muss nicht jede Phase durchlaufen; jede Phase kann für sich gestartet werden, wenn
-ihre Eingabe vorliegt.
+**Modules** bring further roles into the phases: `ai`, `app`, `finance`, `godot`. Any
+other set can also be switched on as a module, for example `discovery` in a
+game project. The diagrams and all roles are in `TEAM.md` of the skill `who`. A
+project does not have to go through every phase; every phase can be started on its own when
+its input is there.
 
-## Katalog und Einstellungen je Phase
+## Catalog and settings per phase
 
-Skills und Rollen nennen nie ein bestimmtes Modell oder Programm. Sie arbeiten mit
-**Stufen** (wie stark soll gerechnet werden) und **Fähigkeiten** (was muss getan werden
-können). Was dahintersteht, löst der Katalog auf, in drei Ebenen:
+Skills and roles never name a particular model or program. They work with
+**tiers** (how hard to compute) and **capabilities** (what must be possible
+to do). What stands behind them is resolved by the catalog, on three levels:
 
-| Ebene | Ort | Inhalt |
+| Level | Place | Content |
 | --- | --- | --- |
-| Plugin | `katalog/standard.json` in diesem Skill | Vorgabe: Stufen `stark`, `standard`, `guenstig` |
-| Rechner | `~/.claude/workflow/katalog.json` | was die Stufen auf diesem Gerät bedeuten; welche Werkzeuge es hier gibt, wie sie aufgerufen werden, was sie kosten |
-| Projekt | `.claude/workflow.json` | nur Auswahl: Stufe je Phase, abgeschaltete Phasen, benötigte Fähigkeiten |
+| Plugin | `catalog/standard.json` in this skill | Default: tiers `strong`, `standard`, `cheap` |
+| Machine | `~/.claude/workflow/catalog.json` | what the tiers mean on this device; which tools exist here, how they are called, what they cost |
+| Project | `.claude/workflow.json` | selection only: tier per phase, disabled phases, required capabilities |
 
 ```json
-"phasen": {
-  "backlog":   { "stufe": "standard" },
-  "abnahme":   { "stufe": "stark", "denken": true },
-  "erkundung": false,
-  "pilot":     false
+"phases": {
+  "backlog":    { "tier": "standard" },
+  "acceptance": { "tier": "strong", "thinking": true },
+  "discovery":  false,
+  "pilot":      false
 },
-"faehigkeiten": {
-  "produktion": ["bild-erzeugen", "pixel-bearbeiten"]
+"capabilities": {
+  "production": ["image-generate", "pixel-edit"]
 }
 ```
 
-Statt `stufe` darf ein Projekt als Kurzform `modell` und `aufwand` direkt angeben; die
-direkte Angabe geht der Stufe vor.
+Instead of `tier` a project may give `model` and `effort` directly as a short form; the
+direct setting takes precedence over the tier.
 
-Die Eingangsprüfung löst alles auf und gibt den Plan der Phase aus. `scripts/katalog.py`
-ohne Argumente zeigt den ganzen Katalog des Rechners. Die Teamleitung hält sich an den Plan:
+The entry check resolves everything and prints the plan of the phase. `scripts/catalog.py`
+without arguments shows the machine's whole catalog. The team lead sticks to the plan:
 
-- **Modell und Aufwand:** bei **jedem** Start einer Rolle in dieser Phase als Parameter
-  mitgeben (`model`, `effort`). Das gilt für alle Rollen der Phase, auch für
-  `reality-checker`. Ohne Angabe laufen die Rollen wie die Hauptsitzung.
-- **Tatsächliches Modell:** Nennt der Plan eines („tatsächlich: …“), läuft die Stufe auf
-  diesem Rechner über eine Umleitung. Berichte nennen dann dieses Modell.
-- **Denken:** Erweitertes Denken lässt sich nicht je Rolle schalten; Rollen erben die
-  Einstellung der Sitzung. Weicht die Sitzung von der Vorgabe ab, sag das dem Menschen
-  vor dem Start in einem Satz und lass ihn umstellen oder bestätigen.
-- **Hauptsitzung:** Die Teamleitung selbst läuft auf dem Modell der Sitzung. Nennt der
-  Plan ein anderes, weise einmal darauf hin, dass nur die Rollen umgestellt werden.
-- **Ersatz:** Ist eine Stufe auf dem Rechner abgeschaltet, gilt ihre Ersatzkette. Nenne
-  dem Menschen den Ersatz vor dem Start.
-- **Abgeschaltete Phasen** (`false`): nicht vorschlagen, nicht darauf verweisen, nicht
-  darauf warten. Ist `pilot` abgeschaltet, gilt Regel 1 der „Drei Regeln gegen bekannte Fehler“ im Kern nicht. Ist `erkundung`
-  abgeschaltet, schlägt `team-konzept` sie nicht vor. Der Mensch kann eine abgeschaltete
-  Phase trotzdem ausdrücklich starten; die Eingangsprüfung warnt dann nur.
+- **Model and effort:** pass them as parameters at **every** start of a role in this phase
+  (`model`, `effort`). This applies to all roles of the phase, including
+  `reality-checker`. Without a setting the roles run like the main session.
+- **Actual model:** If the plan names one ("actual: …"), the tier runs on
+  this machine through a redirect. Reports then name that model.
+- **Thinking:** Extended thinking cannot be switched per role; roles inherit the
+  session's setting. If the session differs from the default, tell the human
+  in one sentence before the start and let them switch or confirm.
+- **Main session:** The team lead itself runs on the session's model. If the
+  plan names another, point out once that only the roles are switched.
+- **Fallback:** If a tier is disabled on the machine, its fallback chain applies. Name
+  the fallback to the human before the start.
+- **Disabled phases** (`false`): do not suggest them, do not refer to them, do not
+  wait for them. If `pilot` is disabled, rule 1 of the "Three rules against known failures" in the core does not apply. If `discovery`
+  is disabled, `team-concept` does not suggest it. The human can still start a disabled
+  phase explicitly; the entry check then only warns.
 
-Phasen laufen nie von selbst. Jede wird vom Menschen gestartet. Abschalten ändert also
-nicht, was passiert, sondern worauf das Plugin hinweist und worauf es besteht.
+Phases never run by themselves. Each one is started by the human. Disabling therefore does not change
+what happens, but what the plugin points to and what it insists on.
 
-### Fähigkeiten und Werkzeuge
+### Capabilities and tools
 
-Braucht eine Phase etwas außerhalb von Claude Code (ein Bild erzeugen, eine Pixelgrafik
-bearbeiten, ein 3D-Modell auslesen), nennt das Projekt die Fähigkeit. Der Plan sagt je
-Fähigkeit, welches Werkzeug auf diesem Rechner gilt. Für die Teamleitung gilt:
+If a phase needs something outside Claude Code (generate an image, edit a pixel graphic,
+read a 3D model), the project names the capability. The plan says per
+capability which tool applies on this machine. For the team lead:
 
-1. **Verfügbar:** Werkzeug so aufrufen, wie der Plan es nennt.
-2. **Kostet Geld oder braucht Freigabe:** vor jedem Aufruf Anzahl und Kosten nennen und
-   auf die Freigabe des Menschen warten. Nie mehrere kostenpflichtige Aufrufe auf eine
-   einzige Freigabe hin, wenn die Anzahl nicht genannt war. Die Freigabe als Satz zum
-   Abtippen anbieten („ja, 12 Bilder, höchstens 50 Credits“), nicht als Auswahlkarte:
-   Nicht jede Sitzung nimmt eine Auswahl als Freigabe an. Nach dem Lauf die tatsächlichen
-   Kosten neben die Schätzung stellen.
-3. **In der Sitzung zu prüfen** (Werkzeug über MCP): nachsehen, ob der genannte Server
-   verbunden ist. Wenn nicht, gilt Punkt 4.
-4. **Nicht verfügbar oder Sache des Menschen:** nicht scheitern und nichts nachbauen.
-   Die Schritte als Liste ausgeben (was, womit, mit welchen Maßen und Prompts, wohin die
-   Datei gehört) und auf das Ergebnis warten.
+1. **Available:** call the tool as the plan names it.
+2. **Costs money or needs approval:** before every call name the number and the cost and
+   wait for the human's approval. Never several paid calls on a
+   single approval if the number was not named. Offer the approval as a sentence to
+   type ("yes, 12 images, at most 50 credits"), not as a choice card:
+   not every session accepts a choice as approval. After the run put the actual
+   costs next to the estimate.
+3. **To be checked in the session** (tool via MCP): look whether the named server
+   is connected. If not, point 4 applies.
+4. **Not available or the human's job:** do not fail and do not rebuild anything.
+   Print the steps as a list (what, with what, with which dimensions and prompts, where the
+   file belongs) and wait for the result.
 
-Werkzeuge ruft die Teamleitung oder der `umsetzer` auf. Prüfrollen erzeugen und ändern
-nichts.
+Tools are called by the team lead or the `implementer`. Review roles create and change
+nothing.
 
-**Vier Zustände, die nicht dasselbe sind.** Notizen und Berichte halten je Werkzeug fest,
-welcher Zustand erreicht wurde: `ausgewählt` (im Plan genannt), `verfügbar` (auf diesem
-Rechner vorhanden und erreichbar), `geladen` (Anleitung gelesen oder Server verbunden),
-`ausgeführt` (Aufruf gelaufen, Ergebnis liegt als Datei vor). Nur `ausgeführt` ist ein
-Beleg. Ein Werkzeug, das fehlte, wird nie als benutzt gemeldet; ein Ersatz von Hand heißt
-Ersatz.
+**Four states that are not the same.** Notes and reports record per tool
+which state was reached: `selected` (named in the plan), `available` (present and reachable
+on this machine), `loaded` (instructions read or server connected),
+`executed` (call ran, result exists as a file). Only `executed` is
+evidence. A tool that was missing is never reported as used; a replacement by hand is called
+a replacement.
 
-**Namen der Fähigkeiten.** Projekt und Katalog müssen dieselben Namen verwenden. Üblich sind:
+**Names of the capabilities.** Project and catalog must use the same names. Common ones are:
 
-| Fähigkeit | bedeutet |
+| Capability | means |
 | --- | --- |
-| `bild-erzeugen` | Bild aus Prompt und Vorlage (Konzeptblatt, Posenbogen, Hintergrund) |
-| `bild-bearbeiten` | vorhandenes Bild ändern: Variante, Ausschnitt ersetzen, verbreitern |
-| `3d-modell` | 3D-Modell aus einem Bild |
-| `3d-rig` | Skelett für ein 3D-Modell |
-| `bewegung-3d` | Bewegung für ein Rig, aus einer Bibliothek oder nach Text |
-| `3d-auslesen` | Clip abspielen, Winkel je Knochen und Zeitpunkt auslesen |
-| `3d-rendern` | Ansicht eines Modells oder Clips als Bild rendern |
-| `pixel-bearbeiten` | Pixelgrafik ausschneiden, übermalen, umfärben, Palette anwenden |
-| `sprite-export` | Einzelbilder zu Sprite-Sheets und Animationen zusammensetzen |
-| `code-entwurf` | Code-Entwurf von einem Modell außerhalb von Claude |
-| `zweitpruefung` | lesende Prüfung eines Diffs durch ein Modell einer anderen Familie (Skill `team-abnahme`) |
+| `image-generate` | image from prompt and template (concept sheet, pose sheet, background) |
+| `image-edit` | change an existing image: variant, replace a section, widen |
+| `3d-model` | 3D model from an image |
+| `3d-rig` | skeleton for a 3D model |
+| `3d-motion` | motion for a rig, from a library or from text |
+| `3d-read` | play a clip, read angles per bone and point in time |
+| `3d-render` | render a view of a model or clip as an image |
+| `pixel-edit` | cut out, paint over, recolour pixel graphics, apply a palette |
+| `sprite-export` | assemble single images into sprite sheets and animations |
+| `code-draft` | code draft from a model outside Claude |
+| `second-opinion` | read-only check of a diff by a model of another family (skill `team-acceptance`) |
 
-**Entwürfe von außen.** Was ein Werkzeug mit der Fähigkeit `code-entwurf` liefert, ist ein
-Entwurf, kein Ergebnis. Er landet nur in einem eigenen Ordner unter dem Notizordner des
-Laufs, nie direkt im Quellbaum. Übernommen wird er ausschließlich von einer Rolle, die in
-Claude Code läuft (Teamleitung oder `umsetzer`): jede Datei lesen, verstehen, gegen die
-Regeln der `CLAUDE.md` prüfen, korrigieren, dann gelten Tests und Prüfrollen wie für jeden
-anderen Code. Hooks und Schreibrechte greifen so bei der Übernahme. Das ist kein zweiter
-Ausführer (siehe unten), sondern ein Werkzeug wie ein Bildgenerator.
+**Drafts from outside.** What a tool with the capability `code-draft` delivers is a
+draft, not a result. It only lands in a folder of its own under the notes folder of the
+run, never directly in the source tree. It is adopted only by a role that runs in
+Claude Code (team lead or `implementer`): read every file, understand it, check it against the
+rules of the `CLAUDE.md`, correct it, then tests and review roles apply as for any
+other code. Hooks and write access thus take effect on adoption. This is not a second
+runner (see below), but a tool like an image generator.
 
-**Vorgehen des Projekts.** Hat ein Projekt sein Vorgehen mit den Werkzeugen schon
-festgehalten (Lessons Learned, Pipeline-Dokument), nennt es diese Dateien je Phase unter
-`anleitungen` in `.claude/workflow.json`. Die Eingangsprüfung zeigt sie an; sie werden vor
-dem ersten Schritt gelesen und gehen den allgemeinen Abläufen der Skills vor.
+**The project's own procedure.** If a project has already recorded its procedure with the tools
+(lessons learned, pipeline document), it names these files per phase under
+`guides` in `.claude/workflow.json`. The entry check shows them; they are read before
+the first step and take precedence over the skills' general procedures.
 
-### Ausführer
+### Runners
 
-Jede Stufe hat einen Ausführer. Eingebaut ist `claude`: Rollen laufen als Unteragenten in
-Claude Code, Hooks und Schreibrechte gelten. Ein weiterer Ausführer (ein anderes
-Agenten-Programm) braucht einen Adapter mit festem Vertrag: Eingabe ist der gemeinsame
-Auftrag als Datei, Ausgabe sind Notizdatei und Diff in einem eigenen Arbeitsordner, und
-weil Hooks dort nicht greifen, wird der Diff vor der Übernahme gegen den Schreibbereich
-geprüft. Solange es keinen Adapter gibt, lehnt der Katalog andere Ausführer ab.
+Every tier has a runner. Built in is `claude`: roles run as subagents in
+Claude Code, hooks and write access apply. Another runner (a different
+agent program) needs an adapter with a fixed contract: input is the shared
+brief as a file, output is the notes file and a diff in a working folder of its own, and
+because hooks do not take effect there, the diff is checked against the write area
+before adoption. As long as there is no adapter, the catalog rejects other runners.

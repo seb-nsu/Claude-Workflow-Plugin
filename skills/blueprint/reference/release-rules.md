@@ -1,19 +1,19 @@
-# Drei Regeln gegen bekannte Fehler
+# Three rules against known failures
 
-<!-- Begleitdatei des Bauplans. Der Kern nennt die drei Regeln in Kurzform; hier steht der volle Wortlaut. -->
+<!-- Companion file of the blueprint. The core names the three rules in short form; the full wording is here. -->
 
-1. **Pilot vor dem zweiten Release.** Nach dem ersten Release wird nicht weitergebaut,
-   bevor Menschen es benutzt haben und der Pilot ausgewertet ist. Der Pilot ist eine Phase
-   im Plan, kein Punkt auf der Liste offener Aufgaben. `team-backlog` und
-   `team-entwicklung` fragen danach und halten an, wenn er fehlt.
-2. **Umfang nach Abnahme, nicht nach Baubarkeit.** Ein Release ist höchstens so groß, wie
-   der Mensch es in einer Woche selbst durchprüfen kann. Dass sich mehr bauen ließe, ist
-   kein Grund. Damit Wachstum sichtbar wird, hält `team-backlog` den Umfang jedes Release
-   beim Schneiden als Ausgangswert in `<notizordner>/umfang.md` fest. Jede spätere
-   Ergänzung, Teilung oder Streichung kommt dort als datierte Zeile mit Grund dazu.
-   `nachziehen` stellt Ausgangswert und Stand nebeneinander.
-   Zum Umfang gehört ein Release-Ziel in ein bis zwei Sätzen, das der Mensch mit freigibt;
-   Stories, die ihm dienen, kommen zuerst.
-3. **Vom ersten Tag an veröffentlichbar.** Keine persönlichen Angaben, keine echten
-   Domains, keine Demodaten mit Bezug zu echten Organisationen, keine Geheimnisse im
-   Repository. `nachziehen` prüft das vor jeder Veröffentlichung.
+1. **Pilot before the second release.** After the first release, nothing more is built
+   before people have used it and the pilot has been evaluated. The pilot is a phase
+   in the plan, not an item on the list of open tasks. `team-backlog` and
+   `team-development` ask about it and stop if it is missing.
+2. **Scope by acceptance, not by what can be built.** A release is at most as big as
+   the human can check it personally in one week. That more could be built is
+   no reason. So that growth becomes visible, `team-backlog` records the scope of every release
+   when cutting it as a baseline in `<notes_dir>/scope.md`. Every later
+   addition, split or removal is added there as a dated line with a reason.
+   `retro` puts baseline and current state side by side.
+   The scope includes a release goal in one or two sentences that the human approves as well;
+   stories that serve it come first.
+3. **Publishable from day one.** No personal data, no real
+   domains, no demo data related to real organisations, no secrets in the
+   repository. `retro` checks this before every publication.

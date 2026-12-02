@@ -23,5 +23,5 @@ SOFTWARE.
 ---
 
 Parts of this package are based on third-party works under their own licenses (all MIT).
-Their license texts and the exact sources are listed in quellen/ and plugins/daily/quellen/.
-Spürnase (plugins/spuernase/quelle/) carries its own LICENSE file.
+Their license texts and the exact sources are listed in sources/ and plugins/daily/sources/.
+Spuernase, Backlog Check and Accessibility (plugins/*/source/) carry their own LICENSE file.

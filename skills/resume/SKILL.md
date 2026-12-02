@@ -1,71 +1,71 @@
 ---
-name: weiter
-description: Nimmt die Arbeit an einem Projekt in einer frischen Sitzung wieder auf. Gleicht die letzte Übergabe mit dem echten Stand des Repositorys ab, berichtigt Veraltetes und nennt den nächsten Schritt. Verwenden zu Beginn einer Sitzung, nach einer Pause oder wenn der Mensch "weiter", "wo waren wir" oder "mach da weiter" sagt. Nicht für die Frage, welche Rolle oder welches Team zu einer Aufgabe passt: dafür wer.
+name: resume
+description: Picks up the work on a project in a fresh session. Reconciles the last handoff with the real state of the repository, corrects what is outdated and names the next step. Use at the start of a session, after a break or when the human says "continue", "where were we" or "carry on there". Not for the question which role or team fits a task: use who for that.
 ---
 
-# Weiter
+# Resume
 
-Eine neue Sitzung weiß nichts von der letzten. Dieser Skill stellt den Anschluss her und
-prüft dabei, ob die Übergabe noch stimmt. Er braucht kein Team.
+A new session knows nothing of the last one. This skill makes the connection and
+checks along the way whether the handoff is still correct. It needs no team.
 
-**Ergebnis:** ein kurzer Bericht im Gespräch (Stand, Abweichungen, nächster Schritt) und,
-wenn sich etwas geändert hat, eine berichtigte Übergabe. Am Code ändert dieser Skill
-nichts.
+**Result:** a short report in the conversation (state, differences, next step) and,
+if something has changed, a corrected handoff. This skill changes nothing in the
+code.
 
-## 1. Abgleich
+## 1. Reconcile
 
-Führe im Wurzelverzeichnis des Projekts aus:
+Run in the project's root directory:
 
 ```
-python3 <dieser Skill-Ordner>/scripts/abgleich.py
+python3 <this skill folder>/scripts/reconcile.py
 ```
 
-Das Skript liest die neueste Übergabe und vergleicht sie mit Branch, Commit und
-Arbeitsverzeichnis. Es ändert nichts.
+The script reads the newest handoff and compares it with branch, commit and
+working tree. It changes nothing.
 
-- **Keine Übergabe gefunden:** Sag das und stelle den Stand selbst fest: letzte Commits,
-  offene Branches, Backlog-Status, jüngste Notizordner. Biete an, mit
-  `workflow:uebergabe` eine erste Übergabe anzulegen.
-- **Keine Abweichungen:** weiter mit Schritt 3.
-- **Abweichungen:** Schritt 2.
+- **No handoff found:** Say so and determine the state yourself: latest commits,
+  open branches, backlog status, most recent notes folders. Offer to create a first
+  handoff with `workflow:handoff`.
+- **No differences:** continue with step 3.
+- **Differences:** step 2.
 
-## 2. Abweichungen klären
+## 2. Clear up differences
 
-Die Übergabe ist eine Behauptung von gestern. Bei jedem Widerspruch gilt das Repository.
+The handoff is a claim from yesterday. In every contradiction, the repository wins.
 
-| Abweichung | Was tun |
+| Difference | What to do |
 | --- | --- |
-| Commits seit der Übergabe | Commit-Nachrichten und geänderte Dateien lesen. Belege der Übergabe gelten für diese Dateien nicht mehr. |
-| Anderer Branch | Fragen, auf welchem Branch gearbeitet werden soll. Nicht selbst wechseln, wenn nicht committete Änderungen vorliegen. |
-| Nicht committete Änderungen | Dem Menschen zeigen. Sie gehören entweder committet oder ausdrücklich verworfen; beides entscheidet er. |
-| Genannte Pfade fehlen | Nachsehen, ob umbenannt oder gelöscht. In der berichtigten Übergabe festhalten. |
-| Commit unbekannt | Nichts annehmen. Fragen, ob dies der richtige Klon ist. |
-| Belege bei ungesichertem Stand | Die Belege zählen nicht für `fertig`. Auf einem sauberen Stand neu erheben. |
+| Commits since the handoff | Read commit messages and changed files. The handoff's evidence no longer applies to these files. |
+| Different branch | Ask which branch to work on. Do not switch yourself if there are uncommitted changes. |
+| Uncommitted changes | Show them to the human. They are either committed or explicitly discarded; the human decides both. |
+| Named paths missing | Check whether renamed or deleted. Record it in the corrected handoff. |
+| Commit unknown | Assume nothing. Ask whether this is the right clone. |
+| Evidence in an unsaved state | The evidence does not count towards `done`. Collect it again on a clean state. |
 
-Hinweise des Skripts (kein Widerspruch, aber zu klären): eine Übergabe ohne Zeile
-„Arbeitsverzeichnis“ (ihre Belege gelten als „nicht geprüft“), Zeilen unter „Abschluss“
-ohne eines der fünf festen Wörter und Blockiertes ohne „Grund, braucht: …“.
+Notes from the script (no contradiction, but to be cleared up): a handoff without a line
+"Working tree" (its evidence counts as "not checked"), lines under "Outcome"
+without one of the five fixed words, and blocked items without "reason, needs: …".
 
-Führe danach den Prüfbefehl des Projekts aus (`pruefbefehl` in `.claude/workflow.json`),
-wenn seit der Übergabe etwas dazugekommen ist. Sein Ergebnis gilt für den jetzigen Stand.
+Then run the project's check command (`check_command` in `.claude/workflow.json`)
+if something was added since the handoff. Its result applies to the current state.
 
-Was der Mensch in der letzten Sitzung entschieden hat, bleibt gültig, auch wenn sich
-Dateien geändert haben. Entscheidungen werden nur von ihm zurückgenommen.
+What the human decided in the last session stays valid, even if files have
+changed. Decisions are only withdrawn by the human.
 
-## 3. Bericht und nächster Schritt
+## 3. Report and next step
 
-Nenne dem Menschen knapp:
+Tell the human briefly:
 
-- den Stand (Branch, Commit, Zustand laut Übergabe),
-- die Abweichungen und wie sie geklärt sind,
-- was offen ist und wer zuständig ist,
-- den nächsten Schritt aus der Übergabe, mit dem Skill, der ihn ausführt.
+- the state (branch, commit, status according to the handoff),
+- the differences and how they are cleared up,
+- what is open and who is responsible,
+- the next step from the handoff, with the skill that carries it out.
 
-Beginne nicht von selbst mit dem nächsten Schritt. Setup und Abgleich sind keine Freigabe
-für Umsetzung, Push oder Veröffentlichung. Lass den Schritt bestätigen.
+Do not start the next step on your own. Setup and reconciling are no approval
+for implementation, push or publication. Have the step confirmed.
 
-Gab es Abweichungen, schreibe mit `workflow:uebergabe` eine berichtigte Übergabe für den
-jetzigen Stand, bevor die Arbeit weitergeht. Die alte bleibt unverändert liegen.
+If there were differences, write a corrected handoff for the current state with
+`workflow:handoff` before the work continues. The old one stays unchanged.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

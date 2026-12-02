@@ -1,78 +1,78 @@
 ---
-name: sitzung-auswerten
-description: Wertet den Verlauf einer Claude-Code-Sitzung aus, wenn ein Skill nicht oder falsch ausgelöst hat, eine Rolle fehlte, ein Hook ablehnte oder ein Lauf anders verlief als beschrieben. Liefert eine Zeitleiste mit Zeilenbelegen, ordnet die Abweichung einer Ursache zu und hält sie als Rückmeldung fest. Verwenden nach einem misslungenen oder überraschenden Lauf, besonders bei Probeläufen. Nicht für Fehler im Code des Projekts: dafür fehlersuche.
+name: session-audit
+description: Evaluates the transcript of a Claude Code session when a skill did not trigger or triggered wrongly, a role was missing, a hook rejected something or a run went differently than described. Delivers a timeline with line evidence, assigns the difference to a cause and records it as feedback. Use after a failed or surprising run, especially in trial runs. Not for bugs in the project's code: use debugging for that.
 ---
 
-# Sitzung auswerten
+# Session audit
 
-Wenn ein Lauf schiefgeht, raten wir sonst die Ursache. Dieser Skill liest stattdessen den
-Verlauf der Sitzung und belegt mit Zeilen, was geschah: welcher Skill in der Liste stand
-und aufgerufen wurde, welche Rollen liefen, welcher Hook ablehnte, welches Werkzeug
-scheiterte. Er ändert nichts am Projekt und nichts am Plugin.
+When a run goes wrong, we otherwise guess the cause. Instead, this skill reads the
+session transcript and proves with lines what happened: which skill was in the list
+and was called, which roles ran, which hook rejected, which tool
+failed. It changes nothing in the project and nothing in the plugin.
 
-**Ergebnis:** `docs/sitzungen/<JJJJ-MM-TT>-<kurz-id>/auswertung.md` mit Zeitleiste,
-Abweichung, Ursache und Vorschlag, dazu eine Rückmeldung nach
-`${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`.
+**Result:** `docs/sessions/<YYYY-MM-DD>-<short-id>/audit.md` with timeline,
+difference, cause and proposal, plus feedback following
+`${CLAUDE_PLUGIN_ROOT}/evals/feedback.md`.
 
-## 1. Verlauf finden
+## 1. Find the transcript
 
-- Der Mensch nennt die Sitzung (Zeitpunkt, erster Auftrag oder Kennung). Ohne Angabe:
-  `python3 ${CLAUDE_PLUGIN_ROOT}/skills/sitzung-auswerten/scripts/sitzung_auswerten.py --liste <Projektordner>`
-  zeigt die letzten zehn Sitzungen; frag, welche gemeint ist. Die laufende Sitzung ist
-  meist nicht die gesuchte.
-- Lies den Verlauf nie vollständig in den Kontext. Er enthält Dateiinhalte, Ausgaben und
-  oft Persönliches.
+- The human names the session (time, first request or identifier). Without one:
+  `python3 ${CLAUDE_PLUGIN_ROOT}/skills/session-audit/scripts/session_audit.py --list <project folder>`
+  shows the last ten sessions; ask which one is meant. The current session is
+  usually not the one sought.
+- Never read the transcript completely into the context. It contains file contents, output and
+  often personal matters.
 
-## 2. Zeitleiste erzeugen
+## 2. Generate the timeline
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/sitzung-auswerten/scripts/sitzung_auswerten.py <verlauf.jsonl> \
-  --skill <betroffener Skill> --ziel docs/sitzungen/<Datum>-<kurz-id>/zeitleiste.md
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/session-audit/scripts/session_audit.py <transcript.jsonl> \
+  --skill <affected skill> --target docs/sessions/<date>-<short-id>/timeline.md
 ```
 
-Das Skript nennt je Eintrag die Zeile der Verlaufsdatei, Aufträge gekürzt, Skills,
-Slash-Befehle, Rollen mit Modell, Hooks mit Ergebnis, Fehler und Ablehnungen und die Zahl
-der Werkzeugaufrufe. Für eine Stelle, die mehr Kontext braucht, lies gezielt diese eine
-Zeile (`sed -n '<n>p'`), nicht die Umgebung.
+Per entry, the script names the line of the transcript file, requests shortened, skills,
+slash commands, roles with model, hooks with result, errors and rejections and the number
+of tool calls. For a spot that needs more context, read exactly that one
+line (`sed -n '<n>p'`), not its surroundings.
 
-## 3. Erwartung danebenlegen
+## 3. Lay the expectation beside it
 
-Die Erwartung kommt aus dem Plugin, nicht aus der Erinnerung:
+The expectation comes from the plugin, not from memory:
 
-- die Beschreibung des Skills im Kopf seiner `SKILL.md` (wann er auslösen soll und wann
-  nicht) und, für Skills nur für den Menschen, `disable-model-invocation`,
-- die Punkte des Skills in `${CLAUDE_PLUGIN_ROOT}/pruefung/probelauf.md` (G1 bis G9, N1 bis
-  N6 und die eigenen),
-- `.claude/workflow.json` des Projekts (Workflow, Module, abgeschaltete Phasen) und der
-  Plan der Phase, falls er im Verlauf steht.
+- the skill's description in the head of its `SKILL.md` (when it should trigger and when
+  not) and, for skills only for the human, `disable-model-invocation`,
+- the skill's points in `${CLAUDE_PLUGIN_ROOT}/evals/trial-run.md` (G1 to G9, N1 to
+  N6 and its own),
+- the project's `.claude/workflow.json` (workflow, modules, disabled phases) and the
+  phase plan, if it is in the transcript.
 
-## 4. Ursache zuordnen
+## 4. Assign the cause
 
-Je Abweichung genau eine Ursache, mit Zeile als Beleg:
+Per difference exactly one cause, with a line as evidence:
 
-| Ursache | Erkennbar an |
+| Cause | Recognisable by |
 | --- | --- |
-| nicht in der Liste | Skill fehlt in der Skill-Liste: Plugin aus, Teil-Plugin nicht installiert, Skill nur für den Menschen |
-| Beschreibung trifft nicht | Skill stand in der Liste, der Auftrag passte, kein Aufruf; oder ein anderer Skill wurde gewählt |
-| falscher Skill | Aufruf eines verwechselbaren Skills (siehe „Nicht für …“ in den Beschreibungen) |
-| Anweisung nicht befolgt | Skill aufgerufen, ein Schritt fehlt oder lief anders (Punkt aus `probelauf.md` nennen) |
-| Hook | Ablehnung oder Fehler eines Hooks; zu Recht (Regel griff) oder zu Unrecht |
-| Werkzeug oder Umgebung | Fehler eines Werkzeugs, fehlende Freigabe, fehlendes Programm |
-| Auftrag unklar | der Auftrag des Menschen ließ mehrere Lesarten zu |
+| not in the list | skill missing from the skill list: plugin off, sub-plugin not installed, skill only for the human |
+| description does not match | skill was in the list, the request fitted, no call; or a different skill was chosen |
+| wrong skill | call of a skill that is easy to confuse (see "Not for …" in the descriptions) |
+| instruction not followed | skill called, a step is missing or ran differently (name the point from `trial-run.md`) |
+| hook | rejection or error of a hook; rightly (rule applied) or wrongly |
+| tool or environment | error of a tool, missing approval, missing program |
+| request unclear | the human's request allowed several readings |
 
-Bleibt die Ursache offen, steht sie als „nicht feststellbar“ da, mit dem, was fehlt.
-Keine Vermutung als Ursache.
+If the cause stays open, it is listed as "not determinable", with what is missing.
+No guess as a cause.
 
-## 5. Festhalten
+## 5. Record
 
-- `auswertung.md`: Sitzung, Stand des Plugins (Version oder Commit), Programmversion,
-  Modell, Abweichung, Ursache mit Zeile, Vorschlag (Beschreibung schärfen, Schritt im
-  Skill klarer, Hook anpassen, Probelauf-Punkt ergänzen).
-- Rückmeldung nach `pruefung/rueckmeldung.md`: als Zeile im Protokoll von `probelauf.md`
-  oder als Eintrag im Backlog des Plugins. Eine Abweichung, die sich prüfen lässt, wird
-  zusätzlich ein bereinigtes Beispiel für die Auslöse-Probe (`pruefung/ausloesen.json`).
-- Die Zeitleiste ist bereinigt, so gut ein Muster das kann. Lies sie, bevor etwas davon
-  nach außen geht; ein Issue nur mit Zustimmung des Menschen.
+- `audit.md`: session, state of the plugin (version or commit), program version,
+  model, difference, cause with line, proposal (sharpen the description, make a step in the
+  skill clearer, adjust a hook, add a trial-run point).
+- Feedback following `evals/feedback.md`: as a line in the log of `trial-run.md`
+  or as an entry in the plugin's backlog. A difference that can be checked also becomes
+  a cleaned example for the trigger probe (`evals/triggers.json`).
+- The timeline is cleaned as well as a pattern can do it. Read it before anything of it
+  goes outside; an issue only with the human's consent.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

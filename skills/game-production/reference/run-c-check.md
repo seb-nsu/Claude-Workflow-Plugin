@@ -1,20 +1,20 @@
-# Spiel-Produktion, Lauf C. Nach dem Erzeugen: Prüfung
+# Game production, run C. After generating: check
 
-Gehört zu Schritt 2 im Skill `spiel-produktion`.
+Belongs to step 2 in the skill `game-production`.
 
-### C. Nach dem Erzeugen: Prüfung
+### C. After generating: check
 
-Gemeinsame Belege zuerst: automatische Prüfungen des Projekts (Größen, Palette, Formate,
-Lautstärke) über alle neuen Dateien, Kontaktbögen oder Aufnahmen im Spiel.
+Shared evidence first: the project's automatic checks (sizes, palette, formats,
+loudness) over all new files, contact sheets or recordings in the game.
 
-| Rolle | Aufgabe |
+| Role | Task |
 | --- | --- |
-| `technical-artist` | Stil, Perspektive, Größen, Kanten, Animationen im Spiel |
-| `game-audio-engineer` | Lautstärke, Schnitte, Schleifen, Zuordnung zum Spielzustand |
-| `evidence-collector` | Aufnahme oder Messwert zu jedem Fund |
-| `reality-checker` | prüft den Bericht |
+| `technical-artist` | style, perspective, sizes, edges, animations in the game |
+| `game-audio-engineer` | loudness, cuts, loops, assignment to the game state |
+| `evidence-collector` | recording or measured value for every finding |
+| `reality-checker` | checks the report |
 
-**Beleg in dieser Phase:** Bild oder Kontaktbogen, Messwert aus einem Prüfskript,
-Aufnahme im laufenden Spiel, Stelle im Stil-Dokument. Ton kann ein Agent nicht hören;
-geprüft werden Messwerte, Benennung und Zuordnung. Wie etwas klingt, beurteilt der Mensch,
-und der Bericht sagt das.
+**Evidence in this phase:** image or contact sheet, measured value from a check script,
+recording in the running game, location in the style document. An agent cannot hear sound;
+what is checked is measured values, naming and assignment. How something sounds is judged by the human,
+and the report says so.

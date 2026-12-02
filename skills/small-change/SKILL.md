@@ -1,71 +1,71 @@
 ---
-name: kleine-aenderung
-description: Kurzer Weg für eine kleine, klar umrissene Änderung wie einen Tippfehler, einen Fehler mit eindeutigem Fall oder eine kleine Korrektur. Eine Rolle setzt um, der Prüfbefehl läuft, eine frische Prüfrolle nimmt in Kurzform ab. Verwenden, wenn die Änderung höchstens etwa 50 Zeilen an einer Stelle umfasst und nichts Heikles berührt. Nicht für Arbeitspakete mit mehreren Stories: dafür team-entwicklung.
+name: small-change
+description: Short route for a small, clearly bounded change such as a typo, a bug with a clear case or a small correction. One role implements, the check command runs, a fresh review role gives a short acceptance. Use when the change covers at most about 50 lines in one place and touches nothing delicate. Not for work packages with several stories: use team-development for that.
 disable-model-invocation: true
 ---
 
-# Kleine Änderung
+# Small change
 
-> **Ohne Hooks unsicher:** Die Schreibrechte der Rollen setzen die Hooks des Plugins durch. Lädt ein Programm nur die Skills (zum Beispiel über das offene Plugin-Format), gelten sie nicht; dann jede Änderung vom Menschen prüfen lassen.
+> **Unsafe without hooks:** The roles' write access is enforced by the plugin's hooks. If a program loads only the skills (for example through the open plugin format), they do not apply; then have the human check every change.
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig, auch Belegpflicht und
-„Kein Fall, kein Befund“. Dieser Skill spart Rollen und Text, nicht Belege.
+Load the skill `workflow:blueprint` first. It applies completely, including mandatory evidence and
+"No case, no finding". This skill saves roles and text, not evidence.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase entwicklung`, bei einer Story
-zusätzlich `--ids <ID>`. Bei Fehlern startet nichts.
+**First the entry check** from the blueprint with `--phase development`, for a story
+also `--ids <ID>`. If there are errors, nothing starts.
 
-## 1. Passt der kurze Weg?
+## 1. Does the short route fit?
 
-Alle Punkte müssen zutreffen. Trifft einer nicht zu, sag das dem Menschen und schlage
-`/workflow:team-entwicklung` vor; der kurze Weg ist dann zu Ende.
+All points must apply. If one does not, tell the human and suggest
+`/workflow:team-development`; the short route then ends.
 
-- höchstens etwa 50 geänderte Zeilen an einer Stelle (eine Datei oder ein Modul),
-- kein neues Akzeptanzkriterium nötig: ein Tippfehler, eine Textkorrektur oder ein Fehler
-  mit eindeutigem Fall („diese Eingabe führt zu diesem falschen Ergebnis“),
-  ist der Fall noch unklar, zuerst `workflow:fehlersuche`,
-- nichts an Anmeldung, Rechten, Geld, Migrationen, öffentlichen Schnittstellen,
-  Geheimnissen oder Prüfkonfiguration,
-- kein Werkzeug, das Geld kostet.
+- at most about 50 changed lines in one place (one file or one module),
+- no new acceptance criterion needed: a typo, a text correction or a bug
+  with a clear case ("this input leads to this wrong result");
+  if the case is still unclear, first `workflow:debugging`,
+- nothing about sign-in, permissions, money, migrations, public interfaces,
+  secrets or check configuration,
+- no tool that costs money.
 
-Nenne dem Menschen in einem Satz, warum der kurze Weg passt, und den Fall.
+Tell the human in one sentence why the short route fits, and the case.
 
-## 2. Umsetzen
+## 2. Implement
 
-- **Fehler mit Fall:** Zuerst schreibt `workflow:testautor` einen Test, der den Fall
-  nachstellt und aus dem erwarteten Grund rot ist. Bei Tippfehlern und reinem Text
-  entfällt das.
-- **Kleiner Umbau oder kleine Leistungsverbesserung:** Es gilt der passende Weg aus
-  `${CLAUDE_PLUGIN_ROOT}/skills/team-entwicklung/referenz/wege.md`. Statt des roten Tests
-  schreibt der `testautor` Charakterisierungstests, die auf dem alten Stand grün sind,
-  oder die Teamleitung misst vorher. Ohne Test oder Messung vorher ist es kein kurzer Weg.
-- Dann setzt `workflow:umsetzer` um, auf der Stufe `guenstig`, mit dem Fall, dem Test und
-  der Stelle als Auftrag. Er ändert keinen Test.
-- Danach läuft der Prüfbefehl aus `.claude/workflow.json`, genau so, ohne Einengung. Bleibt
-  er nach zwei Anläufen rot, halte an und frage den Menschen.
-- Wächst der Diff über die Grenze aus Schritt 1 hinaus, halte an: Das ist keine kleine
-  Änderung mehr.
+- **Bug with a case:** First `workflow:test-author` writes a test that reproduces the
+  case and is red for the expected reason. For typos and pure text
+  this is dropped.
+- **Small refactor or small performance improvement:** The matching route from
+  `${CLAUDE_PLUGIN_ROOT}/skills/team-development/reference/routes.md` applies. Instead of the red test
+  the `test-author` writes characterisation tests that are green on the old state,
+  or the team lead measures beforehand. Without a test or a measurement beforehand it is not a short route.
+- Then `workflow:implementer` implements, on the tier `cheap`, with the case, the test and
+  the place as the brief. It changes no test.
+- Afterwards the check command from `.claude/workflow.json` runs, exactly as it is, without narrowing. If it
+  stays red after two attempts, stop and ask the human.
+- If the diff grows beyond the limit from step 1, stop: this is no longer a small
+  change.
 
-## 3. Abnahme in Kurzform
+## 3. Short acceptance
 
-- `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-abnahme/scripts/schwaechen.py` über den
-  Bereich der Änderung. Jeder Treffer ist ein Befund der Art `regel`; „nicht geprüft“
-  heißt nicht „sauber“.
-- `workflow:code-reviewer` als frischer Unteragent auf der Stufe `standard` liest Fall,
-  Test und Diff samt Aufrufern der geänderten Funktion und meldet Befunde mit Art und
-  Fall. Er schreibt nur seine Notiz.
-- Ein kritischer oder wichtiger Befund beendet den kurzen Weg: Befund dem Menschen zeigen
-  und `/workflow:team-entwicklung` oder `workflow:team-abnahme` vorschlagen.
+- `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-acceptance/scripts/weaknesses.py` over the
+  area of the change. Every hit is a finding of kind `rule`; "not checked"
+  does not mean "clean".
+- `workflow:code-reviewer` as a fresh subagent on the tier `standard` reads case,
+  test and diff together with the callers of the changed function and reports findings with kind and
+  case. It writes only its note.
+- A critical or major finding ends the short route: show the finding to the human
+  and suggest `/workflow:team-development` or `workflow:team-acceptance`.
 
-Ablage: `docs/entwicklung/<JJJJ-MM-TT>-klein-<kurzname>/` mit Fall, Ausgabe des
-Prüfbefehls, Ausgabe von `schwaechen.py` und der Notiz des Prüfers. Der Zustand heißt
-höchstens `fertig`, nie `abgenommen`.
+Storage: `docs/development/<YYYY-MM-DD>-small-<short-name>/` with case, output of the
+check command, output of `weaknesses.py` and the reviewer's note. The status is
+at most `done`, never `accepted`.
 
-## 4. Abschließen
+## 4. Close
 
-Committe mit einer Nachricht, die den Fall nennt. Pull Request nur auf Anweisung, dann als
-Entwurf mit Text aus einer Datei und ohne schließendes Schlüsselwort (die Hooks lehnen
-anderes ab). Melde dem Menschen in zwei, drei Sätzen: Fall, Änderung, Belege und was nicht
-geprüft wurde. Eine Übergabe mit `workflow:uebergabe` nur, wenn die Sitzung danach endet.
+Commit with a message that names the case. Pull request only on instruction, then as a
+draft with text from a file and without a closing keyword (the hooks reject
+anything else). Tell the human in two or three sentences: case, change, evidence and what was not
+checked. A handoff with `workflow:handoff` only if the session ends afterwards.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

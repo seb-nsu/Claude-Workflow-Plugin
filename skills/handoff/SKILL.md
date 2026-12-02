@@ -1,108 +1,108 @@
 ---
-name: uebergabe
-description: Schreibt am Ende einer Sitzung oder eines Laufs eine kurze Übergabe mit Stand, geänderten Pfaden, Belegen, Entscheidungen, offenen Punkten und dem nächsten Schritt, damit eine frische Sitzung ohne Rückfrage weitermachen kann. Verwenden nach jedem Team-Lauf, vor dem Schließen einer Sitzung oder wenn der Mensch "Übergabe", "Stand festhalten" oder "morgen weiter" sagt. Nicht für den Abschluss eines Pakets mit Dokumentation und Lessons Learned: dafür nachziehen.
+name: handoff
+description: At the end of a session or a run, writes a short handoff with state, changed paths, evidence, decisions, open items and the next step, so that a fresh session can carry on without asking back. Use after every team run, before closing a session or when the human says "handoff", "record the state" or "continue tomorrow". Not for closing a package with documentation and lessons learned: use retro for that.
 ---
 
-# Übergabe
+# Handoff
 
-Eine Übergabe ist das Gedächtnis zwischen zwei Sitzungen. Sie beschreibt, was ist, nicht
-was geplant war. Sie braucht kein Team: Die Hauptsitzung schreibt sie selbst.
+A handoff is the memory between two sessions. It describes what is, not
+what was planned. It needs no team: the main session writes it itself.
 
-**Ergebnis:** eine Datei `<notizordner>/uebergabe/<JJJJ-MM-TT>-<kurzname>.md` und die
-Datei `<notizordner>/uebergabe/AKTUELL.md`, die auf sie zeigt. `notizordner` steht in
-`.claude/workflow.json`; ohne Angabe gilt `docs`. **Schreibrecht:** nur dieser Ordner.
+**Result:** a file `<notes_dir>/handoff/<YYYY-MM-DD>-<short-name>.md` and the
+file `<notes_dir>/handoff/CURRENT.md`, which points to it. `notes_dir` is set in
+`.claude/workflow.json`; without a setting, `docs` applies. **Write access:** only this folder.
 
-## 1. Stand erheben
+## 1. Collect the state
 
-Erhebe den Stand aus dem Repository, nicht aus dem Gespräch:
+Collect the state from the repository, not from the conversation:
 
-- Branch und Commit (`git rev-parse --short HEAD`, `git rev-parse --abbrev-ref HEAD`).
-- Geänderte Pfade seit der letzten Übergabe oder seit dem Abzweig vom Hauptzweig.
-- Nicht committete Änderungen (`git status --porcelain`, ohne den Übergabeordner). Gibt es
-  welche, frage den Menschen, ob sie zuerst committet werden sollen. Bleiben sie, ist der
-  Commit kein Stand: Die Kopfzeile heißt dann `Arbeitsverzeichnis: ungesichert`, und alle
-  Belege gelten als „ungesicherter Stand“; sie zählen nicht für `fertig`.
-- Ergebnis des Prüfbefehls für genau diesen Commit. Lief er nicht, steht da „nicht
-  gelaufen“ und nicht „grün“.
+- Branch and commit (`git rev-parse --short HEAD`, `git rev-parse --abbrev-ref HEAD`).
+- Changed paths since the last handoff or since branching off the main branch.
+- Uncommitted changes (`git status --porcelain`, without the handoff folder). If there
+  are any, ask the human whether they should be committed first. If they remain, the
+  commit is not a state: the header line is then `Working tree: unsaved`, and all
+  evidence counts as "unsaved state"; it does not count towards `done`.
+- Result of the check command for exactly this commit. If it did not run, it says "not
+  run" and not "green".
 
-## 2. Schreiben
+## 2. Write
 
-Die Kopfzeilen haben eine feste Form, weil `workflow:weiter` sie liest:
-
-```markdown
-# Übergabe <JJJJ-MM-TT> – <worum es ging>
-
-- Stand: `<commit>` auf `<branch>`
-- Phase: <phase und Skill, zum Beispiel entwicklung (team-entwicklung)>
-- Arbeitsverzeichnis: <sauber | ungesichert>
-- Prüfbefehl: `<befehl>` → <grün | rot | nicht gelaufen>
-- Zustand: <in Arbeit | integriert | fertig | abgenommen | ausgeliefert | veröffentlicht>
-
-## Geändert
-
-- `<pfad>`: <was und warum, ein Halbsatz>
-
-## Belege
-
-- <Kriterium oder Aussage> → <Testname, Ausgabe, Aufnahme mit Pfad>
-
-## Entscheidungen
-
-- <Entscheidung>, getroffen von <Mensch | Teamleitung>, weil <Grund>
-
-## Abschluss
-
-- <ID>: <Erledigt | Teilweise erledigt | Nicht erledigt | Schon erledigt | Doppelt> – <Beleg oder Grund; bei Nicht erledigt: entschieden von …>
-
-## Offen
-
-- <Punkt>, zuständig: <Mensch | Rolle | nächste Sitzung>
-- blockiert: <Grund>, braucht: <was freischaltet>
-
-## Nächster Schritt
-
-<Ein Schritt, so genau, dass eine frische Sitzung ihn ohne Rückfrage ausführt: welcher
-Skill, mit welchen IDs, auf welchem Branch.>
-```
-
-Regeln für den Inhalt:
-
-- **Belege gelten für den genannten Stand.** Ein Testlauf von vor drei Commits ist kein
-  Beleg für den Stand der Übergabe. Fehlt die Zeile „Arbeitsverzeichnis“, gelten die Belege
-  als „nicht geprüft“.
-- **Abschluss mit festem Wort.** Jede Story, die in dieser Sitzung ihren Zustand geändert
-  hat, steht unter „Abschluss“ mit genau einem der fünf Wörter am Anfang (Bauplan,
-  „Abschluss einer Story“ in `referenz/abschluss-und-teilen.md`). Blockiertes steht unter „Offen“ in der Form
-  `blockiert: <Grund>, braucht: <was freischaltet>`.
-- **Zustände nicht vermischen.** `integriert` (im Branch zusammengeführt), `fertig`
-  (Kriterien belegt, Prüfbefehl grün), `abgenommen` (durch `workflow:team-abnahme` und den
-  Menschen), `ausgeliefert`, `veröffentlicht` sind fünf verschiedene Dinge.
-- **Nichts erfinden.** Kein Häkchen ohne Beleg, keine Entscheidung, die der Mensch nicht
-  getroffen hat, keine Abnahme, die nicht stattfand. Was nicht geprüft wurde, steht unter
-  „Offen“ als „nicht geprüft“.
-- **Kurz.** Eine Übergabe ist eine Seite. Einzelheiten stehen in den Notizordnern der
-  Läufe; die Übergabe verweist dorthin.
-- Keine Geheimnisse, keine persönlichen Angaben.
-
-## 3. Zeiger setzen
-
-Schreibe `AKTUELL.md` neu:
+The header lines have a fixed form because `workflow:resume` reads them:
 
 ```markdown
-# Aktueller Stand
+# Handoff <YYYY-MM-DD> – <what it was about>
 
-Neueste Übergabe: [<JJJJ-MM-TT>-<kurzname>](<JJJJ-MM-TT>-<kurzname>.md)
+- State: `<commit>` on `<branch>`
+- Phase: <phase and skill, for example development (team-development)>
+- Working tree: <clean | unsaved>
+- Check command: `<command>` → <green | red | not run>
+- Status: <in progress | integrated | done | accepted | shipped | released>
 
-Für eine frische Sitzung: `/workflow:weiter` ausführen. Der Skill gleicht diese Übergabe
-mit dem Repository ab und nennt den nächsten Schritt.
+## Changed
+
+- `<path>`: <what and why, half a sentence>
+
+## Evidence
+
+- <criterion or claim> → <test name, output, recording with path>
+
+## Decisions
+
+- <decision>, made by <human | team lead>, because <reason>
+
+## Outcome
+
+- <ID>: <Done | Partly done | Not done | Already done | Duplicate> – <evidence or reason; for Not done: decided by …>
+
+## Open
+
+- <item>, responsible: <human | role | next session>
+- blocked: <reason>, needs: <what unblocks it>
+
+## Next step
+
+<One step, so precise that a fresh session carries it out without asking back: which
+skill, with which IDs, on which branch.>
 ```
 
-Ältere Übergaben bleiben liegen. Sie sind der Verlauf des Projekts.
+Rules for the content:
 
-## 4. Melden
+- **Evidence applies to the named state.** A test run from three commits ago is no
+  evidence for the state of the handoff. If the line "Working tree" is missing, the evidence
+  counts as "not checked".
+- **Outcome with a fixed word.** Every story that changed its state in this session
+  is listed under "Outcome" with exactly one of the five words at the start (blueprint,
+  "Closing a story" in `reference/closing-and-splitting.md`). Blocked items go under "Open" in the form
+  `blocked: <reason>, needs: <what unblocks it>`.
+- **Do not mix states.** `integrated` (merged into the branch), `done`
+  (criteria backed by evidence, check command green), `accepted` (by `workflow:team-acceptance` and the
+  human), `shipped`, `released` are five different things.
+- **Invent nothing.** No tick without evidence, no decision the human did not
+  make, no acceptance that did not take place. What was not checked goes under
+  "Open" as "not checked".
+- **Short.** A handoff is one page. Details are in the notes folders of the
+  runs; the handoff points there.
+- No secrets, no personal data.
 
-Nenne dem Menschen in zwei, drei Sätzen: den Stand, was offen ist und den nächsten Schritt.
-Frage, ob die Übergabe committet werden soll, wenn das Projekt seine Notizen versioniert.
+## 3. Set the pointer
+
+Write `CURRENT.md` anew:
+
+```markdown
+# Current state
+
+Newest handoff: [<YYYY-MM-DD>-<short-name>](<YYYY-MM-DD>-<short-name>.md)
+
+For a fresh session: run `/workflow:resume`. The skill reconciles this handoff
+with the repository and names the next step.
+```
+
+Older handoffs stay where they are. They are the history of the project.
+
+## 4. Report
+
+Tell the human in two or three sentences: the state, what is open and the next step.
+Ask whether the handoff should be committed if the project versions its notes.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

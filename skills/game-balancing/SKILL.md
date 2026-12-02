@@ -1,74 +1,74 @@
 ---
-name: spiel-balancing
-description: Begründet und prüft die Zahlenwerte eines Spiels. Jeder Wert bekommt eine Herleitung, Simulationsläufe zeigen, ob Wirtschaft und Fortschritt stabil sind, und was nur ein Spieltest klären kann, wird als Annahme ausgewiesen. Verwenden bei Wirtschaftssimulationen, Fortschrittssystemen, nach einem Spieltest oder wenn Werte geändert werden sollen.
+name: game-balancing
+description: Justifies and checks a game's numeric values. Every value gets a derivation, simulation runs show whether economy and progression are stable, and what only a playtest can clear up is marked as an assumption. Use for economy simulations, progression systems, after a playtest or when values are to be changed.
 ---
 
-# Spiel-Balancing
+# Game balancing
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig.
+Load the skill `workflow:blueprint` first. It applies completely.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase balancing`.
+**First the entry check** from the blueprint with `--phase balancing`.
 
-**Ergebnis:** `docs/balancing/<JJJJ-MM-TT>/bericht.md` mit Vorschlägen für Werte, jeder
-mit Herleitung und Simulationsbeleg. **Schreibrecht:** nur Notizen und Belege. Die Werte
-selbst ändert danach `/workflow:team-entwicklung`, an dem Ort, den das Projekt dafür hat
-(Datenblatt, Konfiguration), nie im Code.
+**Result:** `docs/balancing/<YYYY-MM-DD>/report.md` with proposals for values, each
+with derivation and simulation evidence. **Write access:** only notes and evidence. The values
+themselves are changed afterwards by `/workflow:team-development`, at the place the project has for them
+(data sheet, configuration), never in the code.
 
-Simulationen zeigen, ob eine Wirtschaft kippt. Ob das Spiel Spaß macht, zeigen sie nicht.
-Dieser Skill hält beides auseinander.
+Simulations show whether an economy tips over. Whether the game is fun, they do not show.
+This skill keeps the two apart.
 
-## 1. Rahmen
+## 1. Frame
 
-- **Werte und ihr Ort:** Datenblatt, Konfigurationsdateien, Tabellen.
-- **Zielkurven:** Was soll wann erreichbar sein (erstes Erfolgserlebnis, Mitte, Endspiel)?
-  Fehlen sie, kläre sie mit dem Menschen, bevor Rollen starten.
-- **Simulationswerkzeuge des Projekts** (Bots, Probeläufe, Tabellenrechner) mit Aufruf.
-  Gibt es keine, ist ihr Fehlen der erste Befund; schlage ein kleines Skript vor.
-- **Befunde aus dem letzten Spieltest** (F-IDs), falls vorhanden.
+- **Values and their place:** data sheet, configuration files, tables.
+- **Target curves:** what should be reachable when (first success, middle, endgame)?
+  If they are missing, clarify them with the human before roles start.
+- **The project's simulation tools** (bots, trial runs, spreadsheet calculators) with their call.
+  If there are none, their absence is the first finding; suggest a small script.
+- **Findings from the last playtest** (F-IDs), if any.
 
-## 2. Gemeinsame Belege
+## 2. Shared evidence
 
-Führe die Simulationen einmal für den geprüften Stand aus und lege die Ergebnisse unter
-`belege/gemeinsam/` ab: Verlauf von Geld und Fortschritt je Spielertyp, Zeitpunkte der
-Meilensteine, Anteil gescheiterter Läufe. Feste Seeds, damit der Lauf wiederholbar ist.
+Run the simulations once for the state under check and store the results under
+`evidence/shared/`: course of money and progression per player type, times of the
+milestones, share of failed runs. Fixed seeds so that the run can be repeated.
 
-## 3. Rollen
+## 3. Roles
 
-| Rolle | Aufgabe |
+| Role | Task |
 | --- | --- |
-| `economy-designer` | je Währung Quellen und Senken, Verhältnis im Zeitverlauf, Werte ohne Begründung, Spielertypen |
-| `statistician` | Reichen die Läufe für die Aussage? Streuung, Ausreißer, Effektgröße statt Einzelwert |
-| `game-designer` | Passen die Verläufe zu den Zielkurven und zur Kernschleife? Dominante Strategien? |
-| `reality-checker` | prüft den Bericht gegen die Simulationsdaten |
+| `economy-designer` | per currency sources and sinks, ratio over time, values without a reason, player types |
+| `statistician` | Are the runs enough for the claim? Spread, outliers, effect size instead of a single value |
+| `game-designer` | Do the courses match the target curves and the core loop? Dominant strategies? |
+| `reality-checker` | checks the report against the simulation data |
 
-**Beleg in dieser Phase:** Simulationsergebnis als abgelegte Datei mit Seed und Befehl,
-Formel mit Fundstelle in der Spezifikation (Regel-ID), Protokoll eines Spieltests.
+**Evidence in this phase:** simulation result as a stored file with seed and command,
+formula with location in the specification (rule ID), log of a playtest.
 
-## 4. Bericht
+## 4. Report
 
 ```markdown
-## Zustand
-| Kennzahl | Ziel | Ist (Median, Spanne über n Läufe) | Beleg |
+## State
+| Metric | Target | Actual (median, range over n runs) | Evidence |
 
-## Vorschläge
-| Wert (Ort) | alt | neu | Herleitung (Regel-ID, Zielkurve) | Simulationsbeleg vorher/nachher |
+## Proposals
+| Value (place) | old | new | Derivation (rule ID, target curve) | Simulation evidence before/after |
 
-## Nur im Spieltest klärbar
-| A-ID | Annahme | wie der Spieltest sie prüft |
+## Only clearable in a playtest
+| A-ID | Assumption | how the playtest checks it |
 
-## Nicht geprüft
+## Not checked
 ```
 
-- Kein Vorschlag ohne Vorher-Nachher-Lauf.
-- Eine Änderung je Lauf, sonst ist die Wirkung nicht zuzuordnen.
-- Alles, was Spielgefühl betrifft (zu schwer, zu langsam, langweilig), geht als Annahme
-  an `/workflow:team-pilot` und wird hier nicht entschieden.
+- No proposal without a before-and-after run.
+- One change per run, otherwise the effect cannot be attributed.
+- Everything that concerns the feel of the game (too hard, too slow, boring) goes as an assumption
+  to `/workflow:team-pilot` and is not decided here.
 
-## 5. Übergabe
+## 5. Handoff
 
-An `/workflow:team-entwicklung`: die bestätigten Vorschläge als Arbeitspaket. Golden-Tests
-und Simulationsgrenzen, die sich dadurch ändern, nennt der Bericht ausdrücklich, damit
-niemand Erwartungswerte still anpasst.
+To `/workflow:team-development`: the confirmed proposals as a work package. Golden tests
+and simulation limits that change as a result are named explicitly in the report, so that
+nobody adjusts expected values silently.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

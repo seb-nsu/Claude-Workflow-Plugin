@@ -1,71 +1,71 @@
 ---
-name: spiel-produktion
-description: Plant, erzeugt und prüft die Inhalte eines Spiels, also Grafiken, Posen, Animationen, Ton, Musik und Texte. Erstellt Prompts und Listen nach dem Stil des Projekts, erzeugt aus Startbildern des Menschen Posen, Bewegungen und Sprite-Sheets mit den Werkzeugen des Rechners, prüft fertige Dateien gegen Stil und Technik und hält fest, was mit welchem Werkzeug erzeugt wurde. Verwenden vor dem Erzeugen von Grafiken oder Ton, zum Erzeugen selbst, beim Prüfen gelieferter Dateien und für die Durchsicht eines Stil- oder Audio-Dokuments.
+name: game-production
+description: Plans, generates and checks a game's content, that is graphics, poses, animations, sound, music and texts. Creates prompts and lists in the project's style, generates poses, motion and sprite sheets from the human's starting images with the machine's tools, checks finished files against style and technology and records what was generated with which tool. Use before generating graphics or sound, for the generation itself, when checking delivered files and for reviewing a style or audio document.
 disable-model-invocation: true
 ---
 
-# Spiel-Produktion
+# Game production
 
-> **Kosten:** Dieser Skill kann kostenpflichtige Werkzeuge aus dem Katalog auslösen. Vor jedem Aufruf nennt er Anzahl und Kosten und wartet auf die Freigabe des Menschen.
+> **Costs:** This skill can trigger paid tools from the catalog. Before every call it names the number and the cost and waits for the human's approval.
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig.
+Load the skill `workflow:blueprint` first. It applies completely.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase produktion`.
+**First the entry check** from the blueprint with `--phase production`.
 
-**Ergebnis:** je Lauf `docs/produktion/<JJJJ-MM-TT>/` mit Auftragsliste oder Prüfbericht.
-**Schreibrecht:** Rollen schreiben nur Notizen und Belege. Prompt-Quellen, Listen und
-Dateien ändert die Teamleitung oder `/workflow:team-entwicklung`.
+**Result:** per run `docs/production/<YYYY-MM-DD>/` with an order list or a check report.
+**Write access:** roles write only notes and evidence. Prompt sources, lists and
+files are changed by the team lead or `/workflow:team-development`.
 
-Den Einbau ins Spiel macht `/workflow:team-entwicklung`. Dieser Skill sorgt dafür, dass
-das Richtige erzeugt wird, erzeugt es mit den Werkzeugen des Rechners und sorgt dafür,
-dass nur Geprüftes dort ankommt.
+Building it into the game is done by `/workflow:team-development`. This skill makes sure that
+the right thing is generated, generates it with the machine's tools and makes sure
+that only checked content arrives there.
 
-## 1. Rahmen
+## 1. Frame
 
-Lies zuerst die Dateien, die der Plan der Eingangsprüfung unter „Vorgehen des Projekts“
-nennt (`anleitungen.produktion`). Dort steht, wie dieses Projekt mit seinen Werkzeugen
-arbeitet, welche Wege gescheitert sind und was es kostet. Was dort steht, geht den
-allgemeinen Abläufen in diesem Skill vor. Dann die Dokumente, die den Stil festlegen
-(Grafik-Stil, Prompt-Bausteine, Audio-Dokument). Sie gehen jeder Rolle vor. Stelle fest:
+First read the files that the plan of the entry check names under "The project's approach"
+(`guides.production`). They state how this project works with its tools,
+which routes have failed and what it costs. What is written there takes precedence over the
+general procedures in this skill. Then the documents that set the style
+(graphics style, prompt building blocks, audio document). They take precedence over every role. Determine:
 
-- Welche Dateien sind **erzeugt** und werden nie von Hand bearbeitet? Sie gehören unter
-  `gesperrt` in `.claude/workflow.json`; nur ihre Quellen werden geändert.
-- Wo liegt die eine Liste offener Inhalte? Gibt es mehrere, ist das der erste Befund.
-- Welche festen Maße gelten (Auflösung, Palette, Größen, Lautstärke, Formate)?
-- Was verlangt die Veröffentlichung (KI-Offenlegung, Lizenzen, Protokoll der Erzeugung)?
+- Which files are **generated** and are never edited by hand? They belong under
+  `locked` in `.claude/workflow.json`; only their sources are changed.
+- Where is the one list of open content? If there are several, that is the first finding.
+- Which fixed dimensions apply (resolution, palette, sizes, loudness, formats)?
+- What does publication require (AI disclosure, licences, generation log)?
 
-Womit erzeugt und bearbeitet wird, steht nicht in diesem Skill, sondern im Plan der
-Eingangsprüfung: Das Projekt nennt unter `faehigkeiten.produktion` die Fähigkeiten, der
-Katalog des Rechners das Werkzeug dazu. Es gelten die Regeln „Fähigkeiten und Werkzeuge“
-im Bauplan, vor allem: kostenpflichtige Aufrufe nur nach Freigabe mit genannter Anzahl,
-und fehlt ein Werkzeug, wird aus der Auftragsliste eine Liste für den Menschen.
+What is used to generate and edit is not in this skill but in the plan of the
+entry check: the project names the capabilities under `capabilities.production`, the
+machine's catalog the tool for each. The rules "Capabilities and tools"
+in the blueprint apply, above all: paid calls only after approval with the number named,
+and if a tool is missing, the order list becomes a list for the human.
 
-## 2. Drei Arten von Lauf
+## 2. Three kinds of run
 
-Kläre mit dem Menschen, welcher Lauf ansteht, und lies dann nur dessen Datei in diesem
-Skill-Ordner. Sie enthält Rollen, Ablauf und Belege des Laufs.
+Clarify with the human which run is due, and then read only its file in this
+skill folder. It contains the roles, the procedure and the evidence of the run.
 
-| Lauf | Wann | Datei |
+| Run | When | File |
 | --- | --- | --- |
-| A. Vor dem Erzeugen: Aufträge | Prompts, Maße und Listen, bevor etwas erzeugt wird | `referenz/lauf-a-auftraege.md` |
-| B. Erzeugen | Aufträge aus Lauf A mit den Werkzeugen des Rechners erzeugen, nach Kostenliste und Freigabe | `referenz/lauf-b-erzeugen.md` |
-| C. Nach dem Erzeugen: Prüfung | gelieferte oder erzeugte Dateien gegen Stil und Technik prüfen | `referenz/lauf-c-pruefung.md` |
+| A. Before generating: briefs | prompts, dimensions and lists before anything is generated | `reference/run-a-briefs.md` |
+| B. Generate | generate the briefs from run A with the machine's tools, after cost list and approval | `reference/run-b-generate.md` |
+| C. After generating: check | check delivered or generated files against style and technology | `reference/run-c-check.md` |
 
-Die Reihenfolge ist A, B, C. Eingebaut wird erst nach Lauf C und dem OK des Menschen.
+The order is A, B, C. Building in happens only after run C and the human's OK.
 
-## 3. Regeln
+## 3. Rules
 
-- Kein Bild mit echten Personen, geschützten Figuren oder Marken; Parodie nur nach den
-  Regeln des Projekts.
-- Jede Erzeugung wird im Protokoll des Projekts festgehalten (Werkzeug, Datum, Prompt-ID),
-  wenn die Veröffentlichung das verlangt.
-- Erkenntnisse zu Werkzeugen („dieser Begriff wird blockiert“, „diese Ansicht gelingt
-  nicht“) gehen als Vorschlag in die Lessons Learned, nicht nur in den Prompt.
+- No image with real people, protected characters or brands; parody only after the
+  project's rules.
+- Every generation is recorded in the project's log (tool, date, prompt ID)
+  if publication requires it.
+- Insights about tools ("this term is blocked", "this view does not
+  succeed") go as a proposal into the lessons learned, not only into the prompt.
 
-## 4. Übergabe
+## 4. Handoff
 
-An `/workflow:team-entwicklung`: die geprüften Dateien mit ihren IDs als Arbeitspaket für
-den Einbau. Funde der Prüfung, die neue Dateien brauchen, gehen zurück in Lauf A.
+To `/workflow:team-development`: the checked files with their IDs as a work package for
+building them in. Findings of the check that need new files go back into run A.
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

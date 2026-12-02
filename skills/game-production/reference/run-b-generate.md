@@ -1,34 +1,34 @@
-# Spiel-Produktion, Lauf B. Erzeugen
+# Game production, run B. Generate
 
-Gehört zu Schritt 2 im Skill `spiel-produktion`.
+Belongs to step 2 in the skill `game-production`.
 
-### B. Erzeugen
+### B. Generate
 
-Die Teamleitung erzeugt die Aufträge aus Lauf A mit den Werkzeugen aus dem Plan. Eingabe
-sind die Startbilder, die der Mensch liefert (Konzeptblatt, Hintergrund, Gegenstand),
-als Original-PNG im Grafikordner des Projekts; Bildschirmfotos und JPEG zurückgeben.
+The team lead generates the briefs from run A with the tools from the plan. Input
+are the starting images the human delivers (concept sheet, background, item),
+as original PNG in the project's graphics folder; return screenshots and JPEG.
 
-Vorher eine Kostenliste: je Auftrag Werkzeug, Anzahl der Aufrufe mit Wiederholungen,
-Kosten, Summe. Erst nach der Freigabe als Satz (Regel im Bauplan) erzeugen, in Stapeln,
-und nach jedem Stapel die verbrauchten Kosten nennen. Vorhandenes zuerst wiederverwenden
-(Rigs, Clips, Modelle, frühere Posen), bevor neu erzeugt wird.
+Beforehand a cost list: per brief tool, number of calls with repetitions,
+cost, total. Generate only after approval as a sentence (rule in the blueprint), in batches,
+and name the costs used after every batch. Reuse what exists first
+(rigs, clips, models, earlier poses) before generating anew.
 
-Üblicher Weg für eine Figur, wenn das Projekt keinen eigenen nennt:
+Usual route for a character if the project names none of its own:
 
-| Schritt | Fähigkeit | Ergebnis |
+| Step | Capability | Result |
 | --- | --- | --- |
-| 1. Startbild prüfen | – | Größe, Hintergrund, Blickrichtung, freigegebenes Konzeptblatt |
-| 2. Posen | `bild-erzeugen`, `bild-bearbeiten` | Posenbogen mit höchstens vier Schlüsselposen, Vorlage ist das Konzeptblatt, nicht das Spiel-Sprite |
-| 3. Bewegung | `3d-modell`, `3d-rig`, `bewegung-3d` | Rig der Figur oder ein vorhandenes mit gleichem Skelett, Clip aus der Bibliothek |
-| 4. Timing und Winkel | `3d-auslesen`, `3d-rendern` | Winkel je Knochen und Bild, Seitenansicht als Vorlage |
-| 5. Bilder | `pixel-bearbeiten` und die Skripte des Projekts | Einzelbilder aus dem gemalten Sprite, Bewegung aus dem Clip; Aussehen kommt nie aus dem 3D-Modell |
-| 6. Sheet | `sprite-export` | Sprite-Sheet und Animation in den Maßen des Projekts |
-| 7. Selbstprüfung | Prüfskripte des Projekts | Umriss, Beine, Löcher, Palette, Größe; Kontaktbogen und GIF |
+| 1. Check the starting image | – | size, background, viewing direction, approved concept sheet |
+| 2. Poses | `image-generate`, `image-edit` | pose sheet with at most four key poses, the template is the concept sheet, not the game sprite |
+| 3. Motion | `3d-model`, `3d-rig`, `3d-motion` | rig of the character or an existing one with the same skeleton, clip from the library |
+| 4. Timing and angles | `3d-read`, `3d-render` | angle per bone and frame, side view as template |
+| 5. Frames | `pixel-edit` and the project's scripts | single frames from the painted sprite, motion from the clip; appearance never comes from the 3D model |
+| 6. Sheet | `sprite-export` | sprite sheet and animation in the project's dimensions |
+| 7. Self-check | the project's check scripts | outline, legs, holes, palette, size; contact sheet and GIF |
 
-Tiere und Figuren ohne passendes Skelett: Schlüsselposen Bild für Bild aus Schritt 2,
-Zwischenbilder gemalt oder per Skript. Fehlt eine Fähigkeit auf dem Rechner, wird der
-Schritt zur Liste für den Menschen (Bauplan), der Rest läuft weiter.
+Animals and characters without a matching skeleton: key poses frame by frame from step 2,
+in-between frames painted or by script. If a capability is missing on the machine, the
+step becomes a list for the human (blueprint), the rest carries on.
 
-Jede erzeugte Datei bekommt die ID aus der Auftragsliste im Namen und eine Zeile im
-Protokoll der Erzeugung. Dem Menschen zeigt die Teamleitung Kontaktbogen und GIF,
-eingebaut wird erst nach Lauf C und seinem OK.
+Every generated file gets the ID from the order list in its name and a line in the
+generation log. The team lead shows the human contact sheet and GIF;
+building in happens only after run C and their OK.

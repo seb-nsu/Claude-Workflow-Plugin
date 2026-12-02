@@ -1,179 +1,179 @@
-# Genre-Bausteine
+# Genre building blocks
 
-Je Genre die Fragen, die das Spiel prägen, mit der üblichen Antwort als Ausgangspunkt. Die
-Teamleitung nutzt den passenden Baustein in Schritt 1 als Fragenliste und weicht bewusst
-ab, wo das Spiel anders sein soll. Jede Abweichung gehört mit Grund ins Design-Dokument.
+Per genre the questions that shape the game, with the usual answer as a starting point. The
+team lead uses the matching building block in step 1 as a list of questions and departs deliberately
+where the game is meant to be different. Every departure goes into the design document with a reason.
 
-Aufbau und Idee stammen aus den Genre-Bausteinen von Claude-Code-Game-Studios (MIT, siehe
-`quellen/weitere-quellen.md` im Plugin). Die Texte hier sind neu geschrieben und auf die
-Arbeit mit Regel-IDs und Annahmen zugeschnitten.
+Structure and idea come from the genre building blocks of Claude-Code-Game-Studios (MIT, see
+`sources/other-sources.md` in the plugin). The texts here are newly written and tailored to
+working with rule IDs and assumptions.
 
-Fehlt ein Genre, schreibe für das Projekt einen eigenen Baustein nach demselben Muster und
-lege ihn zu den Design-Dokumenten.
+If a genre is missing, write a building block of your own for the project after the same pattern and
+put it with the design documents.
 
-## Management und Tycoon
+## Management and tycoon
 
-**Entscheidungen, die das Spiel prägen**
+**Decisions that shape the game**
 
-- Was führt der Spieler? Ein Ort, den er einrichtet (üblich) · eine Kette, deren
-  Verhältnisse das Rätsel sind · ein Unternehmen, das über Menüs und Berichte geführt wird.
-- Was steht auf dem Spiel? Das Geld kann ausgehen (üblich) · Wertung nach fester Zeit ohne
-  Scheitern · Sandkasten.
-- Wie geht es voran? Neues wird durch Ziele freigeschaltet (üblich) · neuer Standort mit
-  Vorteilen aus dem alten · feste Szenarien.
-- Wie vergeht die Zeit? In Tagen oder Quartalen mit Abschluss (üblich) · durchlaufend.
+- What does the player run? A place they furnish (usual) · a chain whose
+  ratios are the puzzle · a company run through menus and reports.
+- What is at stake? Money can run out (usual) · scoring after a fixed time without
+  failure · sandbox.
+- How does it progress? New things are unlocked by goals (usual) · new site with
+  advantages from the old one · fixed scenarios.
+- How does time pass? In days or quarters with a close (usual) · continuously.
 
-**Was der Spieler immer sehen muss**
+**What the player must always see**
 
-- Einnahmen und Ausgaben, jede mit ihrer Herkunft. Er muss erkennen können, warum das
-  Geld gesunken ist.
-- Ein Ziel für jetzt, eines für den Abschnitt, eines für die Partie.
-- Wo es hakt: Warteschlangen, Leerlauf, Engpässe sind sichtbar, bevor ein Bericht sie nennt.
+- Income and expenses, each with its origin. They must be able to tell why the
+  money went down.
+- One goal for now, one for the section, one for the game.
+- Where it is stuck: queues, idle time, bottlenecks are visible before a report names them.
 
-**Regeln, die eine ID brauchen**
+**Rules that need an ID**
 
-- Jede Geldquelle und jede Geldsenke, mit Formel.
-- Was eine Entscheidung sofort kostet und was sie laufend kostet.
-- Wann und wodurch etwas freigeschaltet wird.
-- Verhalten von Rivalen oder Markt, falls vorhanden, als Regel und nicht als Stimmung.
-- Was beim Abschluss eines Abschnitts berechnet und gespeichert wird.
+- Every money source and every money sink, with a formula.
+- What a decision costs at once and what it costs on an ongoing basis.
+- When and by what something is unlocked.
+- Behaviour of rivals or the market, if any, as a rule and not as a mood.
+- What is calculated and saved when a section closes.
 
-**Annahmen für den Spieltest**
+**Assumptions for the playtest**
 
-- Der Spieler findet den nächsten Engpass selbst.
-- Die erste Erweiterung fühlt sich verdient an und kommt nicht zu früh.
-- Nach einem Fehlkauf will der Spieler weitermachen und nicht neu starten.
+- The player finds the next bottleneck on their own.
+- The first expansion feels earned and does not come too early.
+- After a bad purchase the player wants to carry on and not start again.
 
-**Zuerst weglassen:** Personal mit eigenen Bedürfnissen, Forschungsbäume, mehrere
-Währungen, Kredite, mehrere Standorte, Szenario-Editor.
+**Leave out first:** staff with their own needs, research trees, several
+currencies, loans, several sites, scenario editor.
 
-## Idle und inkrementell
+## Idle and incremental
 
-**Entscheidungen, die das Spiel prägen**
+**Decisions that shape the game**
 
-- Was tut der Spieler aktiv? Klicken oder antippen am Anfang, dann kaufen und umschichten
-  (üblich) · nur Entscheidungen, kein Klicken.
-- Läuft es weiter, wenn das Spiel zu ist? Ja, mit Obergrenze (üblich) · nein.
-- Gibt es einen Neustart mit dauerhaftem Vorteil? Ja, ab einem klaren Punkt (üblich) · nein.
-- Gibt es ein Ende? Ein Ziel, das die Partie abschließt · offen.
+- What does the player do actively? Click or tap at the start, then buy and rearrange
+  (usual) · only decisions, no clicking.
+- Does it keep running when the game is closed? Yes, with a cap (usual) · no.
+- Is there a restart with a permanent advantage? Yes, from a clear point (usual) · no.
+- Is there an end? A goal that closes the game · open.
 
-**Was der Spieler immer sehen muss**
+**What the player must always see**
 
-- Was er pro Sekunde bekommt und was der nächste Kauf daran ändert.
-- Wie weit der nächste erreichbare Kauf entfernt ist, als Zeit und nicht nur als Zahl.
-- Nach einer Pause: was in der Abwesenheit passiert ist.
+- What they get per second and what the next purchase changes about it.
+- How far away the next reachable purchase is, as time and not only as a number.
+- After a break: what happened during the absence.
 
-**Regeln, die eine ID brauchen**
+**Rules that need an ID**
 
-- Die Kostenkurve jedes Kaufs und die Ertragskurve jeder Quelle, als Formel.
-- Die Obergrenze für Ertrag in Abwesenheit.
-- Was ein Neustart behält, was er löscht und wie der dauerhafte Vorteil berechnet wird.
-- Darstellung großer Zahlen und der Punkt, an dem die Rechengenauigkeit endet.
+- The cost curve of every purchase and the yield curve of every source, as a formula.
+- The cap for yield during absence.
+- What a restart keeps, what it deletes and how the permanent advantage is calculated.
+- Display of large numbers and the point where numeric precision ends.
 
-**Annahmen für den Spieltest**
+**Assumptions for the playtest**
 
-- Es gibt in den ersten Minuten keine Wartezeit ohne Entscheidung.
-- Der erste Neustart fühlt sich wie ein Gewinn an, nicht wie ein Verlust.
-- Der Spieler kommt nach einer Pause von selbst zurück.
+- In the first minutes there is no waiting time without a decision.
+- The first restart feels like a gain, not like a loss.
+- The player comes back on their own after a break.
 
-**Zuerst weglassen:** mehrere Neustart-Ebenen, Ereignisse mit Zeitlimit, Automatisierung
-der Automatisierung, Bestenlisten.
+**Leave out first:** several restart layers, events with a time limit, automation
+of the automation, leaderboards.
 
-## Aufbau- und Kolonie-Simulation
+## City-building and colony simulation
 
-**Entscheidungen, die das Spiel prägen**
+**Decisions that shape the game**
 
-- Wen steuert der Spieler? Er setzt Aufträge, die Bewohner führen sie aus (üblich) · er
-  steuert direkt.
-- Was bedroht die Siedlung? Mangel, der sich ankündigt (üblich) · Angriffe · nichts.
-- Wie fein sind die Bewohner? Namen und wenige Bedürfnisse (üblich) · anonyme Masse ·
-  ausgearbeitete Einzelne.
-- Wie endet eine Partie? Ziel erreicht · offen · Untergang als Teil der Geschichte.
+- Whom does the player control? They set orders, the inhabitants carry them out (usual) · they
+  control directly.
+- What threatens the settlement? Shortage that announces itself (usual) · attacks · nothing.
+- How detailed are the inhabitants? Names and few needs (usual) · anonymous mass ·
+  elaborate individuals.
+- How does a game end? Goal reached · open · downfall as part of the story.
 
-**Was der Spieler immer sehen muss**
+**What the player must always see**
 
-- Vorräte mit Richtung: steigt, fällt, reicht noch wie lange.
-- Wer gerade nichts tun kann und warum.
-- Die nächste Bedrohung, bevor sie eintrifft.
+- Stocks with direction: rising, falling, enough for how long.
+- Who cannot do anything right now and why.
+- The next threat, before it arrives.
 
-**Regeln, die eine ID brauchen**
+**Rules that need an ID**
 
-- Verbrauch und Erzeugung je Bewohner und Gebäude.
-- Die Reihenfolge, in der Aufträge vergeben werden, und was bei Gleichstand gilt.
-- Auslöser, Vorwarnzeit und Wirkung jeder Bedrohung.
-- Was passiert, wenn ein Bedürfnis nicht erfüllt wird, in Stufen.
+- Consumption and production per inhabitant and building.
+- The order in which orders are assigned, and what applies in a tie.
+- Trigger, warning time and effect of every threat.
+- What happens when a need is not met, in stages.
 
-**Annahmen für den Spieltest**
+**Assumptions for the playtest**
 
-- Der Spieler versteht ohne Erklärung, warum ein Bewohner untätig ist.
-- Ein Rückschlag wird als eigene Fehlentscheidung gelesen, nicht als Willkür.
-- Die Siedlung bleibt bei doppelter Größe überschaubar.
+- The player understands without explanation why an inhabitant is idle.
+- A setback is read as one's own bad decision, not as arbitrariness.
+- The settlement stays manageable at double the size.
 
-**Zuerst weglassen:** Beziehungen zwischen Bewohnern, Handel mit anderen Siedlungen,
-Jahreszeiten mit eigenen Regeln, Kampf im Einzelnen, Geländeverformung.
+**Leave out first:** relationships between inhabitants, trade with other settlements,
+seasons with their own rules, detailed combat, terrain deformation.
 
-## Fabrik und Automation
+## Factory and automation
 
-**Entscheidungen, die das Spiel prägen**
+**Decisions that shape the game**
 
-- Was ist das Rätsel? Verhältnisse und Durchsatz (üblich) · Platz · Reihenfolge.
-- Gibt es Druck von außen? Nein, der Spieler setzt das Tempo (üblich) · Gegner · Fristen.
-- Wie wächst die Fabrik? Neue Stufen brauchen die Erzeugnisse der alten (üblich).
-- Muss alte Technik ersetzt werden? Sie bleibt nützlich (üblich) · sie wird überholt.
+- What is the puzzle? Ratios and throughput (usual) · space · order.
+- Is there pressure from outside? No, the player sets the pace (usual) · enemies · deadlines.
+- How does the factory grow? New stages need the products of the old ones (usual).
+- Must old technology be replaced? It stays useful (usual) · it becomes obsolete.
 
-**Was der Spieler immer sehen muss**
+**What the player must always see**
 
-- Wo Material steht und wo es fehlt, an der Stelle selbst.
-- Durchsatz je Abschnitt, nicht nur Bestand.
-- Was die nächste Stufe verlangt und wie viel davon schon läuft.
+- Where material is and where it is missing, at the spot itself.
+- Throughput per section, not only stock.
+- What the next stage requires and how much of it is already running.
 
-**Regeln, die eine ID brauchen**
+**Rules that need an ID**
 
-- Jede Rezeptur: Eingänge, Ausgänge, Dauer.
-- Durchsatz jedes Transportmittels und was bei Stau geschieht.
-- Reihenfolge der Berechnung je Zeitschritt. Davon hängt ab, ob dieselbe Anlage immer
-  dasselbe liefert.
-- Freischaltungen und ihre Kosten.
+- Every recipe: inputs, outputs, duration.
+- Throughput of every means of transport and what happens in a jam.
+- Order of calculation per time step. Whether the same plant always delivers
+  the same depends on it.
+- Unlocks and their costs.
 
-**Annahmen für den Spieltest**
+**Assumptions for the playtest**
 
-- Der Spieler erkennt einen Stau, ohne Zahlen zu lesen.
-- Umbauen macht Freude und fühlt sich nicht wie Strafe an.
-- Die Fabrik läuft bei zehnfacher Größe noch flüssig. Das ist auch eine technische Annahme
-  und gehört früh gemessen.
+- The player recognises a jam without reading numbers.
+- Rebuilding is a pleasure and does not feel like punishment.
+- The factory still runs smoothly at ten times the size. That is also a technical assumption
+  and belongs measured early.
 
-**Zuerst weglassen:** Flüssigkeiten, Strom mit eigenem Netz, Züge, Baupläne zum Kopieren,
-Gegner.
+**Leave out first:** fluids, power with its own grid, trains, blueprints for copying,
+enemies.
 
-## Point-and-Click-Adventure
+## Point-and-click adventure
 
-**Entscheidungen, die das Spiel prägen**
+**Decisions that shape the game**
 
-- Kann der Spieler scheitern oder sich in eine Sackgasse spielen? Nein (üblich).
-- Wie viele Aktionen gibt es? Ansehen und Benutzen (üblich) · Verbenleiste · eine Aktion.
-- Wie hilft das Spiel, wenn jemand festhängt? Hinweise in Stufen, die der Spieler selbst
-  abruft (üblich) · Figuren geben Hinweise · gar nicht.
-- Wie hängen die Rätsel zusammen? Mehrere offene Stränge je Abschnitt (üblich) · eine Kette.
+- Can the player fail or play themselves into a dead end? No (usual).
+- How many actions are there? Look and use (usual) · verb bar · one action.
+- How does the game help when someone is stuck? Hints in stages that the player calls up
+  themselves (usual) · characters give hints · not at all.
+- How do the puzzles hang together? Several open strands per section (usual) · one chain.
 
-**Was der Spieler immer sehen muss**
+**What the player must always see**
 
-- Womit er etwas tun kann. Klickflächen sind auffindbar, ohne den Bildschirm abzusuchen.
-- Was er bei sich trägt und was er zuletzt erreicht hat.
-- Dass eine falsche Kombination verstanden und abgelehnt wurde, möglichst mit einem
-  Hinweis in der Ablehnung.
+- What they can do something with. Click targets can be found without searching the screen.
+- What they carry and what they last achieved.
+- That a wrong combination was understood and rejected, ideally with a
+  hint in the rejection.
 
-**Regeln, die eine ID brauchen**
+**Rules that need an ID**
 
-- Jedes Rätsel: Voraussetzungen, Lösung, Folge. Daraus entsteht das Abhängigkeitsdiagramm.
-- Jede Bedingung, die einen Raum, einen Dialog oder einen Gegenstand freigibt.
-- Die Hinweisstufen je Rätsel im Wortlaut.
-- Was nach dem Laden eines Spielstands gilt.
+- Every puzzle: preconditions, solution, consequence. The dependency diagram arises from this.
+- Every condition that unlocks a room, a dialogue or an item.
+- The hint stages per puzzle, word for word.
+- What applies after loading a saved game.
 
-**Annahmen für den Spieltest**
+**Assumptions for the playtest**
 
-- Jedes Rätsel ist mit dem lösbar, was der Spieler bis dahin gesehen hat.
-- Niemand hängt länger fest, als der erste Hinweis braucht.
-- Der Humor trägt auch beim zweiten Lesen einer Ablehnung.
+- Every puzzle can be solved with what the player has seen up to then.
+- Nobody is stuck longer than the first hint takes.
+- The humour still works on the second reading of a rejection.
 
-**Zuerst weglassen:** Rätsel mit Zeitdruck, Geschicklichkeitseinlagen, verzweigte
-Enden, mehrere spielbare Figuren.
+**Leave out first:** puzzles with time pressure, dexterity sequences, branching
+endings, several playable characters.

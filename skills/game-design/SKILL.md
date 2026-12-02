@@ -1,87 +1,87 @@
 ---
-name: spiel-design
-description: Macht aus einer Spielidee ein Design-Dokument und eine Spezifikation mit Regel-IDs. Rollen für Spielmechanik, Erzählung, Räume, Wirtschaft und historische Stimmigkeit arbeiten zu, die Teamleitung schreibt die Dokumente. Verwenden bei einem neuen Spiel, einer neuen Welt, einem neuen System oder einer größeren Design-Änderung. Nicht für Anwendungen ohne Spiel: dafür team-konzept.
+name: game-design
+description: Turns a game idea into a design document and a specification with rule IDs. Roles for game mechanics, narrative, rooms, economy and historical accuracy contribute, the team lead writes the documents. Use for a new game, a new world, a new system or a larger design change. Not for applications without a game: use team-concept for that.
 ---
 
-# Spiel-Design
+# Game design
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig.
+Load the skill `workflow:blueprint` first. It applies completely.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase design`.
+**First the entry check** from the blueprint with `--phase design`.
 
-**Ergebnis:** Design-Dokument (das Warum) und Spezifikation (das Was, als Regeln mit IDs)
-an den Orten des Projekts, dazu offene Fragen. **Schreibrecht:** Rollen schreiben nur
-Notizen nach `docs/design/<JJJJ-MM-TT>/notizen/`, die Dokumente schreibt die Teamleitung.
+**Result:** design document (the why) and specification (the what, as rules with IDs)
+at the project's locations, plus open questions. **Write access:** roles write only
+notes to `docs/design/<YYYY-MM-DD>/notes/`, the team lead writes the documents.
 
-## 1. Rahmen
+## 1. Frame
 
-Kläre mit dem Menschen, soweit es nicht im Repository steht:
+Clarify with the human, as far as it is not in the repository:
 
-- Genre, Plattform, Engine, Zielgruppe, Spieldauer. Gibt es für das Genre einen Baustein
-  in `genres.md` in diesem Skill-Ordner, nutze ihn als Fragenliste: Er nennt die
-  Entscheidungen, die das Spiel prägen, mit der üblichen Antwort. „Wie üblich“ ist eine
-  gültige Antwort; jede Abweichung kommt mit Grund ins Design-Dokument.
-- Die Engine mit genauer Version. Was sich in dieser Version gegenüber älteren geändert
-  hat (entfallene und umbenannte Schnittstellen), gehört in eine Datei des Projekts, die
-  unter `anleitungen` in `.claude/workflow.json` für die Phasen `design` und `entwicklung`
-  eingetragen ist. Das Wissen der Rollen über eine Engine ist oft älter als die Engine.
-- Die Kernschleife in einem Satz: Was tut der Spieler immer wieder, und warum macht es Spaß?
-- Was das Spiel ausdrücklich nicht hat.
-- Vorbilder und was von ihnen übernommen oder vermieden wird.
-- Grenzen: echte Namen und Marken, Altersfreigabe, Parodie-Regeln, KI-Offenlegung.
+- Genre, platform, engine, target group, play time. If there is a building block for the genre
+  in `genres.md` in this skill folder, use it as a list of questions: it names the
+  decisions that shape the game, with the usual answer. "As usual" is a
+  valid answer; every departure goes into the design document with a reason.
+- The engine with exact version. What has changed in this version compared with older ones
+  (dropped and renamed interfaces) belongs in a file of the project that
+  is entered under `guides` in `.claude/workflow.json` for the phases `design` and `development`.
+  The roles' knowledge of an engine is often older than the engine.
+- The core loop in one sentence: what does the player do again and again, and why is it fun?
+- What the game explicitly does not have.
+- Models and what is taken over from them or avoided.
+- Limits: real names and brands, age rating, parody rules, AI disclosure.
 
-### Erst spielen, dann schreiben (wahlweise)
+### Play first, then write (optional)
 
-Hängt alles an der Frage, ob die Kernschleife Spaß macht, lohnt sich vor dem
-Design-Dokument ein Wegwerf-Prototyp: eine Seite Beschreibung (Kernschleife, erste Minute,
-was fehlt), dann die kleinste spielbare Fassung, die genau diese Schleife zeigt. Er
-entsteht in einem eigenen Ordner außerhalb des Quellbaums und wird nicht weitergebaut.
-Seine Übergabe nennt je Punkt der Beschreibung `gebaut`, `fehlt` oder `kaputt` und endet
-mit dem Satz „Noch von keinem Menschen gespielt“, bis der Mensch gespielt hat. Was er
-dabei feststellt, sind die ersten Befunde (`F-`) und die ersten bestätigten oder
-widerlegten Annahmen (`A-`) für das Design.
+If everything hinges on the question whether the core loop is fun, a throwaway prototype
+before the design document pays off: one page of description (core loop, first minute,
+what is missing), then the smallest playable version that shows exactly this loop. It
+is made in a folder of its own outside the source tree and is not developed further.
+Its handoff names per point of the description `built`, `missing` or `broken` and ends
+with the sentence "Not yet played by any human" until the human has played it. What they
+find there are the first findings (`F-`) and the first confirmed or
+refuted assumptions (`A-`) for the design.
 
-## 2. Rollen
+## 2. Roles
 
-| Rolle | Sicht | Wann |
+| Role | View | When |
 | --- | --- | --- |
-| `game-designer` | Kernschleife, Systeme, Regeln, Fairness, Hinweise | immer |
-| `narrative-designer` | Dialoge, Ton der Figuren, Humor | bei Geschichte |
-| `narratologist` | Aufbau, Figurenbögen, Spannung | bei Geschichte |
-| `level-designer` | Räume, Laufwege, Pacing | bei Räumen oder Leveln |
-| `economy-designer` | Währungen, Quellen und Senken, Fortschritt | bei Wirtschaft oder Fortschrittssystem |
-| `historian` | Epochen, Schauplätze, Anspielungen | bei echten Epochen |
-| `software-architect` | Machbarkeit in der Engine, Datenformat, Trennung von Logik und Darstellung | immer |
-| `master-plan-architect` | prüft das Design gegen den Bestand, nennt Schwachstellen | bei Änderungen an einem bestehenden Spiel |
-| `reality-checker` | prüft die fertigen Dokumente | immer, zuletzt |
+| `game-designer` | core loop, systems, rules, fairness, hints | always |
+| `narrative-designer` | dialogue, tone of the characters, humour | with a story |
+| `narratologist` | structure, character arcs, suspense | with a story |
+| `level-designer` | rooms, paths, pacing | with rooms or levels |
+| `economy-designer` | currencies, sources and sinks, progression | with an economy or progression system |
+| `historian` | eras, settings, allusions | with real eras |
+| `software-architect` | feasibility in the engine, data format, separation of logic and presentation | always |
+| `master-plan-architect` | checks the design against what exists, names weak spots | for changes to an existing game |
+| `reality-checker` | checks the finished documents | always, last |
 
-**Beleg in dieser Phase:** Stelle im bestehenden Design oder Code, Vergleich mit einem
-benannten Vorbild, Quelle bei historischen Aussagen. Was sich nur im Spieltest klärt,
-heißt **Annahme** (`A-01`) und kommt auf die Liste für `/workflow:team-pilot`.
+**Evidence in this phase:** location in the existing design or code, comparison with a
+named model, source for historical claims. What can only be cleared up in a playtest
+is called an **assumption** (`A-01`) and goes on the list for `/workflow:team-pilot`.
 
-## 3. Dokumente
+## 3. Documents
 
-- **Design-Dokument:** Kernschleife, Systeme und ihr Zusammenspiel, Spielerfahrung je
-  Abschnitt, Begründungen, bewusst Weggelassenes.
-- **Spezifikation:** Regeln einzeln, jede mit stabiler ID nach dem Muster des Projekts
-  (zum Beispiel `LIZ-R12`, `R1-03`). Eine Regel ist eine Aussage, die ein Test prüfen
-  kann. Formeln stehen vollständig da; Zahlenwerte verweisen auf das Datenblatt und
-  werden in `workflow:spiel-balancing` begründet.
-- **Rätsel und Abhängigkeiten** (Adventure): Abhängigkeitsdiagramm je Abschnitt; jedes
-  Rätsel nennt Lösung, Hinweise in Stufen und was passiert, wenn der Spieler feststeckt.
-- **Offene Fragen:** jede mit kleinster plausibler Annahme.
+- **Design document:** core loop, systems and how they interact, player experience per
+  section, reasons, what was deliberately left out.
+- **Specification:** rules one by one, each with a stable ID after the project's pattern
+  (for example `LIZ-R12`, `R1-03`). A rule is a statement that a test can
+  check. Formulas are given in full; numeric values point to the data sheet and
+  are justified in `workflow:game-balancing`.
+- **Puzzles and dependencies** (adventure): dependency diagram per section; every
+  puzzle names solution, hints in stages and what happens when the player is stuck.
+- **Open questions:** each with the smallest plausible assumption.
 
-Trage das ID-Muster der Regeln in `.claude/workflow.json` unter `id_muster` ein. Damit
-verfolgt `workflow:graph` jede Regel bis in Code und Tests.
+Enter the ID pattern of the rules in `.claude/workflow.json` under `id_pattern`. That way
+`workflow:graph` traces every rule into code and tests.
 
-## 4. Reality-Check und Übergabe
+## 4. Reality check and handoff
 
-`workflow:reality-checker` prüft: Regeln ohne ID, Regeln, die kein Test prüfen kann,
-Widersprüche zwischen Design und Spezifikation, Spaß-Behauptungen ohne Annahme-Kennung,
-Systeme ohne Senke.
+`workflow:reality-checker` checks: rules without an ID, rules no test can check,
+contradictions between design and specification, claims of fun without an assumption ID,
+systems without a sink.
 
-Übergabe an `workflow:spiel-balancing` (Werte) und `workflow:team-backlog` (Etappen und
-Startaufträge).
+Handoff to `workflow:game-balancing` (values) and `workflow:team-backlog` (stages and
+kickoff briefs).
 
 <!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
 ## Feedback on this skill

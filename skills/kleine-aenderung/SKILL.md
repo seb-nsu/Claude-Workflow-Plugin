@@ -34,6 +34,10 @@ Nenne dem Menschen in einem Satz, warum der kurze Weg passt, und den Fall.
 - **Fehler mit Fall:** Zuerst schreibt `workflow:testautor` einen Test, der den Fall
   nachstellt und aus dem erwarteten Grund rot ist. Bei Tippfehlern und reinem Text
   entfällt das.
+- **Kleiner Umbau oder kleine Leistungsverbesserung:** Es gilt der passende Weg aus
+  `${CLAUDE_PLUGIN_ROOT}/skills/team-entwicklung/referenz/wege.md`. Statt des roten Tests
+  schreibt der `testautor` Charakterisierungstests, die auf dem alten Stand grün sind,
+  oder die Teamleitung misst vorher. Ohne Test oder Messung vorher ist es kein kurzer Weg.
 - Dann setzt `workflow:umsetzer` um, auf der Stufe `guenstig`, mit dem Fall, dem Test und
   der Stelle als Auftrag. Er ändert keinen Test.
 - Danach läuft der Prüfbefehl aus `.claude/workflow.json`, genau so, ohne Einengung. Bleibt

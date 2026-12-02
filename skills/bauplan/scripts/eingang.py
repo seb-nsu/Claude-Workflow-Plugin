@@ -28,7 +28,7 @@ PHASEN = ("erkundung", "konzept", "backlog", "entwicklung", "abnahme", "pilot", 
 # Phasen, die vor dem ersten Code liegen: fehlende Grundlagen sind dort nur Warnungen.
 FRUEH = ("erkundung", "konzept", "design")
 WORKFLOWS = ("produkt", "spiel")
-MODULE = ("ki", "app", "finanzen", "godot", "erkundung", "konzept", "backlog", "web", "spiel", "pilot",
+MODULE = ("ki", "app", "finanzen", "betrieb", "godot", "erkundung", "konzept", "backlog", "web", "spiel", "pilot",
           "pflege", "pruefung", "entwicklung")
 REGELN = re.compile(r"^#{2,3}\s.*(Leitplanken|Regeln|Arbeitsweise|Grenzen|Konventionen|Qualität)", re.I | re.M)
 TEAM = re.compile(r"^##\s+Team\s*$", re.M)
@@ -38,7 +38,7 @@ SCHLUESSEL = {
     "kriterien": str, "konzept": str, "notizordner": str, "schreibpfade": dict, "gesperrt": list,
     "graph": dict, "rueckverfolgung": str,
     "workflow": str, "module": list, "id_muster": str, "phasen": dict, "faehigkeiten": dict, "anleitungen": dict,
-    "strenge": str, "rollen_stufen": dict,
+    "strenge": str, "rollen_stufen": dict, "messbefehl": str,
 }
 AUFWAND = ("low", "medium", "high", "xhigh", "max")
 FREMD = re.compile(r"gpt|codex|gemini|o[0-9]|llama|mistral|grok", re.I)

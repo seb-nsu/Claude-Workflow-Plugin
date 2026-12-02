@@ -16,6 +16,7 @@
 | `ai-generated-code-auditor` | KA | Geheimnisse, Zeilenrechte, Prompt-Injection | bei Supabase, bei KI-Funktionen |
 | `test-automation-engineer` | TM | Ende-zu-Ende-Tests | bei Playwright oder Cypress |
 | `ui-finish-gate-reviewer` | UF | Zustände der Oberfläche, Beliebigkeit | bei Oberfläche |
+| `frontend-developer` | FE | Komponenten, Zustand, Datenfluss, Bundle-Größe | bei eigenem Frontend-Code |
 | `persona-walkthrough` | PW | Durchgang je Persona (Hypothesen) | wenn Personas und Aufgaben vorliegen |
 | `codebase-archaeologist` | AR | Abweichungen zwischen Doku und Code | Stand-Review |
 | `secrets-credential-engineer` | SC | Geheimnisse in Code und Historie | vor einer Veröffentlichung |
@@ -30,6 +31,10 @@ Aus den Modulen, wenn zugeschaltet:
 | ki | `prompt-engineer`, `rag-pipeline-engineer`, `model-qa`, `multi-agent-systems-architect`, `mcp-builder` |
 | app | `mobile-app-builder`, `mobile-release-engineer`, `desktop-app-engineer` |
 | finanzen | `fpa-analyst`, `finops-engineer`, `financial-analyst`, `investment-researcher` |
+| betrieb | `performance-benchmarker`, `devops-automator`, `sre`, `database-reliability-engineer`, `incident-response-commander` |
+
+Ebenfalls aus Modulen: `data-engineer` (ki) bei Datenpipelines, `payments-billing-engineer`
+(finanzen), sobald das Produkt Geld annimmt.
 
 Dazu je Projekt eine eigene Fachrolle unter `.claude/agents/`, die gegen das Fachkonzept
 prüft (zum Beispiel Controller, Produktverantwortung). Vorlage im Skill

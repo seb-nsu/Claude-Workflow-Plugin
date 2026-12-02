@@ -13,7 +13,7 @@ body:
     id: plugin
     attributes:
       label: Plugin
-      options: [daily, workflow, spuernase, workflow-spiel, workflow-ki, workflow-app, workflow-finanzen, workflow-ruhend]
+      options: [daily, workflow, spuernase, workflow-spiel, workflow-ki, workflow-app, workflow-finanzen, workflow-betrieb, workflow-ruhend]
     validations:
       required: true
   - type: input

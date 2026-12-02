@@ -33,7 +33,7 @@
  },
  {
   "alt_kurz": "4828f0f163",
-  "neu": "Review-Teams (an einem Spielprojekt) mit acht der heute 57 Rollen. Alles andere ist",
+  "neu": "Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist",
   "grund": "persönlicher Bezug vor der Veröffentlichung entfernt"
  },
  {
@@ -815,7 +815,7 @@
  },
  {
   "alt_kurz": "95bca5feae",
-  "neu": "Review-Teams (an einem Spielprojekt) mit acht der heute 57 Rollen. Alles andere ist",
+  "neu": "Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist",
   "grund": "persönlicher Bezug vor der Veröffentlichung entfernt"
  },
  {
@@ -921,5 +921,85 @@
  {
   "alt": "noch nicht in einer echten Sitzung gelaufen.",
   "neu": "Sitzungen mit Claude Code liefen: die git-status-Prüfung nach Rollen, die Teil-Plugins, die"
+ },
+ {
+  "alt": "57 Rollen in zwei Workflows und 4 Modulen. Jede Rolle lässt sich auf drei",
+  "neu": "65 Rollen in zwei Workflows und 5 Modulen. Jede Rolle lässt sich auf drei"
+ },
+ {
+  "alt": "abnahme[\"ABNAHME<br/>/workflow:team-abnahme<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>code-reviewer<br/>database-optimizer<br/>evidence-collector<br/>leitplanken-pruefer<br/>minimal-change-engineer<br/>reality-checker<br/>test-automation-engineer<br/>ui-finish-gate-reviewer\"]",
+  "neu": "abnahme[\"ABNAHME<br/>/workflow:team-abnahme<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>code-reviewer<br/>database-optimizer<br/>evidence-collector<br/>frontend-developer<br/>leitplanken-pruefer<br/>minimal-change-engineer<br/>reality-checker<br/>test-automation-engineer<br/>ui-finish-gate-reviewer\"]"
+ },
+ {
+  "alt": "review[\"STAND-REVIEW<br/>/workflow:review-team<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>backend-architect<br/>code-reviewer<br/>codebase-archaeologist<br/>database-optimizer<br/>evidence-collector<br/>persona-walkthrough<br/>privacy-engineer<br/>reality-checker<br/>secrets-credential-engineer<br/>software-architect<br/>test-automation-engineer<br/>ui-finish-gate-reviewer<br/>ux-researcher<br/>workflow-optimizer\"]",
+  "neu": "review[\"STAND-REVIEW<br/>/workflow:review-team<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>backend-architect<br/>code-reviewer<br/>codebase-archaeologist<br/>database-optimizer<br/>evidence-collector<br/>frontend-developer<br/>persona-walkthrough<br/>privacy-engineer<br/>reality-checker<br/>secrets-credential-engineer<br/>software-architect<br/>test-automation-engineer<br/>ui-finish-gate-reviewer<br/>ux-researcher<br/>workflow-optimizer\"]"
+ },
+ {
+  "alt": "### Kernrollen (34)",
+  "neu": "### Kernrollen (35)"
+ },
+ {
+  "alt": "### Modul `ki`: KI-Funktionen, RAG, Agenten, MCP (5)",
+  "neu": "### Modul `ki`: KI-Funktionen, Datenpipelines, RAG, Agenten, MCP (6)"
+ },
+ {
+  "alt": "### Modul `finanzen`: Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse (4)",
+  "neu": "### Modul `finanzen`: Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen (5)"
+ },
+ {
+  "alt": "`workflow-finanzen` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“).",
+  "neu": "`workflow-finanzen`, `workflow-betrieb` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“)."
+ },
+ {
+  "alt": "| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung |",
+  "neu": "| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung; wahlweise Zweitprüfung durch eine andere Modellfamilie |"
+ },
+ {
+  "alt": "Die Diagramme beider Workflows und alle 57 Rollen stehen in",
+  "neu": "Die Diagramme beider Workflows und alle 65 Rollen stehen in"
+ },
+ {
+  "alt": "`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`.",
+  "neu": "`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`,"
+ },
+ {
+  "alt": "`team-abnahme`, `review-team`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach",
+  "neu": "`team-abnahme`, `review-team`, `pr-abschliessen`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach"
+ },
+ {
+  "alt": "Review-Teams (an einem Spielprojekt) mit acht der heute 57 Rollen. Alles andere ist",
+  "neu": "Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist"
+ },
+ {
+  "alt": "Grund fehlschlagen (Ausgabe des Testlaufs, mit Befehl und Stand, für den sie gilt).",
+  "neu": "Grund fehlschlagen (Ausgabe des Testlaufs, mit Befehl und Stand, für den sie gilt);"
+ },
+ {
+  "alt": "`workflow-ki`, `workflow-app`, `workflow-finanzen`. Nenne dem Menschen die passenden",
+  "neu": "`workflow-ki`, `workflow-app`, `workflow-finanzen`, `workflow-betrieb`. Nenne dem Menschen die passenden"
+ },
+ {
+  "alt": "ein Modell außerhalb von Claude Entwürfe schreiben soll). Nenne Fähigkeiten, keine",
+  "neu": "ein Modell außerhalb von Claude Entwürfe schreiben soll; `abnahme` mit `zweitpruefung`,"
+ },
+ {
+  "alt": "wird. Die Entscheidung über den Merge trifft der Mensch.",
+  "neu": "wird. Die Entscheidung über den Merge trifft der Mensch. Danach führt"
+ },
+ {
+  "alt": "berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (Wert kurz ändern,",
+  "neu": "berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (in einer"
+ },
+ {
+  "alt": "rot, zurück). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu",
+  "neu": "Wegwerf-Kopie außerhalb des Projekts einen Wert ändern, rot; im Projekt keinen Code ändern). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu"
+ },
+ {
+  "alt": "dass er anschlägt: kurz einen Wert im Code ändern, Test rot, Änderung zurück. Ein Test,",
+  "neu": "einen Wert im Code ändern, Test rot. Im Projekt selbst ändert er keinen Code, auch nicht"
+ },
+ {
+  "alt": "der bei falschem Verhalten grün bleibt, hält nichts fest.",
+  "neu": "kurz (Schreibrecht nur für Tests). Ein Test, der bei falschem Verhalten grün bleibt,"
  }
 ]

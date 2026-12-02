@@ -1,6 +1,6 @@
 {
   "name": "workflow-finanzen",
-  "description": "Modul finanzen für das Workflow-Plugin: Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse. Braucht das Plugin workflow.",
+  "description": "Modul finanzen für das Workflow-Plugin: Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen. Braucht das Plugin workflow.",
   "author": {
     "name": "seb-nsu"
   },

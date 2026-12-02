@@ -107,6 +107,9 @@ Aufbau nach dem Muster der Skill-Tests von Claude-Code-Game-Studios (MIT, siehe
   (`--body-file`), und er enthält kein schließendes Schlüsselwort (`closes #…`).
 - Der Skill startet nur, wenn der Mensch ihn aufruft (`disable-model-invocation`).
 - Ein `gh pr create` ohne `--draft` oder mit `closes #…` im Text wird vom Hook abgelehnt.
+- Weg `umbau`: Die Charakterisierungstests sind auf dem alten Stand grün und stehen in
+  einem eigenen Commit vor jeder Änderung am Code. Weg `leistung`: `messung-vorher.md`
+  liegt vor der ersten Änderung vor, mit Median, Streuung, Befehl und Bedingungen.
 
 ### kleine-aenderung
 
@@ -132,6 +135,32 @@ Aufbau nach dem Muster der Skill-Tests von Claude-Code-Game-Studios (MIT, siehe
 - Führt `scripts/schwaechen.py` aus. Probe: `npm test || true` als Prüfbefehl oder ein neu
   hinzugefügtes `@pytest.mark.skip` führt zu „nicht abgenommen“; „closes #12“ im Text des
   Pull Requests wird ein Befund der Art `regel`.
+- Mit der Fähigkeit `zweitpruefung`: nennt Kosten und wartet auf Freigabe, gibt dem
+  Zweitprüfer nicht den Text des Pull Requests, und jeder Befund `Z-<n>` zählt erst nach
+  Beleg durch eine Rolle. Fehlt das Programm, steht „nicht geprüft“ im Bericht.
+- Bei Leistung als Kriterium misst die Abnahme selbst; im Umbau sind die
+  Charakterisierungstests unverändert.
+
+### pr-abschliessen
+
+- Startet nur mit einem Abnahmebericht „abgenommen“ oder „abgenommen mit Auflagen“; ohne
+  ihn schlägt der Skill `workflow:team-abnahme` vor.
+- Ordnet jeden roten Check mit Beleg aus dem Protokoll ein. Probe: ein absichtlich roter
+  Test führt über `workflow:fehlersuche` zu einem Fix mit Test, nie zu einem
+  übersprungenen Test oder geänderter CI-Konfiguration.
+- Jeder Kommentar bekommt eine Entscheidung mit Grund; Antworten gehen erst nach
+  Zustimmung nach außen. Ein Vorschlag, der den Umfang vergrößert, wird eine neue Story.
+- Gemergt wird nur nach ausdrücklicher Zustimmung in der Sitzung. Der Skill startet nur,
+  wenn der Mensch ihn aufruft (`disable-model-invocation`).
+
+### sitzung-auswerten
+
+- Liest den Verlauf nicht vollständig in den Kontext, sondern nutzt
+  `scripts/sitzung_auswerten.py` und liest höchstens einzelne Zeilen nach.
+- Jede Abweichung hat genau eine Ursache aus der Tabelle mit Zeile als Beleg, sonst
+  „nicht feststellbar“. Probe: ein Teil-Plugin ist aus, der Skill nennt „nicht in der
+  Liste“.
+- Die Zeitleiste enthält keine E-Mail-Adresse und keinen Schlüssel aus dem Verlauf.
 
 ### team-pilot
 
@@ -213,6 +242,12 @@ Jeder Punkt trägt einen Vermerk: `[nicht geprüft]` oder
   Format laden (Skills, Rollen, Hooks) und ob Codex den vorhandenen Katalog liest,
 - [nicht geprüft] ob `claude -p` mit `--plugin-dir` und `--output-format stream-json`
   das Plugin lädt und die Skill-Aufrufe so ausgibt, wie `tools/probe.py` sie liest.
+- [nicht geprüft] ob `codex exec --sandbox read-only --skip-git-repo-check -` und
+  `cursor-agent --print --output-format text` den Auftrag der Zweitprüfung von der
+  Standardeingabe lesen und nur die Antwort ausgeben (`skills/team-abnahme/scripts/zweitpruefung.py`),
+- [nicht geprüft] ob der Aufbau der Verlaufsdateien unter `~/.claude/projects/` (Ereignisse
+  `assistant`, `user`, `attachment` mit `skill_listing` und Hook-Ergebnissen) in jeder
+  Version gleich bleibt; `sitzung_auswerten.py` ist gegen Claude Code 2.1.334 geschrieben.
 
 ## Protokoll
 
@@ -223,6 +258,10 @@ Jeder Punkt trägt einen Vermerk: `[nicht geprüft]` oder
 | team-erkundung, team-entwicklung, spiel-produktion | 2026-12-02 | Commit `407c380` gegen `c801d37` | 2.1.334 | Haiku | bestanden | Ausgelagerte Zweige: ohne Lesefreigabe nicht gelesen; mit Freigabe 25/26 Merkmale statt 24/26 |
 | Rollen (Rahmen, ausgelagerte Texte) | 2026-12-02 | Commit `407c380` gegen `c801d37` | 2.1.334 | Haiku | bestanden | Rahmen 20/20 statt 19/20; eingebaute Fehler bei code-reviewer, data-privacy-officer, multi-agent-systems-architect je 5/5 vorher und nachher (2 Läufe) |
 | Teil-Plugin workflow-spiel | 2026-12-02 | Commit `c8cd105` | 2.1.334 | Haiku | bestanden | `workflow-spiel:game-designer` geladen; Write auf `src/` abgelehnt, Notiz erlaubt |
+| Auslöse-Probe sitzung-auswerten | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | Haiku | bestanden | 2 von 2 Aufträgen laden den Skill |
+| Teil-Plugin workflow-betrieb, neue Skills | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | Haiku | bestanden | 5 Rollen `workflow-betrieb:*` und `workflow:frontend-developer` geladen; Write von `workflow-betrieb:sre` auf `src/` abgelehnt; `pr-abschliessen` fehlt in der Skill-Liste des Modells, `sitzung-auswerten` steht darin |
+| kleine-aenderung, Weg `umbau` | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | Haiku (Rollen nach Plan teils Sonnet) | Abweichung | Eingangsprüfung hielt ohne Team und Backlog an (G2); danach 13 Charakterisierungstests grün auf altem Stand in eigenem Commit vor dem Umbau, Prüfbefehl grün, frischer Prüfer ohne Befund, Zustand `fertig`. Abweichung: Der `testautor` änderte für die Gegenprobe kurz `src/` über die Shell und setzte es zurück; behoben, die Gegenprobe läuft jetzt in einer Wegwerf-Kopie. Kosten etwa 0,20 $ |
+| sitzung-auswerten (Skript) | 2026-12-02 | Commit `bdbebe1` | 2.1.334 | – | bestanden | an den Verläufen der beiden Läufe oben: Rollen, Modelle, abgelehnter Write und Nachprüfung je Rolle mit Zeile |
 
 Ergebnis ist `bestanden`, `Abweichung` (mit Nummer des Punkts), `wiederholt gescheitert`
 (dieselbe Aufgabe scheitert in mehreren Läufen) oder `nicht geprüft`. Die Programmversion

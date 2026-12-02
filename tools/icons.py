@@ -26,6 +26,7 @@ ICONS = {
     "plugins/workflow-ki": ("#5b3fa8", "W", "KI"),
     "plugins/workflow-app": ("#5b3fa8", "W", "App"),
     "plugins/workflow-finanzen": ("#5b3fa8", "W", "Finanzen"),
+    "plugins/workflow-betrieb": ("#5b3fa8", "W", "Betrieb"),
     "plugins/workflow-ruhend": ("#6b6f80", "W", "Reserve"),
 }
 

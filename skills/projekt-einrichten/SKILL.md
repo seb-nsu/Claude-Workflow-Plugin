@@ -44,6 +44,8 @@ Schlage aus dem Bestand vor und lass bestätigen:
   - `ki` bei Sprachmodellen, RAG, Agenten, Evals oder einem MCP-Server,
   - `app` bei mobilen Apps (Expo, React Native) oder Desktop-Apps (Electron, Tauri),
   - `finanzen` bei Kosten-, Controlling-, Finanz- oder Anlagethemen,
+  - `betrieb`, wenn das Projekt ausgeliefert und betrieben wird (Deployment, Server,
+    Datenbank im Betrieb) oder Leistung ein Kriterium ist,
   - `godot` bei Spielen mit Godot,
   - weitere Sets nach Bedarf, etwa `web` für ein Spiel mit Web-Oberfläche oder
     `erkundung` für die Marktrecherche zu einem Spiel.
@@ -53,7 +55,7 @@ Rollen, die zum Projekt gehören.
 
 Die Rollen des Spiel-Workflows und der Module liegen in eigenen Plugins, damit eine Sitzung
 nur die Rollen lädt, die das Projekt braucht: `workflow-spiel` (Spiel und `godot`),
-`workflow-ki`, `workflow-app`, `workflow-finanzen`. Nenne dem Menschen die passenden
+`workflow-ki`, `workflow-app`, `workflow-finanzen`, `workflow-betrieb`. Nenne dem Menschen die passenden
 (`/plugin install <name>@seb-nsu`) und schlage vor, sie in `.claude/settings.json` des
 Projekts unter `enabledPlugins` einzutragen (Schritt 8), damit sie nur dort aktiv sind.
 
@@ -87,12 +89,16 @@ Abschnitts „Team“; die Hooks des Plugins und die Eingangsprüfung lesen sie.
   `nachziehen`.
 - `faehigkeiten`: je Phase, was außerhalb von Claude Code gebraucht wird (bei Spielen
   meist `produktion` mit Bild, Pixelgrafik, Ton; `entwicklung` mit `code-entwurf`, wenn
-  ein Modell außerhalb von Claude Entwürfe schreiben soll). Nenne Fähigkeiten, keine
+  ein Modell außerhalb von Claude Entwürfe schreiben soll; `abnahme` mit `zweitpruefung`,
+  wenn ein Modell einer anderen Familie jeden Pull Request mitliest). Nenne Fähigkeiten, keine
   Programme; die üblichen Namen stehen in `referenz/phasen-und-katalog.md` des Bauplans.
 - `anleitungen`: je Phase die Dokumente, in denen das Projekt sein Vorgehen mit diesen
   Werkzeugen schon festhält (Lessons Learned, Pipeline). Frage danach, wenn das Projekt
   schon Grafik oder Ton erzeugt hat; Abschnitte mit `#` dürfen angegeben werden.
 - `pruefbefehl`: vollständige Prüfung wie in der CI.
+- `messbefehl`: nur wenn Leistung ein Kriterium ist. Ein Befehl, der die Kennzahl
+  ausgibt (Ladezeit, Antwortzeit, Speicher), lokal oder gegen eine Testumgebung, nie gegen
+  Produktion. Ihn nutzt der Weg `leistung` in der Entwicklung und die Abnahme.
 - `vor_commit`: Prüfung vor jedem Commit. Wähle einen Befehl, der in höchstens ein bis
   zwei Minuten durchläuft (Lint und schnelle Tests), sonst wird jeder Commit zur Geduldsprobe.
   Weglassen, wenn es keinen schnellen Befehl gibt.

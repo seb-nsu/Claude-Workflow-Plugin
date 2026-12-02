@@ -93,6 +93,11 @@ Kommandozeile) und Code-Entwürfe über ein fremdes Modell.
   Claude Code prüft und korrigiert ihn, danach laufen Tests, `code-reviewer` und
   `ai-generated-code-auditor`. Der Pull Request nennt, was übernommen, geändert und
   verworfen wurde.
+- **Zweitprüfung:** Die Fähigkeit `zweitpruefung` lässt in der Abnahme ein Modell einer
+  anderen Familie (Codex, Cursor) den Diff lesen, über
+  `skills/team-abnahme/scripts/zweitpruefung.py`. Das Programm läuft nur lesend; ändert es
+  doch eine Datei, wird die Antwort verworfen. Es bekommt Kriterien und Diff, nicht den Text
+  des Pull Requests. Seine Befunde zählen erst, wenn eine Rolle sie am Code belegt hat.
 - **Vorgehen des Projekts:** Unter `anleitungen` nennt das Projekt je Phase die Dateien,
   in denen es seine Pipeline festhält (zum Beispiel die Lessons Learned). Sie gehen den
   allgemeinen Abläufen vor.

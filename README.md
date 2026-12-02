@@ -26,7 +26,7 @@ Dieses Repository ist ein Marketplace für Claude Code mit fünf Plugins, die zu
 | `accessibility` | Barrierefreiheits-Supertest nach WCAG 2.2 AA und EN 301 549 ([Einzelheiten](plugins/accessibility/README.md)) | aus; Workflow nutzt ihn in der Abnahme |
 
 Dazu kommen die Teil-Plugins `workflow-spiel`, `workflow-ki`, `workflow-app`,
-`workflow-finanzen` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“).
+`workflow-finanzen`, `workflow-betrieb` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“).
 
 **In English:** A Claude Code marketplace with five plugins. `daily` is a lightweight
 companion for every session (hand-over notes, resuming work, small changes with a test first,
@@ -120,6 +120,7 @@ Sitzung nur die Rollen lädt, die das Projekt braucht. Bei Bedarf dazu installie
 /plugin install workflow-ki@seb-nsu         # Modul ki
 /plugin install workflow-app@seb-nsu        # Modul app
 /plugin install workflow-finanzen@seb-nsu   # Modul finanzen
+/plugin install workflow-betrieb@seb-nsu    # Modul betrieb
 ```
 
 Sie heißen dann `workflow-spiel:<rolle>` usw. Jedes Teil-Plugin hängt von `workflow` ab:
@@ -192,7 +193,8 @@ Zwei Workflows, je Projekt gewählt in `.claude/workflow.json`:
 | Konzept | `/workflow:team-konzept` | Konzept, offene Fragen |
 | Backlog | `/workflow:team-backlog` | Backlog mit Kriterien, Arbeitspakete, ADRs, Startaufträge |
 | Entwicklung | `/workflow:team-entwicklung` | Branch mit Tests, Code, Doku; Pull Request mit belegter Checkliste |
-| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung |
+| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung; wahlweise Zweitprüfung durch eine andere Modellfamilie |
+| Abschluss | `/workflow:pr-abschliessen` | Pull Request mit grüner CI und beantworteten Kommentaren, Merge nach Zustimmung |
 | Pilot | `/workflow:team-pilot` | Vorab-Durchgang je Persona, Auswertung echter Rückmeldungen |
 | Stand-Review | `/workflow:review-team` | Bericht mit Arbeitspaketen |
 | Nachziehen | `/workflow:nachziehen` | Doku, Lessons Learned, Prüfung vor Veröffentlichung |
@@ -209,6 +211,13 @@ Zwei Workflows, je Projekt gewählt in `.claude/workflow.json`:
 **Module** (zuschaltbar je Projekt): `ki` (Prompts, RAG, Modellprüfung, Agenten, MCP),
 `app` (Mobile, Desktop), `finanzen` (Controlling, Cloud-Kosten, Finanzmodell,
 Wertpapieranalyse), `godot`.
+Dazu `betrieb` (Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung,
+Störungen); `ki` umfasst auch Datenpipelines, `finanzen` auch Zahlungen und Abos.
+
+**Wege in der Entwicklung:** Für einen Umbau hält der `testautor` zuerst das heutige
+Verhalten mit Tests fest, die auf dem alten Stand grün sind; für eine Leistungsverbesserung
+wird vorher und nachher unter gleichen Bedingungen gemessen
+([`skills/team-entwicklung/referenz/wege.md`](skills/team-entwicklung/referenz/wege.md)).
 
 Dazu `/workflow:bauplan` (Regeln für alle Teams), `/workflow:wer` (Übersicht, gefiltert
 auf das Projekt), `/workflow:graph` (Rückverfolgung und Graphen) und
@@ -219,7 +228,7 @@ Stand fest (Commit, geänderte Pfade, Belege, Entscheidungen, Offenes, nächster
 `/workflow:weiter` gleicht diese Übergabe in einer frischen Sitzung mit dem echten Stand
 des Repositorys ab und nennt den nächsten Schritt.
 
-Die Diagramme beider Workflows und alle 57 Rollen stehen in
+Die Diagramme beider Workflows und alle 65 Rollen stehen in
 [`skills/wer/TEAM.md`](skills/wer/TEAM.md), erzeugt aus den Kopfzeilen unter `agents/`.
 
 ## Verwenden
@@ -232,11 +241,13 @@ Die Diagramme beider Workflows und alle 57 Rollen stehen in
 /workflow:team-entwicklung            Arbeitspaket laut Startauftrag umsetzen
 /workflow:kleine-aenderung            kleine Änderung: eine Rolle, Prüfbefehl, Kurzabnahme
 /workflow:team-abnahme                Pull Request abnehmen (frische Sitzung)
+/workflow:pr-abschliessen              abgenommenen Pull Request bis zum Merge führen
 /workflow:team-pilot                  Nutzertest vorbereiten oder auswerten
 /workflow:review-team                 Review des aktuellen Stands
 /workflow:uebergabe                   Stand am Ende der Sitzung festhalten
 /workflow:weiter                      in einer frischen Sitzung wieder aufnehmen
 /workflow:fehlersuche                 Ursache eines Fehlers finden, bevor etwas geändert wird
+/workflow:sitzung-auswerten           belegen, warum ein Skill in einer Sitzung falsch lief
 ```
 
 Alle Skills: `/workflow:bauplan`, `/workflow:wer`, `/workflow:graph`,
@@ -244,7 +255,8 @@ Alle Skills: `/workflow:bauplan`, `/workflow:wer`, `/workflow:graph`,
 `/workflow:team-backlog`, `/workflow:team-entwicklung`, `/workflow:kleine-aenderung`, `/workflow:team-abnahme`,
 `/workflow:team-pilot`, `/workflow:review-team`, `/workflow:nachziehen`,
 `/workflow:spiel-design`, `/workflow:spiel-balancing`, `/workflow:spiel-produktion`,
-`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`.
+`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`,
+`/workflow:pr-abschliessen`, `/workflow:sitzung-auswerten`.
 
 ### Nur vom Menschen gestartet
 
@@ -256,6 +268,7 @@ Slash-Befehl, den der Mensch eingibt:
 - `/workflow:kleine-aenderung`
 - `/workflow:team-pilot`
 - `/workflow:spiel-produktion`
+- `/workflow:pr-abschliessen`
 
 `/workflow:wer`, `/workflow:bauplan` und `/workflow:team-abnahme` bleiben vom Modell
 aufrufbar. Laut Dokumentation von Claude Code nimmt das Feld die Beschreibung des Skills aus
@@ -277,7 +290,7 @@ gibt es nur einmal; nichts wird als Kopie gepflegt.
 | Codex | voraussichtlich ja [nicht geprüft] | unklar, ob `agents/` mit eigenen Rollen kollidiert | erst nach Freigabe durch den Menschen; bis dahin greifen die Schreibrechte nicht |
 
 Skills, die ohne Hooks unsicher wären (`team-entwicklung`, `kleine-aenderung`,
-`team-abnahme`, `review-team`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach
+`team-abnahme`, `review-team`, `pr-abschliessen`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach
 ausdrücklicher Zustimmung gebaut.
 
 ## Handbuch
@@ -313,6 +326,10 @@ als zweites `--plugin-dir` dabei ist (Abhängigkeit); `probe.py` gibt beide mit.
 ist eine installierte Kopie gleichen Namens aktiv, steht „nicht ausgeführt“ da, nie
 0 Prozent. Jeder Lauf kostet Tokens nach Preisliste.
 
+Lief ein Skill in einer echten Sitzung anders als beschrieben, belegt
+`/workflow:sitzung-auswerten` aus dem Verlauf der Sitzung mit Zeilen, was geschah (Skill
+gelistet und aufgerufen, Rollen, Hooks, Fehler), und ordnet die Abweichung einer Ursache zu.
+
 Jeder Skill endet mit einem festen Block „Rückmeldung zum Skill“, den
 `tools/rueckmeldung.py --schreiben` erzeugt und `tools/test_skills.py` wörtlich prüft.
 
@@ -331,7 +348,7 @@ was genau und was bewusst nicht, steht in
 ## Stand und nächste Schritte
 
 Alle Phasen beider Workflows haben einen Skill. Erprobt ist bisher nur das Muster des
-Review-Teams (an einem Spielprojekt) mit acht der heute 57 Rollen. Alles andere ist
+Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist
 aus der Arbeitsweise der vorhandenen Projekte abgeleitet und muss sich im ersten echten
 Lauf bewähren. `nachziehen` wertet aus, welche Rollen eigene Funde liefern; was über
 mehrere Läufe nichts beiträgt, wird ruhend gestellt: Die Rolle wandert ins Plugin

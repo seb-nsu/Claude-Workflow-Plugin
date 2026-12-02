@@ -112,16 +112,16 @@ class Uebersichten(unittest.TestCase):
 
 
 # WP-06: Skills, die nur der Mensch startet. Andere Skills und Rollen nennen sie nur als Slash-Befehl.
-NUR_MENSCH = {"team-entwicklung", "kleine-aenderung", "team-pilot", "spiel-produktion"}
+NUR_MENSCH = {"team-entwicklung", "kleine-aenderung", "team-pilot", "spiel-produktion", "pr-abschliessen"}
 IMMER_AUFRUFBAR = {"wer", "bauplan", "team-abnahme"}
 
 # WP-09: Skills, die kostenpflichtige Werkzeuge auslösen können, und solche, die sie nur nennen.
 KOSTENHINWEIS = ("> **Kosten:** Dieser Skill kann kostenpflichtige Werkzeuge aus dem Katalog auslösen. "
                  "Vor jedem Aufruf nennt er Anzahl und Kosten und wartet auf die Freigabe des Menschen.")
-KOSTEN_SKILLS = {"team-entwicklung", "spiel-produktion"}
+KOSTEN_SKILLS = {"team-entwicklung", "spiel-produktion", "team-abnahme"}
 NENNT_NUR = {"bauplan", "projekt-einrichten", "nachziehen"}
 HOOKHINWEIS = "> **Ohne Hooks unsicher:**"
-HOOK_SKILLS = {"team-entwicklung", "kleine-aenderung", "team-abnahme", "review-team"}
+HOOK_SKILLS = {"team-entwicklung", "kleine-aenderung", "team-abnahme", "review-team", "pr-abschliessen"}
 HOECHSTZEILEN = 500
 
 # WP-14: derselbe Satz im Bauplan und in der Vorlage des gemeinsamen Auftrags.
@@ -252,8 +252,11 @@ class BauplanKern(unittest.TestCase):
         for datei in texte:
             text = datei.read_text(encoding="utf-8")
             eigene = datei.parent if datei.parent.name != "referenz" else datei.parent.parent
-            for name in re.findall(r"(?<![\w-])referenz/([a-z-]+\.md)", text):
-                gefunden = (ordner / "referenz" / name).exists() or (eigene / "referenz" / name).exists()
+            for skill, name in re.findall(r"(?<![\w-])(?:skills/([a-z-]+)/)?referenz/([a-z-]+\.md)", text):
+                if skill:  # Verweis auf die Begleitdatei eines anderen Skills
+                    gefunden = (WURZEL / "skills" / skill / "referenz" / name).exists()
+                else:
+                    gefunden = (ordner / "referenz" / name).exists() or (eigene / "referenz" / name).exists()
                 self.assertTrue(gefunden, f"{datei.relative_to(WURZEL)}: referenz/{name}")
             for name in re.findall(r"rollen-referenz/([a-z-]+\.md)", text):
                 self.assertTrue((WURZEL / "rollen-referenz" / name).exists(), f"{datei.name}: rollen-referenz/{name}")

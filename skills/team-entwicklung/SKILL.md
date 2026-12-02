@@ -76,6 +76,12 @@ Eine Scheibe ist ein Stück, das für sich testbar ist und einen eigenen Dateibe
 
 ## 3. Tests zuerst
 
+**Umbau oder Leistung?** Soll das Paket vorhandenen Code umbauen, ohne das Verhalten zu
+ändern, oder etwas schneller oder sparsamer machen, lies vor diesem Schritt
+`referenz/wege.md` in diesem Skill-Ordner und folge dem Weg dort (Umbau: zuerst
+Charakterisierungstests, die auf dem alten Stand grün sind; Leistung: zuerst messen,
+nachher unter gleichen Bedingungen noch einmal). Sonst gilt Schritt 3 wie folgt.
+
 Starte `workflow:testautor` mit dem Auftrag, für alle Kriterien des Pakets Tests zu
 schreiben. Er liefert die Liste Kriterium → Test, die manuellen Kriterien und den Nachweis,
 dass die neuen Tests aus dem erwarteten Grund fehlschlagen.
@@ -163,7 +169,7 @@ gh pr create --draft --title "<Titel>" --body-file docs/entwicklung/<Datum>/pr-t
 ```
 
 Aus dem Entwurf wird erst nach der Abnahme ein normaler Pull Request (Entscheidung des
-Menschen).
+Menschen). Bis zum Merge führt ihn danach `/workflow:pr-abschliessen`.
 
 Übergabe an `workflow:team-abnahme`. Die Abnahme macht nicht dasselbe Team in derselben
 Sitzung; sie startet frisch. Schreibe deshalb zum Schluss mit `workflow:uebergabe` eine

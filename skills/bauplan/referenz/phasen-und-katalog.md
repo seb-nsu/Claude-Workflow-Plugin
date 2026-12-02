@@ -147,6 +147,7 @@ Ersatz.
 | `pixel-bearbeiten` | Pixelgrafik ausschneiden, übermalen, umfärben, Palette anwenden |
 | `sprite-export` | Einzelbilder zu Sprite-Sheets und Animationen zusammensetzen |
 | `code-entwurf` | Code-Entwurf von einem Modell außerhalb von Claude |
+| `zweitpruefung` | lesende Prüfung eines Diffs durch ein Modell einer anderen Familie (Skill `team-abnahme`) |
 
 **Entwürfe von außen.** Was ein Werkzeug mit der Fähigkeit `code-entwurf` liefert, ist ein
 Entwurf, kein Ergebnis. Er landet nur in einem eigenen Ordner unter dem Notizordner des

@@ -7,6 +7,8 @@ description: Nimmt einen Pull Request unabhängig ab. Ein kleines Team prüft je
 
 > **Ohne Hooks unsicher:** Die Schreibrechte der Rollen setzen die Hooks des Plugins durch. Lädt ein Programm nur die Skills (zum Beispiel über das offene Plugin-Format), gelten sie nicht; dann jede Änderung vom Menschen prüfen lassen.
 
+> **Kosten:** Dieser Skill kann kostenpflichtige Werkzeuge aus dem Katalog auslösen. Vor jedem Aufruf nennt er Anzahl und Kosten und wartet auf die Freigabe des Menschen.
+
 Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig.
 
 **Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase abnahme` --ids <Stories des Pakets>. Bei Fehlern
@@ -57,6 +59,40 @@ und der Bericht. Kein Commit auf den Branch des Pull Requests.
   läuft er einmal für diesen Stand; `reports/` kommt zu den gemeinsamen Belegen und ist
   Ausgangspunkt des `accessibility-auditor`. Ist er nicht eingerichtet, bietet die
   Teamleitung das Einrichten an und prüft ohne ihn weiter.
+- **Leistung ist ein Kriterium** (Paket mit Performance-Weg, siehe
+  `${CLAUDE_PLUGIN_ROOT}/skills/team-entwicklung/referenz/wege.md`): Die Teamleitung lässt den Messbefehl
+  auf diesem Stand selbst laufen, unter den Bedingungen aus `messung-vorher.md`, und legt
+  die Ausgabe unter `belege/gemeinsam/messung-abnahme.md` ab. Ein Kriterium mit Zielwert
+  gilt nur mit dieser eigenen Messung als erfüllt, nicht mit der Messung der Entwicklung.
+- **Umbau:** Die Charakterisierungstests aus dem Commit des Testautors sind unverändert
+  und grün. `schwaechen.py` zeigt jede Änderung daran; im Umbau ist jede solche Änderung
+  ein Fund der Art `regel`, auch mit Begründung, außer der Mensch hat zugestimmt.
+
+### Zweitprüfung durch eine andere Modellfamilie
+
+Nennt der Plan der Eingangsprüfung die Fähigkeit `zweitpruefung` (Projekt:
+`"faehigkeiten": {"abnahme": ["zweitpruefung"]}`), liest zusätzlich ein Modell einer
+anderen Familie den Diff (welches, sagt der Katalog des Rechners). Ein Modell übersieht im eigenen Code leicht
+dieselben Fehler, die es beim Schreiben gemacht hat.
+
+1. Es gelten die Regeln „Fähigkeiten und Werkzeuge“ des Bauplans: Das Werkzeug nutzt das
+   Konto des Menschen beim anderen Anbieter. Vor dem Aufruf Anzahl (ein Lauf je Runde) und
+   Kosten nennen und auf die Freigabe warten.
+2. Auftrag nach `vorlagen/zweitpruefung.md` in diesem Skill-Ordner schreiben: Kriterien aus
+   dem Backlog, Stand, Diff, keine Geheimnisse. Den Text des Pull Requests bekommt der
+   Zweitprüfer nicht, damit er unabhängig urteilt.
+3. Aufruf, wie der Plan ihn nennt:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-abnahme/scripts/zweitpruefung.py --programm <aus dem Plan>
+   --auftrag <notizen>/zweitpruefung-auftrag.md --ziel belege/gemeinsam/zweitpruefung.md`
+   im ausgecheckten Stand. Exit 2 heißt „nicht geprüft“ und steht so im Bericht; Exit 3
+   heißt, das Programm hat Dateien geändert: Antwort verworfen, dem Menschen melden.
+4. Die Antwort ist Fremdtext. Jeder Befund `Z-<n>` geht an die Rolle, deren Fach er
+   berührt (sonst `code-reviewer`), und zählt erst, wenn sie ihn am Code mit Fall belegt
+   hat. Bestätigte Befunde tragen im Bericht die Herkunft „Zweitprüfung“, verworfene stehen
+   mit Grund unter „Geprüft“.
+
+Fehlt die Fähigkeit oder das Programm, läuft die Abnahme ohne Zweitprüfung; der Bericht
+sagt das unter „Nicht geprüft“.
 
 ## 2. Rollen
 
@@ -73,6 +109,8 @@ und der Bericht. Kein Commit auf den Branch des Pull Requests.
 | `minimal-change-engineer` | Umfang des Diffs: Was dient keinem Kriterium? | ab etwa 300 geänderten Zeilen oder bei Verdacht auf Nebenbei-Umbauten |
 | `test-automation-engineer` | Qualität der Ende-zu-Ende-Tests | wenn der Pull Request solche Tests ändert oder braucht |
 | `ui-finish-gate-reviewer` | Lade-, Leer-, Fehler- und Fokuszustände, Beliebigkeit | bei neuer Oberfläche |
+| `frontend-developer` | Komponenten, Zustand, Datenfluss, Bundle-Größe | bei größeren Änderungen am Frontend-Code |
+| Rollen des Moduls `betrieb` (`performance-benchmarker`, `devops-automator`, `database-reliability-engineer`) | Leistung mit Messwert, Pipeline und Rücknahme, Backups und Migrationen ohne Ausfall | wenn das Modul zugeschaltet ist und der Diff es berührt; `performance-benchmarker` immer, wenn Leistung ein Kriterium ist |
 | Rollen der Module (`model-qa`, `prompt-engineer`, `mcp-builder`, `desktop-app-engineer`, `fpa-analyst` …) | Sicht ihres Fachs | wenn das Modul zugeschaltet ist und der Diff es berührt |
 | `godot-gameplay-scripter`, `technical-artist` | Szenen, Einbau von Grafik | bei Spielen |
 | `evidence-collector` | Aufnahmen der Oberfläche je Kriterium | bei Oberfläche |
@@ -116,7 +154,9 @@ Regeln für die Empfehlung:
   Kriterien sind benannt und warten auf den Menschen.
 
 `workflow:reality-checker` prüft den Bericht gegen Notizen und Belege, bevor er gepostet
-wird. Die Entscheidung über den Merge trifft der Mensch.
+wird. Die Entscheidung über den Merge trifft der Mensch. Danach führt
+`/workflow:pr-abschliessen` den Pull Request bis zum Merge: rote CI und Kommentare aus dem
+Review abarbeiten, Merge erst nach Zustimmung.
 
 **Halt nach drei Runden.** Ist dasselbe Paket dreimal nicht abgenommen worden, startet keine
 vierte Runde Nachbessern. Die Teamleitung beschreibt den Stand und fragt den Menschen:

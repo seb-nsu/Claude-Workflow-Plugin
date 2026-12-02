@@ -125,11 +125,13 @@ def check() -> list[str]:
     present_short = {short(z) for z in present}
     translated = translations()
 
-    def is_present(h: str) -> bool:
-        return h in present_short or any(t == "-" or t in present_short for t in translated.get(h, []))
-
     replaced = {pair["old_short"] if "old_short" in pair else short(norm(pair["old"])): pair
                 for pair in replacements()}
+
+    def is_present(h: str) -> bool:
+        # A translation that was reworded later counts through its pair in replaced.json.
+        return h in present_short or any(t == "-" or t in present_short or t in replaced
+                                         for t in translated.get(h, []))
     for pair in replacements():
         new = [norm(z) for z in pair["new"].splitlines() if counts(norm(z))]
         # A new version that was itself reworded later counts through its own pair.

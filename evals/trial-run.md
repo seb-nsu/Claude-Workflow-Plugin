@@ -240,8 +240,8 @@ Every point carries a note: `[not checked]` or
   session's skill list; checked under their German names of 1.x),
 - [not checked] which parts other agent programs load via `plugin.json` in the open
   format (skills, roles, hooks) and whether Codex reads the existing catalog,
-- [not checked] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`
-  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them.
+- [checked: Claude Code 2.1.334, 2026-12-02] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`
+  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them (trigger probe below).
 - [not checked] whether `codex exec --sandbox read-only --skip-git-repo-check -` and
   `cursor-agent --print --output-format text` read the second-opinion brief from
   standard input and output only the answer (`skills/team-acceptance/scripts/second_opinion.py`),
@@ -262,6 +262,7 @@ Every point carries a note: `[not checked]` or
 | Sub-plugin workflow-ops (then workflow-betrieb), new skills | 2026-12-02 | commit `bdbebe1` | 2.1.334 | Haiku | passed | 5 roles `workflow-ops:*` and `workflow:frontend-developer` loaded; Write by the ops `sre` on `src/` denied; `finish-pr` is missing from the model's skill list, `session-audit` is in it |
 | small-change, route `refactor` | 2026-12-02 | commit `bdbebe1` | 2.1.334 | Haiku (roles partly Sonnet per plan) | deviation | Entry check stopped without team and backlog (G2); then 13 characterisation tests green on the old state in a commit of their own before the refactor, check command green, fresh reviewer without a finding, status `done`. Deviation: the `test-author` briefly changed `src/` via the shell for the counter-check and reset it; fixed, the counter-check now runs in a throwaway copy. Costs about $0.20 |
 | session-audit (script) | 2026-12-02 | commit `bdbebe1` | 2.1.334 | – | passed | on the transcripts of the two runs above: roles, models, denied Write and post-check per role with line |
+| Trigger probe, English 2.0 against German 1.x | 2026-12-02 | commit `f9ecf31` against `main` (`78cd883`) | 2.1.334 | Haiku | passed | `blueprint` 2 of 2 (main `bauplan` 2 of 2); `who` 0 of 2 and 1 of 2 in two runs (main `wer` 1 of 2; Haiku names the role directly from the role list); `debugging` 0 of 3 (main `fehlersuche` 0 of 3: in the empty throwaway folder Haiku asks for the project instead of loading the skill). No difference caused by the translation; samples are small. Cost: 17 short sessions |
 
 The result is `passed`, `deviation` (with the number of the point), `repeatedly failed`
 (the same task fails in several runs) or `not checked`. The program version

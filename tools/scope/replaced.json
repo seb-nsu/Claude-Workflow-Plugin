@@ -1051,5 +1051,15 @@
   "old": "`/plugin install daily@seb-nsu` and optionally `/plugin install workflow@seb-nsu`.",
   "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
   "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "- [not checked] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`",
+  "new": "- [checked: Claude Code 2.1.334, 2026-12-02] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`",
+  "reason": "checked with the trigger probe on 2026-12-02"
+ },
+ {
+  "old": "  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them.",
+  "new": "  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them (trigger probe below).",
+  "reason": "checked with the trigger probe on 2026-12-02"
  }
 ]

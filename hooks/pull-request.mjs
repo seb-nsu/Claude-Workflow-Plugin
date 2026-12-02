@@ -78,7 +78,7 @@ function keyword(text, where) {
   const match = CLOSING.exec(text || "");
   return match
     ? `${where} contains the closing keyword "${match[0]}". Pull requests close nothing automatically; `
-      + "write \"Part of #12\" instead. Issues are closed only after acceptance and the human's decision."
+      + "write \"Belongs to #12\" instead. Issues are closed only after acceptance and the human's decision."
     : null;
 }
 

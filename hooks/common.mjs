@@ -157,9 +157,12 @@ export function findRole(agentType, root) {
   return null;
 }
 
+// Phase folders of version 1.x: runs started before 2.0 can still write their notes there.
+const LEGACY_PHASE_FOLDERS = ["erkundung", "konzept", "entwicklung", "abnahme", "nachziehen", "produktion"];
+
 export function notesPatterns(config) {
   const folder = config.notes_dir || "docs";
-  return PHASES.map((phase) => `${folder}/${phase}/**`);
+  return [...PHASES, ...LEGACY_PHASE_FOLDERS].map((phase) => `${folder}/${phase}/**`);
 }
 
 export function isTemporary(file, input) {

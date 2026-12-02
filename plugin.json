@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workflow",
+  "description": "Teams aus Rollen für jede Phase von der Idee bis zum Review. Im offenen Plugin-Format wirken voraussichtlich nur die Skills; Rollen und Hooks (Schreibrechte) gelten dort nicht, siehe README.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "keywords": [
+    "workflow",
+    "team",
+    "review",
+    "abnahme",
+    "scrum"
+  ],
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "version": "1.0.0"
+}

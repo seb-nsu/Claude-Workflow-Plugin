@@ -1,0 +1,28 @@
+{
+  "zielkunde": "Selbstständige Handwerker mit ein bis fünf Angestellten, die Angebote und Rechnungen noch in Word schreiben",
+  "waehrung": "Euro",
+  "einkommen_einheit": "Euro Gewinn im Monat",
+  "segmente": [
+    { "name": "Ein-Personen-Betrieb", "anteil": 0.5, "einkommen": [2500, 4500], "alter": [28, 60] },
+    { "name": "Kleiner Betrieb mit Büro", "anteil": 0.3, "einkommen": [4000, 8000], "alter": [35, 64] },
+    { "name": "Übernahme vom Vater", "anteil": 0.2, "einkommen": [3000, 6000], "alter": [26, 40] }
+  ],
+  "verhalten": [
+    { "name": "Macht alles abends", "anteil": 0.35, "wie": "schreibt Rechnungen nach Feierabend und will schnell fertig sein" },
+    { "name": "Fragt den Steuerberater", "anteil": 0.25, "wie": "kauft nur, was der Steuerberater kennt" },
+    { "name": "Probiert gern aus", "anteil": 0.2, "wie": "testet neue Apps, kündigt aber schnell wieder" },
+    { "name": "Bleibt beim Bewährten", "anteil": 0.2, "wie": "wechselt nur, wenn das Alte nicht mehr geht" }
+  ],
+  "einwaende": [
+    "Noch ein Abo, das jeden Monat abgeht",
+    "Meine Daten sollen nicht irgendwo in einer Cloud liegen",
+    "Das Einrichten kostet mich ein Wochenende",
+    "Mein Steuerberater kennt das nicht",
+    "Word reicht doch eigentlich"
+  ],
+  "alltag": [
+    "steht ab sieben auf der Baustelle",
+    "hat zwei Kinder und wenig Abende frei",
+    "macht die Buchhaltung mit der Partnerin zusammen"
+  ]
+}

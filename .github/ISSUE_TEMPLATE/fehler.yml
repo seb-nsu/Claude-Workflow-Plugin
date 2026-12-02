@@ -1,0 +1,39 @@
+name: Fehler
+description: Etwas funktioniert nicht wie beschrieben.
+labels: [fehler]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version des Pakets (im Menü `/plugin`) und von Claude Code (`claude --version`).
+    validations:
+      required: true
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options: [daily, workflow, spuernase, workflow-spiel, workflow-ki, workflow-app, workflow-finanzen, workflow-ruhend]
+    validations:
+      required: true
+  - type: input
+    id: befehl
+    attributes:
+      label: Skill, Rolle oder Hook
+      placeholder: "/workflow:team-entwicklung, workflow:code-reviewer, rtk.mjs …"
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert, was hast du erwartet?
+      description: Bitte ohne Zugangsdaten und ohne vertrauliche Inhalte.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+  - type: input
+    id: system
+    attributes:
+      label: Betriebssystem
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04 …"

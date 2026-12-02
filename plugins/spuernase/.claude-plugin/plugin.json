@@ -1,0 +1,17 @@
+{
+  "name": "spuernase",
+  "description": "Web-Recherche ohne API-Schlüssel als MCP-Server: Meta-Suche über Suchmaschinen und Communities, jede URL samt PDF lesen, Suche innerhalb einer Website. Braucht uv.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "web",
+    "recherche",
+    "mcp",
+    "suche"
+  ],
+  "version": "1.0.0"
+}

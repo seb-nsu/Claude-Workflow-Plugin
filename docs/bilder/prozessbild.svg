@@ -1,0 +1,652 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="3285" viewBox="0 0 1200 3285" role="img" aria-labelledby="titel beschreibung">
+<title id="titel">Prozessbild des Workflow-Pakets</title>
+<desc id="beschreibung">Plugins daily, workflow, Teil-Plugins und Werkzeuge mit ihren Skills, Rollen und Hooks und wie sie angesprochen werden.</desc>
+<style>
+  :root, svg {
+    --grund: #ffffff; --text: #1f2328; --leise: #59636e; --linie: #d1d9e0;
+    --karte: #f6f8fa; --chip: #ffffff; --chip-rand: #d1d9e0;
+    --daily: #1f6feb; --daily-hell: #ddf4ff;
+    --workflow: #8250df; --workflow-hell: #fbefff;
+    --werkzeug: #0f8a7e; --werkzeug-hell: #dcf7f2;
+    --hook: #bc4c00; --hook-hell: #fff1e5;
+    --teil: #bf3989; --teil-hell: #ffeff7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root, svg {
+      --grund: #0d1117; --text: #e6edf3; --leise: #9198a1; --linie: #3d444d;
+      --karte: #151b23; --chip: #0d1117; --chip-rand: #3d444d;
+      --daily: #4493f8; --daily-hell: #0c2d6b;
+      --workflow: #ab7df8; --workflow-hell: #2c1a4d;
+      --werkzeug: #3ec4b1; --werkzeug-hell: #0b3530;
+      --hook: #f0883e; --hook-hell: #3d2410;
+      --teil: #f778ba; --teil-hell: #42112b;
+    }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: var(--text); }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  .leise { fill: var(--leise); }
+  .titel { font-size: 30px; font-weight: 700; }
+  .untertitel { font-size: 15px; fill: var(--leise); }
+  .h2 { font-size: 20px; font-weight: 700; }
+  .h3 { font-size: 14px; font-weight: 700; }
+  .klein { font-size: 12px; }
+  .mini { font-size: 11px; }
+  .grund { fill: var(--grund); }
+  .karte { fill: var(--karte); stroke: var(--linie); }
+  .chip { fill: var(--chip); stroke: var(--chip-rand); }
+  .chip-teil { fill: var(--teil-hell); stroke: var(--teil); }
+  .t-teil { fill: var(--teil); }
+  .pfeil { stroke: var(--leise); stroke-width: 1.6; fill: none; }
+  .rueck { stroke: var(--leise); stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+</style>
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--leise)"/></marker></defs>
+<rect width="1200" height="3285" class="grund"/>
+<text x="32.0" y="48.0" class="titel">Das Workflow-Paket auf einen Blick</text>
+<text x="32.0" y="74.0" class="untertitel">Welche Plugins, Skills und Rollen es gibt und wie sie angesprochen werden</text>
+<rect x="32.0" y="100.0" width="1136.0" height="112.0" rx="12" class="karte"/>
+<rect x="50.0" y="112.0" width="62.1" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="60.0" y="128.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/skill</text>
+<text x="146.0" y="128.0" class="klein">Slash-Befehl; startet auch von selbst, wenn die Aufgabe passt.</text>
+<rect x="618.0" y="112.0" width="78.1" height="24.0" rx="12" style="fill: var(--grund); stroke: var(--workflow); stroke-width: 1.6"/>
+<circle cx="631.0" cy="120.5" r="2.6" style="fill: var(--workflow)"/>
+<path d="M626.5,129.5 a4.5,4.2 0 0 1 9,0 z" style="fill: var(--workflow)"/>
+<text x="644.0" y="128.0" class="mono" style="font-size:11.5px; fill: var(--workflow); font-weight:600">/skill</text>
+<text x="714.0" y="128.0" class="klein">Slash-Befehl, den nur der Mensch startet (teuer oder nach außen).</text>
+<rect x="50.0" y="144.0" width="47.5" height="20.0" rx="6" class="chip"/>
+<text x="57.0" y="158.0" class="mono" style="font-size:11px">rolle</text>
+<text x="146.0" y="158.0" class="klein">Rolle: Unteragent mit eigener Notizdatei und festem Schreibrecht.</text>
+<rect x="618.0" y="144.0" width="47.5" height="20.0" rx="6" class="chip-teil"/>
+<text x="625.0" y="158.0" class="mono t-teil" style="font-size:11px">rolle</text>
+<text x="714.0" y="158.0" class="klein">Rolle aus einem Teil-Plugin (workflow-spiel, -ki, -app, -finanzen).</text>
+<rect x="50.0" y="175.0" width="39.6" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="57.0" y="188.0" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">hook</text>
+<text x="146.0" y="188.0" class="klein">Hook: läuft automatisch bei einem Ereignis und setzt Regeln durch.</text>
+<rect x="618.0" y="175.0" width="65.2" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="625.0" y="188.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">werkzeug</text>
+<text x="714.0" y="188.0" class="klein">Werkzeug: Prüfprogramm oder MCP-Server für Skills und Rollen.</text>
+<rect x="32.0" y="236.0" width="1136.0" height="364.0" rx="16" style="fill: var(--daily-hell); fill-opacity: .45; stroke: var(--daily); stroke-width: 1.5"/>
+<rect x="32.0" y="236.0" width="8.0" height="364.0" rx="4" style="fill: var(--daily)"/>
+<text x="56.0" y="270.0" class="h2 mono" style="fill: var(--daily)">daily</text>
+<text x="131.0" y="270.0" class="klein leise">für jede Sitzung · nach der Installation an · ohne Rollen-Teams</text>
+<text x="56.0" y="298.0" class="h3">Kreislauf einer Sitzung</text>
+<rect x="56.0" y="312.0" width="298.8" height="124.0" rx="10" class="karte"/>
+<rect x="400.8" y="312.0" width="398.4" height="124.0" rx="10" class="karte"/>
+<rect x="845.2" y="312.0" width="298.8" height="124.0" rx="10" class="karte"/>
+<text x="70.0" y="336.0" class="h3">1  Anfangen</text>
+<rect x="70.0" y="348.0" width="111.2" height="24.0" rx="12" style="fill: var(--daily)"/>
+<text x="80.0" y="364.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/daily:weiter</text>
+<text x="70.0" y="392.0" class="klein">gleicht die letzte Übergabe mit dem</text>
+<text x="70.0" y="408.1" class="klein">Repository ab und nennt den nächsten</text>
+<text x="70.0" y="424.2" class="klein">Schritt</text>
+<text x="414.8" y="336.0" class="h3">2  Arbeiten</text>
+<rect x="414.8" y="348.0" width="146.3" height="24.0" rx="12" style="fill: var(--daily)"/>
+<text x="424.8" y="364.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/daily:fehlersuche</text>
+<text x="569.1" y="364.0" class="mini leise">erst die Ursache, dann der Fix mit Test</text>
+<rect x="414.8" y="380.0" width="197.3" height="24.0" rx="12" style="fill: var(--grund); stroke: var(--daily); stroke-width: 1.6"/>
+<circle cx="427.8" cy="388.5" r="2.6" style="fill: var(--daily)"/>
+<path d="M423.3,397.5 a4.5,4.2 0 0 1 9,0 z" style="fill: var(--daily)"/>
+<text x="440.8" y="396.0" class="mono" style="font-size:11.5px; fill: var(--daily); font-weight:600">/daily:kleine-aenderung</text>
+<path d="M616.1,392.0 L634.1,392.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="638.1" y="382.0" width="61.0" height="20.0" rx="6" class="chip"/>
+<text x="645.1" y="396.0" class="mono" style="font-size:11px">pruefer</text>
+<text x="705.1" y="396.0" class="mini leise">frische Prüfung</text>
+<text x="414.8" y="418.0" class="mini leise">Test zuerst, dann Prüfbefehl</text>
+<text x="859.2" y="336.0" class="h3">3  Aufhören</text>
+<rect x="859.2" y="348.0" width="132.2" height="24.0" rx="12" style="fill: var(--daily)"/>
+<text x="869.2" y="364.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/daily:uebergabe</text>
+<text x="859.2" y="392.0" class="klein">hält Stand, Pfade, Belege, Offenes und den</text>
+<text x="859.2" y="408.1" class="klein">nächsten Schritt fest</text>
+<path d="M358.8,374.0 L396.8,374.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M803.2,374.0 L841.2,374.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M994.6,440.0 L994.6,458.0 L205.4,458.0 L205.4,442.0" class="rueck" marker-end="url(#spitze)"/>
+<text x="600.0" y="453.0" class="mini leise" text-anchor="middle">nächste Sitzung: dasselbe Übergabeformat liest auch /workflow:weiter</text>
+<text x="56.0" y="484.0" class="h3">Hooks, automatisch</text>
+<rect x="56.0" y="496.0" width="353.3" height="74.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="66.0" y="506.0" width="71.6" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="73.0" y="519.0" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">claude-md</text>
+<text x="145.6" y="519.0" class="mini mono leise">Sitzungsstart</text>
+<text x="66.0" y="544.0" class="mini">Hinweis, wenn die CLAUDE.md fehlt, falsch geschrieben</text>
+<text x="66.0" y="559.5" class="mini">oder sehr lang ist</text>
+<rect x="423.3" y="496.0" width="353.3" height="74.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="433.3" y="506.0" width="78.0" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="440.3" y="519.0" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">vor-commit</text>
+<text x="519.4" y="519.0" class="mini mono leise">vor git commit</text>
+<text x="433.3" y="544.0" class="mini">Der Prüfbefehl des Projekts muss grün sein, sonst</text>
+<text x="433.3" y="559.5" class="mini">kein Commit</text>
+<rect x="790.7" y="496.0" width="353.3" height="74.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="800.7" y="506.0" width="33.2" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="807.7" y="519.0" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">rtk</text>
+<text x="841.9" y="519.0" class="mini mono leise">jeder Bash-Befehl</text>
+<text x="800.7" y="544.0" class="mini">Kürzere Befehlsausgaben, wenn rtk installiert ist</text>
+<rect x="32.0" y="624.0" width="1136.0" height="2359.4" rx="16" style="fill: var(--workflow-hell); fill-opacity: .45; stroke: var(--workflow); stroke-width: 1.5"/>
+<rect x="32.0" y="624.0" width="8.0" height="2359.4" rx="4" style="fill: var(--workflow)"/>
+<text x="56.0" y="658.0" class="h2 mono" style="fill: var(--workflow)">workflow</text>
+<text x="167.6" y="658.0" class="klein leise">Teams aus Rollen von der Idee bis zum Review · je Projekt einschalten · bringt daily und Spürnase mit</text>
+<text x="56.0" y="686.0" class="h3">Einmal je Projekt</text>
+<rect x="56.0" y="698.0" width="216.4" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="66.0" y="714.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:projekt-einrichten</text>
+<path d="M278.4,710.0 L302.4,710.0" class="pfeil" marker-end="url(#spitze)"/>
+<text x="308.4" y="714.0" class="klein mono" style="font-size:11.5px">.claude/workflow.json: Workflow produkt oder spiel, Module, Prüfbefehl</text>
+<text x="56.0" y="748.0" class="h3">Jederzeit</text>
+<rect x="56.0" y="760.0" width="111.2" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="66.0" y="776.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:wer</text>
+<text x="175.2" y="776.0" class="mini leise">wer passt zu meiner Aufgabe?</text>
+<rect x="369.5" y="760.0" width="139.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="379.5" y="776.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:bauplan</text>
+<text x="516.8" y="776.0" class="mini leise">Regeln für jedes Team</text>
+<rect x="669.5" y="760.0" width="125.2" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="679.5" y="776.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:graph</text>
+<text x="802.7" y="776.0" class="mini leise">Story → Code → Test → Doku</text>
+<text x="56.0" y="806.0" class="h3">In der Sitzung (wie daily, mit Rollen; dasselbe Übergabeformat)</text>
+<rect x="56.0" y="818.0" width="132.2" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="66.0" y="834.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:weiter</text>
+<rect x="200.2" y="818.0" width="153.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="210.2" y="834.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:uebergabe</text>
+<rect x="365.5" y="818.0" width="167.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="375.5" y="834.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:fehlersuche</text>
+<rect x="544.8" y="818.0" width="218.4" height="24.0" rx="12" style="fill: var(--grund); stroke: var(--workflow); stroke-width: 1.6"/>
+<circle cx="557.8" cy="826.5" r="2.6" style="fill: var(--workflow)"/>
+<path d="M553.3,835.5 a4.5,4.2 0 0 1 9,0 z" style="fill: var(--workflow)"/>
+<text x="570.8" y="834.0" class="mono" style="font-size:11.5px; fill: var(--workflow); font-weight:600">/workflow:kleine-aenderung</text>
+<text x="56.0" y="864.0" class="h3">Drei Wege, Rollen anzusprechen</text>
+<rect x="56.0" y="876.0" width="352.0" height="62.0" rx="10" class="karte"/>
+<text x="68.0" y="898.0" class="klein" style="font-weight:700">Rolle einzeln</text>
+<text x="68.0" y="916.0" class="mini leise">„Lass den pricing-analyst den Preis prüfen“: eine</text>
+<text x="68.0" y="931.5" class="mini leise">Frage, eine zweite Meinung</text>
+<rect x="424.0" y="876.0" width="352.0" height="62.0" rx="10" class="karte"/>
+<text x="436.0" y="898.0" class="klein" style="font-weight:700">Team einer Phase</text>
+<text x="436.0" y="916.0" class="mini leise">ein Team-Skill startet mehrere Rollen und liefert</text>
+<text x="436.0" y="931.5" class="mini leise">ein belegtes Ergebnis</text>
+<rect x="792.0" y="876.0" width="352.0" height="62.0" rx="10" class="karte"/>
+<text x="804.0" y="898.0" class="klein" style="font-weight:700">ganzer Workflow</text>
+<text x="804.0" y="916.0" class="mini leise">die Phasen unten der Reihe nach, von der Idee bis</text>
+<text x="804.0" y="931.5" class="mini leise">zum Review</text>
+<text x="56.0" y="960.0" class="h3">So läuft jeder Team-Skill</text>
+<rect x="56.0" y="972.0" width="163.0" height="92.0" rx="10" style="fill: var(--grund); stroke: var(--workflow)"/>
+<circle cx="74.0" cy="991.0" r="10" style="fill: var(--workflow)"/>
+<text x="74.0" y="995.5" class="klein" style="fill: var(--grund); font-weight:700" text-anchor="middle">1</text>
+<text x="90.0" y="996.0" class="klein" style="font-weight:700">Eingangsprüfung</text>
+<text x="66.0" y="1018.0" class="mini leise">Fehlt dem Projekt etwas</text>
+<text x="66.0" y="1032.8" class="mini leise">für die Phase, startet</text>
+<text x="66.0" y="1047.7" class="mini leise">das Team nicht</text>
+<rect x="241.0" y="972.0" width="163.0" height="92.0" rx="10" style="fill: var(--grund); stroke: var(--workflow)"/>
+<circle cx="259.0" cy="991.0" r="10" style="fill: var(--workflow)"/>
+<text x="259.0" y="995.5" class="klein" style="fill: var(--grund); font-weight:700" text-anchor="middle">2</text>
+<text x="275.0" y="996.0" class="klein" style="font-weight:700">Auftrag</text>
+<text x="251.0" y="1018.0" class="mini leise">gemeinsam für alle</text>
+<text x="251.0" y="1032.8" class="mini leise">Rollen: Gegenstand,</text>
+<text x="251.0" y="1047.7" class="mini leise">Stand, Umfang,</text>
+<text x="251.0" y="1062.5" class="mini leise">Schreibziele je Rolle</text>
+<path d="M222.0,1018.0 L238.0,1018.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="426.0" y="972.0" width="163.0" height="92.0" rx="10" style="fill: var(--grund); stroke: var(--workflow)"/>
+<circle cx="444.0" cy="991.0" r="10" style="fill: var(--workflow)"/>
+<text x="444.0" y="995.5" class="klein" style="fill: var(--grund); font-weight:700" text-anchor="middle">3</text>
+<text x="460.0" y="996.0" class="klein" style="font-weight:700">Rollen parallel</text>
+<text x="436.0" y="1018.0" class="mini leise">je Rolle ein Unteragent</text>
+<text x="436.0" y="1032.8" class="mini leise">mit eigener Notizdatei</text>
+<text x="436.0" y="1047.7" class="mini leise">und Belegen</text>
+<path d="M407.0,1018.0 L423.0,1018.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="611.0" y="972.0" width="163.0" height="92.0" rx="10" style="fill: var(--grund); stroke: var(--workflow)"/>
+<circle cx="629.0" cy="991.0" r="10" style="fill: var(--workflow)"/>
+<text x="629.0" y="995.5" class="klein" style="fill: var(--grund); font-weight:700" text-anchor="middle">4</text>
+<text x="645.0" y="996.0" class="klein" style="font-weight:700">Zusammenführen</text>
+<text x="621.0" y="1018.0" class="mini leise">die Hauptsitzung leitet,</text>
+<text x="621.0" y="1032.8" class="mini leise">zählt jeden Fund einmal</text>
+<path d="M592.0,1018.0 L608.0,1018.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="796.0" y="972.0" width="163.0" height="92.0" rx="10" style="fill: var(--grund); stroke: var(--workflow)"/>
+<circle cx="814.0" cy="991.0" r="10" style="fill: var(--workflow)"/>
+<text x="814.0" y="995.5" class="klein" style="fill: var(--grund); font-weight:700" text-anchor="middle">5</text>
+<text x="830.0" y="996.0" class="klein mono" style="font-weight:700">reality-checker</text>
+<text x="806.0" y="1018.0" class="mini leise">prüft das fertige</text>
+<text x="806.0" y="1032.8" class="mini leise">Ergebnis zuletzt gegen</text>
+<text x="806.0" y="1047.7" class="mini leise">die Belege</text>
+<path d="M777.0,1018.0 L793.0,1018.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="981.0" y="972.0" width="163.0" height="92.0" rx="10" style="fill: var(--grund); stroke: var(--workflow)"/>
+<circle cx="999.0" cy="991.0" r="10" style="fill: var(--workflow)"/>
+<text x="999.0" y="995.5" class="klein" style="fill: var(--grund); font-weight:700" text-anchor="middle">6</text>
+<text x="1015.0" y="996.0" class="klein" style="font-weight:700">Übergabe</text>
+<text x="991.0" y="1018.0" class="mini leise">Dokument, mit dem die</text>
+<text x="991.0" y="1032.8" class="mini leise">nächste Phase ohne</text>
+<text x="991.0" y="1047.7" class="mini leise">Rückfrage weiterkommt</text>
+<path d="M962.0,1018.0 L978.0,1018.0" class="pfeil" marker-end="url(#spitze)"/>
+<text x="56.0" y="1102.0" class="h3">Workflow produkt: Produktentwicklung</text>
+<text x="346.0" y="1102.0" class="mini leise">durchgezogen: Übergabe · gestrichelt: Rückweg · Etiketten: genutzte Werkzeuge</text>
+<rect x="56.0" y="1116.0" width="248.0" height="388.0" rx="12" class="karte"/>
+<path d="M56.0,1128.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="68.0" y="1139.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">1  ERKUNDUNG</text>
+<rect x="66.0" y="1160.0" width="188.4" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="76.0" y="1176.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:team-erkundung</text>
+<rect x="66.0" y="1194.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1208.0" class="mono" style="font-size:11px">business-strategist</text>
+<rect x="66.0" y="1217.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1231.0" class="mono" style="font-size:11px">data-privacy-officer</text>
+<rect x="66.0" y="1240.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1254.0" class="mono" style="font-size:11px">kaeufer</text>
+<rect x="66.0" y="1263.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1277.0" class="mono" style="font-size:11px">pricing-analyst</text>
+<rect x="66.0" y="1286.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1300.0" class="mono" style="font-size:11px">product-manager</text>
+<rect x="66.0" y="1309.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1323.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="66.0" y="1332.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1346.0" class="mono" style="font-size:11px">research-synthesist</text>
+<rect x="66.0" y="1355.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1369.0" class="mono" style="font-size:11px">trend-researcher</text>
+<rect x="66.0" y="1382.0" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="73.0" y="1395.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<line x1="66.0" y1="1458.0" x2="294.0" y2="1458.0" style="stroke: var(--linie)"/>
+<text x="68.0" y="1476.0" class="klein leise">→ Empfehlung: weiter, Stopp oder</text>
+<text x="68.0" y="1491.0" class="klein leise">Kurswechsel</text>
+<rect x="336.0" y="1116.0" width="248.0" height="388.0" rx="12" class="karte"/>
+<path d="M336.0,1128.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="348.0" y="1139.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">2  KONZEPT</text>
+<rect x="346.0" y="1160.0" width="174.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="356.0" y="1176.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:team-konzept</text>
+<rect x="346.0" y="1194.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1208.0" class="mono" style="font-size:11px">appsec-engineer</text>
+<rect x="346.0" y="1217.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1231.0" class="mono" style="font-size:11px">data-privacy-officer</text>
+<rect x="346.0" y="1240.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1254.0" class="mono" style="font-size:11px">master-plan-architect</text>
+<rect x="346.0" y="1263.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1277.0" class="mono" style="font-size:11px">privacy-engineer</text>
+<rect x="346.0" y="1286.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1300.0" class="mono" style="font-size:11px">product-manager</text>
+<rect x="346.0" y="1309.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1323.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="346.0" y="1332.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1346.0" class="mono" style="font-size:11px">research-synthesist</text>
+<rect x="346.0" y="1355.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1369.0" class="mono" style="font-size:11px">software-architect</text>
+<rect x="346.0" y="1378.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1392.0" class="mono" style="font-size:11px">trend-researcher</text>
+<rect x="346.0" y="1401.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1415.0" class="mono" style="font-size:11px">ux-researcher</text>
+<rect x="346.0" y="1428.0" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="353.0" y="1441.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<line x1="346.0" y1="1458.0" x2="574.0" y2="1458.0" style="stroke: var(--linie)"/>
+<text x="348.0" y="1476.0" class="klein leise">→ Konzept, offene Fragen</text>
+<rect x="616.0" y="1116.0" width="248.0" height="388.0" rx="12" class="karte"/>
+<path d="M616.0,1128.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="628.0" y="1139.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">3  BACKLOG</text>
+<rect x="626.0" y="1160.0" width="174.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="636.0" y="1176.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:team-backlog</text>
+<rect x="626.0" y="1194.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1208.0" class="mono" style="font-size:11px">appsec-engineer</text>
+<rect x="626.0" y="1217.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1231.0" class="mono" style="font-size:11px">master-plan-architect</text>
+<rect x="626.0" y="1240.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1254.0" class="mono" style="font-size:11px">privacy-engineer</text>
+<rect x="626.0" y="1263.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1277.0" class="mono" style="font-size:11px">product-manager</text>
+<rect x="626.0" y="1286.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1300.0" class="mono" style="font-size:11px">project-manager-senior</text>
+<rect x="626.0" y="1309.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1323.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="626.0" y="1332.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1346.0" class="mono" style="font-size:11px">software-architect</text>
+<rect x="626.0" y="1355.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1369.0" class="mono" style="font-size:11px">sprint-prioritizer</text>
+<rect x="626.0" y="1378.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1392.0" class="mono" style="font-size:11px">testautor</text>
+<rect x="626.0" y="1405.0" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="633.0" y="1418.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<rect x="703.6" y="1405.0" width="97.3" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="710.6" y="1418.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">backlog-check</text>
+<line x1="626.0" y1="1458.0" x2="854.0" y2="1458.0" style="stroke: var(--linie)"/>
+<text x="628.0" y="1476.0" class="klein leise">→ Backlog, Arbeitspakete,</text>
+<text x="628.0" y="1491.0" class="klein leise">Startauftrag</text>
+<rect x="896.0" y="1116.0" width="248.0" height="388.0" rx="12" class="karte"/>
+<path d="M896.0,1128.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="908.0" y="1139.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">4  ENTWICKLUNG</text>
+<rect x="906.0" y="1160.0" width="218.4" height="24.0" rx="12" style="fill: var(--grund); stroke: var(--workflow); stroke-width: 1.6"/>
+<circle cx="919.0" cy="1168.5" r="2.6" style="fill: var(--workflow)"/>
+<path d="M914.5,1177.5 a4.5,4.2 0 0 1 9,0 z" style="fill: var(--workflow)"/>
+<text x="932.0" y="1176.0" class="mono" style="font-size:11.5px; fill: var(--workflow); font-weight:600">/workflow:team-entwicklung</text>
+<rect x="906.0" y="1194.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1208.0" class="mono" style="font-size:11px">doku-nachzieher</text>
+<rect x="906.0" y="1217.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1231.0" class="mono" style="font-size:11px">leitplanken-pruefer</text>
+<rect x="906.0" y="1240.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1254.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="906.0" y="1263.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1277.0" class="mono" style="font-size:11px">testautor</text>
+<rect x="906.0" y="1286.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1300.0" class="mono" style="font-size:11px">umsetzer</text>
+<line x1="906.0" y1="1458.0" x2="1134.0" y2="1458.0" style="stroke: var(--linie)"/>
+<text x="908.0" y="1476.0" class="klein leise">→ Pull Request mit Checkliste</text>
+<rect x="896.0" y="1578.0" width="248.0" height="572.0" rx="12" class="karte"/>
+<path d="M896.0,1590.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="908.0" y="1601.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">5  ABNAHME</text>
+<rect x="906.0" y="1622.0" width="174.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="916.0" y="1638.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:team-abnahme</text>
+<rect x="906.0" y="1656.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1670.0" class="mono" style="font-size:11px">accessibility-auditor</text>
+<rect x="906.0" y="1679.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1693.0" class="mono" style="font-size:11px">ai-generated-code-auditor</text>
+<rect x="906.0" y="1702.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1716.0" class="mono" style="font-size:11px">api-tester</text>
+<rect x="906.0" y="1725.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1739.0" class="mono" style="font-size:11px">appsec-engineer</text>
+<rect x="906.0" y="1748.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1762.0" class="mono" style="font-size:11px">code-reviewer</text>
+<rect x="906.0" y="1771.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1785.0" class="mono" style="font-size:11px">database-optimizer</text>
+<rect x="906.0" y="1794.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1808.0" class="mono" style="font-size:11px">evidence-collector</text>
+<rect x="906.0" y="1817.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1831.0" class="mono" style="font-size:11px">leitplanken-pruefer</text>
+<rect x="906.0" y="1840.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1854.0" class="mono" style="font-size:11px">minimal-change-engineer</text>
+<rect x="906.0" y="1863.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1877.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="906.0" y="1886.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1900.0" class="mono" style="font-size:11px">test-automation-engineer</text>
+<rect x="906.0" y="1909.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="913.0" y="1923.0" class="mono" style="font-size:11px">ui-finish-gate-reviewer</text>
+<rect x="906.0" y="1936.0" width="97.3" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="913.0" y="1949.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">backlog-check</text>
+<rect x="1009.3" y="1936.0" width="103.7" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="1016.3" y="1949.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">a11y-supertest</text>
+<line x1="906.0" y1="2104.0" x2="1134.0" y2="2104.0" style="stroke: var(--linie)"/>
+<text x="908.0" y="2122.0" class="klein leise">→ Abnahmebericht, Merge</text>
+<rect x="616.0" y="1578.0" width="248.0" height="572.0" rx="12" class="karte"/>
+<path d="M616.0,1590.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="628.0" y="1601.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">6  PILOT</text>
+<rect x="626.0" y="1622.0" width="176.3" height="24.0" rx="12" style="fill: var(--grund); stroke: var(--workflow); stroke-width: 1.6"/>
+<circle cx="639.0" cy="1630.5" r="2.6" style="fill: var(--workflow)"/>
+<path d="M634.5,1639.5 a4.5,4.2 0 0 1 9,0 z" style="fill: var(--workflow)"/>
+<text x="652.0" y="1638.0" class="mono" style="font-size:11.5px; fill: var(--workflow); font-weight:600">/workflow:team-pilot</text>
+<rect x="626.0" y="1656.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1670.0" class="mono" style="font-size:11px">evidence-collector</text>
+<rect x="626.0" y="1679.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1693.0" class="mono" style="font-size:11px">feedback-synthesizer</text>
+<rect x="626.0" y="1702.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1716.0" class="mono" style="font-size:11px">persona-walkthrough</text>
+<rect x="626.0" y="1725.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1739.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="626.0" y="1748.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="1762.0" class="mono" style="font-size:11px">ux-researcher</text>
+<rect x="626.0" y="1775.0" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="633.0" y="1788.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<line x1="626.0" y1="2104.0" x2="854.0" y2="2104.0" style="stroke: var(--linie)"/>
+<text x="628.0" y="2122.0" class="klein leise">→ Befunde echter Nutzer</text>
+<rect x="336.0" y="1578.0" width="248.0" height="572.0" rx="12" class="karte"/>
+<path d="M336.0,1590.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="348.0" y="1601.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">7  STAND-REVIEW</text>
+<rect x="346.0" y="1622.0" width="167.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="356.0" y="1638.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:review-team</text>
+<rect x="346.0" y="1656.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1670.0" class="mono" style="font-size:11px">accessibility-auditor</text>
+<rect x="346.0" y="1679.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1693.0" class="mono" style="font-size:11px">ai-generated-code-auditor</text>
+<rect x="346.0" y="1702.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1716.0" class="mono" style="font-size:11px">api-tester</text>
+<rect x="346.0" y="1725.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1739.0" class="mono" style="font-size:11px">appsec-engineer</text>
+<rect x="346.0" y="1748.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1762.0" class="mono" style="font-size:11px">backend-architect</text>
+<rect x="346.0" y="1771.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1785.0" class="mono" style="font-size:11px">code-reviewer</text>
+<rect x="346.0" y="1794.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1808.0" class="mono" style="font-size:11px">codebase-archaeologist</text>
+<rect x="346.0" y="1817.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1831.0" class="mono" style="font-size:11px">database-optimizer</text>
+<rect x="346.0" y="1840.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1854.0" class="mono" style="font-size:11px">evidence-collector</text>
+<rect x="346.0" y="1863.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1877.0" class="mono" style="font-size:11px">persona-walkthrough</text>
+<rect x="346.0" y="1886.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1900.0" class="mono" style="font-size:11px">privacy-engineer</text>
+<rect x="346.0" y="1909.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1923.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="346.0" y="1932.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1946.0" class="mono" style="font-size:11px">secrets-credential-engineer</text>
+<rect x="346.0" y="1955.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1969.0" class="mono" style="font-size:11px">software-architect</text>
+<rect x="346.0" y="1978.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="1992.0" class="mono" style="font-size:11px">test-automation-engineer</text>
+<rect x="346.0" y="2001.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="2015.0" class="mono" style="font-size:11px">ui-finish-gate-reviewer</text>
+<rect x="346.0" y="2024.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="2038.0" class="mono" style="font-size:11px">ux-researcher</text>
+<rect x="346.0" y="2047.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="2061.0" class="mono" style="font-size:11px">workflow-optimizer</text>
+<rect x="346.0" y="2074.0" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="353.0" y="2087.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<line x1="346.0" y1="2104.0" x2="574.0" y2="2104.0" style="stroke: var(--linie)"/>
+<text x="348.0" y="2122.0" class="klein leise">→ Bericht, Arbeitspakete</text>
+<rect x="56.0" y="1578.0" width="248.0" height="572.0" rx="12" class="karte"/>
+<path d="M56.0,1590.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="68.0" y="1601.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">8  NACHZIEHEN</text>
+<rect x="66.0" y="1622.0" width="160.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="76.0" y="1638.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:nachziehen</text>
+<rect x="66.0" y="1656.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1670.0" class="mono" style="font-size:11px">codebase-archaeologist</text>
+<rect x="66.0" y="1679.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1693.0" class="mono" style="font-size:11px">doku-nachzieher</text>
+<rect x="66.0" y="1702.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1716.0" class="mono" style="font-size:11px">feedback-synthesizer</text>
+<rect x="66.0" y="1725.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1739.0" class="mono" style="font-size:11px">secrets-credential-engineer</text>
+<rect x="66.0" y="1748.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="1762.0" class="mono" style="font-size:11px">workflow-optimizer</text>
+<line x1="66.0" y1="2104.0" x2="294.0" y2="2104.0" style="stroke: var(--linie)"/>
+<text x="68.0" y="2122.0" class="klein leise">→ Lessons Learned, Vorschläge</text>
+<path d="M308.0,1133.0 L332.0,1133.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M588.0,1133.0 L612.0,1133.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M868.0,1133.0 L892.0,1133.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M892.0,1595.0 L868.0,1595.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M612.0,1595.0 L588.0,1595.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M332.0,1595.0 L308.0,1595.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M982.8,1508.0 L982.8,1574.0" class="pfeil" marker-end="url(#spitze)"/>
+<path d="M1057.2,1574.0 L1057.2,1508.0" class="rueck" marker-end="url(#spitze)"/>
+<text x="1063.2" y="1545.0" class="mini leise">nicht abgenommen</text>
+<path d="M740.0,1574.0 L740.0,1508.0" class="rueck" marker-end="url(#spitze)"/>
+<text x="746.0" y="1535.0" class="mini leise">Befunde ändern</text>
+<text x="746.0" y="1549.0" class="mini leise">das nächste Release</text>
+<path d="M522.0,1574.0 L522.0,1555.0 L1020.0,1555.0 L1020.0,1508.0" class="rueck" marker-end="url(#spitze)"/>
+<text x="528.0" y="1569.0" class="mini leise">Arbeitspakete</text>
+<path d="M180.0,1574.0 L180.0,1508.0" class="rueck" marker-end="url(#spitze)"/>
+<text x="186.0" y="1545.0" class="mini leise">Lessons Learned</text>
+<text x="56.0" y="2190.0" class="h3">Workflow spiel: Spieleentwicklung</text>
+<text x="346.0" y="2190.0" class="mini t-teil">Rollen aus workflow-spiel</text>
+<rect x="56.0" y="2204.0" width="248.0" height="319.0" rx="12" class="karte"/>
+<path d="M56.0,2216.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="68.0" y="2227.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">1  DESIGN</text>
+<rect x="66.0" y="2248.0" width="174.3" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="76.0" y="2264.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:spiel-design</text>
+<rect x="66.0" y="2282.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2296.0" class="mono t-teil" style="font-size:11px">economy-designer</text>
+<rect x="66.0" y="2305.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2319.0" class="mono t-teil" style="font-size:11px">game-designer</text>
+<rect x="66.0" y="2328.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2342.0" class="mono t-teil" style="font-size:11px">historian</text>
+<rect x="66.0" y="2351.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2365.0" class="mono t-teil" style="font-size:11px">level-designer</text>
+<rect x="66.0" y="2374.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2388.0" class="mono t-teil" style="font-size:11px">narrative-designer</text>
+<rect x="66.0" y="2397.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2411.0" class="mono t-teil" style="font-size:11px">narratologist</text>
+<rect x="66.0" y="2420.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="73.0" y="2434.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="66.0" y="2447.0" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="73.0" y="2460.0" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<line x1="66.0" y1="2477.0" x2="294.0" y2="2477.0" style="stroke: var(--linie)"/>
+<text x="68.0" y="2495.0" class="klein leise">→ Design-Dokument, Spezifikation mit</text>
+<text x="68.0" y="2509.9" class="klein leise">Regel-IDs</text>
+<path d="M308.0,2221.0 L332.0,2221.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="336.0" y="2204.0" width="248.0" height="319.0" rx="12" class="karte"/>
+<path d="M336.0,2216.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="348.0" y="2227.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">2  BALANCING</text>
+<rect x="346.0" y="2248.0" width="195.4" height="24.0" rx="12" style="fill: var(--workflow)"/>
+<text x="356.0" y="2264.0" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/workflow:spiel-balancing</text>
+<rect x="346.0" y="2282.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="353.0" y="2296.0" class="mono t-teil" style="font-size:11px">economy-designer</text>
+<rect x="346.0" y="2305.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="353.0" y="2319.0" class="mono t-teil" style="font-size:11px">game-designer</text>
+<rect x="346.0" y="2328.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="353.0" y="2342.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="346.0" y="2351.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="353.0" y="2365.0" class="mono t-teil" style="font-size:11px">statistician</text>
+<line x1="346.0" y1="2477.0" x2="574.0" y2="2477.0" style="stroke: var(--linie)"/>
+<text x="348.0" y="2495.0" class="klein leise">→ Begründete Startwerte,</text>
+<text x="348.0" y="2509.9" class="klein leise">Simulationsbericht</text>
+<path d="M588.0,2221.0 L612.0,2221.0" class="pfeil" marker-end="url(#spitze)"/>
+<rect x="616.0" y="2204.0" width="248.0" height="319.0" rx="12" class="karte"/>
+<path d="M616.0,2216.0 a12,12 0 0 1 12,-12 h224.0 a12,12 0 0 1 12,12 v22 h-248.0 z" style="fill: var(--workflow)"/>
+<text x="628.0" y="2227.0" class="h3" style="fill: var(--grund); letter-spacing: .5px">3  PRODUKTION</text>
+<rect x="626.0" y="2248.0" width="218.4" height="24.0" rx="12" style="fill: var(--grund); stroke: var(--workflow); stroke-width: 1.6"/>
+<circle cx="639.0" cy="2256.5" r="2.6" style="fill: var(--workflow)"/>
+<path d="M634.5,2265.5 a4.5,4.2 0 0 1 9,0 z" style="fill: var(--workflow)"/>
+<text x="652.0" y="2264.0" class="mono" style="font-size:11.5px; fill: var(--workflow); font-weight:600">/workflow:spiel-produktion</text>
+<rect x="626.0" y="2282.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="633.0" y="2296.0" class="mono t-teil" style="font-size:11px">game-audio-engineer</text>
+<rect x="626.0" y="2305.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="633.0" y="2319.0" class="mono t-teil" style="font-size:11px">image-prompt-engineer</text>
+<rect x="626.0" y="2328.0" width="228.0" height="20.0" rx="6" class="chip"/>
+<text x="633.0" y="2342.0" class="mono" style="font-size:11px">reality-checker</text>
+<rect x="626.0" y="2351.0" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="633.0" y="2365.0" class="mono t-teil" style="font-size:11px">technical-artist</text>
+<line x1="626.0" y1="2477.0" x2="854.0" y2="2477.0" style="stroke: var(--linie)"/>
+<text x="628.0" y="2495.0" class="klein leise">→ Geprüfte Grafiken, Ton, Texte</text>
+<rect x="896.0" y="2204.0" width="248.0" height="319.0" rx="12" style="fill: var(--karte); stroke: var(--workflow); stroke-dasharray: 6 4"/>
+<text x="908.0" y="2227.0" class="h3" style="fill: var(--workflow)">4–8  WEITER WIE OBEN</text>
+<text x="908.0" y="2248.0" class="klein">Einbau, Abnahme, Spieltest,</text>
+<text x="908.0" y="2264.1" class="klein">Stand-Review und Nachziehen nutzen</text>
+<text x="908.0" y="2280.2" class="klein">dieselben Team-Skills. Dazu kommen</text>
+<text x="908.0" y="2296.3" class="klein">Spielrollen:</text>
+<text x="908.0" y="2318.4" class="mini leise">Abnahme</text>
+<rect x="906.0" y="2324.4" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="913.0" y="2338.4" class="mono t-teil" style="font-size:11px">godot-gameplay-scripter</text>
+<text x="908.0" y="2359.4" class="mini leise">Spieltest</text>
+<rect x="906.0" y="2365.4" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="913.0" y="2379.4" class="mono t-teil" style="font-size:11px">statistician</text>
+<text x="908.0" y="2400.4" class="mini leise">Stand-Review</text>
+<rect x="906.0" y="2406.4" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="913.0" y="2420.4" class="mono t-teil" style="font-size:11px">economy-designer</text>
+<rect x="906.0" y="2429.4" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="913.0" y="2443.4" class="mono t-teil" style="font-size:11px">game-audio-engineer</text>
+<rect x="906.0" y="2452.4" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="913.0" y="2466.4" class="mono t-teil" style="font-size:11px">game-designer</text>
+<rect x="906.0" y="2475.4" width="228.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="913.0" y="2489.4" class="mono t-teil" style="font-size:11px">godot-gameplay-scripter</text>
+<text x="908.0" y="2508.4" class="mini leise">… und 6 weitere</text>
+<path d="M868.0,2221.0 L892.0,2221.0" class="pfeil" marker-end="url(#spitze)"/>
+<text x="56.0" y="2572.4" class="h3">Module: je Projekt zuschalten, ihre Rollen kommen in den passenden Phasen dazu</text>
+<rect x="56.0" y="2586.4" width="260.0" height="203.0" rx="12" class="karte"/>
+<text x="68.0" y="2608.4" class="h3 mono">ki</text>
+<text x="93.1" y="2608.4" class="mini t-teil">aus workflow-ki</text>
+<text x="68.0" y="2628.4" class="mini leise">KI-Funktionen, RAG, Agenten, MCP</text>
+<rect x="66.0" y="2658.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2672.4" class="mono t-teil" style="font-size:11px">mcp-builder</text>
+<rect x="66.0" y="2681.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2695.4" class="mono t-teil" style="font-size:11px">model-qa</text>
+<rect x="66.0" y="2704.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2718.4" class="mono t-teil" style="font-size:11px">multi-agent-systems-architect</text>
+<rect x="66.0" y="2727.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2741.4" class="mono t-teil" style="font-size:11px">prompt-engineer</text>
+<rect x="66.0" y="2750.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="73.0" y="2764.4" class="mono t-teil" style="font-size:11px">rag-pipeline-engineer</text>
+<rect x="332.0" y="2586.4" width="260.0" height="203.0" rx="12" class="karte"/>
+<text x="344.0" y="2608.4" class="h3 mono">app</text>
+<text x="377.6" y="2608.4" class="mini t-teil">aus workflow-app</text>
+<text x="344.0" y="2628.4" class="mini leise">Mobile Apps und Desktop-Apps</text>
+<rect x="342.0" y="2658.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="349.0" y="2672.4" class="mono t-teil" style="font-size:11px">desktop-app-engineer</text>
+<rect x="342.0" y="2681.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="349.0" y="2695.4" class="mono t-teil" style="font-size:11px">mobile-app-builder</text>
+<rect x="342.0" y="2704.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="349.0" y="2718.4" class="mono t-teil" style="font-size:11px">mobile-release-engineer</text>
+<rect x="608.0" y="2586.4" width="260.0" height="203.0" rx="12" class="karte"/>
+<text x="620.0" y="2608.4" class="h3 mono">finanzen</text>
+<text x="696.3" y="2608.4" class="mini t-teil">aus workflow-finanzen</text>
+<text x="620.0" y="2628.4" class="mini leise">Fachsichten Controlling, Cloud-Kosten,</text>
+<text x="620.0" y="2642.7" class="mini leise">Finanzmodell, Wertpapieranalyse</text>
+<rect x="618.0" y="2658.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="625.0" y="2672.4" class="mono t-teil" style="font-size:11px">financial-analyst</text>
+<rect x="618.0" y="2681.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="625.0" y="2695.4" class="mono t-teil" style="font-size:11px">finops-engineer</text>
+<rect x="618.0" y="2704.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="625.0" y="2718.4" class="mono t-teil" style="font-size:11px">fpa-analyst</text>
+<rect x="618.0" y="2727.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="625.0" y="2741.4" class="mono t-teil" style="font-size:11px">investment-researcher</text>
+<rect x="884.0" y="2586.4" width="260.0" height="203.0" rx="12" class="karte"/>
+<text x="896.0" y="2608.4" class="h3 mono">godot</text>
+<text x="946.7" y="2608.4" class="mini t-teil">aus workflow-spiel</text>
+<text x="896.0" y="2628.4" class="mini leise">Spiele mit der Godot-Engine</text>
+<rect x="894.0" y="2658.4" width="240.0" height="20.0" rx="6" class="chip-teil"/>
+<text x="901.0" y="2672.4" class="mono t-teil" style="font-size:11px">godot-gameplay-scripter</text>
+<text x="56.0" y="2829.4" class="h3">Hooks: setzen die Regeln durch, ohne dass jemand sie aufruft</text>
+<rect x="56.0" y="2843.4" width="206.4" height="116.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="66.0" y="2853.4" width="90.9" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="73.0" y="2866.4" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">schreibrecht</text>
+<text x="66.0" y="2889.4" class="mini mono leise">Write, Edit</text>
+<text x="66.0" y="2907.4" class="mini">Eine Rolle schreibt nur in</text>
+<text x="66.0" y="2922.2" class="mini">ihren Bereich: Notizen, Tests,</text>
+<text x="66.0" y="2937.1" class="mini">Doku oder Code.</text>
+<rect x="276.4" y="2843.4" width="206.4" height="116.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="286.4" y="2853.4" width="58.8" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="293.4" y="2866.4" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">befehle</text>
+<text x="286.4" y="2889.4" class="mini mono leise">Bash</text>
+<text x="286.4" y="2907.4" class="mini">Rollen dürfen nicht committen</text>
+<text x="286.4" y="2922.2" class="mini">oder pushen; Prüfbefehl vor</text>
+<text x="286.4" y="2937.1" class="mini">jedem Commit; Schutzregeln.</text>
+<rect x="496.8" y="2843.4" width="206.4" height="116.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="506.8" y="2853.4" width="84.5" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="513.8" y="2866.4" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">pullrequest</text>
+<text x="506.8" y="2889.4" class="mini mono leise">gh pr</text>
+<text x="506.8" y="2907.4" class="mini">Pull Requests nur als Entwurf,</text>
+<text x="506.8" y="2922.2" class="mini">Text aus einer Datei, ohne</text>
+<text x="506.8" y="2937.1" class="mini">schließende Schlüsselwörter.</text>
+<rect x="717.2" y="2843.4" width="206.4" height="116.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="727.2" y="2853.4" width="90.9" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="734.2" y="2866.4" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">nachpruefung</text>
+<text x="727.2" y="2889.4" class="mini mono leise">Rolle startet, endet</text>
+<text x="727.2" y="2907.4" class="mini">Vergleicht git status: was eine</text>
+<text x="727.2" y="2922.2" class="mini">Rolle außerhalb ihres Bereichs</text>
+<text x="727.2" y="2937.1" class="mini">ändert, nimmt sie zurück.</text>
+<rect x="937.6" y="2843.4" width="206.4" height="116.0" rx="10" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<rect x="947.6" y="2853.4" width="33.2" height="18.0" rx="9" style="fill: var(--hook-hell); stroke: var(--hook)"/>
+<text x="954.6" y="2866.4" class="mono" style="font-size:10.5px; fill: var(--hook); font-weight:600">rtk</text>
+<text x="947.6" y="2889.4" class="mini mono leise">Bash</text>
+<text x="947.6" y="2907.4" class="mini">Kürzere Befehlsausgaben; gleich</text>
+<text x="947.6" y="2922.2" class="mini">wie in daily und nur einmal je</text>
+<text x="947.6" y="2937.1" class="mini">Befehl.</text>
+<rect x="32.0" y="3007.4" width="1136.0" height="236.0" rx="16" style="fill: var(--werkzeug-hell); fill-opacity: .45; stroke: var(--werkzeug); stroke-width: 1.5"/>
+<rect x="32.0" y="3007.4" width="8.0" height="236.0" rx="4" style="fill: var(--werkzeug)"/>
+<text x="56.0" y="3041.4" class="h2 mono" style="fill: var(--werkzeug)">werkzeuge</text>
+<text x="179.8" y="3041.4" class="klein leise">liegen als Kopie im Paket · einzeln installierbar, wenn workflow aus ist</text>
+<rect x="56.0" y="3061.4" width="350.7" height="164.0" rx="12" style="fill: var(--grund); stroke: var(--werkzeug)"/>
+<rect x="68.0" y="3073.4" width="71.6" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="75.0" y="3086.4" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">spuernase</text>
+<text x="68.0" y="3118.4" class="klein" style="font-weight:700; fill: var(--werkzeug)">MCP-Server, startet mit workflow</text>
+<text x="68.0" y="3147.4" class="mini">Web-Recherche ohne API-Schlüssel: Meta-Suche, jede</text>
+<text x="68.0" y="3162.9" class="mini">URL lesen, auch PDF. Braucht uv.</text>
+<text x="68.0" y="3182.4" class="mini leise">9 Rollen mit Web-Recherche nutzen ihn zuerst, etwa:</text>
+<rect x="68.0" y="3192.0" width="114.6" height="20.0" rx="6" class="chip"/>
+<text x="75.0" y="3206.0" class="mono" style="font-size:11px">pricing-analyst</text>
+<rect x="188.6" y="3192.0" width="101.2" height="20.0" rx="6" class="chip"/>
+<text x="195.6" y="3206.0" class="mono" style="font-size:11px">ux-researcher</text>
+<rect x="424.7" y="3061.4" width="350.7" height="164.0" rx="12" style="fill: var(--grund); stroke: var(--werkzeug)"/>
+<rect x="436.7" y="3073.4" width="97.3" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="443.7" y="3086.4" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">backlog-check</text>
+<rect x="436.7" y="3101.4" width="216.4" height="24.0" rx="12" style="fill: var(--werkzeug)"/>
+<text x="446.7" y="3117.4" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/backlog-check:backlog-check</text>
+<text x="436.7" y="3147.4" class="mini">Prüft das Backlog gegen feste Regeln, ohne KI:</text>
+<text x="436.7" y="3162.9" class="mini">Kriterien, Größe, Abhängigkeiten, Dubletten.</text>
+<text x="436.7" y="3182.4" class="mini leise">team-backlog lässt es vor dem reality-checker</text>
+<text x="436.7" y="3198.0" class="mini leise">laufen, team-abnahme legt die Ausgabe als Beleg ab.</text>
+<rect x="793.3" y="3061.4" width="350.7" height="164.0" rx="12" style="fill: var(--grund); stroke: var(--werkzeug)"/>
+<rect x="805.3" y="3073.4" width="97.3" height="18.0" rx="9" style="fill: var(--werkzeug-hell); stroke: var(--werkzeug)"/>
+<text x="812.3" y="3086.4" class="mono" style="font-size:10.5px; fill: var(--werkzeug); font-weight:600">accessibility</text>
+<rect x="805.3" y="3101.4" width="223.4" height="24.0" rx="12" style="fill: var(--werkzeug)"/>
+<text x="815.3" y="3117.4" class="mono" style="font-size:11.5px; fill: var(--grund); font-weight:600">/accessibility:a11y-supertest</text>
+<text x="805.3" y="3147.4" class="mini">Barrierefreiheits-Supertest nach WCAG 2.2 AA und EN</text>
+<text x="805.3" y="3162.9" class="mini">301 549 mit axe-core und Playwright.</text>
+<text x="805.3" y="3182.4" class="mini leise">team-abnahme startet ihn bei neuer Oberfläche; den</text>
+<text x="805.3" y="3198.0" class="mini leise">Bericht bewertet:</text>
+<rect x="805.3" y="3207.5" width="154.9" height="20.0" rx="6" class="chip"/>
+<text x="812.3" y="3221.5" class="mono" style="font-size:11px">accessibility-auditor</text>
+<text x="1168.0" y="3267.4" class="mini leise" text-anchor="end">Erzeugt von tools/prozessbild.py aus den Kopfzeilen der Rollen</text>
+</svg>

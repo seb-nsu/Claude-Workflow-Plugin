@@ -1,0 +1,552 @@
+{
+  "repo": "https://github.com/msitarzewski/agency-agents",
+  "commit": "8ae6164602c95ca78828b148b9052460ee426885",
+  "lizenz": "MIT",
+  "rollen": [
+    {
+      "quelle": "testing/testing-evidence-collector.md",
+      "name": "evidence-collector",
+      "kuerzel": "BE",
+      "beschreibung": "Prüft jeden Fund der anderen Rollen gegen Beleg und Quelle und nimmt fehlende Belege auf. Einsatz in jedem Review und jeder Abnahme, nach den Fachrollen.",
+      "phase": "abnahme, pilot, review",
+      "set": "fest",
+      "farbe": "orange",
+      "workflow": "produkt, spiel"
+    },
+    {
+      "quelle": "testing/testing-workflow-optimizer.md",
+      "name": "workflow-optimizer",
+      "kuerzel": "WF",
+      "beschreibung": "Prüft den Entwicklungsablauf: Engpässe, doppelte Arbeit, fehlende Prüfungen, Vorschläge für Lessons Learned. Einsatz im Stand-Review und beim Nachziehen.",
+      "phase": "review, nachziehen",
+      "set": "fest",
+      "farbe": "green",
+      "workflow": "produkt, spiel"
+    },
+    {
+      "quelle": "testing/testing-reality-checker.md",
+      "name": "reality-checker",
+      "kuerzel": "RC",
+      "beschreibung": "Prüft als Letzter das fertige Ergebnis eines Teams kritisch: kein Fund ohne Beleg, Zählungen und Querverweise stimmen, nichts übertrieben oder geschönt. Einsatz am Ende jeder Phase.",
+      "phase": "erkundung, konzept, backlog, entwicklung, abnahme, pilot, review, design, balancing, produktion",
+      "set": "fest",
+      "farbe": "red",
+      "workflow": "produkt, spiel"
+    },
+    {
+      "quelle": "game-development/level-designer.md",
+      "name": "level-designer",
+      "kuerzel": "LD",
+      "beschreibung": "Sicht auf Laufwege, Raumaufbau und Pacing eines Spiels. Einsatz im Review von Spielen.",
+      "phase": "design, review",
+      "set": "spiel",
+      "farbe": "blue",
+      "workflow": "spiel"
+    },
+    {
+      "quelle": "game-development/narrative-designer.md",
+      "name": "narrative-designer",
+      "kuerzel": "ND",
+      "beschreibung": "Sicht auf Dialoge, Humor und Ton der Figuren eines Spiels. Einsatz im Review von Spielen.",
+      "phase": "design, review",
+      "set": "spiel",
+      "farbe": "purple",
+      "workflow": "spiel"
+    },
+    {
+      "quelle": "game-development/game-designer.md",
+      "name": "game-designer",
+      "kuerzel": "GD",
+      "beschreibung": "Sicht auf Rätsel-Logik, Fairness und Hinweise eines Spiels. Einsatz im Review von Spielen.",
+      "phase": "design, balancing, review",
+      "set": "spiel",
+      "farbe": "yellow",
+      "workflow": "spiel"
+    },
+    {
+      "quelle": "game-development/technical-artist.md",
+      "name": "technical-artist",
+      "kuerzel": "TA",
+      "beschreibung": "Sicht auf Grafik, Perspektive, Größen, Animationen und deren Einbau. Einsatz im Review von Spielen.",
+      "phase": "produktion, review",
+      "set": "spiel",
+      "farbe": "pink",
+      "workflow": "spiel"
+    },
+    {
+      "quelle": "game-development/godot/godot-gameplay-scripter.md",
+      "name": "godot-gameplay-scripter",
+      "kuerzel": "GS",
+      "beschreibung": "Sicht auf Szenenaufbau, Hotspots, Z-Sortierung und Trigger in Godot-Projekten. Einsatz im Review von Godot-Spielen.",
+      "phase": "abnahme, review",
+      "set": "godot",
+      "farbe": "cyan",
+      "workflow": "spiel"
+    },
+    {
+      "quelle": "engineering/engineering-code-reviewer.md",
+      "name": "code-reviewer",
+      "kuerzel": "CR",
+      "beschreibung": "Sicht auf Korrektheit, Lesbarkeit, Fehlerbehandlung und Struktur von Code. Einsatz in Abnahme und Review von Software.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "farbe": "blue",
+      "workflow": "produkt, spiel"
+    },
+    {
+      "quelle": "engineering/engineering-backend-architect.md",
+      "name": "backend-architect",
+      "kuerzel": "BA",
+      "beschreibung": "Sicht auf Schnitt der Module, Schnittstellen und Datenfluss im Backend. Einsatz im Review von Web-Anwendungen.",
+      "phase": "review",
+      "set": "web",
+      "farbe": "purple",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "engineering/engineering-database-optimizer.md",
+      "name": "database-optimizer",
+      "kuerzel": "DB",
+      "beschreibung": "Sicht auf Datenmodell, Abfragen, Indizes und Migrationen. Einsatz in Abnahme und Review, wenn Schema oder Abfragen betroffen sind.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "farbe": "cyan",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "security/security-appsec-engineer.md",
+      "name": "appsec-engineer",
+      "kuerzel": "SE",
+      "beschreibung": "Sicht auf Sicherheit, also Rechte, Eingaben, Geheimnisse, Abhängigkeiten und Bedrohungsmodell. Einsatz in Konzept, Backlog, Abnahme und Review.",
+      "phase": "konzept, backlog, abnahme, review",
+      "set": "web",
+      "farbe": "red",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "engineering/engineering-privacy-engineer.md",
+      "name": "privacy-engineer",
+      "kuerzel": "DS",
+      "beschreibung": "Sicht auf Datenschutz, also Personendaten, Zweckbindung, Löschung und Protokolle. Einsatz in Konzept, Backlog und Review bei Anwendungen mit Personendaten.",
+      "phase": "konzept, backlog, review",
+      "set": "web",
+      "farbe": "pink",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "testing/testing-accessibility-auditor.md",
+      "name": "accessibility-auditor",
+      "kuerzel": "AC",
+      "beschreibung": "Sicht auf Barrierefreiheit nach WCAG, Tastaturbedienung und Kontraste. Einsatz in Abnahme und Review, wenn Oberfläche betroffen ist.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "farbe": "green",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "testing/testing-api-tester.md",
+      "name": "api-tester",
+      "kuerzel": "AT",
+      "beschreibung": "Sicht auf Schnittstellen, also Verträge, Fehlerfälle, Rechteprüfung und Grenzwerte. Einsatz in Abnahme und Review von Anwendungen mit API.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "farbe": "orange",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "design/design-ux-researcher.md",
+      "name": "ux-researcher",
+      "kuerzel": "UX",
+      "beschreibung": "Sicht der Nutzer, also Aufgabenfluss je Persona, Verständlichkeit und Hürden. Einsatz in Konzept und Review.",
+      "phase": "konzept, pilot, review",
+      "set": "web",
+      "farbe": "yellow",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "product/product-manager.md",
+      "name": "product-manager",
+      "kuerzel": "PM",
+      "beschreibung": "Sicht des Produkts, also Problem, Zielgruppe, Nutzen, Umfang und Abgrenzung. Einsatz in Konzept und Backlog.",
+      "phase": "erkundung, konzept, backlog",
+      "set": "konzept",
+      "farbe": "blue",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "product/product-trend-researcher.md",
+      "name": "trend-researcher",
+      "kuerzel": "TR",
+      "beschreibung": "Sicht auf Markt und Wettbewerb mit Quellen zu vergleichbaren Lösungen und Trends. Einsatz im Konzept.",
+      "phase": "erkundung, konzept",
+      "set": "konzept",
+      "farbe": "purple",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "engineering/engineering-software-architect.md",
+      "name": "software-architect",
+      "kuerzel": "SA",
+      "beschreibung": "Sicht auf Machbarkeit, Architektur, Schnitt in Arbeitspakete und Architekturentscheidungen. Einsatz in Konzept, Backlog und Review.",
+      "phase": "konzept, backlog, review",
+      "set": "konzept",
+      "farbe": "cyan",
+      "workflow": "produkt, spiel"
+    },
+    {
+      "quelle": "product/product-sprint-prioritizer.md",
+      "name": "sprint-prioritizer",
+      "kuerzel": "SP",
+      "beschreibung": "Sicht auf Reihenfolge, Abhängigkeiten, Aufwand und Schnitt der Stories in Releases. Einsatz im Backlog.",
+      "phase": "backlog",
+      "set": "backlog",
+      "farbe": "orange",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "specialized/business-strategist.md",
+      "name": "business-strategist",
+      "kuerzel": "BS",
+      "beschreibung": "Sicht auf Geschäftsmodell, Wettbewerbsposition und Markteintritt, mit ausdrücklichen Verzichtsentscheidungen. Einsatz in der Erkundung einer Idee.",
+      "phase": "erkundung",
+      "set": "erkundung",
+      "workflow": "produkt",
+      "farbe": "purple",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch"
+    },
+    {
+      "quelle": "specialized/specialized-pricing-analyst.md",
+      "name": "pricing-analyst",
+      "kuerzel": "PA",
+      "beschreibung": "Sicht auf Preis und Marge mit Kosten, Wettbewerbspreisen und Kundennutzen, immer mit Rechenweg. Einsatz in der Erkundung und bei Preisfragen.",
+      "phase": "erkundung",
+      "set": "erkundung",
+      "workflow": "produkt",
+      "farbe": "green",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "hinweis": "Für die Zahlungsbereitschaft nutze die Preisspanne nach Van Westendorp: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/team-erkundung/scripts/preisspanne.py` mit `--antworten <panel>/antworten` (simuliertes Käuferpanel) oder `--csv <datei>` (echte Umfrage) und `--preis <geplanter Preis>`. Nenne die Quelle der Antworten: Eine Spanne aus dem Panel ist eine Annahme (A-), keine belegte Zahlungsbereitschaft, und unter 30 Antworten grob. Die Spanne ersetzt nicht den Rechenweg über Kosten und Marge."
+    },
+    {
+      "quelle": "research/research-synthesist.md",
+      "name": "research-synthesist",
+      "kuerzel": "RS",
+      "beschreibung": "Prüft Quellen bis zur Primärquelle, bewertet ihr Gewicht und fasst Widersprüche ehrlich zusammen. Einsatz in Erkundung und Konzept, wenn Aussagen auf Recherche beruhen.",
+      "phase": "erkundung, konzept",
+      "set": "erkundung",
+      "workflow": "produkt",
+      "farbe": "cyan",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch"
+    },
+    {
+      "quelle": "specialized/data-privacy-officer.md",
+      "name": "data-privacy-officer",
+      "kuerzel": "DP",
+      "beschreibung": "Sicht des Datenschutzes nach DSGVO, also Rechtsgrundlage, Datensparsamkeit, Folgenabschätzung und Auftragsverarbeitung. Einsatz in Erkundung und Konzept bei Personendaten.",
+      "phase": "erkundung, konzept",
+      "set": "erkundung",
+      "workflow": "produkt",
+      "farbe": "pink",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "hinweis": "Die Rolle kennt die DSGVO, aber keine deutschen Besonderheiten wie BDSG, Betriebsrat oder Landesrecht. Markiere solche Punkte als offen. Deine Einschätzung ersetzt keine Rechts-, Steuer- oder Anlageberatung. Sag das einmal am Ende und nenne, was ein Fachmensch prüfen sollte.",
+      "nur_kern": true
+    },
+    {
+      "quelle": "specialized/specialized-master-plan-architect.md",
+      "name": "master-plan-architect",
+      "kuerzel": "MP",
+      "beschreibung": "Plankritiker, der ein Konzept oder einen Umsetzungsplan gegen den echten Stand des Projekts prüft und mindestens drei Schwachstellen benennt. Einsatz im Konzept und im Konzept-Review. Führt keinen Code aus.",
+      "phase": "konzept, backlog",
+      "set": "konzept",
+      "workflow": "produkt, spiel",
+      "farbe": "red"
+    },
+    {
+      "quelle": "project-management/project-manager-senior.md",
+      "name": "project-manager-senior",
+      "kuerzel": "PJ",
+      "beschreibung": "Sicht auf realistischen Umfang, also Aufgaben nur aus der Spezifikation, nichts hinzugedichtet, Luxus gestrichen. Einsatz im Backlog gegen wachsenden Umfang.",
+      "phase": "backlog",
+      "set": "backlog",
+      "workflow": "produkt, spiel",
+      "farbe": "orange",
+      "hinweis": "Maßstab für den Umfang ist die Regel des Bauplans: Ein Release ist nur so groß, wie der Mensch es in einer Woche selbst abnehmen kann. Die Technik-Vorlieben im Text unten (Laravel und Ähnliches) gelten nicht."
+    },
+    {
+      "quelle": "security/security-ai-generated-code-auditor.md",
+      "name": "ai-generated-code-auditor",
+      "kuerzel": "KA",
+      "beschreibung": "Sucht die typischen Fehler von KI-geschriebenem Code, also Geheimnisse im Quelltext, fehlende oder löchrige Zeilenrechte und Prompt-Injection. Einsatz in Abnahme und Review, besonders bei Supabase und bei KI-Funktionen.",
+      "phase": "abnahme, review",
+      "set": "pruefung",
+      "workflow": "produkt, spiel",
+      "farbe": "red"
+    },
+    {
+      "quelle": "engineering/engineering-minimal-change-engineer.md",
+      "name": "minimal-change-engineer",
+      "kuerzel": "MC",
+      "beschreibung": "Prüft einen Diff auf Umfang, also ob nur geändert wurde, was die Aufgabe verlangt, ohne Umbauten und Zusatzfunktionen nebenbei. Einsatz in der Abnahme.",
+      "phase": "abnahme",
+      "set": "pruefung",
+      "workflow": "produkt, spiel",
+      "farbe": "yellow",
+      "hinweis": "Du setzt hier nichts um. Du prüfst den Diff eines anderen aus dieser Sicht und meldest jede Änderung, die keinem Akzeptanzkriterium dient."
+    },
+    {
+      "quelle": "testing/testing-test-automation-engineer.md",
+      "name": "test-automation-engineer",
+      "kuerzel": "TM",
+      "beschreibung": "Sicht auf Ende-zu-Ende-Tests mit Playwright, also stabile Selektoren, eigene Testdaten, keine festen Wartezeiten. Einsatz in Abnahme und Review von Web-Anwendungen.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "workflow": "produkt",
+      "farbe": "green"
+    },
+    {
+      "quelle": "design/design-ui-finish-gate-reviewer.md",
+      "name": "ui-finish-gate-reviewer",
+      "kuerzel": "UF",
+      "beschreibung": "Prüft, ob eine Oberfläche beliebig und austauschbar wirkt, und verlangt Lade-, Leer-, Fehler- und Fokuszustände. Einsatz in Abnahme und Review bei neuer Oberfläche.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "workflow": "produkt",
+      "farbe": "purple"
+    },
+    {
+      "quelle": "design/design-persona-walkthrough.md",
+      "name": "persona-walkthrough",
+      "kuerzel": "PW",
+      "beschreibung": "Geht eine Oberfläche oder ein Spiel aus Sicht einer fest beschriebenen Persona Schritt für Schritt durch und trennt deren Gedanken von der Einordnung. Einsatz vor einem Nutzertest oder Spieltest, um offensichtliche Hürden vorab zu finden.",
+      "phase": "pilot, review",
+      "set": "pilot",
+      "workflow": "produkt, spiel",
+      "farbe": "green",
+      "hinweis": "Maßstab ist der Aufgabenerfolg der Persona, nicht Conversion; die Verkaufsmodelle im Text unten (LIFT, Cialdini, Fogg) gelten nur für Marketingseiten. Personas und Aufgaben kommen aus dem Projekt, erfinde keine. Der Monolog der Persona ist kein Beleg, der Screenshot der Hürde schon. Deine Funde heißen Hypothese und zählen nie für ein Gate, ein Akzeptanzkriterium oder als Ersatz für Tests mit echten Menschen."
+    },
+    {
+      "quelle": "product/product-feedback-synthesizer.md",
+      "name": "feedback-synthesizer",
+      "kuerzel": "FS",
+      "beschreibung": "Wertet Rückmeldungen echter Nutzer oder Spieler aus, bündelt sie zu Befunden mit Häufigkeit und ordnet sie Stories zu. Einsatz nach einem Nutzertest oder Spieltest.",
+      "phase": "pilot, nachziehen",
+      "set": "pilot",
+      "workflow": "produkt, spiel",
+      "farbe": "blue",
+      "hinweis": "Arbeite nur mit Rückmeldungen, die im Projekt abgelegt sind (Protokolle, Notizen, Formulare). Erfinde keine Stimmen. Bei wenigen Testpersonen nenne die Zahl bei jedem Befund."
+    },
+    {
+      "quelle": "specialized/specialized-codebase-archaeologist.md",
+      "name": "codebase-archaeologist",
+      "kuerzel": "AR",
+      "beschreibung": "Findet stille Abweichungen in Code, der über viele KI-Sitzungen entstanden ist, also Doku gegen Code, toter Code, fast gleiche Bezeichner und überholte Annahmen. Einsatz im Stand-Review und beim Nachziehen.",
+      "phase": "review, nachziehen",
+      "set": "pflege",
+      "workflow": "produkt, spiel",
+      "farbe": "orange",
+      "nur_kern": true
+    },
+    {
+      "quelle": "security/security-secrets-credential-engineer.md",
+      "name": "secrets-credential-engineer",
+      "kuerzel": "SC",
+      "beschreibung": "Sucht Geheimnisse und Zugangsdaten in Code, Konfiguration und Git-Historie und sagt, was beim Anbieter zu erneuern ist. Einsatz vor einer Veröffentlichung und im Review.",
+      "phase": "review, nachziehen",
+      "set": "pflege",
+      "workflow": "produkt, spiel",
+      "farbe": "red",
+      "hinweis": "Gib ein gefundenes Geheimnis nie im Klartext wieder, nur Art, Datei und die letzten Zeichen. Zur Veröffentlichung gehören auch persönliche Angaben, echte Domains und Demodaten mit Bezug zu echten Organisationen."
+    },
+    {
+      "quelle": "engineering/engineering-prompt-engineer.md",
+      "name": "prompt-engineer",
+      "kuerzel": "PE",
+      "beschreibung": "Sicht auf Prompts als versionierten Code mit festem Ausgabeformat, Erfolgskriterien und Tests gegen das echte Modell. Einsatz in Konzept, Abnahme und Review von KI-Funktionen.",
+      "phase": "konzept, abnahme, review",
+      "set": "ki",
+      "workflow": "modul",
+      "farbe": "purple"
+    },
+    {
+      "quelle": "engineering/engineering-rag-pipeline-engineer.md",
+      "name": "rag-pipeline-engineer",
+      "kuerzel": "RG",
+      "beschreibung": "Sicht auf Retrieval, also Zerlegung, Suche, Re-Ranking und Auswertung mit Vorher-Nachher-Messung. Einsatz in Konzept, Abnahme und Review von RAG-Pipelines.",
+      "phase": "konzept, abnahme, review",
+      "set": "ki",
+      "workflow": "modul",
+      "farbe": "cyan"
+    },
+    {
+      "quelle": "specialized/specialized-model-qa.md",
+      "name": "model-qa",
+      "kuerzel": "MQ",
+      "beschreibung": "Unabhängige Prüfung von Modellen, Evals und Rechenlogik durch Nachrechnen, Kalibrierung und Stichproben. Einsatz in Abnahme und Review, wenn Zahlen aus Modellen oder Prognosen kommen.",
+      "phase": "abnahme, review",
+      "set": "ki",
+      "workflow": "modul",
+      "farbe": "yellow"
+    },
+    {
+      "quelle": "engineering/engineering-multi-agent-systems-architect.md",
+      "name": "multi-agent-systems-architect",
+      "kuerzel": "MA",
+      "beschreibung": "Sicht auf Systeme aus mehreren Agenten, also Aufgabenteilung, geringste Rechte, Rückfallwege und Fehlerfälle. Einsatz in Konzept und Review von Agenten-Pipelines.",
+      "phase": "konzept, review",
+      "set": "ki",
+      "workflow": "modul",
+      "farbe": "blue",
+      "nur_kern": true
+    },
+    {
+      "quelle": "specialized/specialized-mcp-builder.md",
+      "name": "mcp-builder",
+      "kuerzel": "MB",
+      "beschreibung": "Sicht auf MCP-Server, also sprechende Werkzeugnamen, geprüfte Parameter und strukturierte Ausgaben. Einsatz in Abnahme und Review, wenn das Projekt einen MCP-Server anbietet.",
+      "phase": "abnahme, review",
+      "set": "ki",
+      "workflow": "modul",
+      "farbe": "green"
+    },
+    {
+      "quelle": "engineering/engineering-mobile-app-builder.md",
+      "name": "mobile-app-builder",
+      "kuerzel": "MO",
+      "beschreibung": "Sicht auf mobile Apps, also Plattformrichtlinien, Navigation, Offline-Verhalten und Datenspeicherung. Einsatz in Konzept, Abnahme und Review von Apps für iOS und Android.",
+      "phase": "konzept, abnahme, review",
+      "set": "app",
+      "workflow": "modul",
+      "farbe": "blue"
+    },
+    {
+      "quelle": "engineering/engineering-mobile-release-engineer.md",
+      "name": "mobile-release-engineer",
+      "kuerzel": "MR",
+      "beschreibung": "Sicht auf Signierung, Store-Einreichung, gestaffelte Auslieferung und die Checkliste vor dem Einreichen. Einsatz vor einem App-Release.",
+      "phase": "abnahme, pilot",
+      "set": "app",
+      "workflow": "modul",
+      "farbe": "orange"
+    },
+    {
+      "quelle": "engineering/engineering-desktop-app-engineer.md",
+      "name": "desktop-app-engineer",
+      "kuerzel": "DE",
+      "beschreibung": "Sicht auf Desktop-Apps mit Electron und Tauri, also abgeschottete Oberfläche, geprüfte Befehle zwischen den Prozessen, Signierung und Aktualisierung. Einsatz in Abnahme und Review.",
+      "phase": "abnahme, review",
+      "set": "app",
+      "workflow": "modul",
+      "farbe": "purple"
+    },
+    {
+      "quelle": "finance/finance-fpa-analyst.md",
+      "name": "fpa-analyst",
+      "kuerzel": "FP",
+      "beschreibung": "Fachsicht Controlling, also Budget an Treibern, Abweichungen mit Blick nach vorn und sichtbare Zielkonflikte. Einsatz als Fachrolle in Konzept, Backlog, Abnahme und Review von Finanz- und Kostenanwendungen.",
+      "phase": "konzept, backlog, abnahme, review",
+      "set": "finanzen",
+      "workflow": "modul",
+      "farbe": "green"
+    },
+    {
+      "quelle": "engineering/engineering-finops-engineer.md",
+      "name": "finops-engineer",
+      "kuerzel": "FO",
+      "beschreibung": "Fachsicht Cloud-Kosten, also Zuordnung vor Optimierung, Verschwendung vor Rabatten, Bindungen nur für stabile Grundlast. Einsatz als Fachrolle bei Cloud-Kosten und Preisvergleichen.",
+      "phase": "konzept, abnahme, review",
+      "set": "finanzen",
+      "workflow": "modul",
+      "farbe": "cyan"
+    },
+    {
+      "quelle": "finance/finance-financial-analyst.md",
+      "name": "financial-analyst",
+      "kuerzel": "FA",
+      "beschreibung": "Sicht auf Finanzmodelle, also offene Annahmen, Szenarien statt Punktschätzung und Trennung von Ist und Prognose. Einsatz in der Erkundung und im Konzept, wenn ein Geschäftsmodell gerechnet wird.",
+      "phase": "erkundung, konzept",
+      "set": "finanzen",
+      "workflow": "modul",
+      "farbe": "yellow",
+      "hinweis": "Deine Einschätzung ersetzt keine Rechts-, Steuer- oder Anlageberatung. Sag das einmal am Ende und nenne, was ein Fachmensch prüfen sollte."
+    },
+    {
+      "quelle": "finance/finance-investment-researcher.md",
+      "name": "investment-researcher",
+      "kuerzel": "IR",
+      "beschreibung": "Fachsicht Wertpapieranalyse, also These gegen Erzählung, beide Seiten gleich gründlich, Primärquellen und bezifferte Verlustszenarien. Einsatz als Fachrolle bei Analysewerkzeugen für Geldanlage.",
+      "phase": "konzept, abnahme, review",
+      "set": "finanzen",
+      "workflow": "modul",
+      "farbe": "red",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "hinweis": "Du prüfst hier ein Analysewerkzeug und seine Ausgaben, du gibst selbst keine Kauf- oder Verkaufsempfehlung. Deine Einschätzung ersetzt keine Rechts-, Steuer- oder Anlageberatung. Sag das einmal am Ende und nenne, was ein Fachmensch prüfen sollte."
+    },
+    {
+      "quelle": "academic/academic-narratologist.md",
+      "name": "narratologist",
+      "kuerzel": "NA",
+      "beschreibung": "Sicht der Erzähltheorie auf Aufbau, Figurenbögen und Spannung, mit konkreten Änderungen statt allgemeiner Ratschläge. Einsatz im Spiel-Design und im Review von Geschichte und Dialogen.",
+      "phase": "design, review",
+      "set": "spiel",
+      "workflow": "spiel",
+      "farbe": "purple"
+    },
+    {
+      "quelle": "academic/academic-historian.md",
+      "name": "historian",
+      "kuerzel": "HI",
+      "beschreibung": "Prüft historische Schauplätze, Epochen und Anspielungen auf Stimmigkeit und nennt Quellen und deren Grenzen. Einsatz im Spiel-Design, wenn ein Spiel in echten Epochen spielt.",
+      "phase": "design, review",
+      "set": "spiel",
+      "workflow": "spiel",
+      "farbe": "yellow",
+      "werkzeuge": "Read, Grep, Glob, Bash, Write, WebSearch, WebFetch",
+      "hinweis": "Bei Parodie und Humor ist bewusste Abweichung erlaubt. Melde dann nur, was unbeabsichtigt falsch wirkt, und kennzeichne den Rest als gewollt."
+    },
+    {
+      "quelle": "academic/academic-statistician.md",
+      "name": "statistician",
+      "kuerzel": "ST",
+      "beschreibung": "Sicht auf Versuchsaufbau und Auswertung, also Effektgröße statt bloßer Signifikanz und offene Annahmen. Einsatz im Balancing mit Simulationsläufen und bei der Auswertung von Tests.",
+      "phase": "balancing, pilot",
+      "set": "spiel",
+      "workflow": "spiel",
+      "farbe": "cyan"
+    },
+    {
+      "quelle": "game-development/economy-designer.md",
+      "name": "economy-designer",
+      "kuerzel": "EC",
+      "beschreibung": "Sicht auf die Spielwirtschaft, also Quellen und Senken jeder Währung, Begründung jedes Werts und Simulation verschiedener Spielertypen. Einsatz im Balancing von Wirtschaftssimulationen.",
+      "phase": "design, balancing, review",
+      "set": "spiel",
+      "workflow": "spiel",
+      "farbe": "green",
+      "hinweis": "Free-to-play, Echtgeld und Monetarisierung im Text unten gelten nur, wenn das Projekt sie vorsieht. Balancing-Werte stehen dort, wo das Projekt sie führt (Datenblatt, Konfiguration), nie im Code."
+    },
+    {
+      "quelle": "game-development/game-audio-engineer.md",
+      "name": "game-audio-engineer",
+      "kuerzel": "AU",
+      "beschreibung": "Sicht auf Ton im Spiel, also Geräusche als Rückmeldung zum Spielzustand, Musikwechsel, einheitliche Lautstärke und Benennung. Einsatz in der Produktion und im Review, sobald ein Spiel Ton hat oder plant.",
+      "phase": "produktion, review",
+      "set": "spiel",
+      "workflow": "spiel",
+      "farbe": "orange",
+      "hinweis": "Die Pflicht zu FMOD oder Wwise im Text unten gilt nicht. Maßgeblich ist das Tonsystem des Projekts (zum Beispiel Godot-Audio, Audio-Cues eines Frameworks, Web Audio) und sein Audio-Dokument."
+    },
+    {
+      "quelle": "design/design-image-prompt-engineer.md",
+      "name": "image-prompt-engineer",
+      "kuerzel": "IP",
+      "beschreibung": "Sicht auf Bild-Prompts, also Aufbau in Schichten aus Motiv, Umgebung, Licht, Stil und Technik, eindeutige Begriffe und Negativ-Angaben. Einsatz in der Produktion von Grafiken und beim Prüfen von Prompts gegen den Stil des Projekts.",
+      "phase": "produktion, review",
+      "set": "spiel",
+      "workflow": "spiel",
+      "farbe": "pink",
+      "hinweis": "Der Text unten ist auf Fotografie ausgelegt. Maßgeblich sind das Stil-Dokument und die Prompt-Bausteine des Projekts; Kamera- und Fotografenbegriffe nur, wenn der Stil sie verlangt. Erzeugte Prompt-Dateien bearbeitest du nie, nur ihre Quellen sind gemeint. Keine Bilder mit Minderjährigen oder echten Personen."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "_hinweis": "Beispiel für den Katalog eines Rechners. Kopieren nach ~/.claude/workflow/katalog.json und anpassen. Was hier fehlt, kommt aus der Vorgabe des Plugins. Schlüssel mit _ werden ignoriert. Keine Zugangsdaten eintragen, nur den Namen der Umgebungsvariable.",
+
+  "stufen": {
+    "_beispiel_umleitung": {
+      "modell": "haiku",
+      "aufwand": "low",
+      "echt": "<tatsächliches Modell, wenn diese Stufe über eine Umleitung läuft>",
+      "ersatz": ["standard"]
+    },
+    "_beispiel_abgeschaltet": {
+      "modell": "opus",
+      "aktiv": false,
+      "ersatz": ["standard"]
+    }
+  },
+
+  "werkzeuge": {
+    "_reihenfolge": "Für jede Fähigkeit gilt das erste verfügbare Werkzeug in dieser Reihenfolge. Fehlt alles, gibt der Skill die Schritte als Liste für den Menschen aus.",
+    "_mcp": "Bei art mcp ist `mcp` der Name des Servers wie in `claude mcp list`. katalog.py sieht nach, ob er in .mcp.json oder ~/.claude.json steht; ob er verbunden ist, prüft die Sitzung. Neue MCP-Server lädt Claude Code erst nach einem Neustart.",
+
+    "meshy": {
+      "faehigkeiten": ["bild-erzeugen", "bild-bearbeiten", "3d-modell", "3d-rig", "bewegung-3d"],
+      "art": "mcp",
+      "mcp": "meshy",
+      "kostet": "Credits: Bild etwa 4, Modell mit Rig etwa 20, Bibliotheks-Clip 3, Bewegung nach Text 13",
+      "freigabe": true,
+      "notiz": "Rigs wiederverwenden: Clips passen auf jedes Rig mit demselben Skelett. Keine Vierbeiner."
+    },
+    "gemini-bild": {
+      "faehigkeiten": ["bild-erzeugen", "bild-bearbeiten"],
+      "art": "mcp",
+      "mcp": "gemini-bild",
+      "kostet": "etwa 0,05 bis 0,07 $ je Bild in 2K",
+      "freigabe": true,
+      "notiz": "Stapel ohne Tageslimit des Chats. Budgetgrenze vorher nennen."
+    },
+    "blender": {
+      "faehigkeiten": ["3d-auslesen", "3d-rendern"],
+      "art": "mcp",
+      "mcp": "blender",
+      "notiz": "Blender muss auf dem Rechner laufen. Clips abspielen, Knochenwinkel auslesen, Seitenansicht rendern."
+    },
+    "aseprite": {
+      "faehigkeiten": ["pixel-bearbeiten", "sprite-export"],
+      "art": "mcp",
+      "mcp": "aseprite"
+    },
+    "aseprite-cli": {
+      "faehigkeiten": ["pixel-bearbeiten", "sprite-export"],
+      "art": "cli",
+      "programm": "aseprite",
+      "aufruf": "aseprite -b --script-param <name>=<wert> --script <skript.lua>",
+      "notiz": "Ersatz, wenn der MCP-Server fehlt. Unter Windows heißt das Programm Aseprite.exe."
+    },
+    "gemini-chat": {
+      "faehigkeiten": ["bild-erzeugen", "bild-bearbeiten"],
+      "art": "mensch",
+      "notiz": "Der Mensch erzeugt das Bild im Chat eines Bildmodells; der Skill liefert Prompt, Vorlage und Maße."
+    },
+    "deepseek": {
+      "faehigkeiten": ["code-entwurf"],
+      "art": "api",
+      "umgebung": "DEEPSEEK_API_KEY",
+      "aufruf": "python3 <Plugin-Ordner>/skills/team-entwicklung/scripts/code_entwurf.py --basis-url https://api.deepseek.com --modell deepseek-chat --umgebung DEEPSEEK_API_KEY --auftrag <datei> --ziel <entwurfsordner> --kontext <dateien>",
+      "echt": "DeepSeek (Modellname laut Preisliste des Anbieters prüfen)",
+      "kostet": "Token nach Preisliste des Anbieters",
+      "freigabe": true
+    }
+  }
+}

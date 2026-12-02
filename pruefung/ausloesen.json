@@ -1,0 +1,64 @@
+{
+  "_hinweis": "Je Skill zwei bis drei Aufträge, die den Skill nicht nennen. Skills mit disable-model-invocation (team-entwicklung, kleine-aenderung, team-pilot, spiel-produktion) fehlen hier: Das Modell soll sie nie von selbst wählen.",
+  "bauplan": [
+    "Welche Regeln gelten für alle Teams in diesem Workflow, bevor eines startet?",
+    "Was zählt bei euch als Beleg, und welche Arten von Befunden gibt es?"
+  ],
+  "graph": [
+    "Zeig mir, welche Tests zu welchen Akzeptanzkriterien gehören.",
+    "Erzeuge eine Übersicht, welche Module welche Funktionen aufrufen und welche Stories daran hängen."
+  ],
+  "nachziehen": [
+    "Das Arbeitspaket ist gemergt. Zieh die Doku nach und sammle, was wir daraus lernen.",
+    "Das Release ist durch. Werte aus, welche Rollen etwas gebracht haben, und schlag Änderungen an der CLAUDE.md vor."
+  ],
+  "projekt-einrichten": [
+    "Richte dieses Repository für die Arbeit mit Teams aus Rollen ein.",
+    "Ich will hier mit dem Workflow anfangen. Was muss einmal eingerichtet werden?"
+  ],
+  "review-team": [
+    "Wir sind an einem Meilenstein. Prüf den ganzen Projektstand mit mehreren Blickwinkeln und schreib einen Bericht mit Arbeitspaketen.",
+    "Lass ein Team den aktuellen Stand durchsehen, ohne etwas zu ändern."
+  ],
+  "spiel-balancing": [
+    "Die Wirtschaft in meinem Spiel ist zu leicht. Rechne die Werte durch und schlag Anpassungen vor.",
+    "Prüf, ob die Kosten der Gebäude im Spiel zu den Einnahmen passen."
+  ],
+  "spiel-design": [
+    "Ich habe eine Spielidee über einen Leuchtturmwärter. Mach daraus ein Design-Dokument mit Regeln.",
+    "Für mein Aufbauspiel brauche ich ein neues Handelssystem mit Regel-IDs."
+  ],
+  "team-abnahme": [
+    "Der Pull Request für das Anmeldepaket ist fertig. Prüf unabhängig, ob jedes Kriterium belegt ist, bevor ich merge.",
+    "Bevor das gemergt wird: Nimm den PR gegen die Akzeptanzkriterien ab."
+  ],
+  "team-backlog": [
+    "Das Konzept steht. Mach daraus Stories mit Akzeptanzkriterien und schneide das erste Release.",
+    "Zerleg das Konzept in Arbeitspakete und Startaufträge."
+  ],
+  "team-erkundung": [
+    "Lohnt sich eine App für Tauschbörsen von Kinderkleidung? Kläre Markt, Wettbewerb und Preis.",
+    "Bevor wir ein Konzept schreiben: Gibt es für diese Idee überhaupt einen Markt?"
+  ],
+  "team-konzept": [
+    "Die Erkundung für die Vereinsverwaltung sagt weiter. Arbeite jetzt das Konzept aus.",
+    "Für die größere Erweiterung um Mehrmandantenfähigkeit brauche ich ein belegtes Konzeptdokument."
+  ],
+  "uebergabe": [
+    "Ich höre für heute auf. Halte den Stand fest, damit ich morgen weitermachen kann.",
+    "Schreib auf, wo wir gerade stehen, bevor ich die Sitzung schließe."
+  ],
+  "weiter": [
+    "Wo waren wir stehen geblieben?",
+    "Ich komme aus der Pause zurück. Woran haben wir zuletzt gearbeitet, und was ist jetzt dran?"
+  ],
+  "wer": [
+    "Wen nehme ich, um einen Preis für die App festzulegen?",
+    "Welche Rollen und Teams gibt es hier überhaupt?"
+  ],
+  "fehlersuche": [
+    "Der Export bricht manchmal mit einem Zeitfehler ab, ich weiß nicht warum. Finde die Ursache.",
+    "Seit gestern liefert die Berechnung für Februar falsche Summen. Was ist da los?",
+    "Ein Test schlägt nur in der CI fehl, lokal ist er grün."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "backlog-check",
+  "description": "Prüft einen Backlog gegen feste Regeln, bevor Stories in die Umsetzung gehen: fehlende oder nicht prüfbare Akzeptanzkriterien, zu große Stories, Abhängigkeiten, Zyklen, Dubletten. Ohne KI, braucht Python 3.11.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "backlog",
+    "akzeptanzkriterien",
+    "stories",
+    "pruefung"
+  ],
+  "version": "1.0.0"
+}

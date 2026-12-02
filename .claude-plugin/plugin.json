@@ -1,0 +1,21 @@
+{
+  "name": "workflow",
+  "description": "Teams aus Rollen für jede Phase von der Idee bis zum Review: gemeinsamer Bauplan, Rollen als Unteragenten, Review-Team und Rollenübersicht.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "team",
+    "rollen",
+    "review",
+    "abnahme"
+  ],
+  "dependencies": [
+    "daily"
+  ],
+  "version": "1.0.0"
+}

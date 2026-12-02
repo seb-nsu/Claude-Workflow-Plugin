@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "spuernase": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "${CLAUDE_PLUGIN_ROOT}/quelle[pdf,ocr,mcp]",
+        "spuernase",
+        "mcp"
+      ],
+      "env": {
+        "SPUERNASE_MODE": "${SPUERNASE_MODE:-full}"
+      }
+    }
+  }
+}

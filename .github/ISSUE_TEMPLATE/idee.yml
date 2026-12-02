@@ -1,0 +1,19 @@
+name: Idee
+description: Vorschlag für einen neuen Skill, eine Rolle oder eine Verbesserung.
+labels: [idee]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem löst die Idee, und für wen?
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag
+  - type: textarea
+    id: quelle
+    attributes:
+      label: Vorbild oder Quelle
+      description: Stammt die Idee aus einem anderen Projekt? Dann bitte mit Link und Lizenz.

@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Vorgabe des Plugins. Nicht hier ändern: Eigene Werte gehören in den Katalog des Rechners (~/.claude/workflow/katalog.json).",
+  "stufen": {
+    "stark": {
+      "modell": "opus",
+      "aufwand": "high",
+      "ersatz": ["standard"],
+      "notiz": "Urteil und Gegenprüfung: Abnahme, Review, Reality-Check, Konzeptkritik"
+    },
+    "standard": {
+      "modell": "sonnet",
+      "aufwand": "medium",
+      "ersatz": ["stark"],
+      "notiz": "Umsetzung und Fachsichten"
+    },
+    "guenstig": {
+      "modell": "haiku",
+      "aufwand": "low",
+      "ersatz": ["standard"],
+      "notiz": "Sammeln, Abgleichen, Nachziehen"
+    }
+  },
+  "werkzeuge": {}
+}

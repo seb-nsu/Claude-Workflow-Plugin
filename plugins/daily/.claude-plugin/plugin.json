@@ -1,0 +1,17 @@
+{
+  "name": "daily",
+  "description": "Schlanke Begleitung für jede Sitzung: Übergabe und Wiederaufnahme, kleine Änderungen mit Test, Fehlersuche mit Feedback-Schleife, CLAUDE.md-Hinweis, Prüfbefehl vor Commits und kürzere Befehlsausgaben über rtk.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "uebergabe",
+    "fehlersuche",
+    "rtk",
+    "hooks"
+  ],
+  "version": "1.0.0"
+}

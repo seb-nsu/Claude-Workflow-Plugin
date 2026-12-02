@@ -1,0 +1,79 @@
+{
+  "name": "seb-nsu",
+  "owner": {
+    "name": "seb-nsu",
+    "url": "https://github.com/seb-nsu"
+  },
+  "description": "Daily, Workflow, Spürnase, Backlog-Check und Accessibility: Plugins für die Arbeit mit Claude Code, von der einzelnen Sitzung bis zu Teams aus Rollen.",
+  "plugins": [
+    {
+      "name": "daily",
+      "source": "./plugins/daily",
+      "description": "Für jede Sitzung, standardmäßig an: Übergabe und Wiederaufnahme, kleine Änderungen mit Test, Fehlersuche, Prüfbefehl vor Commits, kürzere Befehlsausgaben über rtk.",
+      "category": "productivity",
+      "defaultEnabled": true
+    },
+    {
+      "name": "workflow",
+      "source": ".",
+      "description": "Teams aus Rollen für jede Phase von der Idee bis zum Review. Optional: je Projekt einschalten, bringt Daily und Spürnase mit.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "spuernase",
+      "source": "./plugins/spuernase",
+      "description": "Web-Recherche ohne API-Schlüssel (MCP-Server, braucht uv). Im Workflow-Plugin schon enthalten; einzeln für Sitzungen nur mit Daily.",
+      "category": "productivity"
+    },
+    {
+      "name": "backlog-check",
+      "source": "./plugins/backlog-check",
+      "description": "Prüft einen Backlog gegen feste Regeln: fehlende oder nicht prüfbare Akzeptanzkriterien, zu große Stories, Abhängigkeiten, Dubletten. Ohne KI, braucht Python 3.11. Im Workflow-Plugin schon enthalten.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "accessibility",
+      "source": "./plugins/accessibility",
+      "description": "Barrierefreiheits-Supertest nach WCAG 2.2 AA und EN 301 549 (BFSG) mit axe-core und Playwright. Braucht Node. Im Workflow-Plugin über die Rolle accessibility-auditor angebunden.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "workflow-spiel",
+      "source": "./plugins/workflow-spiel",
+      "description": "Rollen des Spiel-Workflows (Design, Balancing, Produktion, Godot) für das Workflow-Plugin.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "workflow-ki",
+      "source": "./plugins/workflow-ki",
+      "description": "Modul ki für das Workflow-Plugin: Rollen für KI-Funktionen, RAG, Agenten und MCP.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "workflow-app",
+      "source": "./plugins/workflow-app",
+      "description": "Modul app für das Workflow-Plugin: Rollen für Mobile Apps und Desktop-Apps.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "workflow-finanzen",
+      "source": "./plugins/workflow-finanzen",
+      "description": "Modul finanzen für das Workflow-Plugin: Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "workflow-ruhend",
+      "source": "./plugins/workflow-ruhend",
+      "description": "Reserve des Workflow-Plugins: Rollen, die nach Kennzahlen ruhen. Nur bei Bedarf installieren.",
+      "category": "productivity",
+      "defaultEnabled": false
+    }
+  ]
+}

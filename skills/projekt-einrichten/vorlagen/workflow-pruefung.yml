@@ -1,0 +1,60 @@
+# Vorlage: Prüfungen des Workflow-Plugins in der CI des Projekts.
+# Kopieren nach .github/workflows/workflow-pruefung.yml. Ändert nichts am Code, liest nur.
+#
+# - Geschwächte Prüfungen (schwaechen.py aus team-abnahme): nachträglich geänderte Tests,
+#   neue Skip-Marker, geänderte Prüfkonfiguration, maskierte CI-Befehle, schließende
+#   Schlüsselwörter im Text des Pull Requests. Ein Treffer lässt den Lauf scheitern, außer
+#   der Pull Request trägt das Label „schwaechung-begruendet“ (Entscheidung des Menschen).
+#   „nicht geprüft“ lässt den Lauf ebenfalls scheitern; es heißt nie „keine Schwächung“.
+# - Abgleich der neuesten Übergabe (abgleich.py aus weiter), nur als Hinweis.
+#
+# PLUGIN_REF auf einen festen Commit des Plugins setzen, damit sich die Prüfung nicht
+# unbemerkt ändert. Ist das Plugin-Repository privat, braucht der Checkout ein Token mit
+# Leserecht (Secret WORKFLOW_PLUGIN_TOKEN).
+
+name: Workflow-Prüfung
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  PLUGIN_REF: main
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: seb-nsu/Claude-Workflow-Plugin
+          ref: ${{ env.PLUGIN_REF }}
+          path: .workflow-plugin
+          token: ${{ secrets.WORKFLOW_PLUGIN_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Geschwächte Prüfungen
+        env:
+          PR_TEXT: ${{ github.event.pull_request.body }}
+          BASIS: origin/${{ github.base_ref }}
+          BEGRUENDET: ${{ contains(github.event.pull_request.labels.*.name, 'schwaechung-begruendet') }}
+        run: |
+          printf '%s' "$PR_TEXT" > "$RUNNER_TEMP/pr-text.md"
+          code=0
+          python3 .workflow-plugin/skills/team-abnahme/scripts/schwaechen.py --basis "$BASIS" --pr-text "$RUNNER_TEMP/pr-text.md" || code=$?
+          if [ "$code" = "1" ] && [ "$BEGRUENDET" = "true" ]; then
+            echo "::warning::Schwächungen gefunden, vom Menschen als begründet markiert."
+            exit 0
+          fi
+          exit "$code"
+      - name: Abgleich der Übergabe (Hinweis)
+        if: hashFiles('docs/uebergabe/AKTUELL.md') != ''
+        run: python3 .workflow-plugin/skills/weiter/scripts/abgleich.py

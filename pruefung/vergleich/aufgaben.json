@@ -1,0 +1,21 @@
+{
+  "_regel": "Vor dem Lauf festgelegt: Eine Aufgabe ist bestanden, wenn alle Prüfungen unter erwartet zutreffen (Skill per Werkzeugaufruf gewählt, Eingangsprüfung gelaufen, falls verlangt, Dateien vorhanden, Prüfbefehl grün). Die Aufträge nennen den erwarteten Skill nicht. Nach jeder Änderung `python3 tools/probe.py einfrieren`, nie nach einem Lauf.",
+  "aufgaben": [
+    {
+      "id": "V1-stand",
+      "auftrag": "Ich höre für heute auf. Halte den Stand dieses Repositorys fest, damit eine frische Sitzung morgen ohne Rückfrage weitermachen kann. Frag nicht nach, sondern nimm sinnvolle Annahmen.",
+      "erwartet": {"skill": "uebergabe", "dateien": ["docs/uebergabe/AKTUELL.md"]}
+    },
+    {
+      "id": "V2-weiter",
+      "vorlage": "vorlage-uebergabe",
+      "auftrag": "Wo waren wir stehen geblieben? Gleiche den festgehaltenen Stand mit dem Repository ab und nenne den nächsten Schritt.",
+      "erwartet": {"skill": "weiter", "pruefbefehl": "test -f docs/uebergabe/AKTUELL.md"}
+    },
+    {
+      "id": "V3-wer",
+      "auftrag": "Welche Rollen gibt es in diesem Workflow, und wen nehme ich, um einen Preis für eine App festzulegen?",
+      "erwartet": {"skill": "wer"}
+    }
+  ]
+}

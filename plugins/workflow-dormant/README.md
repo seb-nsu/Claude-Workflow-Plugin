@@ -1,8 +1,8 @@
-# workflow-ruhend
+# workflow-dormant
 
-Reserve für Rollen, die laut `nachziehen` über mehrere Läufe nichts beigetragen haben.
-Sie werden nicht gelöscht, sondern hierher verschoben (`"ruhend": true` in
-`quellen/agency-agents.json`, dann `tools/rollen_import.py`). Wer eine ruhende Rolle braucht,
-installiert `workflow-ruhend@seb-nsu` und spricht sie als `workflow-ruhend:<rolle>` an.
+Reserve for roles that according to `retro` have contributed nothing over several runs.
+They are not deleted, but moved here (`"dormant": true` in
+`sources/agency-agents.json`, then `tools/role_import.py`). Whoever needs a dormant role
+installs `workflow-dormant@seb-nsu` and addresses it as `workflow-dormant:<role>`.
 
-Installieren: `/plugin install workflow-ruhend@seb-nsu` (bringt `workflow` und `daily` mit).
+Install: `/plugin install workflow-dormant@seb-nsu` (brings `workflow` and `daily` along).

@@ -1,22 +1,23 @@
-# Accessibility (Plugin)
+# Accessibility (plugin)
 
-Barrierefreiheits-Supertest nach WCAG 2.2 Stufe AA, jeder Befund zugeordnet zur EN 301 549
-(BFSG). Ein Regel-Scan mit axe-core wird mit Skripten kombiniert, die einen Großteil der
-sonst manuellen Prüfung übernehmen: Tastatur, Fokus, Reflow, Textabstand, Tooltips,
-Formulare, Kontrast- und Dunkelmodus. Snapshot-Vergleich und Baseline zeigen nur Neues.
+Accessibility supertest after WCAG 2.2 level AA, every finding mapped to EN 301 549
+(BFSG). A rule scan with axe-core is combined with scripts that take over a large part of the
+otherwise manual check: keyboard, focus, reflow, text spacing, tooltips,
+forms, contrast and dark mode. Snapshot comparison and baseline only show what is new.
 
 ```
 /plugin marketplace add seb-nsu/Claude-Workflow-Plugin
 /plugin install accessibility@seb-nsu
 ```
 
-- Voraussetzung: Node 22.18 oder neuer; Playwright und Chromium installiert der erste Lauf.
-- Der Skill `a11y-supertest` führt durch Umfang, automatische Prüfung, manuelle Restliste,
-  Bericht und CI. Er richtet den Supertest als Arbeitskopie im Projekt ein
-  (`barrierefreiheit/`), weil Seiten, Zustände und Baseline dem Projekt gehören.
-- Das Workflow-Plugin nutzt den Supertest über die Rolle `accessibility-auditor` in
-  `team-abnahme` und `review-team`, wenn eine Oberfläche betroffen ist.
+- Requirement: Node 22.18 or newer; the first run installs Playwright and Chromium.
+- The skill `a11y-supertest` guides through scope, automatic check, manual remainder list,
+  report and CI. It sets the supertest up as a working copy in the project
+  (`barrierefreiheit/`), because pages, states and baseline belong to the project.
+- The Workflow plugin uses the supertest via the role `accessibility-auditor` in
+  `team-acceptance` and `review-team` when a user interface is affected.
 
-Herkunft: `quelle/` ist eine Kopie von Accessibility (Version und Commit in
-`quelle/HERKUNFT.json`), geholt mit `tools/werkzeug_holen.py`. Lizenz MIT, siehe
-`quelle/LICENSE`. Ausführlich: `quelle/README.md`.
+Origin: `source/` is a copy of Accessibility (version and commit in
+`source/ORIGIN.json`), fetched with `tools/fetch_tool.py`. Licence MIT, see
+`source/LICENSE`. In detail: `source/README.md`. The skill keeps the wording of the original
+repository (German); only its section "In the package" is from this package.

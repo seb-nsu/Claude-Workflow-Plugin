@@ -1,87 +1,87 @@
-# Weitere Quellen
+# Other sources
 
-Neben den Rollen aus agency-agents (siehe `agency-agents.json`) stammen Ideen und Aufbau
-einzelner Teile aus drei weiteren Projekten. Alle drei stehen unter der MIT-Lizenz; die
-Lizenztexte liegen in diesem Ordner. Übernommen wurden Gedanken und Gliederung. Die Texte
-in diesem Plugin sind neu und auf Deutsch geschrieben, es wurde kein Code übernommen.
+Besides the roles from agency-agents (see `agency-agents.json`), ideas and structure of
+single parts come from three further projects. All three are under the MIT licence; the
+licence texts are in this folder. Adopted were thoughts and structure. The texts
+in this plugin are new and own text (German at first, English since 2.0); no code was adopted.
 
-| Projekt | Stand | Was hier davon steckt | Wo |
+| Project | State | What of it is in here | Where |
 | --- | --- | --- | --- |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `96608e0`, 29.10.2026 | Leiter „so wenig neuer Code wie möglich“, Liste dessen, was nie gestrichen wird, Kommentar für bewusste Abkürzungen, Befundart `schlank`, Grundsatz „kein Fall, kein Befund“, Lesen des berührten Codes statt nur des Diffs | `agents/umsetzer.md`, `agents/leitplanken-pruefer.md`, `skills/bauplan/SKILL.md` |
-| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7`, 09.11.2026 | ein Schalter für die Strenge mit Ausnahme je Phase, Genre-Bausteine als Fragenliste, Prototyp vor dem Design, Engine-Version mit Referenz, Liste für Probeläufe der Skills | `skills/bauplan/` (Strenge), `skills/spiel-design/`, `pruefung/probelauf.md`, `tools/test_skills.py` |
-| [kevanwee/scrum-skill](https://github.com/kevanwee/scrum-skill) | `52a6d4c`, 20.10.2026 | Übergabe mit Zeiger auf die neueste, Wiederaufnahme mit Abgleich gegen den echten Stand, Verbesserungen mit Maß und Nachprüfung, Belege je Commit-Stand, vier Zustände für Werkzeuge, getrennte Zustände eines Pakets, Umfang als Ausgangswert mit Änderungen, Gut-, Fehler- und Grenzfall, Prüffrage für Tests | `skills/uebergabe/`, `skills/weiter/`, `skills/nachziehen/SKILL.md`, `skills/bauplan/SKILL.md`, `skills/team-backlog/SKILL.md`, `agents/testautor.md` |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `96608e0`, 2026-10-29 | ladder "as little new code as possible", list of what is never cut, comment for deliberate shortcuts, finding kind `lean`, principle "no case, no finding", reading the touched code instead of only the diff | `agents/implementer.md`, `agents/guardrails-reviewer.md`, `skills/blueprint/SKILL.md` |
+| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7`, 2026-11-09 | one switch for rigor with an exception per phase, genre building blocks as a list of questions, prototype before design, engine version with reference, list for trial runs of the skills | `skills/blueprint/` (rigor), `skills/game-design/`, `evals/trial-run.md`, `tools/test_skills.py` |
+| [kevanwee/scrum-skill](https://github.com/kevanwee/scrum-skill) | `52a6d4c`, 2026-10-20 | handoff with a pointer to the newest one, resuming with reconciliation against the real state, improvements in measure with a re-check, evidence per commit state, four states for tools, separate states of a package, scope as a baseline with changes, good, error and edge case, check question for tests | `skills/handoff/`, `skills/resume/`, `skills/retro/SKILL.md`, `skills/blueprint/SKILL.md`, `skills/team-backlog/SKILL.md`, `agents/test-author.md` |
 
-Bewusst nicht übernommen:
+Deliberately not adopted:
 
-- aus ponytail die Anzeige für Kosten und Sitzungen und die Hooks, die die Regeln jedem
-  Unteragenten mitgeben (hier gilt die Leiter nur für den `umsetzer`),
-- aus Claude-Code-Game-Studios die Rollen, die Hooks und die Projektvorlage (die Rollen
-  überschneiden sich mit den vorhandenen und nennen ihr Modell selbst),
-- aus scrum-skill Story Points, Planning Poker, Velocity, Burndown und die Bezeichnungen
-  Product Owner und Scrum Master.
+- from ponytail the display for costs and sessions and the hooks that give the rules to every
+  subagent (here the ladder only applies to the `implementer`),
+- from Claude-Code-Game-Studios the roles, the hooks and the project template (the roles
+  overlap with the existing ones and name their model themselves),
+- from scrum-skill story points, planning poker, velocity, burndown and the terms
+  product owner and scrum master.
 
-Nichts aus den drei Projekten wurde ausgeführt. Die Übernahmen beruhen auf dem Lesen der
-Quelltexte am 19.11.2026 und sind wie der Rest des Plugins noch in keiner echten Sitzung
-erprobt.
+Nothing from the three projects was run. The adoptions rest on reading the
+sources on 2026-11-19 and, like the rest of the plugin, have not yet been tried in a real
+session.
 
-## Umsetzung des Backlogs (26.11.2026)
+## Implementation of the backlog (2026-11-26)
 
-Die Einträge WP-01 bis WP-19 in `docs/backlog.csv` gehen auf diese Quellen zurück. Auch hier
-wurden nur Gedanken übernommen und neu auf Deutsch geschrieben; kein Code, kein Text.
-Nichts aus den Projekten wurde ausgeführt.
+The entries WP-01 to WP-19 in `docs/backlog.csv` go back to these sources. Here too
+only thoughts were adopted and written anew as own text; no code, no text.
+Nothing from the projects was run.
 
-| Quelle | Stand | Lizenz | Was hier davon steckt | Wo |
+| Source | State | Licence | What of it is in here | Where |
 | --- | --- | --- | --- | --- |
-| [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | `337c898` | MIT | feste Sperren für alle Rollen, die geschlossen versagen; Schutz von Projektdatei und Prüfkonfiguration; Suche nach geschwächten Prüfungen; Fremdtext als Daten; Belege nur für einen sauberen Stand; Güte von Quellen; Anläufe je gleicher Prüfung; Skills nur für den Menschen | `hooks/schutz.mjs`, `hooks/schreibrecht.mjs`, `skills/team-abnahme/scripts/schwaechen.py`, `skills/bauplan/SKILL.md`, `skills/team-erkundung/`, `skills/team-entwicklung/` |
-| [expo/skills](https://github.com/expo/skills) | `85a340b` | MIT | zweites Manifest im offenen Format; Grenzen und Kostenhinweis je Skill; fester Rückmelde-Block; Auslöse-Probe und Vergleichslauf; Abgrenzung verwechselbarer Skills; Versionsvermerk | `plugin.json`, `.agents/plugins/marketplace.json`, `tools/rueckmeldung.py`, `tools/probe.py`, `tools/test_skills.py`, `pruefung/` |
-| [SSW Rules to Better Scrum using GitHub](https://www.ssw.com.au/rules/rules-to-better-scrum-using-github/) | gelesen 19.11.2026 | Webseite, nur Gedanken | Pull Requests als Entwurf ohne schließende Schlüsselwörter; Teilen statt halb fertig; Abschluss mit festem Wort; Zustimmung bei Änderungen des Umfangs | `skills/team-entwicklung/`, `skills/bauplan/SKILL.md`, `skills/uebergabe/`, `skills/team-backlog/`, `skills/nachziehen/` |
+| [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | `337c898` | MIT | fixed locks for all roles that fail closed; protection of project file and check configuration; search for weakened checks; outside text as data; evidence only for a clean state; quality of sources; attempts per identical check; skills only for the human | `hooks/guard.mjs`, `hooks/write-access.mjs`, `skills/team-acceptance/scripts/weaknesses.py`, `skills/blueprint/SKILL.md`, `skills/team-discovery/`, `skills/team-development/` |
+| [expo/skills](https://github.com/expo/skills) | `85a340b` | MIT | second manifest in the open format; limits and cost note per skill; fixed feedback block; trigger probe and comparison run; delimitation of skills that can be mixed up; version note | `plugin.json`, `.agents/plugins/marketplace.json`, `tools/feedback.py`, `tools/probe.py`, `tools/test_skills.py`, `evals/` |
+| [SSW Rules to Better Scrum using GitHub](https://www.ssw.com.au/rules/rules-to-better-scrum-using-github/) | read 2026-11-19 | web page, thoughts only | pull requests as a draft without closing keywords; split instead of half done; closing with a fixed word; consent for changes of scope | `skills/team-development/`, `skills/blueprint/SKILL.md`, `skills/handoff/`, `skills/team-backlog/`, `skills/retro/` |
 
-## Käuferpanel und Preisspanne (26.11.2026)
+## Buyer panel and price range (2026-11-26)
 
-Die Einträge WP-21 und WP-22 in `docs/backlog.csv` gehen auf diese Quelle zurück. Übernommen
-wurden zwei Gedanken; Skripte und Texte sind neu und auf Deutsch geschrieben, kein Code und
-kein Text wurde kopiert. Nichts aus dem Projekt wurde ausgeführt.
+The entries WP-21 and WP-22 in `docs/backlog.csv` go back to this source. Adopted
+were two thoughts; scripts and texts are new and own text, no code and
+no text was copied. Nothing from the project was run.
 
-| Quelle | Stand | Lizenz | Was hier davon steckt | Wo |
+| Source | State | Licence | What of it is in here | Where |
 | --- | --- | --- | --- | --- |
-| [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | `fd9385b`, 06.10.2026 | MIT (`LICENSE-founder-skill`) | simuliertes Käuferpanel mit Karten nach Seed, ein Unteragent je Käufer in Wellen, die Leitung antwortet nie für einen Käufer, Kaufquote nur als Obergrenze; Preisspanne nach Van Westendorp aus vier Preisantworten | `skills/team-erkundung/` (Abschnitt 2a, `scripts/kaeuferpanel.py`, `scripts/preisspanne.py`, `vorlagen/`), `agents/kaeufer.md`, Hinweis im `pricing-analyst` |
+| [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | `fd9385b`, 2026-10-06 | MIT (`LICENSE-founder-skill`) | simulated buyer panel with cards by seed, one subagent per buyer in waves, the lead never answers for a buyer, purchase rate only as an upper bound; price range after Van Westendorp from four price answers | `skills/team-discovery/` (section 2a, `scripts/buyer_panel.py`, `scripts/price_range.py`, `templates/`), `agents/buyer.md`, note in the `pricing-analyst` |
 
-Bewusst nicht übernommen: der Board mit drei Linsen nach bekannten Autoren (überschneidet sich
-mit `business-strategist` und hängt an Namen), Wettbewerb und Stückkosten (decken
-`trend-researcher`, `business-strategist` und `financial-analyst` ab), das errechnete Urteil
-des Businessplans (die Regeln für weiter, Stopp und Kurswechsel gelten schon) sowie Marke,
-Marketing, Betrieb und Launch (auf ein Ladengeschäft zugeschnitten, außerhalb dieses Plugins).
+Deliberately not adopted: the board with three lenses after well-known authors (overlaps
+with `business-strategist` and depends on names), competition and unit costs (covered by
+`trend-researcher`, `business-strategist` and `financial-analyst`), the computed verdict
+of the business plan (the rules for go, stop and change of course already apply) as well as brand,
+marketing, operations and launch (tailored to a shop, outside this plugin).
 
-## Prüfliste nach Angriffsklassen und Fehlersuche (29.11.2026)
+## Checklist by attack classes and debugging (2026-11-29)
 
-Übernommen wurden Gliederung und Prüffragen, kein Code und kein Text: Die Dateien sind neu
-und auf Deutsch geschrieben. Nichts aus den Projekten wurde ausgeführt.
+Adopted were structure and check questions, no code and no text: the files are new
+and own text. Nothing from the projects was run.
 
-| Quelle | Stand | Lizenz | Was hier davon steckt | Wo |
+| Source | State | Licence | What of it is in here | Where |
 | --- | --- | --- | --- | --- |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c`, 14.09.2026 | MIT (`LICENSE-cloudflare-security-audit`) | Angriffsklassen mit Auswahl nach Stack, „Offensichtliches“ als wörtliche Liste, bestätigt nur mit ganzem Weg im Code, fehlende Umgebungstatsache als „nicht geprüft“ mit sicherer Prüfung | `rollen-referenz/appsec-engineer-angriffsklassen.md`, Verweis in `agents/appsec-engineer.md` |
-| [mattpocock/skills](https://github.com/mattpocock/skills), diagnosing-bugs | `bbadaa6`, 27.11.2026 | MIT | erst eine Schleife bauen, die den Fehler zuverlässig zeigt | `skills/fehlersuche/` |
-| [obra/superpowers](https://github.com/obra/superpowers), systematic-debugging | `22f0b46`, 03.11.2026 | MIT | Ursache vor Fix, Hypothesen einzeln mit Vorhersage, nach drei Runden anhalten | `skills/fehlersuche/` |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c`, 2026-09-14 | MIT (`LICENSE-cloudflare-security-audit`) | attack classes with selection by stack, "the obvious" as a literal list, confirmed only with the whole path in the code, missing fact about the environment as "not checked" with a safe check | `role-reference/appsec-engineer-attack-classes.md`, pointer in `agents/appsec-engineer.md` |
+| [mattpocock/skills](https://github.com/mattpocock/skills), diagnosing-bugs | `bbadaa6`, 2026-11-27 | MIT | first build a loop that shows the bug reliably | `skills/debugging/` |
+| [obra/superpowers](https://github.com/obra/superpowers), systematic-debugging | `22f0b46`, 2026-11-03 | MIT | cause before fix, hypotheses one by one with a prediction, stop after three rounds | `skills/debugging/` |
 
-Bewusst nicht übernommen: das volle Audit mit sechs Phasen, Unteragenten je Klasse und
-Pflicht-Sandbox (zu teuer für jeden Lauf; die Rolle prüft im Rahmen von Abnahme und Review),
-die Validatoren und das JSON-Schema für Berichte (die Befundregeln des Bauplans gelten).
+Deliberately not adopted: the full audit with six phases, subagents per class and
+mandatory sandbox (too expensive for every run; the role checks within acceptance and review),
+the validators and the JSON schema for reports (the finding rules of the blueprint apply).
 
-## Vergleich mit anderen Paketen: Wege, Zweitprüfung, Abschluss, Sitzungsauswertung (02.12.2026)
+## Comparison with other packages: routes, second opinion, finish, session audit (2026-12-02)
 
-Anlass war ein Vergleich mit bekannten Paketen für Claude Code (wshobson/agents,
+The occasion was a comparison with well-known packages for Claude Code (wshobson/agents,
 VoltAgent/awesome-claude-code-subagents, obra/superpowers, gmickel/flow-next, BMAD-METHOD,
-github/spec-kit, automazeio/ccpm). Übernommen wurden Gedanken, kein Code und kein Text: Die
-Dateien sind neu und auf Deutsch geschrieben. Nichts aus den Projekten wurde ausgeführt.
-Die neuen Rollen kommen wie alle übrigen aus agency-agents (`agency-agents.json`).
+github/spec-kit, automazeio/ccpm). Adopted were thoughts, no code and no text: the
+files are new and own text. Nothing from the projects was run.
+The new roles come, like all the others, from agency-agents (`agency-agents.json`).
 
-| Quelle | Stand | Lizenz | Was hier davon steckt | Wo |
+| Source | State | Licence | What of it is in here | Where |
 | --- | --- | --- | --- | --- |
-| [gmickel/flow-next](https://github.com/gmickel/flow-next) | `af188f4`, 02.12.2026 | MIT (`LICENSE-flow-next`) | Umbau erst nach einem Charakterisierungstest, Leistung erst messen und nachher gleich messen, Prüfer aus einer anderen Modellfamilie, einen Pull Request bis zum Merge führen | `skills/team-entwicklung/referenz/wege.md`, `skills/team-abnahme/` (Zweitprüfung, `scripts/zweitpruefung.py`), `skills/pr-abschliessen/` |
-| [obra/superpowers](https://github.com/obra/superpowers), diagnosing-superpowers und finishing-a-development-branch | `22f0b46`, 02.12.2026 | MIT (`LICENSE-superpowers`) | eine Sitzung im Nachhinein mit Zeilenbelegen auswerten und bereinigt weitergeben; Abschluss eines Branches mit Entscheidung des Menschen | `skills/sitzung-auswerten/`, `skills/pr-abschliessen/` |
+| [gmickel/flow-next](https://github.com/gmickel/flow-next) | `af188f4`, 2026-12-02 | MIT (`LICENSE-flow-next`) | refactoring only after a characterisation test, measure performance first and measure the same way afterwards, reviewer from another model family, take a pull request to the merge | `skills/team-development/reference/routes.md`, `skills/team-acceptance/` (second opinion, `scripts/second_opinion.py`), `skills/finish-pr/` |
+| [obra/superpowers](https://github.com/obra/superpowers), diagnosing-superpowers and finishing-a-development-branch | `22f0b46`, 2026-12-02 | MIT (`LICENSE-superpowers`) | audit a session afterwards with line evidence and pass it on cleaned up; finishing a branch with the human's decision | `skills/session-audit/`, `skills/finish-pr/` |
 
-Bewusst nicht übernommen: der unbeaufsichtigte Lauf bis zum Merge ohne Rückfrage (hier merged
-nur der Mensch), die Ablage von Spezifikationen unter einem eigenen Ordner (hier gelten Backlog
-und Konzept), die Brücke zu Issue-Trackern, Rollen je Programmiersprache oder Framework (der
-`umsetzer` übernimmt die Konventionen des Projekts; solche Rollen kosten bei jeder Sitzung
-Platz in der Rollenliste) sowie Marketing-, SEO- und Vertriebsrollen.
+Deliberately not adopted: the unattended run up to the merge without asking (here only
+the human merges), keeping specifications under a folder of their own (here backlog
+and concept apply), the bridge to issue trackers, roles per programming language or framework (the
+`implementer` adopts the project's conventions; such roles cost space in the role list in every
+session) as well as marketing, SEO and sales roles.

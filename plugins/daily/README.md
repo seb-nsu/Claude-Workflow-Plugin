@@ -1,26 +1,26 @@
-# Daily-Plugin
+# Daily plugin
 
-Schlankes Plugin für Claude Code, das in jeder Sitzung mitlaufen kann. Es kostet fest etwa
-250 Tokens je Sitzung (drei Skill-Beschreibungen und die Prüfrolle; `kleine-aenderung` lädt
-erst beim Aufruf) und spart dafür lange Verläufe, Herumprobieren und lange Befehlsausgaben.
+Lean plugin for Claude Code that can run along in every session. Its fixed cost is about
+250 tokens per session (three skill descriptions and the review role; `small-change` loads
+only when called), and in return it saves long transcripts, trial and error and long command output.
 
-Für Team-Läufe mit Rollen gibt es im selben Paket das [Workflow-Plugin](../../README.md). Es hängt
-von Daily ab: Wer es im Projekt einschaltet, hat beide an. Beide lesen dieselbe
-`.claude/workflow.json`; die gemeinsamen Hooks (rtk, Prüfbefehl vor dem Commit) laufen dann
-trotzdem nur einmal je Befehl.
+For team runs with roles, the same package has the [Workflow plugin](../../README.md). It depends
+on Daily: whoever enables it in a project has both on. Both read the same
+`.claude/workflow.json`; the shared hooks (rtk, check command before a commit) still run
+only once per command.
 
-## Inhalt
+## Contents
 
-| Teil | Art | Wann | Was es tut |
+| Part | Kind | When | What it does |
 | --- | --- | --- | --- |
-| `/daily:weiter` | Skill | Start einer Sitzung | gleicht die letzte Übergabe mit dem Repository ab und nennt den nächsten Schritt |
-| `/daily:uebergabe` | Skill | Ende einer Sitzung, vor `/clear` | schreibt eine einseitige Übergabe nach `docs/uebergabe/` |
-| `/daily:kleine-aenderung` | Skill, nur von Hand | kleine Korrektur bis etwa 50 Zeilen | Test zuerst, Prüfbefehl, optional frische Prüfung durch `daily:pruefer` |
-| `daily:fehlersuche` | Skill, auch automatisch | Fehler mit unklarer Ursache | erst eine Schleife, die den Fehler zeigt, dann Hypothesen einzeln prüfen, dann Fix mit Test |
-| `daily:pruefer` | Rolle | aus `kleine-aenderung` | liest Fall, Test, Diff und Aufrufer; ändert nichts |
-| `claude-md.mjs` | Hook beim Start | jede Sitzung | meldet fehlende, falsch geschriebene (`Claude.md`) oder sehr lange CLAUDE.md (über 10.000 Zeichen); sonst still |
-| `vor-commit.mjs` | Hook vor Bash | `git commit` | führt `vor_commit` aus und verhindert den Commit, wenn er rot ist |
-| `rtk.mjs` | Hook vor Bash | jeder Befehl | schreibt Befehle über [rtk](https://github.com/rtk-ai/rtk) um; ohne rtk geschieht nichts |
+| `/daily:resume` | skill | start of a session | reconciles the last handoff with the repository and names the next step |
+| `/daily:handoff` | skill | end of a session, before `/clear` | writes a one-page handoff to `docs/handoff/` |
+| `/daily:small-change` | skill, by hand only | small correction up to about 50 lines | test first, check command, optionally a fresh check by `daily:checker` |
+| `daily:debugging` | skill, also automatic | bug with an unclear cause | first a loop that shows the bug, then check hypotheses one by one, then fix with a test |
+| `daily:checker` | role | from `small-change` | reads case, test, diff and callers; changes nothing |
+| `claude-md.mjs` | hook at start | every session | reports a missing, misspelled (`Claude.md`) or very long CLAUDE.md (over 10,000 characters); otherwise silent |
+| `pre-commit.mjs` | hook before Bash | `git commit` | runs `pre_commit` and prevents the commit if it is red |
+| `rtk.mjs` | hook before Bash | every command | rewrites commands via [rtk](https://github.com/rtk-ai/rtk); without rtk nothing happens |
 
 ## Installation
 
@@ -29,75 +29,77 @@ trotzdem nur einmal je Befehl.
 /plugin install daily@seb-nsu
 ```
 
-Daily ist danach in jeder Sitzung an.
+Daily is then on in every session.
 
-Nur für ein Projekt statt global: in `.claude/settings.json` des Projekts
+For one project only instead of globally: in the project's `.claude/settings.json`
 
 ```json
 { "enabledPlugins": { "daily@seb-nsu": true } }
 ```
 
-Voraussetzungen: Node.js (für die Hooks) und Python 3 (für `weiter`).
+Requirements: Node.js (for the hooks) and Python 3 (for `resume`).
 
-### rtk (optional, empfohlen)
+### rtk (optional, recommended)
 
-1. Installieren: `winget install rtk-ai.rtk` (Windows) oder `brew install rtk`.
-2. **Nicht** `rtk init -g` ausführen. Das legt einen zweiten Hook an; die Befehle würden
-   doppelt umgeschrieben. Wer es schon getan hat, entfernt den rtk-Eintrag unter `hooks`
+1. Install: `winget install rtk-ai.rtk` (Windows) or `brew install rtk`.
+2. Do **not** run `rtk init -g`. That creates a second hook; commands would be
+   rewritten twice. If you already did, remove the rtk entry under `hooks`
    in `~/.claude/settings.json`.
-3. Nach einer Woche `rtk gain` aufrufen: zeigt, wie viel tatsächlich gespart wurde.
+3. After a week, call `rtk gain`: it shows how much was actually saved.
 
-Der Hook dieses Plugins braucht weder Bash noch `jq` und lässt den Prüfbefehl ungekürzt.
-Erlaubt wird ein umgeschriebener Befehl nur, wenn deine eigenen Allow-Regeln ihn ohnehin
-erlauben; sonst fragt Claude Code wie gewohnt.
+This plugin's hook needs neither Bash nor `jq` and leaves the check command unshortened.
+A rewritten command is only allowed if your own allow rules allow it anyway;
+otherwise Claude Code asks as usual.
 
-### Globale Grundregeln
+### Global ground rules
 
-`vorlagen/globale-CLAUDE.md` nach `~/.claude/CLAUDE.md` kopieren und anpassen. Sie wird in
-jeder Sitzung geladen und kostet etwa 250 Tokens.
+Copy `templates/global-CLAUDE.md` (German: `global-CLAUDE.de.md`) to `~/.claude/CLAUDE.md` and adapt it. It is loaded in
+every session and costs about 250 tokens.
 
-## Einstellungen
+## Settings
 
-Alle in `.claude/workflow.json` des Projekts, alle optional (Vorlage: `vorlagen/workflow.json`):
+All in the project's `.claude/workflow.json`, all optional (template: `templates/workflow.json`):
 
-| Schlüssel | Bedeutung | Ohne Angabe |
+| Key | Meaning | Without a setting |
 | --- | --- | --- |
-| `pruefbefehl` | Prüfbefehl des Projekts; `weiter` und `kleine-aenderung` führen ihn aus, rtk kürzt ihn nicht | Befehl aus der CLAUDE.md |
-| `vor_commit` | läuft vor jedem `git commit`; rot verhindert den Commit; rtk kürzt ihn nicht | keine Prüfung |
-| `vor_commit_sekunden` | Zeitgrenze für `vor_commit` | 600 |
-| `notizordner` | Ordner für `uebergabe/` | `docs` |
-| `rtk` | `false` schaltet den rtk-Hook im Projekt ab | an, wenn rtk installiert ist |
-| `claude_md_hinweis` | `false` schaltet den Hinweis beim Start ab | an |
-| `pruefer` | `immer` oder `nie`: ob `kleine-aenderung` die frische Prüfung startet | fragen |
+| `check_command` | the project's check command; `resume` and `small-change` run it, rtk does not shorten it | command from the CLAUDE.md |
+| `pre_commit` | runs before every `git commit`; red prevents the commit; rtk does not shorten it | no check |
+| `pre_commit_seconds` | time limit for `pre_commit` | 600 |
+| `notes_dir` | folder for `handoff/` | `docs` |
+| `rtk` | `false` turns the rtk hook off in the project | on if rtk is installed |
+| `claude_md_hint` | `false` turns the hint at start off | on |
+| `checker` | `always` or `never`: whether `small-change` starts the fresh check | ask |
 
-Die Vorlage setzt `pruefer` auf `immer`; wer lieber gefragt wird, löscht die Zeile.
+The template sets `checker` to `always`; whoever prefers to be asked deletes the line.
 
-### Knappe Prüfausgabe
+### Short check output
 
-Der Prüfbefehl läuft ungekürzt durch rtk, damit kein Fehler verloren geht. Seine ganze Ausgabe
-landet also im Kontext, bei jedem Lauf. Wähle deshalb eine knappe Form, die Fehler vollständig
-zeigt und bestandene Tests nur zählt, zum Beispiel:
+The check command runs unshortened through rtk so that no error gets lost. Its whole output
+therefore lands in the context, on every run. So choose a short form that shows errors completely
+and only counts passed tests, for example:
 
-| Werkzeug | knapp | statt |
+| Tool | short | instead of |
 | --- | --- | --- |
 | pytest | `python3 -m pytest -q` | `pytest -v` |
-| unittest | `python3 -m unittest` | mit `-v` |
+| unittest | `python3 -m unittest` | with `-v` |
 | npm | `npm test --silent` | `npm test` |
 
-Je nach Werkzeug fehlen dann Warnungen aus bestandenen Tests; Fehler und Zusammenfassung bleiben vollständig.
+Depending on the tool, warnings from passed tests are then missing; errors and the summary stay complete.
 
-## Entwicklung
+## Development
 
 ```
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
-Im Paket aus dem Wurzelordner: `python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"`.
-`tools/test_gleiche_teile.py` an der Wurzel prüft, dass `abgleich.py`, `rtk.mjs`,
-`commitpruefung.mjs` und `einmal.mjs` in Daily und Workflow gleich sind.
+In the package from the root folder: `python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"`.
+`tools/test_shared_parts.py` at the root checks that `reconcile.py`, `rtk.mjs`,
+`commit-check.mjs` and `once.mjs` are the same in Daily and Workflow.
 
-Herkunft: `weiter`, `uebergabe`, `kleine-aenderung`, `abgleich.py` und `vor-commit.mjs`
-stammen aus dem Workflow-Plugin und sind gekürzt. `fehlersuche` folgt den Ideen von
-diagnosing-bugs (Matt Pocock) und systematic-debugging (superpowers, Jesse Vincent), beide
-MIT, eigener Text; Lizenzen unter `quellen/`. Der rtk-Hook nutzt das Protokoll von
-`rtk rewrite`, keinen Code aus rtk.
+Origin: `resume`, `handoff`, `small-change`, `reconcile.py` and `pre-commit.mjs`
+come from the Workflow plugin and are shortened. `debugging` follows the ideas of
+diagnosing-bugs (Matt Pocock) and systematic-debugging (superpowers, Jesse Vincent), both
+MIT, own text; licences under `sources/`. The rtk hook uses the protocol of
+`rtk rewrite`, no code from rtk.
+
+German names of version 1.x (`/daily:weiter`, `pruefbefehl`, `docs/uebergabe/`) are still read. German: [README.de.md](README.de.md).

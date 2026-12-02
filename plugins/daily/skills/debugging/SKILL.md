@@ -1,49 +1,49 @@
 ---
-name: fehlersuche
-description: Findet die Ursache eines Fehlers, bevor etwas geändert wird: Schleife, die den Fehler zeigt, Hypothesen einzeln prüfen, Fix mit Test. Bei Fehlern, roten Tests oder Abstürzen mit unklarer Ursache und vor jedem zweiten Lösungsversuch.
+name: debugging
+description: Finds the cause of a bug before anything is changed: a loop that shows the bug, hypotheses checked one by one, fix with a test. For bugs, red tests or crashes with an unclear cause and before every second fix attempt.
 ---
 
-# Fehlersuche
+# Debugging
 
-Raten kostet mehr als Suchen. Kein Fix, bevor die Ursache belegt ist.
+Guessing costs more than searching. No fix before the cause is proven.
 
-## 1. Schleife bauen
+## 1. Build the loop
 
-Baue einen Weg, der den Fehler mit einem Befehl zeigt und schnell wiederholbar ist. Davor
-nichts anderes tun.
+Build a way that shows the bug with one command and can be repeated quickly. Before that,
+do nothing else.
 
-- Bevorzugt: ein fehlschlagender Test an der Stelle, an der der Fehler sichtbar wird.
-- Sonst: ein kurzes Skript, ein `curl`, ein CLI-Aufruf mit festen Eingaben, ein Vergleich
-  zweier Ausgaben, ein Testlauf im Browser mit Playwright.
-- Selten auftretende Fehler: Wiederholungen erhöhen (Schleife mit 50 Läufen, fester Seed),
-  bis der Fehler in den meisten Läufen auftritt.
+- Preferred: a failing test at the place where the bug becomes visible.
+- Otherwise: a short script, a `curl`, a CLI call with fixed inputs, a comparison
+  of two outputs, a test run in the browser with Playwright.
+- Rare bugs: increase the repetitions (loop with 50 runs, fixed seed)
+  until the bug shows up in most runs.
 
-Die Schleife muss das Symptom zeigen, das der Mensch beschrieben hat, nicht ein ähnliches.
-Gelingt keine Schleife, halte an und sag, was fehlt (Zugang, Daten, Umgebung).
+The loop must show the symptom the human described, not a similar one.
+If no loop succeeds, stop and say what is missing (access, data, environment).
 
-Gibt es eine Version, in der es noch ging, grenze mit `git bisect run <schleife>` ein.
+If there is a version in which it still worked, narrow it down with `git bisect run <loop>`.
 
-## 2. Hypothesen prüfen
+## 2. Check hypotheses
 
-1. Lies die Fehlermeldung und den Stacktrace vollständig.
-2. Schreibe drei bis fünf Hypothesen auf, jede mit einer Vorhersage: „Wenn X die Ursache
-   ist, dann zeigt Y …“.
-3. Prüfe eine nach der anderen, mit einer Änderung oder Messung pro Lauf. Gezielte
-   Ausgaben an den Grenzen (Eingabe, Zwischenergebnis, Ausgabe) helfen; markiere sie mit
-   einem gemeinsamen Präfix, damit sie sich später finden und entfernen lassen.
-4. Widerlegte Hypothesen streichen und nennen. Nichts beheben, was nicht bestätigt ist.
+1. Read the error message and the stack trace completely.
+2. Write down three to five hypotheses, each with a prediction: "If X is the cause,
+   then Y shows …".
+3. Check one after the other, with one change or measurement per run. Targeted
+   output at the boundaries (input, intermediate result, output) helps; mark it with
+   a shared prefix so that it can be found and removed later.
+4. Strike out and name refuted hypotheses. Fix nothing that is not confirmed.
 
-Nach drei erfolglosen Runden: anhalten und mit dem Menschen sprechen. Oft ist dann eine
-Annahme über den Aufbau falsch, nicht der Code an der untersuchten Stelle.
+After three unsuccessful rounds: stop and talk to the human. Often an
+assumption about the structure is wrong then, not the code at the place under investigation.
 
-## 3. Beheben
+## 3. Fix
 
-1. Mache die Schleife zu einem dauerhaften Test, wenn sie es noch nicht ist. Er ist rot.
-2. Behebe die Ursache an der Stelle, an der sie entsteht, nicht dort, wo sie auffällt.
-3. Test grün, danach den vollen Prüfbefehl des Projekts ausführen.
-4. Entferne alle Ausgaben mit dem Präfix aus Schritt 2.
+1. Turn the loop into a permanent test if it is not one yet. It is red.
+2. Fix the cause at the place where it arises, not where it shows.
+3. Test green, then run the project's full check command.
+4. Remove all output with the prefix from step 2.
 
-## 4. Melden
+## 4. Report
 
-Ursache in einem Satz, Beleg (Testname), Änderung, widerlegte Hypothesen in einer Zeile.
-War die Ursache ein Fallstrick, der wiederkommen kann, schlage eine Zeile für die CLAUDE.md vor.
+Cause in one sentence, evidence (test name), change, refuted hypotheses in one line.
+If the cause was a pitfall that can come back, suggest a line for the CLAUDE.md.

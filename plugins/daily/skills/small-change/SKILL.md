@@ -1,44 +1,44 @@
 ---
-name: kleine-aenderung
-description: Kurzer Weg für eine kleine, klar umrissene Änderung (Tippfehler, Fehler mit eindeutigem Fall, kleine Korrektur) mit Test zuerst, Prüfbefehl und optionaler Prüfung durch eine frische Prüfrolle. Für Änderungen bis etwa 50 Zeilen an einer Stelle, die nichts Heikles berühren.
+name: small-change
+description: Short route for a small, clearly bounded change (typo, bug with a clear case, small correction) with the test first, the check command and an optional check by a fresh review role. For changes up to about 50 lines in one place that touch nothing delicate.
 disable-model-invocation: true
 ---
 
-# Kleine Änderung
+# Small change
 
-Die Hauptsitzung setzt selbst um. Dieser Skill spart Text und Rollen, nicht Belege.
+The main session implements itself. This skill saves text and roles, not evidence.
 
-## 1. Passt der kurze Weg?
+## 1. Does the short route fit?
 
-Alle Punkte müssen zutreffen, sonst sag das und hör hier auf:
+All points must apply, otherwise say so and stop here:
 
-- höchstens etwa 50 geänderte Zeilen an einer Stelle (eine Datei oder ein Modul),
-- ein Tippfehler, eine Textkorrektur oder ein Fehler mit eindeutigem Fall („diese Eingabe
-  führt zu diesem falschen Ergebnis“); ist der Fall unklar, zuerst `daily:fehlersuche`,
-- nichts an Anmeldung, Rechten, Geld, Migrationen, öffentlichen Schnittstellen,
-  Geheimnissen oder der Prüfkonfiguration.
+- at most about 50 changed lines in one place (one file or one module),
+- a typo, a text correction or a bug with a clear case ("this input
+  leads to this wrong result"); if the case is unclear, first `daily:debugging`,
+- nothing about sign-in, permissions, money, migrations, public interfaces,
+  secrets or the check configuration.
 
-Nenne in einem Satz, warum der kurze Weg passt, und den Fall.
+Name in one sentence why the short route fits, and the case.
 
-## 2. Umsetzen
+## 2. Implement
 
-1. **Fehler mit Fall:** Schreibe zuerst einen Test, der den Fall nachstellt, und zeige,
-   dass er aus dem erwarteten Grund rot ist. Bei Tippfehlern und reinem Text entfällt das.
-2. Ändere den Code. Den neuen Test änderst du dabei nicht.
-3. Führe den Prüfbefehl aus (`pruefbefehl` in `.claude/workflow.json`, sonst aus der
-   CLAUDE.md), genau so, ohne Einengung auf einzelne Tests. Bleibt er nach zwei Anläufen
-   rot, halte an und frage.
-4. Wächst der Diff über die Grenze aus Schritt 1, halte an: Das ist keine kleine Änderung mehr.
+1. **Bug with a case:** First write a test that reproduces the case, and show
+   that it is red for the expected reason. For typos and pure text this is dropped.
+2. Change the code. You do not change the new test while doing so.
+3. Run the check command (`check_command` in `.claude/workflow.json`, otherwise from the
+   CLAUDE.md), exactly as it is, without narrowing to single tests. If it stays
+   red after two attempts, stop and ask.
+4. If the diff grows beyond the limit from step 1, stop: this is no longer a small change.
 
-## 3. Prüfung (optional)
+## 3. Check (optional)
 
-`pruefer` in `.claude/workflow.json` legt fest, ob sie läuft: `immer`, `nie` oder ohne Angabe
-fragen. Sie kostet einen Unteragenten. Läuft sie: starte
-`daily:pruefer` mit Fall, Test und Diff. Ein kritischer oder wichtiger Befund wird dem
-Menschen gezeigt, bevor committet wird.
+`checker` in `.claude/workflow.json` sets whether it runs: `always`, `never` or, without a setting,
+ask. It costs one subagent. If it runs: start
+`daily:checker` with case, test and diff. A critical or major finding is shown to the
+human before committing.
 
-## 4. Abschließen
+## 4. Close
 
-Committe mit einer Nachricht, die den Fall nennt. Push und Pull Request nur auf Anweisung.
-Melde in zwei, drei Sätzen: Fall, Änderung, Beleg (Prüfbefehl grün, Testname) und was
-nicht geprüft wurde. Endet die Sitzung danach, schreibe eine Übergabe mit `daily:uebergabe`.
+Commit with a message that names the case. Push and pull request only on instruction.
+Report in two or three sentences: case, change, evidence (check command green, test name) and what
+was not checked. If the session ends afterwards, write a handoff with `daily:handoff`.

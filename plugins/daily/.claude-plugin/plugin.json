@@ -1,6 +1,6 @@
 {
   "name": "daily",
-  "description": "Schlanke Begleitung für jede Sitzung: Übergabe und Wiederaufnahme, kleine Änderungen mit Test, Fehlersuche mit Feedback-Schleife, CLAUDE.md-Hinweis, Prüfbefehl vor Commits und kürzere Befehlsausgaben über rtk.",
+  "description": "Lean companion for every session: handoff and resume, small changes with a test, debugging with a feedback loop, CLAUDE.md hint, check command before commits and shorter command output via rtk.",
   "author": {
     "name": "seb-nsu"
   },
@@ -8,8 +8,8 @@
   "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
   "license": "MIT",
   "keywords": [
-    "uebergabe",
-    "fehlersuche",
+    "handoff",
+    "debugging",
     "rtk",
     "hooks"
   ],

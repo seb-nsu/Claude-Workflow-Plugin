@@ -1,6 +1,6 @@
 {
-  "name": "workflow-betrieb",
-  "description": "Modul betrieb für das Workflow-Plugin: Rollen für Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung und Störungen. Braucht das Plugin workflow.",
+  "name": "workflow-ops",
+  "description": "Module ops for the Workflow plugin: roles for performance, CI and delivery, reliability, backup and incidents. Needs the plugin workflow.",
   "author": {
     "name": "seb-nsu"
   },

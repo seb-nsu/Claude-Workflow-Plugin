@@ -1,6 +1,6 @@
 {
   "name": "accessibility",
-  "description": "Barrierefreiheits-Supertest nach WCAG 2.2 AA und EN 301 549 (BFSG): axe-core plus Skripte für Tastatur, Fokus, Reflow, Formulare, Kontrast- und Dunkelmodus, mit Bericht und Baseline. Braucht Node und Playwright.",
+  "description": "Accessibility supertest after WCAG 2.2 AA and EN 301 549 (BFSG): axe-core plus scripts for keyboard, focus, reflow, forms, contrast and dark mode, with report and baseline. Needs Node and Playwright.",
   "author": {
     "name": "seb-nsu"
   },
@@ -8,7 +8,7 @@
   "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
   "license": "MIT",
   "keywords": [
-    "barrierefreiheit",
+    "accessibility",
     "accessibility",
     "wcag",
     "bfsg"

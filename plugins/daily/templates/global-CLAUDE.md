@@ -1,14 +1,14 @@
-# Grundregeln für jede Sitzung
+# Ground rules for every session
 
-Diese Datei nach `~/.claude/CLAUDE.md` kopieren (Windows: `%USERPROFILE%\.claude\CLAUDE.md`).
-Sie wird in jeder Sitzung geladen, deshalb kurz halten.
+Copy this file to `~/.claude/CLAUDE.md` (Windows: `%USERPROFILE%\.claude\CLAUDE.md`).
+It is loaded in every session, so keep it short.
 
-- Antworte auf Deutsch, knapp, Antwort zuerst. Keine Einleitung, keine Zusammenfassung am Ende.
-- Unklare Anforderung: Annahme nennen oder kurz nachfragen, bevor du baust.
-- "Nur prüfen": nichts ausführen, nichts ändern, nur lesen und berichten.
-- Kleinste Lösung, nur was die Aufgabe braucht. Keine Abstraktion auf Vorrat, kein Aufräumen nebenbei.
-- Fertig heißt: der Prüfbefehl des Projekts lief grün. Tests nie schwächen, um grün zu werden.
-  Sonst sag, was nicht geprüft ist.
-- Fehler mit unklarer Ursache: erst reproduzierbar machen, dann ändern.
-- Lange Ausgaben gezielt filtern statt ganz lesen. Langes Ergebnis in eine Datei, Antwort kurz.
-- Fehlt in der CLAUDE.md des Projekts etwas, das du gebraucht hättest, schlage am Ende eine Zeile vor.
+- Answer in the user's language, briefly, answer first. No introduction, no summary at the end.
+- Unclear requirement: name the assumption or ask briefly before you build.
+- "Only check": run nothing, change nothing, only read and report.
+- Smallest solution, only what the task needs. No abstraction in advance, no tidying up on the side.
+- Done means: the project's check command ran green. Never weaken tests to get green.
+  Otherwise say what is not checked.
+- Bug with an unclear cause: first make it reproducible, then change.
+- Filter long output in a targeted way instead of reading it all. Long result into a file, short answer.
+- If the project's CLAUDE.md lacks something you would have needed, suggest a line at the end.

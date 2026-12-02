@@ -1,6 +1,6 @@
 {
-  "name": "workflow-ruhend",
-  "description": "Reserve des Workflow-Plugins: Rollen, die nach Kennzahlen ruhen. Nur bei Bedarf installieren. Braucht das Plugin workflow.",
+  "name": "workflow-dormant",
+  "description": "Reserve of the Workflow plugin: roles that are dormant according to metrics. Install only when needed. Needs the plugin workflow.",
   "author": {
     "name": "seb-nsu"
   },

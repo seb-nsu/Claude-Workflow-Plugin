@@ -1,6 +1,6 @@
 {
   "name": "backlog-check",
-  "description": "Prüft einen Backlog gegen feste Regeln, bevor Stories in die Umsetzung gehen: fehlende oder nicht prüfbare Akzeptanzkriterien, zu große Stories, Abhängigkeiten, Zyklen, Dubletten. Ohne KI, braucht Python 3.11.",
+  "description": "Checks a backlog against fixed rules before stories go into implementation: missing or uncheckable acceptance criteria, stories that are too large, dependencies, cycles, duplicates. No AI, needs Python 3.11.",
   "author": {
     "name": "seb-nsu"
   },
@@ -9,9 +9,9 @@
   "license": "MIT",
   "keywords": [
     "backlog",
-    "akzeptanzkriterien",
+    "acceptance-criteria",
     "stories",
-    "pruefung"
+    "check"
   ],
   "version": "1.0.0"
 }

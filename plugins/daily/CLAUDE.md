@@ -1,34 +1,34 @@
-# Daily-Plugin
+# Daily plugin
 
-Schlankes Claude-Code-Plugin für jede Sitzung: Skills `weiter`, `uebergabe`,
-`kleine-aenderung`, `fehlersuche`, eine Prüfrolle und drei Hooks. Gegenstück zum
-Workflow-Plugin (Teams und Rollen) im selben Paket, das nur für Team-Läufe aktiviert wird und
-von Daily abhängt.
+Lean Claude Code plugin for every session: skills `resume`, `handoff`,
+`small-change`, `debugging`, one review role and three hooks. Counterpart to the
+Workflow plugin (teams and roles) in the same package, which is only enabled for team runs and
+depends on Daily.
 
-## Befehle
+## Commands
 
-- Prüfen: `python3 -m unittest discover -s tests -p "test_*.py"`
-- Nur Hooks: `python3 -m unittest tests.test_hooks`
+- Check: `python3 -m unittest discover -s tests -p "test_*.py"`
+- Hooks only: `python3 -m unittest tests.test_hooks`
 
-## Aufbau
+## Structure
 
-- `.claude-plugin/`: Manifest; der Marketplace liegt an der Wurzel des Pakets
-- `skills/<name>/SKILL.md`: Skills; `weiter/scripts/abgleich.py` ist gleich wie im Workflow-Plugin
-- `agents/pruefer.md`: einzige Rolle, nur lesend
-- `hooks/`: `claude-md.mjs` (SessionStart), `vor-commit.mjs` und `rtk.mjs` (PreToolUse Bash), gemeinsame Hilfen in `gemeinsam.mjs`;
-  `rtk.mjs`, `commitpruefung.mjs` und `einmal.mjs` sind gleich wie im Workflow-Plugin
-- `vorlagen/`: globale CLAUDE.md und `.claude/workflow.json` zum Kopieren
-- `tests/`: Standardbibliothek von Python, Hooks werden mit Node aufgerufen
-- `quellen/`: Lizenzen der Vorbilder für `fehlersuche`
+- `.claude-plugin/`: manifest; the marketplace is at the root of the package
+- `skills/<name>/SKILL.md`: skills; `resume/scripts/reconcile.py` is the same as in the Workflow plugin
+- `agents/checker.md`: the only role, read-only
+- `hooks/`: `claude-md.mjs` (SessionStart), `pre-commit.mjs` and `rtk.mjs` (PreToolUse Bash), shared helpers in `common.mjs`;
+  `rtk.mjs`, `commit-check.mjs`, `once.mjs`, `legacy.mjs` and `legacy-de.json` are the same as in the Workflow plugin
+- `templates/`: global CLAUDE.md (English, German copy `.de.md`) and `.claude/workflow.json` to copy
+- `tests/`: Python standard library, hooks are called with Node
+- `sources/`: licences of the models for `debugging`
 
-## Regeln
+## Rules
 
-- Feste Kosten klein halten: Jede Skill-Beschreibung wird in jeder Sitzung geladen.
-  Beschreibungen unter 500 Zeichen (Test prüft das), keine weiteren Rollen ohne Grund.
-- Hooks nur mit Node-Standardbibliothek; bei eigenem Fehler durchlassen (fail open).
-- Konfiguration nur über `.claude/workflow.json`, dieselbe Datei wie im Workflow-Plugin.
-  Neue Schlüssel im README unter „Einstellungen“ beschreiben.
-- Format der Übergabe nicht ändern, ohne `abgleich.py` und das Workflow-Plugin mitzuziehen.
-- `abgleich.py`, `rtk.mjs`, `commitpruefung.mjs`, `einmal.mjs`: in beiden Plugins gleich ändern
-  (`tools/test_gleiche_teile.py`). Die Skills sind bewusst verschiedene Fassungen, nicht angleichen.
-- Texte auf Deutsch, Skill-Namen ohne Umlaute.
+- Keep fixed costs small: every skill description is loaded in every session.
+  Descriptions under 500 characters (a test checks that), no further roles without a reason.
+- Hooks only with the Node standard library; on their own error let the call through (fail open).
+- Configuration only via `.claude/workflow.json`, the same file as in the Workflow plugin.
+  Describe new keys in the README under "Settings".
+- Do not change the handoff format without updating `reconcile.py` and the Workflow plugin too.
+- `reconcile.py`, `rtk.mjs`, `commit-check.mjs`, `once.mjs`, legacy files: change them the same in both plugins
+  (`tools/test_shared_parts.py`). The skills are deliberately different versions, do not align them.
+- Texts in English (German copies as `.de.md`), skill names in ASCII; German 1.x names stay readable.

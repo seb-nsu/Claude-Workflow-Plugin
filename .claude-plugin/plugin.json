@@ -1,6 +1,6 @@
 {
   "name": "workflow",
-  "description": "Teams aus Rollen für jede Phase von der Idee bis zum Review: gemeinsamer Bauplan, Rollen als Unteragenten, Review-Team und Rollenübersicht.",
+  "description": "Teams of roles for every phase from the idea to the review: shared blueprint, roles as subagents, review team and role overview. English, German optional.",
   "author": {
     "name": "seb-nsu"
   },
@@ -10,9 +10,9 @@
   "keywords": [
     "workflow",
     "team",
-    "rollen",
+    "roles",
     "review",
-    "abnahme"
+    "acceptance"
   ],
   "dependencies": [
     "daily"

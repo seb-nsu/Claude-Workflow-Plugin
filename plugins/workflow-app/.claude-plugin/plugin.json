@@ -1,6 +1,6 @@
 {
   "name": "workflow-app",
-  "description": "Modul app für das Workflow-Plugin: Rollen für Mobile Apps und Desktop-Apps. Braucht das Plugin workflow.",
+  "description": "Module app for the Workflow plugin: roles for mobile apps and desktop apps. Needs the plugin workflow.",
   "author": {
     "name": "seb-nsu"
   },

@@ -1,6 +1,6 @@
 {
-  "name": "workflow-ki",
-  "description": "Modul ki für das Workflow-Plugin: Rollen für KI-Funktionen, Datenpipelines, RAG, Agenten und MCP. Braucht das Plugin workflow.",
+  "name": "workflow-ai",
+  "description": "Module ai for the Workflow plugin: roles for AI features, data pipelines, RAG, agents and MCP. Needs the plugin workflow.",
   "author": {
     "name": "seb-nsu"
   },

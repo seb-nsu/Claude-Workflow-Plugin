@@ -1,88 +1,88 @@
 ---
-name: uebergabe
-description: Schreibt am Ende einer Sitzung eine kurze Übergabe (Stand, Pfade, Belege, Offenes, nächster Schritt) für eine frische Sitzung. Vor dem Schließen, vor /clear oder bei "Übergabe", "Stand festhalten", "morgen weiter".
+name: handoff
+description: At the end of a session, writes a short handoff (state, paths, evidence, open items, next step) for a fresh session. Before closing, before /clear or on "handoff", "record the state", "continue tomorrow".
 ---
 
-# Übergabe
+# Handoff
 
-Eine Übergabe ist das Gedächtnis zwischen zwei Sitzungen. Sie beschreibt, was ist, nicht
-was geplant war. Eine frische Sitzung mit `daily:weiter` braucht danach nur diese Seite
-statt des ganzen Verlaufs.
+A handoff is the memory between two sessions. It describes what is, not
+what was planned. A fresh session with `daily:resume` then needs only this page
+instead of the whole transcript.
 
-**Ergebnis:** `<notizordner>/uebergabe/<JJJJ-MM-TT>-<kurzname>.md` und
-`<notizordner>/uebergabe/AKTUELL.md`, die auf sie zeigt. `notizordner` steht in
-`.claude/workflow.json`; ohne Angabe gilt `docs`. Andere Dateien ändert dieser Skill nicht.
+**Result:** `<notes_dir>/handoff/<YYYY-MM-DD>-<short-name>.md` and
+`<notes_dir>/handoff/CURRENT.md`, which points to it. `notes_dir` is set in
+`.claude/workflow.json`; without a setting, `docs` applies. This skill changes no other files.
 
-## 1. Stand erheben
+## 1. Collect the state
 
-Aus dem Repository, nicht aus dem Gespräch:
+From the repository, not from the conversation:
 
-- Branch und Commit (`git rev-parse --abbrev-ref HEAD`, `git rev-parse --short HEAD`).
-- Geänderte Pfade seit der letzten Übergabe oder seit dem Abzweig vom Hauptzweig.
-- Nicht committete Änderungen (`git status --porcelain`, ohne den Übergabeordner). Gibt es
-  welche, frage, ob sie zuerst committet werden sollen. Bleiben sie, heißt die Kopfzeile
-  `Arbeitsverzeichnis: ungesichert`.
-- Ergebnis des Prüfbefehls für genau diesen Stand. Lief er in dieser Sitzung schon auf genau
-  diesem Stand (danach keine Änderung), übernimm das Ergebnis statt neu zu prüfen. Lief er
-  nicht, steht da „nicht gelaufen“, nicht „grün“.
+- Branch and commit (`git rev-parse --abbrev-ref HEAD`, `git rev-parse --short HEAD`).
+- Changed paths since the last handoff or since branching off the main branch.
+- Uncommitted changes (`git status --porcelain`, without the handoff folder). If there are
+  any, ask whether they should be committed first. If they remain, the header line is
+  `Working tree: unsaved`.
+- Result of the check command for exactly this state. If it already ran in this session on exactly
+  this state (no change afterwards), take over the result instead of checking again. If it did
+  not run, it says "not run", not "green".
 
-## 2. Schreiben
+## 2. Write
 
-Die Kopfzeilen haben eine feste Form, weil `weiter` sie liest (auch das Workflow-Plugin):
-
-```markdown
-# Übergabe <JJJJ-MM-TT> – <worum es ging>
-
-- Stand: `<commit>` auf `<branch>`
-- Arbeitsverzeichnis: <sauber | ungesichert>
-- Prüfbefehl: `<befehl>` → <grün | rot | nicht gelaufen>
-- Zustand: <in Arbeit | fertig>
-
-## Geändert
-
-- `<pfad>`: <was und warum, ein Halbsatz>
-
-## Belege
-
-- <Aussage> → <Testname oder Ausgabe>
-
-## Entscheidungen
-
-- <Entscheidung>, getroffen von <Mensch>, weil <Grund>
-
-## Offen
-
-- <Punkt>, zuständig: <Mensch | nächste Sitzung>
-- blockiert: <Grund>, braucht: <was freischaltet>
-
-## Nächster Schritt
-
-<Ein Schritt, so genau, dass eine frische Sitzung ihn ohne Rückfrage ausführt.>
-```
-
-Regeln:
-
-- **Belege gelten nur für den genannten Stand.** Ein Testlauf von vor drei Commits zählt nicht.
-- **Nichts erfinden.** Kein Häkchen ohne Beleg, keine Entscheidung, die der Mensch nicht
-  getroffen hat. Nicht Geprüftes steht unter „Offen“ als „nicht geprüft“.
-- **Kurz:** höchstens eine Seite. Leere Abschnitte weglassen, außer „Nächster Schritt“.
-- Keine Geheimnisse, keine persönlichen Angaben.
-- **Neue Erkenntnis fürs Projekt** (Prüfbefehl, Fallstrick, Konvention), die in die
-  CLAUDE.md gehört: als eigene Zeile unter „Offen“ vorschlagen, nicht selbst eintragen.
-
-## 3. Zeiger setzen
-
-Schreibe `AKTUELL.md` neu:
+The header lines have a fixed form because `resume` reads them (the Workflow plugin too):
 
 ```markdown
-# Aktueller Stand
+# Handoff <YYYY-MM-DD> – <what it was about>
 
-Neueste Übergabe: [<JJJJ-MM-TT>-<kurzname>](<JJJJ-MM-TT>-<kurzname>.md)
+- State: `<commit>` on `<branch>`
+- Working tree: <clean | unsaved>
+- Check command: `<command>` → <green | red | not run>
+- Status: <in progress | done>
 
-Für eine frische Sitzung: `/daily:weiter` ausführen.
+## Changed
+
+- `<path>`: <what and why, half a sentence>
+
+## Evidence
+
+- <claim> → <test name or output>
+
+## Decisions
+
+- <decision>, made by <human>, because <reason>
+
+## Open
+
+- <item>, responsible: <human | next session>
+- blocked: <reason>, needs: <what unblocks it>
+
+## Next step
+
+<One step, so precise that a fresh session carries it out without asking back.>
 ```
 
-## 4. Melden
+Rules:
 
-Nenne in zwei, drei Sätzen Stand, Offenes und den nächsten Schritt. Frage, ob die Übergabe
-committet werden soll.
+- **Evidence applies only to the named state.** A test run from three commits ago does not count.
+- **Invent nothing.** No tick without evidence, no decision the human did not
+  make. What was not checked goes under "Open" as "not checked".
+- **Short:** at most one page. Leave out empty sections, except "Next step".
+- No secrets, no personal data.
+- **New insight for the project** (check command, pitfall, convention) that belongs in the
+  CLAUDE.md: suggest it as a line of its own under "Open", do not enter it yourself.
+
+## 3. Set the pointer
+
+Write `CURRENT.md` anew:
+
+```markdown
+# Current state
+
+Newest handoff: [<YYYY-MM-DD>-<short-name>](<YYYY-MM-DD>-<short-name>.md)
+
+For a fresh session: run `/daily:resume`.
+```
+
+## 4. Report
+
+Name state, open items and the next step in two or three sentences. Ask whether the handoff
+should be committed.

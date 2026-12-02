@@ -4,81 +4,81 @@
     "name": "seb-nsu",
     "url": "https://github.com/seb-nsu"
   },
-  "description": "Daily, Workflow, Spürnase, Backlog-Check und Accessibility: Plugins für die Arbeit mit Claude Code, von der einzelnen Sitzung bis zu Teams aus Rollen.",
+  "description": "Daily, Workflow, Spuernase, Backlog Check and Accessibility: plugins for working with Claude Code, from the single session to teams of roles.",
   "plugins": [
     {
       "name": "daily",
       "source": "./plugins/daily",
-      "description": "Für jede Sitzung, standardmäßig an: Übergabe und Wiederaufnahme, kleine Änderungen mit Test, Fehlersuche, Prüfbefehl vor Commits, kürzere Befehlsausgaben über rtk.",
+      "description": "For every session, on by default: handoff and resume, small changes with a test, debugging, check command before commits, shorter command output via rtk.",
       "category": "productivity",
       "defaultEnabled": true
     },
     {
       "name": "workflow",
       "source": ".",
-      "description": "Teams aus Rollen für jede Phase von der Idee bis zum Review. Optional: je Projekt einschalten, bringt Daily und Spürnase mit.",
+      "description": "Teams of roles for every phase from the idea to the review. Optional: enable per project, brings Daily and Spuernase along.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
       "name": "spuernase",
       "source": "./plugins/spuernase",
-      "description": "Web-Recherche ohne API-Schlüssel (MCP-Server, braucht uv). Im Workflow-Plugin schon enthalten; einzeln für Sitzungen nur mit Daily.",
+      "description": "Web research without API keys (MCP server, needs uv). Already included in the Workflow plugin; on its own for sessions with Daily only.",
       "category": "productivity"
     },
     {
       "name": "backlog-check",
       "source": "./plugins/backlog-check",
-      "description": "Prüft einen Backlog gegen feste Regeln: fehlende oder nicht prüfbare Akzeptanzkriterien, zu große Stories, Abhängigkeiten, Dubletten. Ohne KI, braucht Python 3.11. Im Workflow-Plugin schon enthalten.",
+      "description": "Checks a backlog against fixed rules: missing or uncheckable acceptance criteria, stories that are too large, dependencies, duplicates. No AI, needs Python 3.11. Already included in the Workflow plugin.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
       "name": "accessibility",
       "source": "./plugins/accessibility",
-      "description": "Barrierefreiheits-Supertest nach WCAG 2.2 AA und EN 301 549 (BFSG) mit axe-core und Playwright. Braucht Node. Im Workflow-Plugin über die Rolle accessibility-auditor angebunden.",
+      "description": "Accessibility supertest after WCAG 2.2 AA and EN 301 549 (BFSG) with axe-core and Playwright. Needs Node. Connected in the Workflow plugin through the role accessibility-auditor.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
-      "name": "workflow-spiel",
-      "source": "./plugins/workflow-spiel",
-      "description": "Rollen des Spiel-Workflows (Design, Balancing, Produktion, Godot) für das Workflow-Plugin.",
+      "name": "workflow-game",
+      "source": "./plugins/workflow-game",
+      "description": "Roles of the game workflow (design, balancing, production, Godot) for the Workflow plugin.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
-      "name": "workflow-ki",
-      "source": "./plugins/workflow-ki",
-      "description": "Modul ki für das Workflow-Plugin: Rollen für KI-Funktionen, Datenpipelines, RAG, Agenten und MCP.",
+      "name": "workflow-ai",
+      "source": "./plugins/workflow-ai",
+      "description": "Module ai for the Workflow plugin: roles for AI features, data pipelines, RAG, agents and MCP.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
       "name": "workflow-app",
       "source": "./plugins/workflow-app",
-      "description": "Modul app für das Workflow-Plugin: Rollen für Mobile Apps und Desktop-Apps.",
+      "description": "Module app for the Workflow plugin: roles for mobile apps and desktop apps.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
-      "name": "workflow-finanzen",
-      "source": "./plugins/workflow-finanzen",
-      "description": "Modul finanzen für das Workflow-Plugin: Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen.",
+      "name": "workflow-finance",
+      "source": "./plugins/workflow-finance",
+      "description": "Module finance for the Workflow plugin: controlling, cloud costs, financial model, securities analysis, payments.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
-      "name": "workflow-betrieb",
-      "source": "./plugins/workflow-betrieb",
-      "description": "Modul betrieb für das Workflow-Plugin: Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung und Störungen.",
+      "name": "workflow-ops",
+      "source": "./plugins/workflow-ops",
+      "description": "Module ops for the Workflow plugin: performance, CI and delivery, reliability, backup and incidents.",
       "category": "productivity",
       "defaultEnabled": false
     },
     {
-      "name": "workflow-ruhend",
-      "source": "./plugins/workflow-ruhend",
-      "description": "Reserve des Workflow-Plugins: Rollen, die nach Kennzahlen ruhen. Nur bei Bedarf installieren.",
+      "name": "workflow-dormant",
+      "source": "./plugins/workflow-dormant",
+      "description": "Reserve of the Workflow plugin: roles that are dormant according to metrics. Install only when needed.",
       "category": "productivity",
       "defaultEnabled": false
     }

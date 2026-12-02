@@ -58,6 +58,11 @@ erlauben; sonst fragt Claude Code wie gewohnt.
 `templates/global-CLAUDE.de.md` nach `~/.claude/CLAUDE.md` kopieren und anpassen. Sie wird in
 jeder Sitzung geladen und kostet etwa 250 Tokens.
 
+In Codex und Cursor: Daily steht in beiden Katalogen des Pakets (`.agents/plugins/marketplace.json`,
+`.cursor-plugin/marketplace.json`). Seine Skills und der Prüfbefehl vor dem Commit wirken dort; der Hook
+läuft über `hooks/adapter.mjs`. Nicht übernommen: rtk und in Cursor der Hinweis auf `CLAUDE.md`.
+Einzelheiten im README des Pakets, „In anderen Agenten-Programmen“.
+
 ## Einstellungen
 
 Alle in `.claude/workflow.json` des Projekts, alle optional (Vorlage: `templates/workflow.json`):
@@ -96,7 +101,7 @@ python3 -m unittest discover -s tests -p "test_*.py"
 
 Im Paket aus dem Wurzelordner: `python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"`.
 `tools/test_shared_parts.py` an der Wurzel prüft, dass `reconcile.py`, `rtk.mjs`,
-`commit-check.mjs` und `once.mjs` in Daily und Workflow gleich sind.
+`commit-check.mjs`, `once.mjs` und `adapter.mjs` in Daily und Workflow gleich sind.
 
 Herkunft: `resume`, `handoff`, `small-change`, `reconcile.py` und `pre-commit.mjs`
 stammen aus dem Workflow-Plugin und sind gekürzt. `debugging` folgt den Ideen von

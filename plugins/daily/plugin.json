@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "daily",
+  "description": "Lean companion for every session: handoff and resume, small changes with a test, debugging with a feedback loop, CLAUDE.md hint, check command before commits and shorter command output via rtk.",
+  "version": "2.0.0",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "handoff",
+    "debugging",
+    "rtk",
+    "hooks"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex-hooks.json"
+    }
+  }
+}

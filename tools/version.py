@@ -20,7 +20,10 @@ SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 def manifests() -> list[Path]:
     return [ROOT / ".claude-plugin" / "plugin.json", ROOT / "plugin.json",
-            *sorted(ROOT.glob("plugins/*/.claude-plugin/plugin.json"))]
+            ROOT / ".cursor-plugin" / "plugin.json",
+            *sorted(ROOT.glob("plugins/*/.claude-plugin/plugin.json")),
+            *sorted(ROOT.glob("plugins/*/.cursor-plugin/plugin.json")),
+            *sorted(ROOT.glob("plugins/*/plugin.json"))]
 
 
 def main() -> int:

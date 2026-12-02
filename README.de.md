@@ -280,16 +280,83 @@ Neben `.claude-plugin/plugin.json` trägt das Repository ein zweites Manifest na
 offenen Plugin-Format (`plugin.json` im Wurzelverzeichnis) und einen zweiten Katalog
 (`.agents/plugins/marketplace.json`), beide mit dem Namen `workflow`. Skills und Rollen
 gibt es nur einmal; nichts wird als Kopie gepflegt.
+Für Cursor gibt es ein drittes Manifest (`.cursor-plugin/plugin.json`, eines je Plugin) und einen
+dritten Katalog (`.cursor-plugin/marketplace.json`). `tools/ports.py` erzeugt sie, die Hook-Dateien
+für Codex und Cursor und die Regel für Cursor aus denselben Quellen; die Prüfung in der CI schlägt
+fehl, wenn eine veraltet ist.
 
 | Programm | Skills | Rollen (`agents/`) | Hooks (Schreibrechte, Sperren) |
 | --- | --- | --- | --- |
 | Claude Code | ja | ja | ja |
 | Programme mit offenem Plugin-Format | voraussichtlich ja [nicht geprüft] | voraussichtlich nein | nein |
-| Codex | voraussichtlich ja [nicht geprüft] | unklar, ob `agents/` mit eigenen Rollen kollidiert | erst nach Freigabe durch den Menschen; bis dahin greifen die Schreibrechte nicht |
+| Codex | ja, über den Katalog [nicht geprüft] | als Codex-Agenten über `tools/ports.py install codex` [nicht geprüft] | über `hooks/codex-hooks.json`, sobald der Mensch ihnen mit `/hooks` vertraut [nicht geprüft] |
+| Cursor | ja, über das Plugin [nicht geprüft] | ja, aus `agents/` des Plugins [nicht geprüft] | über `hooks/cursor-hooks.json` [nicht geprüft] |
 
 Skills, die ohne Hooks unsicher wären (`team-development`, `small-change`,
-`team-acceptance`, `review-team`, `finish-pr`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach
-ausdrücklicher Zustimmung gebaut.
+`team-acceptance`, `review-team`, `finish-pr`), sagen das in ihrer ersten Zeile. Hooks für Codex laufen erst,
+wenn der Mensch ihnen in Codex vertraut (`/hooks`); Codex fragt erneut, sobald sich ein Hook ändert.
+
+#### Codex
+
+```
+codex plugin marketplace add seb-nsu/Claude-Workflow-Plugin
+```
+
+Dann in Codex `daily` und `workflow` aus dem Katalog `seb-nsu` installieren (bei Bedarf auch
+`spuernase`, `backlog-check`, `accessibility`) und ihren Hooks mit `/hooks` vertrauen. Rollen nimmt
+Codex nicht aus einem Plugin. Sie kommen aus einem Klon dieses Repositorys:
+
+```
+python3 tools/ports.py install codex --project <dein Projekt>   # oder --user für ~/.codex
+python3 tools/ports.py install codex --project <dein Projekt> --with game,ai
+```
+
+Das schreibt jede Rolle als `.codex/agents/<rolle>.toml` (Rollentext vollständig, dazu der Ordner des
+Klons und das Schreibrecht der Rolle) und einen markierten Block in die `AGENTS.md` des Projekts, der
+sagt, wie die Skills Skills und Rollen benennen. `--with` nimmt die Module dazu (`ai`, `app`, `finance`,
+`game`, `ops`, `dormant` oder `all`), `--remove` nimmt genau das wieder heraus, was der Installer
+hineingelegt hat, `--dry-run` zeigt es nur. Nach einem Update des Klons den Installer erneut aufrufen.
+
+Spürnase als MCP-Server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.spuernase]
+command = "uvx"
+args = ["--from", "<klon>/plugins/spuernase/source[pdf,ocr,mcp]", "spuernase", "mcp"]
+```
+
+#### Cursor
+
+In Cursor: Customize > Plugins > Import from Repo mit der Adresse dieses Repositorys, dann `daily`
+und `workflow` installieren (und die Module als `workflow-<modul>`). Stattdessen aus einem Klon:
+
+```
+python3 tools/ports.py install cursor --with game,spuernase   # verlinkt nach ~/.cursor/plugins/local/
+```
+
+Das Plugin bringt Skills, Rollen, Hooks, Spürnase und die Regel `ports/cursor/rules/workflow.mdc` mit,
+die sagt, wie die Skills Skills und Rollen benennen.
+
+#### Was anders ist als in Claude Code
+
+- Namen: `/workflow:<skill>` ist der Skill `<skill>`, `workflow:<rolle>` und `workflow-<modul>:<rolle>`
+  sind der Agent `<rolle>`. `${CLAUDE_PLUGIN_ROOT}` ist der Ordner über `skills/` oder `agents/`.
+  Die Regel für Cursor und der Block in `AGENTS.md` sagen das.
+- Hooks: dieselben Dateien wie in Claude Code laufen über `hooks/adapter.mjs`, der Eingabe und
+  Antwort übersetzt (Schreibrechte, Sperren, Schutzregeln, Regeln für Pull Requests, Prüfbefehl vor dem
+  Commit, Nachprüfung einer Rolle). Nicht übernommen: `rtk.mjs` (Codex nimmt einen umgeschriebenen
+  Befehl nur zusammen mit einer Freigabe an, die an den Freigaben in Codex vorbeiginge; Cursor hat
+  keinen Weg dafür) und in Cursor der Hinweis auf `CLAUDE.md`. Der Adapter gibt nie eine Freigabe weiter.
+- Codex ändert Dateien als ein Patch: der Adapter prüft jede Datei darin; einen Patch, den er nicht
+  lesen kann, lehnt er für eine Rolle ab.
+- Die Rolle: Claude Code nennt sie in jedem Aufruf einer Rolle. Codex und Cursor nennen sie beim
+  Start der Rolle; der Adapter merkt sie sich unter der Kennung der Rolle. Ob die späteren Aufrufe diese
+  Kennung tragen, ist noch nicht geprüft. Bis ein Probelauf es bestätigt, prüft der Mensch jede
+  Änderung einer Rolle.
+- Modell je Rolle (`model:` im Kopf) und die Werkzeugliste einer Rolle werden nicht übernommen; es
+  gelten die Einstellungen des Programms.
+- `daily` und `workflow` bringen beide `handoff`, `resume`, `small-change` und `debugging` mit. Claude
+  Code trennt sie über das Präfix; ob Codex und Cursor beide zeigen, ist nicht geprüft.
 
 ## Handbuch
 

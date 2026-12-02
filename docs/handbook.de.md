@@ -280,6 +280,14 @@ eigenen Fehler durch.
 [geprüft: Claude Code 2.1.334, 2026-12-02] Claude Code gibt den Hooks für Rollen des
 Plugins `agent_type` = `workflow:<rolle>` mit, auch bei SubagentStart und SubagentStop.
 
+In Codex und Cursor laufen dieselben Hook-Dateien über `hooks/adapter.mjs` (`hooks/codex-hooks.json`,
+`hooks/cursor-hooks.json`, erzeugt von `tools/ports.py`). Der Adapter übersetzt die Eingabe in die Form
+von Claude Code (einen Codex-Patch in eine Prüfung je Datei, `beforeShellExecution` von Cursor in einen
+Shell-Aufruf) und die Antwort zurück; eine Freigabe gibt er nie weiter. Nicht übernommen: `rtk.mjs`.
+[nicht geprüft] Ob Codex und Cursor die Rolle in den Aufrufen einer Rolle nennen; der Adapter merkt sich
+die Rolle ab ihrem Start unter ihrer Kennung. Bis ein Probelauf das bestätigt, prüft der Mensch dort jede
+Änderung einer Rolle. Einzelheiten: README, "In anderen Agenten-Programmen".
+
 ### Kürzere Shell-Ausgaben mit rtk
 
 `hooks/rtk.mjs` schreibt Shell-Befehle über `rtk rewrite` um, wenn

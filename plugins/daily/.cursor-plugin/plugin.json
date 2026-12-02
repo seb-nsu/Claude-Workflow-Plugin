@@ -1,0 +1,21 @@
+{
+  "name": "daily",
+  "description": "Lean companion for every session: handoff and resume, small changes with a test, debugging with a feedback loop, CLAUDE.md hint, check command before commits and shorter command output via rtk.",
+  "version": "2.0.0",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "handoff",
+    "debugging",
+    "rtk",
+    "hooks"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./ports/cursor/rules/",
+  "hooks": "./hooks/cursor-hooks.json"
+}

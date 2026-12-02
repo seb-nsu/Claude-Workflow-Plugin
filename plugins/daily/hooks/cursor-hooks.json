@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node \"${CURSOR_PLUGIN_ROOT:-.}/hooks/adapter.mjs\" cursor pre-commit.mjs",
+        "timeout": 1200
+      }
+    ]
+  }
+}

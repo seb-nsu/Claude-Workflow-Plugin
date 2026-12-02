@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "workflow",
-  "description": "Teams of roles for every phase from the idea to the review. In the open plugin format probably only the skills take effect; roles and hooks (write access) do not apply there, see README.",
+  "description": "Teams of roles for every phase from the idea to the review. In Codex and Cursor the skills and the hooks (through hooks/adapter.mjs) take effect; the roles come through tools/ports.py, see README.",
   "author": {
     "name": "seb-nsu"
   },
@@ -15,5 +15,16 @@
   ],
   "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
   "license": "MIT",
-  "version": "2.0.0"
+  "version": "2.0.0",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex-hooks.json",
+      "interface": {
+        "displayName": "Workflow",
+        "shortDescription": "Teams of roles from the idea to the review",
+        "developerName": "seb-nsu",
+        "category": "Developer Tools"
+      }
+    }
+  }
 }

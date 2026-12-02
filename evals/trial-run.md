@@ -242,6 +242,16 @@ Every point carries a note: `[not checked]` or
   format (skills, roles, hooks) and whether Codex reads the existing catalog,
 - [checked: Claude Code 2.1.334, 2026-12-02] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`
   loads the plugin and outputs the skill calls the way `tools/probe.py` reads them (trigger probe below).
+- [not checked] whether Codex loads `daily` and `workflow` from `.agents/plugins/marketplace.json`, runs
+  `hooks/codex-hooks.json` after `/hooks` and names the role (`agent_type` or `agent_id`) in the calls of a
+  role started from `.codex/agents/` (`tools/ports.py install codex`); check: a review role writes `src/x.py`
+  through `apply_patch` and is denied,
+- [not checked] whether Cursor loads the plugins from `.cursor-plugin/marketplace.json` (skills, roles from
+  `agents/`, the rule, `hooks/cursor-hooks.json`), whether `${CURSOR_PLUGIN_ROOT}` is set for plugin hooks,
+  which fields `preToolUse` passes for `Write` and whether the calls of a subagent carry its id
+  (`hooks/adapter.mjs`),
+- [not checked] whether Codex and Cursor show `handoff`, `resume`, `small-change` and `debugging` of `daily`
+  and `workflow` side by side,
 - [not checked] whether `codex exec --sandbox read-only --skip-git-repo-check -` and
   `cursor-agent --print --output-format text` read the second-opinion brief from
   standard input and output only the answer (`skills/team-acceptance/scripts/second_opinion.py`),

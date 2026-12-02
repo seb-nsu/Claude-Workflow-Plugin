@@ -1,0 +1,23 @@
+{
+  "name": "workflow",
+  "description": "Teams of roles for every phase from the idea to the review: shared blueprint, roles as subagents, review team and role overview. English, German optional.",
+  "version": "2.0.0",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "team",
+    "roles",
+    "review",
+    "acceptance"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./ports/cursor/rules/",
+  "hooks": "./hooks/cursor-hooks.json",
+  "mcpServers": "./.mcp.json"
+}

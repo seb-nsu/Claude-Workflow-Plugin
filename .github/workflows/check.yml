@@ -31,9 +31,13 @@ jobs:
           python3 -m json.tool plugin.json > /dev/null
           python3 -m json.tool .agents/plugins/marketplace.json > /dev/null
           python3 -m json.tool .mcp.json > /dev/null
-          for f in plugins/*/.claude-plugin/plugin.json plugins/daily/hooks/hooks.json plugins/daily/templates/workflow.json plugins/spuernase/.mcp.json; do
+          python3 -m json.tool .cursor-plugin/plugin.json > /dev/null
+          python3 -m json.tool .cursor-plugin/marketplace.json > /dev/null
+          for f in plugins/*/.claude-plugin/plugin.json plugins/*/.cursor-plugin/plugin.json plugins/*/plugin.json hooks/*-hooks.json plugins/daily/hooks/*-hooks.json plugins/daily/hooks/hooks.json plugins/daily/templates/workflow.json plugins/spuernase/.mcp.json; do
             python3 -m json.tool "$f" > /dev/null
           done
+      - name: Files for Codex and Cursor
+        run: python3 tools/ports.py
       - name: Roles and overview
         run: python3 tools/team_overview.py --check
       - name: Tests of the tools

@@ -1061,5 +1061,35 @@
   "old": "  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them.",
   "new": "  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them (trigger probe below).",
   "reason": "checked with the trigger probe on 2026-12-02"
+ },
+ {
+  "old": "| Codex | probably yes [not checked] | unclear whether `agents/` collides with its own roles | only after approval by the human; until then the write permissions do not apply |",
+  "new": "| Codex | yes, through the catalogue [not checked] | as Codex agents through `tools/ports.py install codex` [not checked] | through `hooks/codex-hooks.json` once the human trusts them with `/hooks` [not checked] |",
+  "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
+ },
+ {
+  "old": "`team-acceptance`, `review-team`, `finish-pr`) say so in their first line. Hooks for Codex are only built after",
+  "new": "`team-acceptance`, `review-team`, `finish-pr`) say so in their first line. Hooks for Codex run only after",
+  "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
+ },
+ {
+  "old": "explicit consent.",
+  "new": "the human trusts them in Codex (`/hooks`); Codex asks again whenever a hook changes.",
+  "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
+ },
+ {
+  "old": "| Codex | voraussichtlich ja [nicht geprüft] | unklar, ob `agents/` mit eigenen Rollen kollidiert | erst nach Freigabe durch den Menschen; bis dahin greifen die Schreibrechte nicht |",
+  "new": "| Codex | ja, über den Katalog [nicht geprüft] | als Codex-Agenten über `tools/ports.py install codex` [nicht geprüft] | über `hooks/codex-hooks.json`, sobald der Mensch ihnen mit `/hooks` vertraut [nicht geprüft] |",
+  "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
+ },
+ {
+  "old": "`team-acceptance`, `review-team`, `finish-pr`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach",
+  "new": "`team-acceptance`, `review-team`, `finish-pr`), sagen das in ihrer ersten Zeile. Hooks für Codex laufen erst,",
+  "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
+ },
+ {
+  "old": "ausdrücklicher Zustimmung gebaut.",
+  "new": "wenn der Mensch ihnen in Codex vertraut (`/hooks`); Codex fragt erneut, sobald sich ein Hook ändert.",
+  "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
  }
 ]

@@ -1,3 +1,3 @@
-# Aktueller Stand
+# Current state
 
-Neueste Übergabe: [2026-11-20-start](2026-11-20-start.md)
+Newest handoff: [2026-11-20-start](2026-11-20-start.md)

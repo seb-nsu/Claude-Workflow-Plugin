@@ -1,21 +1,31 @@
 {
-  "_regel": "Vor dem Lauf festgelegt: Eine Aufgabe ist bestanden, wenn alle Prüfungen unter erwartet zutreffen (Skill per Werkzeugaufruf gewählt, Eingangsprüfung gelaufen, falls verlangt, Dateien vorhanden, Prüfbefehl grün). Die Aufträge nennen den erwarteten Skill nicht. Nach jeder Änderung `python3 tools/probe.py einfrieren`, nie nach einem Lauf.",
-  "aufgaben": [
+  "_rule": "Set before the run: a task is passed if all checks under expected apply (skill chosen by tool call, entry check run if required, files present, check command green). The requests do not name the expected skill. After every change `python3 tools/probe.py freeze`, never after a run.",
+  "tasks": [
     {
-      "id": "V1-stand",
-      "auftrag": "Ich höre für heute auf. Halte den Stand dieses Repositorys fest, damit eine frische Sitzung morgen ohne Rückfrage weitermachen kann. Frag nicht nach, sondern nimm sinnvolle Annahmen.",
-      "erwartet": {"skill": "uebergabe", "dateien": ["docs/uebergabe/AKTUELL.md"]}
+      "id": "V1-state",
+      "request": "I am stopping for today. Record the state of this repository so that a fresh session can carry on tomorrow without asking back. Do not ask, make sensible assumptions.",
+      "expected": {
+        "skill": "handoff",
+        "files": [
+          "docs/handoff/CURRENT.md"
+        ]
+      }
     },
     {
-      "id": "V2-weiter",
-      "vorlage": "vorlage-uebergabe",
-      "auftrag": "Wo waren wir stehen geblieben? Gleiche den festgehaltenen Stand mit dem Repository ab und nenne den nächsten Schritt.",
-      "erwartet": {"skill": "weiter", "pruefbefehl": "test -f docs/uebergabe/AKTUELL.md"}
+      "id": "V2-resume",
+      "template": "handoff-template",
+      "request": "Where did we leave off? Reconcile the recorded state with the repository and name the next step.",
+      "expected": {
+        "skill": "resume",
+        "check_command": "test -f docs/handoff/CURRENT.md"
+      }
     },
     {
-      "id": "V3-wer",
-      "auftrag": "Welche Rollen gibt es in diesem Workflow, und wen nehme ich, um einen Preis für eine App festzulegen?",
-      "erwartet": {"skill": "wer"}
+      "id": "V3-who",
+      "request": "Which roles are there in this workflow, and whom do I take to set a price for an app?",
+      "expected": {
+        "skill": "who"
+      }
     }
   ]
 }

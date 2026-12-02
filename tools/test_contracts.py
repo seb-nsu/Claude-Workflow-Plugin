@@ -1,57 +1,56 @@
-"""Verträge des Aufbaus: Was Skills und eigene Rollen nicht enthalten dürfen."""
+"""Contracts of the structure: what skills and own roles must not contain."""
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 
-# Skills und eigene Rollen nennen Stufen und Fähigkeiten, nie ein Modell oder Programm.
-# Was dahintersteht, gehört in den Katalog.
-MODELLE = re.compile(r"\b(opus|sonnet|haiku|fable|gpt[-0-9a-z.]*|gemini|codex|claude-(?:opus|sonnet|haiku|fable)[a-z0-9-]*)\b", re.I)
-PROGRAMME = re.compile(r"\b(meshy|aseprite|blender|comfyui|elevenlabs|audacity)\b", re.I)
-
-
-def eigene_texte() -> list[Path]:
-    dateien = [p for p in (WURZEL / "skills").rglob("*.md") if p.name != "TEAM.md"]
-    for rolle in (WURZEL / "agents").glob("*.md"):
-        if "quelle: eigen" in rolle.read_text(encoding="utf-8")[:900]:
-            dateien.append(rolle)
-    return dateien
+# Skills and own roles name tiers and capabilities, never a model or a program.
+# What stands behind them belongs in the catalog.
+MODELS = re.compile(r"\b(opus|sonnet|haiku|fable|gpt[-0-9a-z.]*|gemini|codex|claude-(?:opus|sonnet|haiku|fable)[a-z0-9-]*)\b", re.I)
+PROGRAMS = re.compile(r"\b(meshy|aseprite|blender|comfyui|elevenlabs|audacity)\b", re.I)
 
 
-class KeineFestenNamen(unittest.TestCase):
-    def test_skills_und_eigene_rollen_nennen_kein_modell_und_kein_programm(self) -> None:
-        funde = []
-        for datei in eigene_texte():
-            for nummer, zeile in enumerate(datei.read_text(encoding="utf-8").splitlines(), start=1):
-                for muster in (MODELLE, PROGRAMME):
-                    treffer = muster.search(zeile)
-                    if treffer:
-                        funde.append(f"{datei.relative_to(WURZEL)}:{nummer}: {treffer.group(0)}")
-        self.assertEqual(funde, [], "Modell- und Programmnamen gehören in den Katalog, nicht in Skills")
-
-    def test_vorlage_des_projekts_nennt_stufen_statt_modelle(self) -> None:
-        text = (WURZEL / "skills/projekt-einrichten/vorlagen/workflow.json").read_text(encoding="utf-8")
-        ohne_hinweise = "\n".join(z for z in text.splitlines() if "_hinweis" not in z)
-        self.assertIsNone(MODELLE.search(ohne_hinweise))
-
-    def test_hinweise_der_uebernommenen_rollen_nennen_kein_programm_als_pflicht(self) -> None:
-        import json
-        daten = json.loads((WURZEL / "quellen/agency-agents.json").read_text(encoding="utf-8"))
-        for rolle in daten["rollen"]:
-            self.assertIsNone(MODELLE.search(rolle.get("hinweis", "")), rolle["name"])
+def own_texts() -> list[Path]:
+    files = [p for p in (ROOT / "skills").rglob("*.md") if p.name != "TEAM.md"]
+    for role in (ROOT / "agents").glob("*.md"):
+        if "source: own" in role.read_text(encoding="utf-8")[:900]:
+            files.append(role)
+    return files
 
 
-class Katalog(unittest.TestCase):
-    def test_vorgabe_hat_die_drei_stufen_mit_geschlossener_ersatzkette(self) -> None:
-        import json
-        stufen = json.loads((WURZEL / "skills/bauplan/katalog/standard.json").read_text(encoding="utf-8"))["stufen"]
-        self.assertEqual(set(stufen), {"stark", "standard", "guenstig"})
-        for name, stufe in stufen.items():
-            for ersatz in stufe["ersatz"]:
-                self.assertIn(ersatz, stufen, name)
+class NoFixedNames(unittest.TestCase):
+    def test_skills_and_own_roles_name_no_model_and_no_program(self) -> None:
+        found = []
+        for file in own_texts():
+            for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), start=1):
+                for pattern in (MODELS, PROGRAMS):
+                    match = pattern.search(line)
+                    if match:
+                        found.append(f"{file.relative_to(ROOT)}:{number}: {match.group(0)}")
+        self.assertEqual(found, [], "model and program names belong in the catalog, not in skills")
+
+    def test_project_template_names_tiers_instead_of_models(self) -> None:
+        text = (ROOT / "skills/setup-project/templates/workflow.json").read_text(encoding="utf-8")
+        without_notes = "\n".join(z for z in text.splitlines() if "_hint" not in z and "_note" not in z)
+        self.assertIsNone(MODELS.search(without_notes))
+
+    def test_hints_of_imported_roles_name_no_program_as_required(self) -> None:
+        data = json.loads((ROOT / "sources/agency-agents.json").read_text(encoding="utf-8"))
+        for role in data["roles"]:
+            self.assertIsNone(MODELS.search(role.get("hint", "")), role["name"])
+
+
+class Catalog(unittest.TestCase):
+    def test_default_has_the_three_tiers_with_a_closed_fallback_chain(self) -> None:
+        tiers = json.loads((ROOT / "skills/blueprint/catalog/standard.json").read_text(encoding="utf-8"))["tiers"]
+        self.assertEqual(set(tiers), {"strong", "standard", "cheap"})
+        for name, tier in tiers.items():
+            for fallback in tier["fallback"]:
+                self.assertIn(fallback, tiers, name)
 
 
 if __name__ == "__main__":

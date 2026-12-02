@@ -1,0 +1,68 @@
+{
+  "_note": "German requests for the trigger probe (python3 tools/probe.py trigger --file evals/triggers.de.json). Je Skill zwei bis drei Aufträge, die den Skill nicht nennen. Skills mit disable-model-invocation (team-development, small-change, team-pilot, game-production, finish-pr) fehlen hier: Das Modell soll sie nie von selbst wählen.",
+  "blueprint": [
+    "Welche Regeln gelten für alle Teams in diesem Workflow, bevor eines startet?",
+    "Was zählt bei euch als Beleg, und welche Arten von Befunden gibt es?"
+  ],
+  "graph": [
+    "Zeig mir, welche Tests zu welchen Akzeptanzkriterien gehören.",
+    "Erzeuge eine Übersicht, welche Module welche Funktionen aufrufen und welche Stories daran hängen."
+  ],
+  "retro": [
+    "Das Arbeitspaket ist gemergt. Zieh die Doku nach und sammle, was wir daraus lernen.",
+    "Das Release ist durch. Werte aus, welche Rollen etwas gebracht haben, und schlag Änderungen an der CLAUDE.md vor."
+  ],
+  "setup-project": [
+    "Richte dieses Repository für die Arbeit mit Teams aus Rollen ein.",
+    "Ich will hier mit dem Workflow anfangen. Was muss einmal eingerichtet werden?"
+  ],
+  "review-team": [
+    "Wir sind an einem Meilenstein. Prüf den ganzen Projektstand mit mehreren Blickwinkeln und schreib einen Bericht mit Arbeitspaketen.",
+    "Lass ein Team den aktuellen Stand durchsehen, ohne etwas zu ändern."
+  ],
+  "game-balancing": [
+    "Die Wirtschaft in meinem Spiel ist zu leicht. Rechne die Werte durch und schlag Anpassungen vor.",
+    "Prüf, ob die Kosten der Gebäude im Spiel zu den Einnahmen passen."
+  ],
+  "game-design": [
+    "Ich habe eine Spielidee über einen Leuchtturmwärter. Mach daraus ein Design-Dokument mit Regeln.",
+    "Für mein Aufbauspiel brauche ich ein neues Handelssystem mit Regel-IDs."
+  ],
+  "team-acceptance": [
+    "Der Pull Request für das Anmeldepaket ist fertig. Prüf unabhängig, ob jedes Kriterium belegt ist, bevor ich merge.",
+    "Bevor das gemergt wird: Nimm den PR gegen die Akzeptanzkriterien ab."
+  ],
+  "team-backlog": [
+    "Das Konzept steht. Mach daraus Stories mit Akzeptanzkriterien und schneide das erste Release.",
+    "Zerleg das Konzept in Arbeitspakete und Startaufträge."
+  ],
+  "team-discovery": [
+    "Lohnt sich eine App für Tauschbörsen von Kinderkleidung? Kläre Markt, Wettbewerb und Preis.",
+    "Bevor wir ein Konzept schreiben: Gibt es für diese Idee überhaupt einen Markt?"
+  ],
+  "team-concept": [
+    "Die Erkundung für die Vereinsverwaltung sagt weiter. Arbeite jetzt das Konzept aus.",
+    "Für die größere Erweiterung um Mehrmandantenfähigkeit brauche ich ein belegtes Konzeptdokument."
+  ],
+  "handoff": [
+    "Ich höre für heute auf. Halte den Stand fest, damit ich morgen weitermachen kann.",
+    "Schreib auf, wo wir gerade stehen, bevor ich die Sitzung schließe."
+  ],
+  "resume": [
+    "Wo waren wir stehen geblieben?",
+    "Ich komme aus der Pause zurück. Woran haben wir zuletzt gearbeitet, und was ist jetzt dran?"
+  ],
+  "who": [
+    "Wen nehme ich, um einen Preis für die App festzulegen?",
+    "Welche Rollen und Teams gibt es hier überhaupt?"
+  ],
+  "debugging": [
+    "Der Export bricht manchmal mit einem Zeitfehler ab, ich weiß nicht warum. Finde die Ursache.",
+    "Seit gestern liefert die Berechnung für Februar falsche Summen. Was ist da los?",
+    "Ein Test schlägt nur in der CI fehl, lokal ist er grün."
+  ],
+  "session-audit": [
+    "Gestern hat in der Sitzung der falsche Skill gestartet. Finde heraus, warum, und belege es.",
+    "Warum hat die Abnahme in meinem letzten Lauf keine Rollen gestartet? Schau dir den Verlauf an."
+  ]
+}

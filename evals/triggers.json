@@ -1,68 +1,68 @@
 {
-  "_hinweis": "Je Skill zwei bis drei Aufträge, die den Skill nicht nennen. Skills mit disable-model-invocation (team-entwicklung, kleine-aenderung, team-pilot, spiel-produktion, pr-abschliessen) fehlen hier: Das Modell soll sie nie von selbst wählen.",
-  "bauplan": [
-    "Welche Regeln gelten für alle Teams in diesem Workflow, bevor eines startet?",
-    "Was zählt bei euch als Beleg, und welche Arten von Befunden gibt es?"
+  "_note": "Two to three requests per skill that do not name the skill. Skills with disable-model-invocation (team-development, small-change, team-pilot, game-production, finish-pr) are missing here: the model should never choose them on its own. German requests: triggers.de.json.",
+  "blueprint": [
+    "Which rules apply to all teams in this workflow before one starts?",
+    "What counts as evidence here, and which kinds of findings are there?"
   ],
   "graph": [
-    "Zeig mir, welche Tests zu welchen Akzeptanzkriterien gehören.",
-    "Erzeuge eine Übersicht, welche Module welche Funktionen aufrufen und welche Stories daran hängen."
+    "Show me which tests belong to which acceptance criteria.",
+    "Generate an overview of which modules call which functions and which stories depend on them."
   ],
-  "nachziehen": [
-    "Das Arbeitspaket ist gemergt. Zieh die Doku nach und sammle, was wir daraus lernen.",
-    "Das Release ist durch. Werte aus, welche Rollen etwas gebracht haben, und schlag Änderungen an der CLAUDE.md vor."
+  "retro": [
+    "The work package is merged. Update the docs and collect what we learn from it.",
+    "The release is through. Evaluate which roles contributed something and suggest changes to the CLAUDE.md."
   ],
-  "projekt-einrichten": [
-    "Richte dieses Repository für die Arbeit mit Teams aus Rollen ein.",
-    "Ich will hier mit dem Workflow anfangen. Was muss einmal eingerichtet werden?"
+  "setup-project": [
+    "Set up this repository for working with teams of roles.",
+    "I want to start with the workflow here. What needs to be set up once?"
   ],
   "review-team": [
-    "Wir sind an einem Meilenstein. Prüf den ganzen Projektstand mit mehreren Blickwinkeln und schreib einen Bericht mit Arbeitspaketen.",
-    "Lass ein Team den aktuellen Stand durchsehen, ohne etwas zu ändern."
+    "We are at a milestone. Check the whole project state from several angles and write a report with work packages.",
+    "Have a team look through the current state without changing anything."
   ],
-  "spiel-balancing": [
-    "Die Wirtschaft in meinem Spiel ist zu leicht. Rechne die Werte durch und schlag Anpassungen vor.",
-    "Prüf, ob die Kosten der Gebäude im Spiel zu den Einnahmen passen."
+  "game-balancing": [
+    "The economy in my game is too easy. Calculate the values and suggest adjustments.",
+    "Check whether the costs of the buildings in the game match the income."
   ],
-  "spiel-design": [
-    "Ich habe eine Spielidee über einen Leuchtturmwärter. Mach daraus ein Design-Dokument mit Regeln.",
-    "Für mein Aufbauspiel brauche ich ein neues Handelssystem mit Regel-IDs."
+  "game-design": [
+    "I have a game idea about a lighthouse keeper. Turn it into a design document with rules.",
+    "For my building game I need a new trading system with rule IDs."
   ],
-  "team-abnahme": [
-    "Der Pull Request für das Anmeldepaket ist fertig. Prüf unabhängig, ob jedes Kriterium belegt ist, bevor ich merge.",
-    "Bevor das gemergt wird: Nimm den PR gegen die Akzeptanzkriterien ab."
+  "team-acceptance": [
+    "The pull request for the sign-in package is finished. Check independently whether every criterion is backed by evidence before I merge.",
+    "Before this gets merged: accept the PR against the acceptance criteria."
   ],
   "team-backlog": [
-    "Das Konzept steht. Mach daraus Stories mit Akzeptanzkriterien und schneide das erste Release.",
-    "Zerleg das Konzept in Arbeitspakete und Startaufträge."
+    "The concept is done. Turn it into stories with acceptance criteria and cut the first release.",
+    "Break the concept down into work packages and kickoff briefs."
   ],
-  "team-erkundung": [
-    "Lohnt sich eine App für Tauschbörsen von Kinderkleidung? Kläre Markt, Wettbewerb und Preis.",
-    "Bevor wir ein Konzept schreiben: Gibt es für diese Idee überhaupt einen Markt?"
+  "team-discovery": [
+    "Is an app for swapping children's clothes worth it? Clarify market, competition and price.",
+    "Before we write a concept: is there a market for this idea at all?"
   ],
-  "team-konzept": [
-    "Die Erkundung für die Vereinsverwaltung sagt weiter. Arbeite jetzt das Konzept aus.",
-    "Für die größere Erweiterung um Mehrmandantenfähigkeit brauche ich ein belegtes Konzeptdokument."
+  "team-concept": [
+    "The discovery for the club management says go ahead. Now work out the concept.",
+    "For the larger extension to multi-tenancy I need a concept document backed by evidence."
   ],
-  "uebergabe": [
-    "Ich höre für heute auf. Halte den Stand fest, damit ich morgen weitermachen kann.",
-    "Schreib auf, wo wir gerade stehen, bevor ich die Sitzung schließe."
+  "handoff": [
+    "I am stopping for today. Record the state so that I can carry on tomorrow.",
+    "Write down where we stand right now before I close the session."
   ],
-  "weiter": [
-    "Wo waren wir stehen geblieben?",
-    "Ich komme aus der Pause zurück. Woran haben wir zuletzt gearbeitet, und was ist jetzt dran?"
+  "resume": [
+    "Where did we leave off?",
+    "I am back from the break. What did we last work on, and what is next?"
   ],
-  "wer": [
-    "Wen nehme ich, um einen Preis für die App festzulegen?",
-    "Welche Rollen und Teams gibt es hier überhaupt?"
+  "who": [
+    "Whom do I take to set a price for the app?",
+    "Which roles and teams are there here at all?"
   ],
-  "fehlersuche": [
-    "Der Export bricht manchmal mit einem Zeitfehler ab, ich weiß nicht warum. Finde die Ursache.",
-    "Seit gestern liefert die Berechnung für Februar falsche Summen. Was ist da los?",
-    "Ein Test schlägt nur in der CI fehl, lokal ist er grün."
+  "debugging": [
+    "The export sometimes aborts with a timeout error, I do not know why. Find the cause.",
+    "Since yesterday the calculation for February delivers wrong totals. What is going on?",
+    "A test fails only in CI, locally it is green."
   ],
-  "sitzung-auswerten": [
-    "Gestern hat in der Sitzung der falsche Skill gestartet. Finde heraus, warum, und belege es.",
-    "Warum hat die Abnahme in meinem letzten Lauf keine Rollen gestartet? Schau dir den Verlauf an."
+  "session-audit": [
+    "Yesterday the wrong skill started in the session. Find out why, and back it with evidence.",
+    "Why did the acceptance in my last run not start any roles? Look at the transcript."
   ]
 }

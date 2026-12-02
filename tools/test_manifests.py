@@ -1,4 +1,4 @@
-"""Die drei Manifeste (Claude Code, Marketplace, offenes Format) widersprechen sich nicht."""
+"""The three manifests (Claude Code, marketplace, open format) do not contradict each other."""
 from __future__ import annotations
 
 import json
@@ -7,98 +7,98 @@ import sys
 import unittest
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
-KERN = "Teams aus Rollen für jede Phase von der Idee bis zum Review"
-# Eigene Plugins im selben Paket, ohne Rollen des Workflow-Plugins.
-EIGENSTAENDIG = {"daily", "spuernase", "backlog-check", "accessibility"}
+ROOT = Path(__file__).resolve().parent.parent
+CORE = "Teams of roles for every phase from the idea to the review"
+# Own plugins in the same package, without roles of the Workflow plugin.
+STANDALONE = {"daily", "spuernase", "backlog-check", "accessibility"}
 
 
-def lesen(pfad: str) -> dict:
-    return json.loads((WURZEL / pfad).read_text(encoding="utf-8"))
+def read(path: str) -> dict:
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-class Manifeste(unittest.TestCase):
+class Manifests(unittest.TestCase):
     def setUp(self) -> None:
-        self.claude = lesen(".claude-plugin/plugin.json")
-        self.offen = lesen("plugin.json")
-        self.markt = lesen(".claude-plugin/marketplace.json")
-        self.markt_offen = lesen(".agents/plugins/marketplace.json")
+        self.claude = read(".claude-plugin/plugin.json")
+        self.open = read("plugin.json")
+        self.market = read(".claude-plugin/marketplace.json")
+        self.market_open = read(".agents/plugins/marketplace.json")
 
-    def test_name_und_herkunft_gleich(self) -> None:
-        self.assertEqual(self.claude["name"], self.offen["name"])
-        self.assertEqual(self.claude.get("repository"), self.offen.get("repository"))
-        self.assertEqual(self.claude.get("author"), self.offen.get("author"))
-        self.assertEqual(self.markt["name"], self.markt_offen["name"])
-        for markt in (self.markt, self.markt_offen):
-            self.assertIn(self.claude["name"], [p["name"] for p in markt["plugins"]])
+    def test_name_and_origin_the_same(self) -> None:
+        self.assertEqual(self.claude["name"], self.open["name"])
+        self.assertEqual(self.claude.get("repository"), self.open.get("repository"))
+        self.assertEqual(self.claude.get("author"), self.open.get("author"))
+        self.assertEqual(self.market["name"], self.market_open["name"])
+        for market in (self.market, self.market_open):
+            self.assertIn(self.claude["name"], [p["name"] for p in market["plugins"]])
 
-    def test_beschreibungen_haben_denselben_kern(self) -> None:
-        eintrag = next(p for p in self.markt["plugins"] if p["name"] == self.claude["name"])
-        for text in (self.claude["description"], self.offen["description"], eintrag["description"]):
-            self.assertIn(KERN, text)
+    def test_descriptions_have_the_same_core(self) -> None:
+        entry = next(p for p in self.market["plugins"] if p["name"] == self.claude["name"])
+        for text in (self.claude["description"], self.open["description"], entry["description"]):
+            self.assertIn(CORE, text)
 
-    def test_teil_plugins_stehen_im_marketplace(self) -> None:
-        eintraege = {p["name"]: p for p in self.markt["plugins"]}
-        teile = sorted(WURZEL.glob("plugins/*/.claude-plugin/plugin.json"))
-        self.assertEqual({d.parent.parent.name for d in teile} & EIGENSTAENDIG, EIGENSTAENDIG)
-        self.assertTrue(teile)
-        for datei in teile:
-            daten = json.loads(datei.read_text(encoding="utf-8"))
-            self.assertEqual(daten["name"], datei.parent.parent.name)
-            self.assertIn(daten["name"], eintraege)
-            self.assertEqual(eintraege[daten["name"]]["source"], f"./plugins/{daten['name']}")
-            if daten["name"] not in EIGENSTAENDIG:
-                self.assertTrue(daten["name"].startswith("workflow-"), "Präfix workflow- nötig, sonst greift der Hook nicht")
+    def test_sub_plugins_are_in_the_marketplace(self) -> None:
+        entries = {p["name"]: p for p in self.market["plugins"]}
+        parts = sorted(ROOT.glob("plugins/*/.claude-plugin/plugin.json"))
+        self.assertEqual({d.parent.parent.name for d in parts} & STANDALONE, STANDALONE)
+        self.assertTrue(parts)
+        for file in parts:
+            data = json.loads(file.read_text(encoding="utf-8"))
+            self.assertEqual(data["name"], file.parent.parent.name)
+            self.assertIn(data["name"], entries)
+            self.assertEqual(entries[data["name"]]["source"], f"./plugins/{data['name']}")
+            if data["name"] not in STANDALONE:
+                self.assertTrue(data["name"].startswith("workflow-"), "prefix workflow- needed, otherwise the hook does not apply")
 
-    def test_daily_an_workflow_optional_und_haengt_von_daily_ab(self) -> None:
-        eintraege = {p["name"]: p for p in self.markt["plugins"]}
-        self.assertIs(eintraege["daily"].get("defaultEnabled", True), True)
+    def test_daily_on_workflow_optional_and_depends_on_daily(self) -> None:
+        entries = {p["name"]: p for p in self.market["plugins"]}
+        self.assertIs(entries["daily"].get("defaultEnabled", True), True)
         self.assertEqual(self.claude.get("dependencies"), ["daily"])
-        for name, eintrag in eintraege.items():
+        for name, entry in entries.items():
             if name.startswith("workflow"):
-                self.assertIs(eintrag.get("defaultEnabled"), False, name)
+                self.assertIs(entry.get("defaultEnabled"), False, name)
             if name.startswith("workflow-"):
-                daten = lesen(f"plugins/{name}/.claude-plugin/plugin.json")
-                self.assertEqual(daten.get("dependencies"), ["workflow"], name)
+                data = read(f"plugins/{name}/.claude-plugin/plugin.json")
+                self.assertEqual(data.get("dependencies"), ["workflow"], name)
 
-    def test_veroeffentlichung_vollstaendig(self) -> None:
-        self.assertTrue((WURZEL / "LICENSE").exists())
-        for datei in [WURZEL / ".claude-plugin/plugin.json", *WURZEL.glob("plugins/*/.claude-plugin/plugin.json")]:
-            daten = json.loads(datei.read_text(encoding="utf-8"))
-            for feld in ("description", "author", "homepage", "repository", "license"):
-                self.assertIn(feld, daten, f"{datei}: {feld}")
+    def test_publication_complete(self) -> None:
+        self.assertTrue((ROOT / "LICENSE").exists())
+        for file in [ROOT / ".claude-plugin/plugin.json", *ROOT.glob("plugins/*/.claude-plugin/plugin.json")]:
+            data = json.loads(file.read_text(encoding="utf-8"))
+            for field in ("description", "author", "homepage", "repository", "license"):
+                self.assertIn(field, data, f"{file}: {field}")
 
-    def test_spuernase_aus_dem_paket(self) -> None:
-        # Spürnase startet aus dem Paket, nicht aus einem weiteren Repository.
-        for datei, wurzel in ((".mcp.json", "${CLAUDE_PLUGIN_ROOT}/plugins/spuernase/quelle"),
-                              ("plugins/spuernase/.mcp.json", "${CLAUDE_PLUGIN_ROOT}/quelle")):
-            server = lesen(datei)["mcpServers"]["spuernase"]
-            self.assertTrue(server["args"][1].startswith(wurzel + "["), datei)
-        quelle = WURZEL / "plugins" / "spuernase" / "quelle"
-        herkunft = json.loads((quelle / "HERKUNFT.json").read_text(encoding="utf-8"))
-        self.assertIn(f'version = "{herkunft["version"]}"', (quelle / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertTrue((quelle / "spuernase" / "mcp_server.py").exists())
+    def test_spuernase_from_the_package(self) -> None:
+        # Spuernase starts from the package, not from another repository.
+        for file, root in ((".mcp.json", "${CLAUDE_PLUGIN_ROOT}/plugins/spuernase/source"),
+                           ("plugins/spuernase/.mcp.json", "${CLAUDE_PLUGIN_ROOT}/source")):
+            server = read(file)["mcpServers"]["spuernase"]
+            self.assertTrue(server["args"][1].startswith(root + "["), file)
+        source = ROOT / "plugins" / "spuernase" / "source"
+        origin = json.loads((source / "ORIGIN.json").read_text(encoding="utf-8"))
+        self.assertIn(f'version = "{origin["version"]}"', (source / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertTrue((source / "spuernase" / "mcp_server.py").exists())
 
-    def test_werkzeuge_aus_dem_paket(self) -> None:
-        # Backlog-Check und Accessibility liegen als Kopie im Paket; die Skills rufen sie dort auf.
-        for name, datei in (("backlog-check", "src/backlog_check/cli.py"), ("accessibility", "tests/supertest.spec.ts")):
-            quelle = WURZEL / "plugins" / name / "quelle"
-            herkunft = json.loads((quelle / "HERKUNFT.json").read_text(encoding="utf-8"))
-            self.assertTrue(herkunft["version"], name)
-            self.assertTrue((quelle / datei).exists(), name)
-            self.assertTrue((quelle / "LICENSE").exists(), name)
-        aufruf = "${CLAUDE_PLUGIN_ROOT}/plugins/backlog-check/scripts/backlog_pruefen.py"
-        for skill in ("team-backlog", "team-abnahme"):
-            self.assertIn(aufruf, (WURZEL / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"), skill)
-        self.assertTrue((WURZEL / "plugins/accessibility/skills/a11y-supertest/SKILL.md").exists())
+    def test_tools_from_the_package(self) -> None:
+        # Backlog Check and Accessibility are kept as a copy in the package; the skills call them there.
+        for name, file in (("backlog-check", "src/backlog_check/cli.py"), ("accessibility", "tests/supertest.spec.ts")):
+            source = ROOT / "plugins" / name / "source"
+            origin = json.loads((source / "ORIGIN.json").read_text(encoding="utf-8"))
+            self.assertTrue(origin["version"], name)
+            self.assertTrue((source / file).exists(), name)
+            self.assertTrue((source / "LICENSE").exists(), name)
+        call = "${CLAUDE_PLUGIN_ROOT}/plugins/backlog-check/scripts/check_backlog.py"
+        for skill in ("team-backlog", "team-acceptance"):
+            self.assertIn(call, (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"), skill)
+        self.assertTrue((ROOT / "plugins/accessibility/skills/a11y-supertest/SKILL.md").exists())
+
+
+class Version(unittest.TestCase):
+    def test_one_version_for_the_whole_package(self) -> None:
+        run = subprocess.run([sys.executable, str(ROOT / "tools" / "version.py")], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, "versions of the manifests differ: " + run.stdout)
+        self.assertRegex(run.stdout.strip(), r"^\d+\.\d+\.\d+$")
 
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class Version(unittest.TestCase):
-    def test_eine_version_fuer_das_ganze_paket(self) -> None:
-        lauf = subprocess.run([sys.executable, str(WURZEL / "tools" / "version.py")], capture_output=True, text=True)
-        self.assertEqual(lauf.returncode, 0, "Versionen der Manifeste weichen ab: " + lauf.stdout)
-        self.assertRegex(lauf.stdout.strip(), r"^\d+\.\d+\.\d+$")

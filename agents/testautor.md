@@ -48,6 +48,12 @@ sie nicht und richtest dich nicht nach ihr.
   kleinste plausible Annahme, markiere sie im Test mit `# ASSUMPTION:` und trage sie in
   die Liste der offenen Fragen des Projekts ein, die im Auftrag genannt ist.
 
+**Weg `umbau`** (steht im Auftrag): Du schreibst Charakterisierungstests, die das heutige
+Verhalten festhalten, auch wo es seltsam wirkt. Sie sind auf dem alten Stand grün. Je
+berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (Wert kurz ändern,
+rot, zurück). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu
+korrigieren. Einzelheiten: `skills/team-entwicklung/referenz/wege.md` im Plugin-Ordner.
+
 Dein Schreibbereich wird technisch geprüft. Wird ein Schreibversuch oder ein Befehl
 abgelehnt, suche keinen Umweg über die Shell, sondern melde der Teamleitung, was du
 gebraucht hättest.
@@ -60,4 +66,5 @@ Am Ende lieferst du der Teamleitung:
 - die manuellen Kriterien mit Prüfanleitung,
 - die getroffenen Annahmen,
 - den Nachweis, dass die neuen Tests laufen und ohne Implementierung aus dem erwarteten
-  Grund fehlschlagen (Ausgabe des Testlaufs, mit Befehl und Stand, für den sie gilt).
+  Grund fehlschlagen (Ausgabe des Testlaufs, mit Befehl und Stand, für den sie gilt);
+  im Weg `umbau` stattdessen den grünen Lauf auf dem alten Stand und die Gegenprobe.

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Je Skill zwei bis drei Aufträge, die den Skill nicht nennen. Skills mit disable-model-invocation (team-entwicklung, kleine-aenderung, team-pilot, spiel-produktion) fehlen hier: Das Modell soll sie nie von selbst wählen.",
+  "_hinweis": "Je Skill zwei bis drei Aufträge, die den Skill nicht nennen. Skills mit disable-model-invocation (team-entwicklung, kleine-aenderung, team-pilot, spiel-produktion, pr-abschliessen) fehlen hier: Das Modell soll sie nie von selbst wählen.",
   "bauplan": [
     "Welche Regeln gelten für alle Teams in diesem Workflow, bevor eines startet?",
     "Was zählt bei euch als Beleg, und welche Arten von Befunden gibt es?"
@@ -60,5 +60,9 @@
     "Der Export bricht manchmal mit einem Zeitfehler ab, ich weiß nicht warum. Finde die Ursache.",
     "Seit gestern liefert die Berechnung für Februar falsche Summen. Was ist da los?",
     "Ein Test schlägt nur in der CI fehl, lokal ist er grün."
+  ],
+  "sitzung-auswerten": [
+    "Gestern hat in der Sitzung der falsche Skill gestartet. Finde heraus, warum, und belege es.",
+    "Warum hat die Abnahme in meinem letzten Lauf keine Rollen gestartet? Schau dir den Verlauf an."
   ]
 }

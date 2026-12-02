@@ -547,6 +547,89 @@
       "workflow": "spiel",
       "farbe": "pink",
       "hinweis": "Der Text unten ist auf Fotografie ausgelegt. Maßgeblich sind das Stil-Dokument und die Prompt-Bausteine des Projekts; Kamera- und Fotografenbegriffe nur, wenn der Stil sie verlangt. Erzeugte Prompt-Dateien bearbeitest du nie, nur ihre Quellen sind gemeint. Keine Bilder mit Minderjährigen oder echten Personen."
+    },
+    {
+      "quelle": "engineering/engineering-frontend-developer.md",
+      "name": "frontend-developer",
+      "kuerzel": "FE",
+      "beschreibung": "Sicht auf Frontend-Code, also Aufbau der Komponenten, Zustand und Datenfluss, Bundle-Größe und Ladeverhalten. Einsatz in Abnahme und Review von Web-Anwendungen mit eigener Oberfläche.",
+      "phase": "abnahme, review",
+      "set": "web",
+      "farbe": "blue",
+      "workflow": "produkt"
+    },
+    {
+      "quelle": "testing/testing-performance-benchmarker.md",
+      "name": "performance-benchmarker",
+      "kuerzel": "PB",
+      "beschreibung": "Sicht auf Leistung, also Messung vorher und nachher unter gleichen Bedingungen, Ladezeiten, Antwortzeiten unter Last und Engpässe mit Messwert. Einsatz in Abnahme und Review, wenn Leistung ein Kriterium ist.",
+      "phase": "konzept, abnahme, review",
+      "set": "betrieb",
+      "farbe": "orange",
+      "workflow": "modul",
+      "hinweis": "Last- und Stresstests laufen nur gegen eine lokale oder eigens dafür freigegebene Umgebung, nie gegen Produktion. Ein Befund ohne Messwert mit Befehl und Bedingungen ist kein Befund."
+    },
+    {
+      "quelle": "engineering/engineering-devops-automator.md",
+      "name": "devops-automator",
+      "kuerzel": "DO",
+      "beschreibung": "Sicht auf CI und Auslieferung, also Pipeline, reproduzierbare Builds, Geheimnisse in der Pipeline, Deployment und Rücknahme. Einsatz in Konzept, Abnahme und Review, wenn ein Projekt ausgeliefert oder betrieben wird.",
+      "phase": "konzept, abnahme, review",
+      "set": "betrieb",
+      "farbe": "green",
+      "workflow": "modul"
+    },
+    {
+      "quelle": "engineering/engineering-sre.md",
+      "name": "sre",
+      "kuerzel": "SR",
+      "beschreibung": "Sicht auf Zuverlässigkeit im Betrieb, also Service-Ziele, Fehlerbudget, Überwachung mit Alarmen, die etwas bedeuten, und Abbau von Handarbeit. Einsatz in Konzept, Pilot und Review von Diensten, die laufen müssen.",
+      "phase": "konzept, pilot, review",
+      "set": "betrieb",
+      "farbe": "red",
+      "workflow": "modul"
+    },
+    {
+      "quelle": "engineering/engineering-database-reliability-engineer.md",
+      "name": "database-reliability-engineer",
+      "kuerzel": "DR",
+      "beschreibung": "Sicht auf sichere Daten im Betrieb, also Backups mit erprobter Wiederherstellung, Migrationen ohne Ausfall, Verbindungen und Ausfallsicherheit. Einsatz in Abnahme und Review bei Schemaänderungen und vor dem Start. Nicht für Abfragen: dafür database-optimizer.",
+      "phase": "abnahme, review",
+      "set": "betrieb",
+      "farbe": "purple",
+      "workflow": "modul"
+    },
+    {
+      "quelle": "engineering/engineering-incident-response-commander.md",
+      "name": "incident-response-commander",
+      "kuerzel": "IC",
+      "beschreibung": "Sicht auf Störungen im Betrieb, also Schweregrade, Ablauf bei einem Ausfall, Runbooks und Nachbereitung ohne Schuldzuweisung. Einsatz im Pilot und beim Nachziehen nach einer Störung oder vor dem Start.",
+      "phase": "pilot, review, nachziehen",
+      "set": "betrieb",
+      "farbe": "yellow",
+      "workflow": "modul",
+      "nur_kern": true,
+      "hinweis": "Du führst keine echte Störung und änderst nichts an laufenden Systemen. Du prüfst Ablauf, Runbooks und Nachbereitung und wertest eine vergangene Störung aus."
+    },
+    {
+      "quelle": "engineering/engineering-data-engineer.md",
+      "name": "data-engineer",
+      "kuerzel": "DA",
+      "beschreibung": "Sicht auf Datenpipelines, also Datenverträge, wiederholbare Läufe ohne Dubletten, Prüfungen der Datenqualität und Herkunft der Daten. Einsatz in Konzept, Abnahme und Review, wenn ein Projekt Daten lädt, umformt oder für Auswertungen und KI aufbereitet.",
+      "phase": "konzept, abnahme, review",
+      "set": "ki",
+      "farbe": "cyan",
+      "workflow": "modul"
+    },
+    {
+      "quelle": "engineering/engineering-payments-billing-engineer.md",
+      "name": "payments-billing-engineer",
+      "kuerzel": "PY",
+      "beschreibung": "Sicht auf Zahlungen und Abos, also Anbindung des Zahlungsanbieters, idempotente Abläufe, Webhooks, starke Kundenauthentifizierung, kleiner PCI-Umfang und Abgleich mit der Buchhaltung. Einsatz in Konzept, Abnahme und Review, sobald ein Produkt Geld annimmt.",
+      "phase": "konzept, abnahme, review",
+      "set": "finanzen",
+      "farbe": "green",
+      "workflow": "modul"
     }
   ]
 }

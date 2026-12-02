@@ -50,7 +50,7 @@
     {
       "name": "workflow-ki",
       "source": "./plugins/workflow-ki",
-      "description": "Modul ki für das Workflow-Plugin: Rollen für KI-Funktionen, RAG, Agenten und MCP.",
+      "description": "Modul ki für das Workflow-Plugin: Rollen für KI-Funktionen, Datenpipelines, RAG, Agenten und MCP.",
       "category": "productivity",
       "defaultEnabled": false
     },
@@ -64,7 +64,14 @@
     {
       "name": "workflow-finanzen",
       "source": "./plugins/workflow-finanzen",
-      "description": "Modul finanzen für das Workflow-Plugin: Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse.",
+      "description": "Modul finanzen für das Workflow-Plugin: Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen.",
+      "category": "productivity",
+      "defaultEnabled": false
+    },
+    {
+      "name": "workflow-betrieb",
+      "source": "./plugins/workflow-betrieb",
+      "description": "Modul betrieb für das Workflow-Plugin: Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung und Störungen.",
       "category": "productivity",
       "defaultEnabled": false
     },

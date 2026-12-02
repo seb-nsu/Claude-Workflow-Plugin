@@ -2,7 +2,7 @@
 
 <!-- Erzeugt von tools/team_uebersicht.py aus agents/*.md und plugins/workflow-*/agents/*.md. Nicht von Hand bearbeiten. -->
 
-57 Rollen in zwei Workflows und 4 Modulen. Jede Rolle lässt sich auf drei
+65 Rollen in zwei Workflows und 5 Modulen. Jede Rolle lässt sich auf drei
 Ebenen nutzen: einzeln ansprechen („lass den `pricing-analyst` …“), über den Team-Skill
 einer Phase oder im ganzen Workflow. Welchen Workflow und welche Module ein Projekt
 nutzt, steht in seiner `.claude/workflow.json` (`workflow`, `module`).
@@ -18,9 +18,9 @@ flowchart TB
   konzept["KONZEPT<br/>/workflow:team-konzept<br/>———<br/>appsec-engineer<br/>data-privacy-officer<br/>master-plan-architect<br/>privacy-engineer<br/>product-manager<br/>reality-checker<br/>research-synthesist<br/>software-architect<br/>trend-researcher<br/>ux-researcher"]
   backlog["BACKLOG<br/>/workflow:team-backlog<br/>———<br/>appsec-engineer<br/>master-plan-architect<br/>privacy-engineer<br/>product-manager<br/>project-manager-senior<br/>reality-checker<br/>software-architect<br/>sprint-prioritizer<br/>testautor"]
   entwicklung["ENTWICKLUNG<br/>/workflow:team-entwicklung<br/>———<br/>doku-nachzieher<br/>leitplanken-pruefer<br/>reality-checker<br/>testautor<br/>umsetzer"]
-  abnahme["ABNAHME<br/>/workflow:team-abnahme<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>code-reviewer<br/>database-optimizer<br/>evidence-collector<br/>leitplanken-pruefer<br/>minimal-change-engineer<br/>reality-checker<br/>test-automation-engineer<br/>ui-finish-gate-reviewer"]
+  abnahme["ABNAHME<br/>/workflow:team-abnahme<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>code-reviewer<br/>database-optimizer<br/>evidence-collector<br/>frontend-developer<br/>leitplanken-pruefer<br/>minimal-change-engineer<br/>reality-checker<br/>test-automation-engineer<br/>ui-finish-gate-reviewer"]
   pilot["PILOT<br/>/workflow:team-pilot<br/>———<br/>evidence-collector<br/>feedback-synthesizer<br/>persona-walkthrough<br/>reality-checker<br/>ux-researcher"]
-  review["STAND-REVIEW<br/>/workflow:review-team<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>backend-architect<br/>code-reviewer<br/>codebase-archaeologist<br/>database-optimizer<br/>evidence-collector<br/>persona-walkthrough<br/>privacy-engineer<br/>reality-checker<br/>secrets-credential-engineer<br/>software-architect<br/>test-automation-engineer<br/>ui-finish-gate-reviewer<br/>ux-researcher<br/>workflow-optimizer"]
+  review["STAND-REVIEW<br/>/workflow:review-team<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>backend-architect<br/>code-reviewer<br/>codebase-archaeologist<br/>database-optimizer<br/>evidence-collector<br/>frontend-developer<br/>persona-walkthrough<br/>privacy-engineer<br/>reality-checker<br/>secrets-credential-engineer<br/>software-architect<br/>test-automation-engineer<br/>ui-finish-gate-reviewer<br/>ux-researcher<br/>workflow-optimizer"]
   nachziehen["NACHZIEHEN<br/>/workflow:nachziehen<br/>———<br/>codebase-archaeologist<br/>doku-nachzieher<br/>feedback-synthesizer<br/>secrets-credential-engineer<br/>workflow-optimizer"]
   erkundung -->|"Empfehlung: weiter, Stopp oder Kurswechsel"| konzept
   konzept -->|"Konzept, offene Fragen"| backlog
@@ -35,7 +35,7 @@ flowchart TB
   nachziehen -.->|"Lessons Learned"| erkundung
 ```
 
-### Kernrollen (34)
+### Kernrollen (35)
 
 | Rolle | Kürzel | Phasen | Wofür | Schreibt | Quelle |
 | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ flowchart TB
 | `backend-architect` | BA | review | Sicht auf Schnitt der Module, Schnittstellen und Datenfluss im Backend. Einsatz im Review von Web-Anwendungen. | nur Notizdatei und Belege | agency-agents/engineering/engineering-backend-architect.md |
 | `code-reviewer` | CR | abnahme, review | Sicht auf Korrektheit, Lesbarkeit, Fehlerbehandlung und Struktur von Code. Einsatz in Abnahme und Review von Software. | nur Notizdatei und Belege | agency-agents/engineering/engineering-code-reviewer.md |
 | `database-optimizer` | DB | abnahme, review | Sicht auf Datenmodell, Abfragen, Indizes und Migrationen. Einsatz in Abnahme und Review, wenn Schema oder Abfragen betroffen sind. | nur Notizdatei und Belege | agency-agents/engineering/engineering-database-optimizer.md |
+| `frontend-developer` | FE | abnahme, review | Sicht auf Frontend-Code, also Aufbau der Komponenten, Zustand und Datenfluss, Bundle-Größe und Ladeverhalten. Einsatz in Abnahme und Review von Web-Anwendungen mit eigener Oberfläche. | nur Notizdatei und Belege | agency-agents/engineering/engineering-frontend-developer.md |
 | `privacy-engineer` | DS | konzept, backlog, review | Sicht auf Datenschutz, also Personendaten, Zweckbindung, Löschung und Protokolle. Einsatz in Konzept, Backlog und Review bei Anwendungen mit Personendaten. | nur Notizdatei und Belege | agency-agents/engineering/engineering-privacy-engineer.md |
 | `test-automation-engineer` | TM | abnahme, review | Sicht auf Ende-zu-Ende-Tests mit Playwright, also stabile Selektoren, eigene Testdaten, keine festen Wartezeiten. Einsatz in Abnahme und Review von Web-Anwendungen. | nur Notizdatei und Belege | agency-agents/testing/testing-test-automation-engineer.md |
 | `ui-finish-gate-reviewer` | UF | abnahme, review | Prüft, ob eine Oberfläche beliebig und austauschbar wirkt, und verlangt Lade-, Leer-, Fehler- und Fokuszustände. Einsatz in Abnahme und Review bei neuer Oberfläche. | nur Notizdatei und Belege | agency-agents/design/design-ui-finish-gate-reviewer.md |
@@ -139,12 +140,13 @@ Rollen aus dem Teil-Plugin `workflow-spiel` (installieren mit `/plugin install w
 
 ## Module
 
-### Modul `ki`: KI-Funktionen, RAG, Agenten, MCP (5)
+### Modul `ki`: KI-Funktionen, Datenpipelines, RAG, Agenten, MCP (6)
 
 Rollen aus dem Teil-Plugin `workflow-ki` (installieren mit `/plugin install workflow-ki@seb-nsu`) heißen `workflow-ki:<rolle>`, die übrigen `workflow:<rolle>`.
 
 | Rolle | Kürzel | Phasen | Wofür | Schreibt | Quelle |
 | --- | --- | --- | --- | --- | --- |
+| `data-engineer` | DA | konzept, abnahme, review | Sicht auf Datenpipelines, also Datenverträge, wiederholbare Läufe ohne Dubletten, Prüfungen der Datenqualität und Herkunft der Daten. Einsatz in Konzept, Abnahme und Review, wenn ein Projekt Daten lädt, umformt oder für Auswertungen und KI aufbereitet. | nur Notizdatei und Belege | agency-agents/engineering/engineering-data-engineer.md |
 | `mcp-builder` | MB | abnahme, review | Sicht auf MCP-Server, also sprechende Werkzeugnamen, geprüfte Parameter und strukturierte Ausgaben. Einsatz in Abnahme und Review, wenn das Projekt einen MCP-Server anbietet. | nur Notizdatei und Belege | agency-agents/specialized/specialized-mcp-builder.md |
 | `model-qa` | MQ | abnahme, review | Unabhängige Prüfung von Modellen, Evals und Rechenlogik durch Nachrechnen, Kalibrierung und Stichproben. Einsatz in Abnahme und Review, wenn Zahlen aus Modellen oder Prognosen kommen. | nur Notizdatei und Belege | agency-agents/specialized/specialized-model-qa.md |
 | `multi-agent-systems-architect` | MA | konzept, review | Sicht auf Systeme aus mehreren Agenten, also Aufgabenteilung, geringste Rechte, Rückfallwege und Fehlerfälle. Einsatz in Konzept und Review von Agenten-Pipelines. | nur Notizdatei und Belege | agency-agents/engineering/engineering-multi-agent-systems-architect.md |
@@ -161,7 +163,7 @@ Rollen aus dem Teil-Plugin `workflow-app` (installieren mit `/plugin install wor
 | `mobile-app-builder` | MO | konzept, abnahme, review | Sicht auf mobile Apps, also Plattformrichtlinien, Navigation, Offline-Verhalten und Datenspeicherung. Einsatz in Konzept, Abnahme und Review von Apps für iOS und Android. | nur Notizdatei und Belege | agency-agents/engineering/engineering-mobile-app-builder.md |
 | `mobile-release-engineer` | MR | abnahme, pilot | Sicht auf Signierung, Store-Einreichung, gestaffelte Auslieferung und die Checkliste vor dem Einreichen. Einsatz vor einem App-Release. | nur Notizdatei und Belege | agency-agents/engineering/engineering-mobile-release-engineer.md |
 
-### Modul `finanzen`: Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse (4)
+### Modul `finanzen`: Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen (5)
 
 Rollen aus dem Teil-Plugin `workflow-finanzen` (installieren mit `/plugin install workflow-finanzen@seb-nsu`) heißen `workflow-finanzen:<rolle>`, die übrigen `workflow:<rolle>`.
 
@@ -171,6 +173,19 @@ Rollen aus dem Teil-Plugin `workflow-finanzen` (installieren mit `/plugin instal
 | `finops-engineer` | FO | konzept, abnahme, review | Fachsicht Cloud-Kosten, also Zuordnung vor Optimierung, Verschwendung vor Rabatten, Bindungen nur für stabile Grundlast. Einsatz als Fachrolle bei Cloud-Kosten und Preisvergleichen. | nur Notizdatei und Belege | agency-agents/engineering/engineering-finops-engineer.md |
 | `fpa-analyst` | FP | konzept, backlog, abnahme, review | Fachsicht Controlling, also Budget an Treibern, Abweichungen mit Blick nach vorn und sichtbare Zielkonflikte. Einsatz als Fachrolle in Konzept, Backlog, Abnahme und Review von Finanz- und Kostenanwendungen. | nur Notizdatei und Belege | agency-agents/finance/finance-fpa-analyst.md |
 | `investment-researcher` | IR | konzept, abnahme, review | Fachsicht Wertpapieranalyse, also These gegen Erzählung, beide Seiten gleich gründlich, Primärquellen und bezifferte Verlustszenarien. Einsatz als Fachrolle bei Analysewerkzeugen für Geldanlage. | nur Notizdatei und Belege | agency-agents/finance/finance-investment-researcher.md |
+| `payments-billing-engineer` | PY | konzept, abnahme, review | Sicht auf Zahlungen und Abos, also Anbindung des Zahlungsanbieters, idempotente Abläufe, Webhooks, starke Kundenauthentifizierung, kleiner PCI-Umfang und Abgleich mit der Buchhaltung. Einsatz in Konzept, Abnahme und Review, sobald ein Produkt Geld annimmt. | nur Notizdatei und Belege | agency-agents/engineering/engineering-payments-billing-engineer.md |
+
+### Modul `betrieb`: Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung, Störungen (5)
+
+Rollen aus dem Teil-Plugin `workflow-betrieb` (installieren mit `/plugin install workflow-betrieb@seb-nsu`) heißen `workflow-betrieb:<rolle>`, die übrigen `workflow:<rolle>`.
+
+| Rolle | Kürzel | Phasen | Wofür | Schreibt | Quelle |
+| --- | --- | --- | --- | --- | --- |
+| `database-reliability-engineer` | DR | abnahme, review | Sicht auf sichere Daten im Betrieb, also Backups mit erprobter Wiederherstellung, Migrationen ohne Ausfall, Verbindungen und Ausfallsicherheit. Einsatz in Abnahme und Review bei Schemaänderungen und vor dem Start. Nicht für Abfragen: dafür database-optimizer. | nur Notizdatei und Belege | agency-agents/engineering/engineering-database-reliability-engineer.md |
+| `devops-automator` | DO | konzept, abnahme, review | Sicht auf CI und Auslieferung, also Pipeline, reproduzierbare Builds, Geheimnisse in der Pipeline, Deployment und Rücknahme. Einsatz in Konzept, Abnahme und Review, wenn ein Projekt ausgeliefert oder betrieben wird. | nur Notizdatei und Belege | agency-agents/engineering/engineering-devops-automator.md |
+| `incident-response-commander` | IC | pilot, review, nachziehen | Sicht auf Störungen im Betrieb, also Schweregrade, Ablauf bei einem Ausfall, Runbooks und Nachbereitung ohne Schuldzuweisung. Einsatz im Pilot und beim Nachziehen nach einer Störung oder vor dem Start. | nur Notizdatei und Belege | agency-agents/engineering/engineering-incident-response-commander.md |
+| `performance-benchmarker` | PB | konzept, abnahme, review | Sicht auf Leistung, also Messung vorher und nachher unter gleichen Bedingungen, Ladezeiten, Antwortzeiten unter Last und Engpässe mit Messwert. Einsatz in Abnahme und Review, wenn Leistung ein Kriterium ist. | nur Notizdatei und Belege | agency-agents/testing/testing-performance-benchmarker.md |
+| `sre` | SR | konzept, pilot, review | Sicht auf Zuverlässigkeit im Betrieb, also Service-Ziele, Fehlerbudget, Überwachung mit Alarmen, die etwas bedeuten, und Abbau von Handarbeit. Einsatz in Konzept, Pilot und Review von Diensten, die laufen müssen. | nur Notizdatei und Belege | agency-agents/engineering/engineering-sre.md |
 
 ### Modul `godot`: Spiele mit der Godot-Engine (1)
 

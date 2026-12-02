@@ -66,3 +66,22 @@ und auf Deutsch geschrieben. Nichts aus den Projekten wurde ausgeführt.
 Bewusst nicht übernommen: das volle Audit mit sechs Phasen, Unteragenten je Klasse und
 Pflicht-Sandbox (zu teuer für jeden Lauf; die Rolle prüft im Rahmen von Abnahme und Review),
 die Validatoren und das JSON-Schema für Berichte (die Befundregeln des Bauplans gelten).
+
+## Vergleich mit anderen Paketen: Wege, Zweitprüfung, Abschluss, Sitzungsauswertung (02.12.2026)
+
+Anlass war ein Vergleich mit bekannten Paketen für Claude Code (wshobson/agents,
+VoltAgent/awesome-claude-code-subagents, obra/superpowers, gmickel/flow-next, BMAD-METHOD,
+github/spec-kit, automazeio/ccpm). Übernommen wurden Gedanken, kein Code und kein Text: Die
+Dateien sind neu und auf Deutsch geschrieben. Nichts aus den Projekten wurde ausgeführt.
+Die neuen Rollen kommen wie alle übrigen aus agency-agents (`agency-agents.json`).
+
+| Quelle | Stand | Lizenz | Was hier davon steckt | Wo |
+| --- | --- | --- | --- | --- |
+| [gmickel/flow-next](https://github.com/gmickel/flow-next) | `af188f4`, 02.12.2026 | MIT (`LICENSE-flow-next`) | Umbau erst nach einem Charakterisierungstest, Leistung erst messen und nachher gleich messen, Prüfer aus einer anderen Modellfamilie, einen Pull Request bis zum Merge führen | `skills/team-entwicklung/referenz/wege.md`, `skills/team-abnahme/` (Zweitprüfung, `scripts/zweitpruefung.py`), `skills/pr-abschliessen/` |
+| [obra/superpowers](https://github.com/obra/superpowers), diagnosing-superpowers und finishing-a-development-branch | `22f0b46`, 02.12.2026 | MIT (`LICENSE-superpowers`) | eine Sitzung im Nachhinein mit Zeilenbelegen auswerten und bereinigt weitergeben; Abschluss eines Branches mit Entscheidung des Menschen | `skills/sitzung-auswerten/`, `skills/pr-abschliessen/` |
+
+Bewusst nicht übernommen: der unbeaufsichtigte Lauf bis zum Merge ohne Rückfrage (hier merged
+nur der Mensch), die Ablage von Spezifikationen unter einem eigenen Ordner (hier gelten Backlog
+und Konzept), die Brücke zu Issue-Trackern, Rollen je Programmiersprache oder Framework (der
+`umsetzer` übernimmt die Konventionen des Projekts; solche Rollen kosten bei jeder Sitzung
+Platz in der Rollenliste) sowie Marketing-, SEO- und Vertriebsrollen.

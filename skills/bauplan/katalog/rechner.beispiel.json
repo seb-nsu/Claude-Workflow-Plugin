@@ -66,6 +66,25 @@
       "echt": "DeepSeek (Modellname laut Preisliste des Anbieters prüfen)",
       "kostet": "Token nach Preisliste des Anbieters",
       "freigabe": true
+    },
+    "codex": {
+      "faehigkeiten": ["zweitpruefung"],
+      "art": "cli",
+      "programm": "codex",
+      "aufruf": "python3 <Plugin-Ordner>/skills/team-abnahme/scripts/zweitpruefung.py --programm codex --auftrag <datei> --ziel <datei>",
+      "echt": "Modell laut Einstellung von Codex",
+      "kostet": "nach Tarif des Codex-Kontos (Abo-Kontingent oder Token)",
+      "freigabe": true,
+      "notiz": "Läuft nur lesend (--sandbox read-only); das Skript prüft danach, dass nichts im Projekt geändert wurde."
+    },
+    "cursor-agent": {
+      "faehigkeiten": ["zweitpruefung"],
+      "art": "cli",
+      "programm": "cursor-agent",
+      "aufruf": "python3 <Plugin-Ordner>/skills/team-abnahme/scripts/zweitpruefung.py --programm cursor-agent --auftrag <datei> --ziel <datei>",
+      "kostet": "nach Tarif des Cursor-Kontos",
+      "freigabe": true,
+      "notiz": "Ersatz, wenn Codex fehlt. Modell in Cursor auf eine andere Familie als Claude stellen."
     }
   }
 }

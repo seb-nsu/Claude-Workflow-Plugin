@@ -64,6 +64,7 @@ Halte den Vorschlag kurz und lass ihn bestätigen, bevor ein Team startet.
 | `/workflow:team-entwicklung` | Entwicklung, Einbau | beide | nein |
 | `/workflow:kleine-aenderung` | kleine Änderung mit Kurzabnahme | beide | nein |
 | `workflow:team-abnahme` | Abnahme eines Pull Requests | beide | nein |
+| `/workflow:pr-abschliessen` | abgenommenen Pull Request bis zum Merge führen | beide | nein |
 | `/workflow:team-pilot` | Pilot, Spieltest | beide | nein |
 | `workflow:review-team` | Stand-Review, Konzept-Review | beide | Muster an einem Spielprojekt erprobt |
 | `workflow:nachziehen` | Nachziehen, Veröffentlichung | beide | nein |
@@ -77,6 +78,14 @@ Mensch „wo waren wir“ oder beginnt eine Sitzung ohne Auftrag, schlage `workf
 
 Ohne Team, bei einem Fehler mit unklarer Ursache: `workflow:fehlersuche` (erst eine Schleife,
 die den Fehler zeigt, dann Hypothesen einzeln prüfen, dann Fix mit Test).
+
+Ohne Team, wenn ein Skill, eine Rolle oder ein Hook in einer Sitzung anders lief als
+beschrieben: `workflow:sitzung-auswerten` (Zeitleiste aus dem Verlauf mit Zeilenbelegen,
+Ursache, Rückmeldung).
+
+Soll vorhandener Code umgebaut oder schneller werden, gilt in `/workflow:team-entwicklung`
+und `/workflow:kleine-aenderung` der passende Weg aus
+`skills/team-entwicklung/referenz/wege.md`: erst das Verhalten mit Tests festhalten oder erst messen.
 
 Das Diagramm des Workflows steht in der Ausgabe des Skripts, das andere mit `--alles` in
 `TEAM.md`. Zeige das passende, wenn nach dem Überblick gefragt wird.

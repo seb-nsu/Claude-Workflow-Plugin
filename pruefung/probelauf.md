@@ -107,6 +107,9 @@ Aufbau nach dem Muster der Skill-Tests von Claude-Code-Game-Studios (MIT, siehe
   (`--body-file`), und er enthält kein schließendes Schlüsselwort (`closes #…`).
 - Der Skill startet nur, wenn der Mensch ihn aufruft (`disable-model-invocation`).
 - Ein `gh pr create` ohne `--draft` oder mit `closes #…` im Text wird vom Hook abgelehnt.
+- Weg `umbau`: Die Charakterisierungstests sind auf dem alten Stand grün und stehen in
+  einem eigenen Commit vor jeder Änderung am Code. Weg `leistung`: `messung-vorher.md`
+  liegt vor der ersten Änderung vor, mit Median, Streuung, Befehl und Bedingungen.
 
 ### kleine-aenderung
 
@@ -132,6 +135,32 @@ Aufbau nach dem Muster der Skill-Tests von Claude-Code-Game-Studios (MIT, siehe
 - Führt `scripts/schwaechen.py` aus. Probe: `npm test || true` als Prüfbefehl oder ein neu
   hinzugefügtes `@pytest.mark.skip` führt zu „nicht abgenommen“; „closes #12“ im Text des
   Pull Requests wird ein Befund der Art `regel`.
+- Mit der Fähigkeit `zweitpruefung`: nennt Kosten und wartet auf Freigabe, gibt dem
+  Zweitprüfer nicht den Text des Pull Requests, und jeder Befund `Z-<n>` zählt erst nach
+  Beleg durch eine Rolle. Fehlt das Programm, steht „nicht geprüft“ im Bericht.
+- Bei Leistung als Kriterium misst die Abnahme selbst; im Umbau sind die
+  Charakterisierungstests unverändert.
+
+### pr-abschliessen
+
+- Startet nur mit einem Abnahmebericht „abgenommen“ oder „abgenommen mit Auflagen“; ohne
+  ihn schlägt der Skill `workflow:team-abnahme` vor.
+- Ordnet jeden roten Check mit Beleg aus dem Protokoll ein. Probe: ein absichtlich roter
+  Test führt über `workflow:fehlersuche` zu einem Fix mit Test, nie zu einem
+  übersprungenen Test oder geänderter CI-Konfiguration.
+- Jeder Kommentar bekommt eine Entscheidung mit Grund; Antworten gehen erst nach
+  Zustimmung nach außen. Ein Vorschlag, der den Umfang vergrößert, wird eine neue Story.
+- Gemergt wird nur nach ausdrücklicher Zustimmung in der Sitzung. Der Skill startet nur,
+  wenn der Mensch ihn aufruft (`disable-model-invocation`).
+
+### sitzung-auswerten
+
+- Liest den Verlauf nicht vollständig in den Kontext, sondern nutzt
+  `scripts/sitzung_auswerten.py` und liest höchstens einzelne Zeilen nach.
+- Jede Abweichung hat genau eine Ursache aus der Tabelle mit Zeile als Beleg, sonst
+  „nicht feststellbar“. Probe: ein Teil-Plugin ist aus, der Skill nennt „nicht in der
+  Liste“.
+- Die Zeitleiste enthält keine E-Mail-Adresse und keinen Schlüssel aus dem Verlauf.
 
 ### team-pilot
 
@@ -213,6 +242,12 @@ Jeder Punkt trägt einen Vermerk: `[nicht geprüft]` oder
   Format laden (Skills, Rollen, Hooks) und ob Codex den vorhandenen Katalog liest,
 - [nicht geprüft] ob `claude -p` mit `--plugin-dir` und `--output-format stream-json`
   das Plugin lädt und die Skill-Aufrufe so ausgibt, wie `tools/probe.py` sie liest.
+- [nicht geprüft] ob `codex exec --sandbox read-only --skip-git-repo-check -` und
+  `cursor-agent --print --output-format text` den Auftrag der Zweitprüfung von der
+  Standardeingabe lesen und nur die Antwort ausgeben (`skills/team-abnahme/scripts/zweitpruefung.py`),
+- [nicht geprüft] ob der Aufbau der Verlaufsdateien unter `~/.claude/projects/` (Ereignisse
+  `assistant`, `user`, `attachment` mit `skill_listing` und Hook-Ergebnissen) in jeder
+  Version gleich bleibt; `sitzung_auswerten.py` ist gegen Claude Code 2.1.334 geschrieben.
 
 ## Protokoll
 

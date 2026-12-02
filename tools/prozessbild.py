@@ -192,7 +192,7 @@ def kopf(bild: Bild, y: float) -> float:
         ("befehl", "Slash-Befehl; startet auch von selbst, wenn die Aufgabe passt."),
         ("mensch", "Slash-Befehl, den nur der Mensch startet (teuer oder nach außen)."),
         ("rolle", "Rolle: Unteragent mit eigener Notizdatei und festem Schreibrecht."),
-        ("teil", "Rolle aus einem Teil-Plugin (workflow-spiel, -ki, -app, -finanzen)."),
+        ("teil", "Rolle aus einem Teil-Plugin (workflow-spiel, -ki, -app, -finanzen, -betrieb)."),
         ("hook", "Hook: läuft automatisch bei einem Ereignis und setzt Regeln durch."),
         ("werkzeug", "Werkzeug: Prüfprogramm oder MCP-Server für Skills und Rollen."),
     ]

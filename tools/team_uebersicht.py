@@ -21,7 +21,8 @@ ROLLEN = WURZEL / "agents"
 # Eine Sitzung lädt nur die Rollen der Plugins, die installiert und aktiv sind; das hält die
 # Rollenliste klein. Angesprochen werden sie als <plugin>:<rolle>.
 TEIL_PLUGINS = {"spiel": "workflow-spiel", "godot": "workflow-spiel", "ki": "workflow-ki",
-                "app": "workflow-app", "finanzen": "workflow-finanzen"}
+                "app": "workflow-app", "finanzen": "workflow-finanzen",
+                "betrieb": "workflow-betrieb"}
 RUHEND = "workflow-ruhend"
 
 
@@ -41,9 +42,10 @@ PHASEN = ("erkundung", "konzept", "backlog", "entwicklung", "abnahme", "pilot", 
 WORKFLOW_WERTE = ("produkt", "spiel", "modul")
 # Sets, die ein Projekt als Modul zuschaltet, mit Kurzbeschreibung.
 MODULE = {
-    "ki": "KI-Funktionen, RAG, Agenten, MCP",
+    "ki": "KI-Funktionen, Datenpipelines, RAG, Agenten, MCP",
     "app": "Mobile Apps und Desktop-Apps",
-    "finanzen": "Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse",
+    "finanzen": "Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen",
+    "betrieb": "Performance, CI und Auslieferung, Zuverlässigkeit, Datensicherung, Störungen",
     "godot": "Spiele mit der Godot-Engine",
 }
 

@@ -1,5 +1,5 @@
-"""Tests für die Hooks unter hooks/. Jeder Test ruft das Skript wie Claude Code auf:
-JSON auf der Standardeingabe, Antwort als JSON auf der Standardausgabe."""
+"""Tests for the hooks under hooks/. Every test calls the script the way Claude Code does:
+JSON on standard input, answer as JSON on standard output."""
 from __future__ import annotations
 
 import json
@@ -12,151 +12,164 @@ import tempfile
 import unittest
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 NODE = shutil.which("node")
 
 
-@unittest.skipUnless(NODE, "node ist nicht installiert")
-class Basis(unittest.TestCase):
+@unittest.skipUnless(NODE, "node is not installed")
+class Base(unittest.TestCase):
     def setUp(self) -> None:
-        self.projekt = Path(tempfile.mkdtemp())
-        (self.projekt / ".git").mkdir()
-        (self.projekt / ".claude").mkdir()
+        self.project = Path(tempfile.mkdtemp())
+        (self.project / ".git").mkdir()
+        (self.project / ".claude").mkdir()
         self.bin = Path(tempfile.mkdtemp())
-        self.pfad = f"{self.bin}{os.pathsep}{os.path.dirname(NODE)}"
+        self.path = f"{self.bin}{os.pathsep}{os.path.dirname(NODE)}"
 
     def tearDown(self) -> None:
-        shutil.rmtree(self.projekt, ignore_errors=True)
+        shutil.rmtree(self.project, ignore_errors=True)
         shutil.rmtree(self.bin, ignore_errors=True)
 
-    def konfig(self, inhalt: dict) -> None:
-        (self.projekt / ".claude" / "workflow.json").write_text(json.dumps(inhalt), encoding="utf-8")
+    def config(self, content: dict) -> None:
+        (self.project / ".claude" / "workflow.json").write_text(json.dumps(content), encoding="utf-8")
 
-    def aufruf(self, skript: str, daten: dict) -> dict | None:
-        lauf = subprocess.run(
-            [NODE, str(WURZEL / "hooks" / skript)], input=json.dumps(daten), capture_output=True, text=True,
-            env={"PATH": self.pfad, "CLAUDE_PLUGIN_ROOT": str(WURZEL), "CLAUDE_PROJECT_DIR": str(self.projekt)},
+    def call(self, script: str, data: dict) -> dict | None:
+        run = subprocess.run(
+            [NODE, str(ROOT / "hooks" / script)], input=json.dumps(data), capture_output=True, text=True,
+            env={"PATH": self.path, "CLAUDE_PLUGIN_ROOT": str(ROOT), "CLAUDE_PROJECT_DIR": str(self.project)},
             timeout=60,
         )
-        self.assertEqual(lauf.returncode, 0, lauf.stderr)
-        return json.loads(lauf.stdout)["hookSpecificOutput"] if lauf.stdout.strip() else None
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout)["hookSpecificOutput"] if run.stdout.strip() else None
 
-    def bash(self, skript: str, befehl: str) -> dict | None:
-        return self.aufruf(skript, {"hook_event_name": "PreToolUse", "cwd": str(self.projekt), "tool_name": "Bash",
-                                    "tool_input": {"command": befehl, "description": "x"}})
+    def bash(self, script: str, command: str) -> dict | None:
+        return self.call(script, {"hook_event_name": "PreToolUse", "cwd": str(self.project), "tool_name": "Bash",
+                                  "tool_input": {"command": command, "description": "x"}})
 
 
-class ClaudeMd(Basis):
+class ClaudeMd(Base):
     def start(self) -> str | None:
-        antwort = self.aufruf("claude-md.mjs", {"hook_event_name": "SessionStart", "cwd": str(self.projekt)})
-        if antwort is None:
+        answer = self.call("claude-md.mjs", {"hook_event_name": "SessionStart", "cwd": str(self.project)})
+        if answer is None:
             return None
-        self.assertEqual(antwort["hookEventName"], "SessionStart")
-        return antwort["additionalContext"]
+        self.assertEqual(answer["hookEventName"], "SessionStart")
+        return answer["additionalContext"]
 
-    def test_vorhanden_still(self) -> None:
-        (self.projekt / "CLAUDE.md").write_text("# Projekt\n", encoding="utf-8")
+    def test_present_silent(self) -> None:
+        (self.project / "CLAUDE.md").write_text("# Project\n", encoding="utf-8")
         self.assertIsNone(self.start())
 
-    def test_fehlt(self) -> None:
-        self.assertIn("keine CLAUDE.md", self.start())
+    def test_missing(self) -> None:
+        self.assertIn("no CLAUDE.md", self.start())
 
-    def test_falsche_schreibweise(self) -> None:
-        (self.projekt / "Claude.md").write_text("# Projekt\n", encoding="utf-8")
+    def test_wrong_spelling(self) -> None:
+        (self.project / "Claude.md").write_text("# Project\n", encoding="utf-8")
         text = self.start()
-        self.assertIn('heißt "Claude.md"', text)
+        self.assertIn('is called "Claude.md"', text)
 
     def test_agents_md(self) -> None:
-        (self.projekt / "AGENTS.md").write_text("# Regeln\n", encoding="utf-8")
+        (self.project / "AGENTS.md").write_text("# Rules\n", encoding="utf-8")
         self.assertIn("@AGENTS.md", self.start())
 
-    def test_sehr_lang(self) -> None:
-        (self.projekt / "CLAUDE.md").write_text("Regel mit etwas Text.\n" * 600, encoding="utf-8")
-        self.assertIn("Zeichen", self.start())
+    def test_very_long(self) -> None:
+        (self.project / "CLAUDE.md").write_text("Rule with some text.\n" * 600, encoding="utf-8")
+        self.assertIn("characters", self.start())
 
-    def test_viele_kurze_zeilen_still(self) -> None:
-        # Die Grenze zählt Zeichen: 400 kurze Zeilen kosten wenig und lösen nichts aus.
-        (self.projekt / "CLAUDE.md").write_text("x\n" * 400, encoding="utf-8")
+    def test_many_short_lines_silent(self) -> None:
+        # The limit counts characters: 400 short lines cost little and trigger nothing.
+        (self.project / "CLAUDE.md").write_text("x\n" * 400, encoding="utf-8")
         self.assertIsNone(self.start())
 
-    def test_abschaltbar(self) -> None:
-        self.konfig({"claude_md_hinweis": False})
+    def test_can_be_turned_off(self) -> None:
+        self.config({"claude_md_hint": False})
         self.assertIsNone(self.start())
 
-    def test_kein_git_projekt(self) -> None:
-        ohne = Path(tempfile.mkdtemp())
+    def test_german_key_of_version_1(self) -> None:
+        self.config({"claude_md_hinweis": False})
+        self.assertIsNone(self.start())
+
+    def test_no_git_project(self) -> None:
+        outside = Path(tempfile.mkdtemp())
         try:
-            antwort = self.aufruf("claude-md.mjs", {"hook_event_name": "SessionStart", "cwd": str(ohne)})
+            answer = self.call("claude-md.mjs", {"hook_event_name": "SessionStart", "cwd": str(outside)})
         finally:
-            shutil.rmtree(ohne, ignore_errors=True)
-        # Ohne .git aufwärts kein Hinweis; tempfile liegt nicht in einem Repository.
-        self.assertIsNone(antwort)
+            shutil.rmtree(outside, ignore_errors=True)
+        # Without .git upwards no hint; tempfile is not inside a repository.
+        self.assertIsNone(answer)
 
 
-class VorCommit(Basis):
-    def test_ohne_konfig_erlaubt(self) -> None:
-        self.assertIsNone(self.bash("vor-commit.mjs", "git commit -m x"))
+class PreCommit(Base):
+    def test_without_config_allows(self) -> None:
+        self.assertIsNone(self.bash("pre-commit.mjs", "git commit -m x"))
 
-    def test_gruen_erlaubt(self) -> None:
-        self.konfig({"vor_commit": f'"{sys.executable}" -c "import sys; sys.exit(0)"'})
-        self.assertIsNone(self.bash("vor-commit.mjs", "git commit -m x"))
+    def test_green_allows(self) -> None:
+        self.config({"pre_commit": f'"{sys.executable}" -c "import sys; sys.exit(0)"'})
+        self.assertIsNone(self.bash("pre-commit.mjs", "git commit -m x"))
 
-    def test_rot_lehnt_ab(self) -> None:
-        self.konfig({"vor_commit": f'"{sys.executable}" -c "print(\'kaputt\'); import sys; sys.exit(3)"'})
-        antwort = self.bash("vor-commit.mjs", "git -C . commit -m x")
-        self.assertEqual(antwort["permissionDecision"], "deny")
-        self.assertIn("kaputt", antwort["permissionDecisionReason"])
+    def test_red_denies(self) -> None:
+        self.config({"pre_commit": f'"{sys.executable}" -c "print(\'broken\'); import sys; sys.exit(3)"'})
+        answer = self.bash("pre-commit.mjs", "git -C . commit -m x")
+        self.assertEqual(answer["permissionDecision"], "deny")
+        self.assertIn("broken", answer["permissionDecisionReason"])
 
-    def test_andere_befehle_unberuehrt(self) -> None:
-        self.konfig({"vor_commit": f'"{sys.executable}" -c "import sys; sys.exit(1)"'})
-        self.assertIsNone(self.bash("vor-commit.mjs", "git status"))
+    def test_german_key_of_version_1(self) -> None:
+        self.config({"vor_commit": f'"{sys.executable}" -c "import sys; sys.exit(3)"'})
+        self.assertEqual(self.bash("pre-commit.mjs", "git commit -m x")["permissionDecision"], "deny")
 
-    def test_kaputte_konfig_laesst_durch(self) -> None:
-        (self.projekt / ".claude" / "workflow.json").write_text("{kaputt", encoding="utf-8")
-        self.assertIsNone(self.bash("vor-commit.mjs", "git commit -m x"))
+    def test_other_commands_untouched(self) -> None:
+        self.config({"pre_commit": f'"{sys.executable}" -c "import sys; sys.exit(1)"'})
+        self.assertIsNone(self.bash("pre-commit.mjs", "git status"))
+
+    def test_broken_config_lets_through(self) -> None:
+        (self.project / ".claude" / "workflow.json").write_text("{broken", encoding="utf-8")
+        self.assertIsNone(self.bash("pre-commit.mjs", "git commit -m x"))
 
 
-@unittest.skipIf(os.name == "nt", "nachgebautes rtk ist ein Shell-Skript")
-class Rtk(Basis):
-    def rtk_nachbauen(self, code: int, ausgabe: str) -> None:
-        datei = self.bin / "rtk"
-        datei.write_text(f'#!/bin/sh\n[ "$1" = "rewrite" ] || exit 9\nprintf "%s" "{ausgabe}"\nexit {code}\n', encoding="utf-8")
-        datei.chmod(datei.stat().st_mode | stat.S_IEXEC)
+@unittest.skipIf(os.name == "nt", "the fake rtk is a shell script")
+class Rtk(Base):
+    def fake_rtk(self, code: int, output: str) -> None:
+        file = self.bin / "rtk"
+        file.write_text(f'#!/bin/sh\n[ "$1" = "rewrite" ] || exit 9\nprintf "%s" "{output}"\nexit {code}\n', encoding="utf-8")
+        file.chmod(file.stat().st_mode | stat.S_IEXEC)
 
-    def test_ohne_rtk_nichts(self) -> None:
+    def test_without_rtk_nothing(self) -> None:
         self.assertIsNone(self.bash("rtk.mjs", "git status"))
 
-    def test_erlaubt_und_schreibt_um(self) -> None:
-        self.rtk_nachbauen(0, "rtk git status")
-        antwort = self.bash("rtk.mjs", "git status")
-        self.assertEqual(antwort["permissionDecision"], "allow")
-        self.assertEqual(antwort["updatedInput"]["command"], "rtk git status")
-        self.assertEqual(antwort["updatedInput"]["description"], "x")
+    def test_allows_and_rewrites(self) -> None:
+        self.fake_rtk(0, "rtk git status")
+        answer = self.bash("rtk.mjs", "git status")
+        self.assertEqual(answer["permissionDecision"], "allow")
+        self.assertEqual(answer["updatedInput"]["command"], "rtk git status")
+        self.assertEqual(answer["updatedInput"]["description"], "x")
 
-    def test_fragen_schreibt_um_ohne_erlaubnis(self) -> None:
-        self.rtk_nachbauen(3, "rtk git push")
-        antwort = self.bash("rtk.mjs", "git push")
-        self.assertNotIn("permissionDecision", antwort)
-        self.assertEqual(antwort["updatedInput"]["command"], "rtk git push")
+    def test_ask_rewrites_without_permission(self) -> None:
+        self.fake_rtk(3, "rtk git push")
+        answer = self.bash("rtk.mjs", "git push")
+        self.assertNotIn("permissionDecision", answer)
+        self.assertEqual(answer["updatedInput"]["command"], "rtk git push")
 
-    def test_kein_gegenstueck_oder_deny(self) -> None:
+    def test_no_counterpart_or_deny(self) -> None:
         for code in (1, 2, 9):
-            self.rtk_nachbauen(code, "egal")
+            self.fake_rtk(code, "whatever")
             self.assertIsNone(self.bash("rtk.mjs", "ls"), code)
 
-    def test_pruefbefehl_bleibt_ungekuerzt(self) -> None:
-        self.rtk_nachbauen(0, "rtk pytest")
-        self.konfig({"pruefbefehl": "python3 -m pytest", "vor_commit": "npm test"})
+    def test_check_command_stays_unshortened(self) -> None:
+        self.fake_rtk(0, "rtk pytest")
+        self.config({"check_command": "python3 -m pytest", "pre_commit": "npm test"})
         self.assertIsNone(self.bash("rtk.mjs", "python3 -m pytest -q"))
         self.assertIsNone(self.bash("rtk.mjs", "npm test"))
 
-    def test_abschaltbar(self) -> None:
-        self.rtk_nachbauen(0, "rtk git status")
-        self.konfig({"rtk": False})
+    def test_check_command_german_key(self) -> None:
+        self.fake_rtk(0, "rtk pytest")
+        self.config({"pruefbefehl": "python3 -m pytest"})
+        self.assertIsNone(self.bash("rtk.mjs", "python3 -m pytest -q"))
+
+    def test_can_be_turned_off(self) -> None:
+        self.fake_rtk(0, "rtk git status")
+        self.config({"rtk": False})
         self.assertIsNone(self.bash("rtk.mjs", "git status"))
 
-    def test_schon_rtk(self) -> None:
-        self.rtk_nachbauen(0, "rtk rtk git status")
+    def test_already_rtk(self) -> None:
+        self.fake_rtk(0, "rtk rtk git status")
         self.assertIsNone(self.bash("rtk.mjs", "rtk git status"))
 
 

@@ -1,0 +1,103 @@
+---
+name: team-concept
+description: Turns an idea into a concept backed by evidence. Clarifies the idea in conversation, lets roles such as product, market, users, architecture and security work it out from their view and merges the result into a concept document. Use for a new project idea or a larger extension. Not for the question whether an idea is worth it: use team-discovery for that. Not for games: use game-design for that.
+---
+
+# Team concept
+
+Load the skill `workflow:blueprint` first. It applies completely.
+
+**First the entry check** from the blueprint with `--phase concept`. If there are errors,
+the team does not start.
+
+**Result:** a concept under `docs/concept/`, a list of open questions and the notes
+of the roles. **Write access:** The roles write only notes. The concept is written by the
+team lead. Nobody changes the code in this phase.
+
+## 1. Clarify the idea (team lead with the human)
+
+If there is a report from `workflow:team-discovery`, it is the basis: recommendation,
+smallest first step, sources (`Q-`) and assumptions (`A-`). The concept refers to
+these IDs instead of researching market and competition anew. If there is none and it is about
+a new product, suggest discovery first.
+
+Ask questions, one after the other, until these points are settled in one or two sentences each.
+What the human has already said or what is in the repo you do not ask again.
+
+- Which problem is solved, for whom?
+- How does one recognise that it is solved?
+- What explicitly does not belong to it?
+- Which fixed constraints are there (technology, operations, law, time, budget)?
+- What already exists (code, data, predecessor projects, shared building blocks)?
+
+Record the result as `docs/concept/<YYYY-MM-DD>/notes/00-shared-brief.md`,
+together with scope, sources, write targets and the notes format below. Let the human
+confirm the brief before roles start.
+
+## 2. Roles
+
+| Role | View | When |
+| --- | --- | --- |
+| `product-manager` | Problem, target group, value, scope, boundaries | always |
+| `software-architect` | Feasibility, architecture, risks, alternatives | always |
+| `trend-researcher` | Market, competition, comparable solutions | for new products |
+| `ux-researcher` | Personas, task flow, obstacles | with a user interface |
+| `appsec-engineer` | Threats, permissions, protection needs | with sign-in, tenants, interfaces |
+| `privacy-engineer` | Personal data, purpose, deletion | with personal data |
+| `master-plan-architect` | checks the draft against what exists, names at least three weak points | when extending an existing project |
+| `research-synthesist` | checks the sources | when the concept rests on research and there is no discovery |
+| Roles of the modules (`prompt-engineer`, `rag-pipeline-engineer`, `multi-agent-systems-architect`, `mobile-app-builder`, `fpa-analyst` …) | View of their field | when the module is switched on in the project |
+| The project's specialist role | correctness in substance | as soon as there is one |
+| `reality-checker` | checks the finished concept | always, last |
+
+For a small extension `product-manager`, `software-architect` and
+`reality-checker` are enough.
+
+**Evidence in this phase:** source with link or location for every statement about market,
+law, technology or what exists. What is not proven is called an **assumption** and is
+marked that way. Estimates name their basis.
+
+**Notes format per role:** sections "Recommendation" (at most ten points), "Risks",
+"Open questions to the human", "Assumptions", "Sources". IDs with the role abbreviation.
+
+Start the roles in parallel with the opening sentence from the blueprint. Then collect the open
+questions of all roles, remove duplicates and put them to the human bundled before you
+write the concept.
+
+## 3. Write the concept (team lead)
+
+If the project already has an outline for concepts, use it. Otherwise:
+
+1. Starting point and problem
+2. Goals and success criteria (measurable)
+3. Users and their tasks
+4. Scope and boundaries
+5. Solution overview
+6. Architecture and technology, with alternatives and reasons
+7. Security, privacy, operations
+8. Risks and assumptions
+9. Approach in phases or releases, with criteria per phase
+10. Open questions
+
+Every section gets a number the backlog later refers to. If roles contradict
+each other, both are in the concept with a recommendation, and the human decides.
+
+## 4. Reality check and handoff
+
+`workflow:reality-checker` checks the concept against notes and sources: unproven statements,
+goals without a measure, contradictions, scope without boundaries, risks without a measure.
+Work in the findings.
+
+Handoff to `workflow:team-backlog`: the concept, the list of open questions
+(`docs/open-questions.md` or the place the project has for it) and the human's decisions
+from step 2.
+
+A concept review with the full role set (`workflow:review-team`, kind concept review) is worth it
+before the backlog if the project is large or the concept was reworked.
+
+<!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
+## Feedback on this skill
+
+If `team-concept` departs from what is written here: read `${CLAUDE_PLUGIN_ROOT}/evals/feedback.md`
+and record it that way. Outside only with the human's consent.
+<!-- feedback:end -->

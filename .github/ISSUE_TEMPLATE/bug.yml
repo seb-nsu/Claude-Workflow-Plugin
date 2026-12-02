@@ -1,0 +1,39 @@
+name: Bug
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version of the package (in the `/plugin` menu) and of Claude Code (`claude --version`).
+    validations:
+      required: true
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options: [daily, workflow, spuernase, backlog-check, accessibility, workflow-game, workflow-ai, workflow-app, workflow-finance, workflow-ops, workflow-dormant]
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Skill, role or hook
+      placeholder: "/workflow:team-development, workflow:code-reviewer, rtk.mjs …"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, what did you expect?
+      description: Please without credentials and without confidential content.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04 …"

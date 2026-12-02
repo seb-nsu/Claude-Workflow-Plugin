@@ -1,0 +1,98 @@
+---
+name: who
+description: Shows which roles, teams and workflows this plugin has, filtered to the current project, and proposes the right level for a described task (single role, team of a phase or whole workflow). Use for questions like "who is there", "whom do I take for X" or "which team fits". Not for resuming interrupted work: use resume for that.
+---
+
+# Who does what
+
+1. Run `python3 <this skill folder>/scripts/view.py` in the project's root folder.
+   From `TEAM.md` (generated from the front matter of the role files, the
+   reliable overview) it prints only the part that belongs to the project: the workflow from
+   `.claude/workflow.json` (without a setting `product`), the roles of the modules under `modules` and
+   per module not switched on one line with purpose and role names. The whole file
+   comes with `--all` when the human asks for everything.
+2. Read the section "Team" in the `CLAUDE.md` and look whether there are own roles under
+   `.claude/agents/`; they belong to it.
+3. **Show only these roles.** Point out in one sentence when a task suggests a role
+   from a module that is not switched on. If the script reports no workflow
+   (outside a project or without `workflow.json`), ask whether it is about a product or
+   a game, and call it again with `--workflow product` or `--workflow game`.
+
+4. **Phases:** Phases disabled under `phases` (`false`) you leave out of overview,
+   diagram and proposals. For the others name the set tier and, if
+   set, the rigor (`rigor` in the project or in the phase); what stands behind it is shown by
+   `scripts/catalog.py` in the skill `blueprint`.
+
+## Without a task
+
+Show the diagram of the workflow and the roles of the project as a table, grouped by
+phase: role, abbreviation, view in half a sentence. Below it name the team skills and the
+project's own roles.
+
+## With a task
+
+First choose the level (see "Three levels" in the skill `workflow:blueprint`):
+
+- **A question or a second opinion** → one role directly. Name the role and word
+  the sentence with which the human addresses it. Add that the answer is not
+  cross-checked.
+- **A result that is built on** → the team of the phase. Name phase, skill,
+  size (no team, small, full) and the roles with half a sentence each on why. The
+  `reality-checker` is part of every team.
+- **A new project** → the workflow from the start, that is `workflow:team-discovery` or
+  `workflow:game-design`.
+
+Also name what is missing: roles that would make sense but exist neither in the plugin nor in the
+project.
+
+**Maturity:** If several ways fit, propose the tried one first (column "Tried" below,
+state at the start of every role set). For an untried skill or set say that it is
+the first real run and that deviations belong in `evals/trial-run.md`.
+
+Keep the proposal short and have it confirmed before a team starts.
+
+## Existing team skills
+
+| Skill | Phase | Workflow | Tried |
+| --- | --- | --- | --- |
+| `workflow:team-discovery` | Discovery | product | no |
+| `workflow:team-concept` | Concept | product | no |
+| `workflow:game-design` | Design | game | no |
+| `workflow:game-balancing` | Balancing | game | no |
+| `/workflow:game-production` | Production | game | no |
+| `workflow:team-backlog` | Backlog, stages | both | no |
+| `/workflow:team-development` | Development, build-in | both | no |
+| `/workflow:small-change` | small change with short acceptance | both | no |
+| `workflow:team-acceptance` | Acceptance of a pull request | both | no |
+| `/workflow:finish-pr` | take an accepted pull request to the merge | both | no |
+| `/workflow:team-pilot` | Pilot, play test | both | no |
+| `workflow:review-team` | State review, concept review | both | pattern tried on a game project |
+| `workflow:retro` | Retro, publication | both | no |
+
+Plus `workflow:blueprint` (rules for all teams), `workflow:graph` (traceability and
+graphs) and `workflow:setup-project` (once per repository).
+
+Without a team, for the connection between sessions: `workflow:handoff` (record the state at the end)
+and `workflow:resume` (pick it up again in a fresh session). If the
+human asks "where were we" or a session starts without a task, propose `workflow:resume`.
+
+Without a team, for an error with an unclear cause: `workflow:debugging` (first a loop
+that shows the error, then check hypotheses one by one, then a fix with a test).
+
+Without a team, when a skill, a role or a hook ran differently in a session than
+described: `workflow:session-audit` (timeline from the transcript with line evidence,
+cause, feedback).
+
+If existing code is to be refactored or made faster, in `/workflow:team-development`
+and `/workflow:small-change` the matching route from
+`skills/team-development/reference/routes.md` applies: first pin down the behaviour with tests or measure first.
+
+The diagram of the workflow is in the script's output, the other one with `--all` in
+`TEAM.md`. Show the matching one when asked for the overview.
+
+<!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
+## Feedback on this skill
+
+If `who` departs from what is written here: read `${CLAUDE_PLUGIN_ROOT}/evals/feedback.md`
+and record it that way. Outside only with the human's consent.
+<!-- feedback:end -->

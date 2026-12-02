@@ -1,0 +1,19 @@
+name: Idea
+description: Proposal for a new skill, a role or an improvement.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem does the idea solve, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+  - type: textarea
+    id: source
+    attributes:
+      label: Model or source
+      description: Does the idea come from another project? Then please with link and licence.

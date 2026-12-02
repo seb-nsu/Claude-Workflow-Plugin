@@ -1,0 +1,42 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Manifest files are valid JSON
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool sources/agency-agents.json > /dev/null
+          python3 -m json.tool hooks/hooks.json > /dev/null
+          python3 -m json.tool skills/setup-project/templates/workflow.json > /dev/null
+          python3 -m json.tool skills/blueprint/catalog/standard.json > /dev/null
+          python3 -m json.tool skills/blueprint/catalog/machine.example.json > /dev/null
+          python3 -m json.tool plugin.json > /dev/null
+          python3 -m json.tool .agents/plugins/marketplace.json > /dev/null
+          python3 -m json.tool .mcp.json > /dev/null
+          for f in plugins/*/.claude-plugin/plugin.json plugins/daily/hooks/hooks.json plugins/daily/templates/workflow.json plugins/spuernase/.mcp.json; do
+            python3 -m json.tool "$f" > /dev/null
+          done
+      - name: Roles and overview
+        run: python3 tools/team_overview.py --check
+      - name: Tests of the tools
+        run: python3 -m unittest discover -s tools -p "test_*.py" -v
+      - name: Tests of the daily plugin
+        run: python3 -m unittest discover -s plugins/daily/tests -p "test_*.py" -v

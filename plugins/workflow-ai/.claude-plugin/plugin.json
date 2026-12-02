@@ -1,0 +1,14 @@
+{
+  "name": "workflow-ai",
+  "description": "Module ai for the Workflow plugin: roles for AI features, data pipelines, RAG, agents and MCP. Needs the plugin workflow.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "dependencies": [
+    "workflow"
+  ],
+  "version": "2.0.0"
+}

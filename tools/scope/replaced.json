@@ -1,0 +1,1065 @@
+[
+ {
+  "old": "(Regel 3 im Bauplan):",
+  "new": "(Regel 3 in `referenz/release-regeln.md` des Bauplans):"
+ },
+ {
+  "old": "**Filtere:** Zum Projekt gehören die Rollen, deren `workflow` den Workflow des Projekts",
+  "new": "verlässliche Übersicht) nur den Teil aus, der zum Projekt gehört: den Workflow aus"
+ },
+ {
+  "old": "Die Diagramme beider Workflows stehen in `TEAM.md`. Zeige das passende, wenn nach dem",
+  "new": "Zeige das Diagramm des Workflows und die Rollen des Projekts als Tabelle, gruppiert nach"
+ },
+ {
+  "old": "Lies `.claude/workflow.json` des aktuellen Projekts: `workflow` (produkt oder spiel,",
+  "new": "`.claude/workflow.json` (ohne Angabe `produkt`), die Rollen der Module unter `module` und"
+ },
+ {
+  "old": "Lies `TEAM.md` in diesem Skill-Ordner. Die Datei wird aus den Kopfzeilen der",
+  "new": "Führe im Wurzelverzeichnis des Projekts `python3 <dieser Skill-Ordner>/scripts/ansicht.py`"
+ },
+ {
+  "old": "Nicht erfasst sind sonstige Schreibzugriffe über die Shell (Umleitungen, `sed -i`). Dafür bleibt",
+  "new": "Sonstige Schreibzugriffe über die Shell (Umleitungen, `sed -i`) hält vorher kein Hook auf."
+ },
+ {
+  "old": "Nicht erfasst: Schreibzugriffe über die Shell (Umleitungen, `sed -i`), außer auf die geschützten Ziele oben.",
+  "new": "geschützten Ziele auf; alle übrigen fängt die Nachprüfung beim Ende der Rolle."
+ },
+ {
+  "old": "Release wächst (Regel 2 im Bauplan). Geteilt wird nur auf Entscheidung des Menschen",
+  "new": "Release wächst (Regel 2 in `referenz/release-regeln.md` des Bauplans). Geteilt wird nur auf Entscheidung des Menschen"
+ },
+ {
+  "old_short": "4828f0f163",
+  "new": "Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old": "Rollendateien erzeugt und ist die verlässliche Übersicht.",
+  "new": "verlässliche Übersicht) nur den Teil aus, der zum Projekt gehört: den Workflow aus"
+ },
+ {
+  "old": "Weicht `bauplan` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `bauplan` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `fehlersuche` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `fehlersuche` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `graph` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `graph` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `kleine-aenderung` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `kleine-aenderung` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `nachziehen` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `nachziehen` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `projekt-einrichten` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `projekt-einrichten` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `review-team` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `review-team` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `spiel-balancing` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `spiel-balancing` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `spiel-design` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `spiel-design` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `spiel-produktion` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `spiel-produktion` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `team-abnahme` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `team-abnahme` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `team-backlog` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `team-backlog` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `team-entwicklung` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `team-entwicklung` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `team-erkundung` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `team-erkundung` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `team-konzept` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `team-konzept` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `team-pilot` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `team-pilot` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `uebergabe` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `uebergabe` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `weiter` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `weiter` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Weicht `wer` von dem ab, was hier steht, halte das fest: als Zeile im Protokoll von",
+  "new": "Weicht `wer` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`"
+ },
+ {
+  "old": "Zeige nur diese. Weise in einem Satz darauf hin, wenn eine Aufgabe eine Rolle aus einem",
+  "new": "**Zeige nur diese Rollen.** Weise in einem Satz darauf hin, wenn eine Aufgabe eine Rolle"
+ },
+ {
+  "old": "[nicht geprüft] Ob Claude Code den Hooks für Rollen des Plugins ein `agent_type`",
+  "new": "[geprüft: Claude Code 2.1.334, 2026-12-02] Claude Code gibt den Hooks für Rollen des"
+ },
+ {
+  "old": "[nicht geprüft] ob Modell und Aufwand je Rolle so ankommen, wie der Plan sie nennt,",
+  "new": "[geprüft: Claude Code 2.1.334, 2026-12-02] ob das Modell je Rolle so ankommt, wie der Plan es nennt (Parameter"
+ },
+ {
+  "old": "[nicht geprüft] ob `disable-model-invocation: true` im Kopf eines Skills in der",
+  "new": "[geprüft: Claude Code 2.1.334, 2026-12-02] ob `disable-model-invocation: true` im Kopf eines Skills in der"
+ },
+ {
+  "old": "[nicht geprüft] ob das Plugin in Sitzungen ohne Oberfläche und in Cloud-Sitzungen",
+  "new": "[geprüft: Claude Code 2.1.334, 2026-12-02] ob das Plugin in Sitzungen ohne Oberfläche und in Cloud-Sitzungen"
+ },
+ {
+  "old": "[nicht geprüft] welchen Namen Rollen des Plugins im Hook tragen (`agent_type`), und",
+  "new": "[geprüft: Claude Code 2.1.334, 2026-12-02] welchen Namen Rollen des Plugins im Hook tragen (`agent_type`), und"
+ },
+ {
+  "old": "`pruefung/probelauf.md` des Workflow-Plugins oder als Eintrag in dessen `docs/backlog.csv`.",
+  "new": "Workflow-Plugins oder als Eintrag in dessen `docs/backlog.csv`."
+ },
+ {
+  "old": "`workflow.json` frage, ob es um ein Produkt oder ein Spiel geht.",
+  "new": "ein Spiel geht, und rufe es mit `--workflow produkt` oder `--workflow spiel` erneut auf."
+ },
+ {
+  "old": "damit, ob die Schreibrechte je Rolle greifen,",
+  "new": "damit, ob die Schreibrechte je Rolle greifen: `workflow:<rolle>`, auch bei SubagentStart"
+ },
+ {
+  "old": "die Kontrolle mit `git status` nach dem Lauf. Wird ein Aufruf abgelehnt, sucht die Rolle",
+  "new": "Die Kontrolle mit `git status` nach dem Lauf bleibt. Wird ein Aufruf abgelehnt, sucht die Rolle"
+ },
+ {
+  "old": "eingesetzten Version wirkt (team-entwicklung, kleine-aenderung, team-pilot, spiel-produktion),",
+  "new": "eingesetzten Version wirkt (team-entwicklung, kleine-aenderung, team-pilot, spiel-produktion fehlen in der"
+ },
+ {
+  "old": "ersten nicht ausgewertet, halte an und frage nach (Regel 1 im Bauplan). Fehlerbehebungen",
+  "new": "ersten nicht ausgewertet, halte an und frage nach (Regel 1 in `referenz/release-regeln.md` des Bauplans). Fehlerbehebungen"
+ },
+ {
+  "old": "geändert wurde.",
+  "new": "geändert wurde. Für jede Rolle mit `schreibrecht` tut das zusätzlich der Hook"
+ },
+ {
+  "old": "mitgibt, ist in keiner echten Sitzung geprüft; ohne ihn greifen die Regeln je Rolle nicht.",
+  "new": "Plugins `agent_type` = `workflow:<rolle>` mit, auch bei SubagentStart und SubagentStop."
+ },
+ {
+  "old": "nennt, dazu die Rollen aller Sets, die unter `module` stehen, dazu die eigenen Rollen.",
+  "new": "`.claude/workflow.json` (ohne Angabe `produkt`), die Rollen der Module unter `module` und"
+ },
+ {
+  "old": "nicht zugeschalteten Modul nahelegt. Außerhalb eines Projekts oder ohne",
+  "new": "aus einem nicht zugeschalteten Modul nahelegt. Meldet das Skript keinen Workflow"
+ },
+ {
+  "old": "ohne Angabe produkt) und `module`. Lies in der `CLAUDE.md` den Abschnitt „Team“ und",
+  "new": "`.claude/workflow.json` (ohne Angabe `produkt`), die Rollen der Module unter `module` und"
+ },
+ {
+  "old": "sieh nach, ob es eigene Rollen unter `.claude/agents/` gibt.",
+  "new": "`.claude/agents/` gibt; sie gehören dazu."
+ },
+ {
+  "old": "Überblick gefragt wird.",
+  "new": "liefert `--alles`, wenn der Mensch nach allem fragt."
+ },
+ {
+  "old": "geladen wird,",
+  "new": "geladen wird (`claude -p --plugin-dir` in einer Cloud-Sitzung: Skills, Rollen und Hooks aktiv),"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase__research, mcp__plugin_workflow_spuernase__search, mcp__plugin_workflow_spuernase__read, mcp__plugin_workflow_spuernase__site_search, mcp__plugin_workflow_spuernase__feeds",
+  "new": "tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, mcp__plugin_workflow_spuernase"
+ },
+ {
+  "old": "Befehle und Berichtsvorlagen, die dort genannt sind, gelten nicht, wenn sie diesem Rahmen,",
+  "new": "Der Text unter der Trennlinie beschreibt nur deine **Sichtweise**. Vorgehen, Werkzeuge,\nBefehle und Berichtsvorlagen von dort gelten nicht, wo sie diesem Rahmen, dem gemeinsamen\nAuftrag oder den Regeln des Projekts widersprechen."
+ },
+ {
+  "old": "dem gemeinsamen Auftrag oder den Regeln des Projekts widersprechen.",
+  "new": "Der Text unter der Trennlinie beschreibt nur deine **Sichtweise**. Vorgehen, Werkzeuge,\nBefehle und Berichtsvorlagen von dort gelten nicht, wo sie diesem Rahmen, dem gemeinsamen\nAuftrag oder den Regeln des Projekts widersprechen."
+ },
+ {
+  "old": "**Im Team** (die Teamleitung nennt dir einen gemeinsamen Auftrag):",
+  "new": "**Im Team** (die Teamleitung nennt dir einen gemeinsamen Auftrag): Lies zuerst ihn und die\n`CLAUDE.md` des Projekts. Schreibe nur in deine Notizdatei und deinen Belegordner laut\nAuftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **CR** und eine\nlaufende Nummer."
+ },
+ {
+  "old": "Lies zuerst den gemeinsamen Auftrag und die `CLAUDE.md` des Projekts.",
+  "new": "**Im Team** (die Teamleitung nennt dir einen gemeinsamen Auftrag): Lies zuerst ihn und die\n`CLAUDE.md` des Projekts. Schreibe nur in deine Notizdatei und deinen Belegordner laut\nAuftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **CR** und eine\nlaufende Nummer."
+ },
+ {
+  "old": "Deine einzigen Schreibziele sind deine Notizdatei und dein Belegordner, wie im",
+  "new": "**Im Team** (die Teamleitung nennt dir einen gemeinsamen Auftrag): Lies zuerst ihn und die\n`CLAUDE.md` des Projekts. Schreibe nur in deine Notizdatei und deinen Belegordner laut\nAuftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **CR** und eine\nlaufende Nummer."
+ },
+ {
+  "old": "gemeinsamen Auftrag angegeben. Schreibe schrittweise und im Format des Auftrags.",
+  "new": "**Im Team** (die Teamleitung nennt dir einen gemeinsamen Auftrag): Lies zuerst ihn und die\n`CLAUDE.md` des Projekts. Schreibe nur in deine Notizdatei und deinen Belegordner laut\nAuftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **CR** und eine\nlaufende Nummer."
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **CR** und laufender Nummer.",
+  "new": "**Im Team** (die Teamleitung nennt dir einen gemeinsamen Auftrag): Lies zuerst ihn und die\n`CLAUDE.md` des Projekts. Schreibe nur in deine Notizdatei und deinen Belegordner laut\nAuftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **CR** und eine\nlaufende Nummer."
+ },
+ {
+  "old": "**Einzeln** (du wurdest direkt angesprochen, es gibt keinen gemeinsamen Auftrag):",
+  "new": "**Einzeln** (direkt angesprochen, ohne gemeinsamen Auftrag): Lies die `CLAUDE.md`, falls es\neine gibt, und antworte direkt. Eine Datei nur auf Bitte, dann unter\n`docs/<phase>/<JJJJ-MM-TT>/`. Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne\nGegenprüfung ist, und nenne den Team-Skill, der sie liefern würde."
+ },
+ {
+  "old": "Lies die `CLAUDE.md` des Projekts, falls es eine gibt, und beantworte die Frage direkt",
+  "new": "**Einzeln** (direkt angesprochen, ohne gemeinsamen Auftrag): Lies die `CLAUDE.md`, falls es\neine gibt, und antworte direkt. Eine Datei nur auf Bitte, dann unter\n`docs/<phase>/<JJJJ-MM-TT>/`. Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne\nGegenprüfung ist, und nenne den Team-Skill, der sie liefern würde."
+ },
+ {
+  "old": "in deiner Antwort. Lege nur dann eine Datei an, wenn du darum gebeten wirst, und dann",
+  "new": "**Einzeln** (direkt angesprochen, ohne gemeinsamen Auftrag): Lies die `CLAUDE.md`, falls es\neine gibt, und antworte direkt. Eine Datei nur auf Bitte, dann unter\n`docs/<phase>/<JJJJ-MM-TT>/`. Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne\nGegenprüfung ist, und nenne den Team-Skill, der sie liefern würde."
+ },
+ {
+  "old": "unter `docs/<phase>/<JJJJ-MM-TT>/`.",
+  "new": "**Einzeln** (direkt angesprochen, ohne gemeinsamen Auftrag): Lies die `CLAUDE.md`, falls es\neine gibt, und antworte direkt. Eine Datei nur auf Bitte, dann unter\n`docs/<phase>/<JJJJ-MM-TT>/`. Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne\nGegenprüfung ist, und nenne den Team-Skill, der sie liefern würde."
+ },
+ {
+  "old": "Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne Gegenprüfung ist, und",
+  "new": "**Einzeln** (direkt angesprochen, ohne gemeinsamen Auftrag): Lies die `CLAUDE.md`, falls es\neine gibt, und antworte direkt. Eine Datei nur auf Bitte, dann unter\n`docs/<phase>/<JJJJ-MM-TT>/`. Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne\nGegenprüfung ist, und nenne den Team-Skill, der sie liefern würde."
+ },
+ {
+  "old": "nenne den Team-Skill, der sie liefern würde.",
+  "new": "**Einzeln** (direkt angesprochen, ohne gemeinsamen Auftrag): Lies die `CLAUDE.md`, falls es\neine gibt, und antworte direkt. Eine Datei nur auf Bitte, dann unter\n`docs/<phase>/<JJJJ-MM-TT>/`. Sag am Ende in einem Satz, dass dies eine einzelne Sicht ohne\nGegenprüfung ist, und nenne den Team-Skill, der sie liefern würde."
+ },
+ {
+  "old": "Ändere nichts am Projekt.",
+  "new": "**Immer:** Ändere nichts am Projekt. Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile,\nMesswert, Aufnahme, Quelle mit Link); was du nicht prüfen konntest, steht unter „Nicht\ngeprüft“, nicht als Fehler. Bewerte ehrlich: nichts übertreiben, nichts schönreden,\nGelungenes kurz nennen. Schreibe schlicht auf Deutsch. Dein Schreibbereich wird technisch\ngeprüft: Wird ein Schreibversuch oder Befehl abgelehnt, suche keinen Umweg über die Shell,\nsondern melde, was du gebraucht hättest."
+ },
+ {
+  "old": "Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile, Messwert, Aufnahme, Quelle mit",
+  "new": "**Immer:** Ändere nichts am Projekt. Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile,\nMesswert, Aufnahme, Quelle mit Link); was du nicht prüfen konntest, steht unter „Nicht\ngeprüft“, nicht als Fehler. Bewerte ehrlich: nichts übertreiben, nichts schönreden,\nGelungenes kurz nennen. Schreibe schlicht auf Deutsch. Dein Schreibbereich wird technisch\ngeprüft: Wird ein Schreibversuch oder Befehl abgelehnt, suche keinen Umweg über die Shell,\nsondern melde, was du gebraucht hättest."
+ },
+ {
+  "old": "Link). Was du nicht prüfen konntest, steht unter „Nicht geprüft“ und nicht als Fehler.",
+  "new": "**Immer:** Ändere nichts am Projekt. Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile,\nMesswert, Aufnahme, Quelle mit Link); was du nicht prüfen konntest, steht unter „Nicht\ngeprüft“, nicht als Fehler. Bewerte ehrlich: nichts übertreiben, nichts schönreden,\nGelungenes kurz nennen. Schreibe schlicht auf Deutsch. Dein Schreibbereich wird technisch\ngeprüft: Wird ein Schreibversuch oder Befehl abgelehnt, suche keinen Umweg über die Shell,\nsondern melde, was du gebraucht hättest."
+ },
+ {
+  "old": "Bewerte ehrlich: nichts übertreiben, nichts schönreden. Gelungenes kurz nennen.",
+  "new": "**Immer:** Ändere nichts am Projekt. Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile,\nMesswert, Aufnahme, Quelle mit Link); was du nicht prüfen konntest, steht unter „Nicht\ngeprüft“, nicht als Fehler. Bewerte ehrlich: nichts übertreiben, nichts schönreden,\nGelungenes kurz nennen. Schreibe schlicht auf Deutsch. Dein Schreibbereich wird technisch\ngeprüft: Wird ein Schreibversuch oder Befehl abgelehnt, suche keinen Umweg über die Shell,\nsondern melde, was du gebraucht hättest."
+ },
+ {
+  "old": "Antworte und schreibe auf Deutsch, schlicht.",
+  "new": "**Immer:** Ändere nichts am Projekt. Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile,\nMesswert, Aufnahme, Quelle mit Link); was du nicht prüfen konntest, steht unter „Nicht\ngeprüft“, nicht als Fehler. Bewerte ehrlich: nichts übertreiben, nichts schönreden,\nGelungenes kurz nennen. Schreibe schlicht auf Deutsch. Dein Schreibbereich wird technisch\ngeprüft: Wird ein Schreibversuch oder Befehl abgelehnt, suche keinen Umweg über die Shell,\nsondern melde, was du gebraucht hättest."
+ },
+ {
+  "old": "abgelehnt, suche keinen Umweg über die Shell, sondern melde, was du gebraucht hättest.",
+  "new": "**Immer:** Ändere nichts am Projekt. Keine Aussage und kein Fund ohne Beleg (Datei mit Zeile,\nMesswert, Aufnahme, Quelle mit Link); was du nicht prüfen konntest, steht unter „Nicht\ngeprüft“, nicht als Fehler. Bewerte ehrlich: nichts übertreiben, nichts schönreden,\nGelungenes kurz nennen. Schreibe schlicht auf Deutsch. Dein Schreibbereich wird technisch\ngeprüft: Wird ein Schreibversuch oder Befehl abgelehnt, suche keinen Umweg über die Shell,\nsondern melde, was du gebraucht hättest."
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **AC** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **AC** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **KA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **KA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **AT** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **AT** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **SE** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **SE** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **BA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **BA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **BS** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **BS** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **AR** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **AR** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **DP** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **DP** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **DB** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **DB** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **DE** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **DE** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **EC** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **EC** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **BE** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **BE** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **FS** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **FS** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **FA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **FA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **FO** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **FO** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **FP** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **FP** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **AU** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **AU** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **GD** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **GD** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **GS** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **GS** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **HI** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **HI** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **IP** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **IP** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **IR** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **IR** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **LD** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **LD** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MP** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MP** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MB** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MB** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MC** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MC** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MO** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MO** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MR** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MR** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MQ** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MQ** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **MA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **MA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **ND** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **ND** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **NA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **NA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **PW** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **PW** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **PA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **PA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **DS** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **DS** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **PM** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **PM** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **PJ** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **PJ** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **PE** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **PE** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **RG** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **RG** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **RC** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **RC** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **RS** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **RS** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **SC** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **SC** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **SA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **SA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **SP** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **SP** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **ST** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **ST** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **TA** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **TA** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **TM** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **TM** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **TR** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **TR** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **UF** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **UF** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **UX** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **UX** und eine"
+ },
+ {
+  "old": "Kennzeichne deine Funde mit dem Kürzel **WF** und laufender Nummer.",
+  "new": "Auftrag, schrittweise und in seinem Format. Funde tragen das Kürzel **WF** und eine"
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/accessibility-auditor.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/accessibility-auditor.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „🔄 Your Workflow Process, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/ai-generated-code-auditor.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/ai-generated-code-auditor.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/api-tester.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/api-tester.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/appsec-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/appsec-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/backend-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/backend-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/business-strategist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/business-strategist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/code-reviewer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/code-reviewer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/codebase-archaeologist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/codebase-archaeologist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „🔁 Your Workflow, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/data-privacy-officer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/data-privacy-officer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/database-optimizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/database-optimizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/desktop-app-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/desktop-app-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/economy-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/economy-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/evidence-collector.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/evidence-collector.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/feedback-synthesizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/feedback-synthesizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/financial-analyst.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/financial-analyst.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/finops-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/finops-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/fpa-analyst.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/fpa-analyst.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/game-audio-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/game-audio-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/game-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/game-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/godot-gameplay-scripter.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/godot-gameplay-scripter.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/historian.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/historian.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/image-prompt-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/image-prompt-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/investment-researcher.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/investment-researcher.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/level-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/level-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/master-plan-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/master-plan-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/mcp-builder.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/mcp-builder.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/minimal-change-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/minimal-change-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/mobile-app-builder.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/mobile-app-builder.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „=\u0004 Your Workflow Process, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/mobile-release-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/mobile-release-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/model-qa.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/model-qa.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/multi-agent-systems-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/multi-agent-systems-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Topology Patterns, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Topology Patterns, Beispiel 2“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Topology Patterns, Beispiel 3“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Topology Patterns, Beispiel 4“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Topology Patterns, Beispiel 5“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Context Architecture, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Failure Mode Engineering, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Agent Specialization Strategy, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Observability & Debugging, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „Cost & Latency Governance, Beispiel 1“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/narrative-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/narrative-designer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/narratologist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/narratologist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/persona-walkthrough.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/persona-walkthrough.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/pricing-analyst.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/pricing-analyst.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/privacy-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/privacy-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/product-manager.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/product-manager.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/project-manager-senior.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/project-manager-senior.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/prompt-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/prompt-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/rag-pipeline-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/rag-pipeline-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/reality-checker.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/reality-checker.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/research-synthesist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/research-synthesist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/secrets-credential-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/secrets-credential-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/software-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/software-architect.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/sprint-prioritizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/sprint-prioritizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/statistician.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/statistician.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/technical-artist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/technical-artist.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/test-automation-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/test-automation-engineer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/trend-researcher.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/trend-researcher.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/ui-finish-gate-reviewer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/ui-finish-gate-reviewer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "*(Beispiel ausgelagert: Nachschlagedatei, „🔄 Your Workflow Process, Beispiel 2“)*",
+  "new": "*Ausgelagert, steht vollständig in der Nachschlagedatei.*"
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/ux-researcher.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/ux-researcher.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "**Nachschlagen:** Vorlagen für Lieferungen, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/workflow-optimizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Lies sie, wenn du ein Ergebnis in einer bestimmten Form liefern sollst oder ein Beispiel brauchst, sonst nicht.",
+  "new": "**Nachschlagen:** Vorlagen für Lieferungen, Arbeitsablauf, Codebeispiele, Kennzahlen und erweiterte Fähigkeiten dieser Rolle stehen in `rollen-referenz/workflow-optimizer.md` im Ordner des Workflow-Plugins (Pfad im gemeinsamen Auftrag). Unten stehen davon nur die Überschriften. Lies den passenden Abschnitt, wenn du ein Ergebnis in einer bestimmten Form liefern sollst, ein Beispiel brauchst, ohne gemeinsamen Auftrag vorgehst oder eine Überschrift dein Thema trifft, sonst nicht."
+ },
+ {
+  "old": "<!-- Erzeugt von tools/team_uebersicht.py aus agents/*.md. Nicht von Hand bearbeiten. -->",
+  "new": "<!-- Erzeugt von tools/team_uebersicht.py aus agents/*.md und plugins/workflow-*/agents/*.md. Nicht von Hand bearbeiten. -->"
+ },
+ {
+  "old": "mehrere Läufe nichts beiträgt, fliegt raus.",
+  "new": "mehrere Läufe nichts beiträgt, wird ruhend gestellt: Die Rolle wandert ins Plugin"
+ },
+ {
+  "old": "Streichen vorgeschlagen (Auswertung in `workflow:nachziehen`).",
+  "new": "Ruhendstellen vorgeschlagen (Auswertung in `workflow:nachziehen`): Sie wandern ins Plugin"
+ },
+ {
+  "old": "AMP, Jina, Wayback), `extended` (nur AMP und Wayback) oder `strict` (keine Umwege).",
+  "new": "AMP, Jina, Wayback), `extended` (nur AMP und Wayback) oder `strict` (keine Umwege). `stealth`"
+ },
+ {
+  "old": "Website, `feeds`). WebSearch und WebFetch sind der Ersatz, wenn Spürnase nicht verfügbar ist.",
+  "new": "Website, `explore` für Feeds, Sitemap oder Crawl). WebSearch und WebFetch sind der Ersatz, wenn Spürnase"
+ },
+ {
+  "old": "Sie heißen dann `workflow-spiel:<rolle>` usw. `workflow-ruhend` enthält Rollen, die nach",
+  "new": "Wer eines im Projekt einschaltet, bekommt `workflow` und `daily` mit. `workflow-ruhend` ist die Reserve für Rollen,"
+ },
+ {
+  "old": "Kennzahlen ruhen; es wird nur bei Bedarf installiert.",
+  "new": "die laut `nachziehen` über mehrere Läufe nichts beigetragen haben; derzeit ist es leer und wird nur bei Bedarf"
+ },
+ {
+  "old": "<!-- Erzeugt von tools/team_uebersicht.py aus agents/*.md und plugins/*/agents/*.md. Nicht von Hand bearbeiten. -->",
+  "new": "<!-- Erzeugt von tools/team_uebersicht.py aus agents/*.md und plugins/workflow-*/agents/*.md. Nicht von Hand bearbeiten. -->"
+ },
+ {
+  "old_short": "61d275ad77",
+  "new": "Vorbild ist das Review eines Spielprojekts: sieben Fachrollen, eine",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old_short": "95bca5feae",
+  "new": "Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old_short": "a76425d1a6",
+  "new": "`review-team` in einem Projekt mit früherem Review, Vergleich mit dem damaligen Bericht.",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old_short": "ba3e8739fb",
+  "new": "| `workflow:review-team` | Stand-Review, Konzept-Review | beide | Muster an einem Spielprojekt erprobt |",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old_short": "03123dc4da",
+  "new": "Workflow `spiel`, Modul `godot`. Erprobt im Review eines Godot-Spiels",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old_short": "6e06100f26",
+  "new": "mit den Rollen LD, ND, GD, TA, GS, WF, BE und RC. Die übrigen Rollen sind",
+  "reason": "persönlicher Bezug vor der Veröffentlichung entfernt"
+ },
+ {
+  "old": "Das Plugin bringt den MCP-Server [Spürnase](https://github.com/seb-nsu/Spuernase) mit (`.mcp.json`):",
+  "new": "Das Plugin bringt den MCP-Server [Spürnase](plugins/spuernase/README.md) mit (`.mcp.json`):"
+ },
+ {
+  "old": "in der in `.mcp.json` gepinnten Version geladen; nichts muss von Hand installiert werden.",
+  "new": "aus dem Quelltext im Paket gebaut (`plugins/spuernase/quelle/`); nichts muss von Hand installiert werden."
+ },
+ {
+  "old": "Neue Spürnase-Version: Commit in `.mcp.json` nachziehen. Die Werkzeugnamen der Rollen erzeugt",
+  "new": "ins Paket und hält den Commit in `quelle/HERKUNFT.json` fest. Die Werkzeugnamen der Rollen erzeugt"
+ },
+ {
+  "old": "Sie heißen dann `workflow-spiel:<rolle>` usw. `workflow-ruhend` ist die Reserve für Rollen,",
+  "new": "Wer eines im Projekt einschaltet, bekommt `workflow` und `daily` mit. `workflow-ruhend` ist die Reserve für Rollen,"
+ },
+ {
+  "old": "kein Team: Die Hauptsitzung oder der `umsetzer` folgt ihm selbst. Derselbe Text steht im",
+  "new": "kein Team: Die Hauptsitzung oder der `umsetzer` folgt ihm selbst. Eine kürzere Fassung steht im"
+ },
+ {
+  "old": "Daily-Plugin; Änderungen in beiden nachziehen.",
+  "new": "Daily-Plugin; die beiden sind bewusst verschieden und werden nicht angeglichen."
+ },
+ {
+  "old": "Install with `/plugin marketplace add seb-nsu/Workflow-Plugin`, then",
+  "new": "Install with `/plugin marketplace add seb-nsu/Claude-Workflow-Plugin`, then"
+ },
+ {
+  "old": "/plugin marketplace add seb-nsu/Workflow-Plugin",
+  "new": "/plugin marketplace add seb-nsu/Claude-Workflow-Plugin"
+ },
+ {
+  "old": "\"seb-nsu\": { \"source\": { \"source\": \"github\", \"repo\": \"seb-nsu/Workflow-Plugin\" } }",
+  "new": "\"seb-nsu\": { \"source\": { \"source\": \"github\", \"repo\": \"seb-nsu/Claude-Workflow-Plugin\" } }"
+ },
+ {
+  "old": "Dieses Repository ist ein Marketplace für Claude Code mit drei Plugins, die zusammen gehören:",
+  "new": "Dieses Repository ist ein Marketplace für Claude Code mit fünf Plugins, die zusammen gehören:"
+ },
+ {
+  "old": "**In English:** A Claude Code marketplace with three plugins. `daily` is a lightweight",
+  "new": "**In English:** A Claude Code marketplace with five plugins. `daily` is a lightweight"
+ },
+ {
+  "old": "API keys. All texts, skills and role frames are in German; most role bodies are English.",
+  "new": "WCAG 2.2 AA test with axe-core and Playwright. All texts, skills and role frames are in German; most role bodies are English."
+ },
+ {
+  "old": "MIT-Lizenz mit (`plugins/spuernase/quelle/LICENSE`).",
+  "new": "MIT-Lizenz mit (`plugins/spuernase/quelle/LICENSE`), ebenso Backlog-Check und der"
+ },
+ {
+  "old": "Verfügung. `plugin.json` nennt bewusst keine Version, damit jeder neue Commit auf `main`",
+  "new": "Verfügung. Alle Plugins des Pakets tragen dieselbe Version (`version` in `plugin.json`,"
+ },
+ {
+  "old": "beim Aktualisieren ankommt.",
+  "new": "wenn die Version steigt; Commits auf `main` ohne neue Version erreichen die Nutzer nicht."
+ },
+ {
+  "old": "aufrufbar. [nicht geprüft] Ob das Feld in der eingesetzten Version von Claude Code wirkt,",
+  "new": "aufrufbar. Laut Dokumentation von Claude Code nimmt das Feld die Beschreibung des Skills aus"
+ },
+ {
+  "old": "steht noch aus; wirkt es nicht, verhalten sich die Skills wie bisher.",
+  "new": "dem Kontext; als Slash-Befehl bleibt er aufrufbar. In einer Sitzung beobachtet ist das noch nicht."
+ },
+ {
+  "old": "[nicht geprüft] Beide setzen voraus, dass `claude -p --plugin-dir … --output-format",
+  "new": "Beide setzen voraus, dass `claude -p --plugin-dir … --output-format stream-json` das Plugin"
+ },
+ {
+  "old": "stream-json` das Plugin lädt und die Skill-Aufrufe ausgibt. Lädt das Plugin nicht oder",
+  "new": "lädt und die Skill-Aufrufe ausgibt. Geprüft mit Claude Code 2.1.334: Es lädt, wenn `plugins/daily`"
+ },
+ {
+  "old": "Nicht enthalten: die Graph-Werkzeuge selbst. Die Hooks sind mit Tests abgedeckt, aber",
+  "new": "Nicht enthalten: die Graph-Werkzeuge selbst. Die Hooks sind mit Tests abgedeckt. In echten"
+ },
+ {
+  "old": "noch nicht in einer echten Sitzung gelaufen.",
+  "new": "Sitzungen mit Claude Code liefen: die git-status-Prüfung nach Rollen, die Teil-Plugins, die"
+ },
+ {
+  "old": "57 Rollen in zwei Workflows und 4 Modulen. Jede Rolle lässt sich auf drei",
+  "new": "65 Rollen in zwei Workflows und 5 Modulen. Jede Rolle lässt sich auf drei"
+ },
+ {
+  "old": "abnahme[\"ABNAHME<br/>/workflow:team-abnahme<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>code-reviewer<br/>database-optimizer<br/>evidence-collector<br/>leitplanken-pruefer<br/>minimal-change-engineer<br/>reality-checker<br/>test-automation-engineer<br/>ui-finish-gate-reviewer\"]",
+  "new": "abnahme[\"ABNAHME<br/>/workflow:team-abnahme<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>code-reviewer<br/>database-optimizer<br/>evidence-collector<br/>frontend-developer<br/>leitplanken-pruefer<br/>minimal-change-engineer<br/>reality-checker<br/>test-automation-engineer<br/>ui-finish-gate-reviewer\"]"
+ },
+ {
+  "old": "review[\"STAND-REVIEW<br/>/workflow:review-team<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>backend-architect<br/>code-reviewer<br/>codebase-archaeologist<br/>database-optimizer<br/>evidence-collector<br/>persona-walkthrough<br/>privacy-engineer<br/>reality-checker<br/>secrets-credential-engineer<br/>software-architect<br/>test-automation-engineer<br/>ui-finish-gate-reviewer<br/>ux-researcher<br/>workflow-optimizer\"]",
+  "new": "review[\"STAND-REVIEW<br/>/workflow:review-team<br/>———<br/>accessibility-auditor<br/>ai-generated-code-auditor<br/>api-tester<br/>appsec-engineer<br/>backend-architect<br/>code-reviewer<br/>codebase-archaeologist<br/>database-optimizer<br/>evidence-collector<br/>frontend-developer<br/>persona-walkthrough<br/>privacy-engineer<br/>reality-checker<br/>secrets-credential-engineer<br/>software-architect<br/>test-automation-engineer<br/>ui-finish-gate-reviewer<br/>ux-researcher<br/>workflow-optimizer\"]"
+ },
+ {
+  "old": "### Kernrollen (34)",
+  "new": "### Kernrollen (35)"
+ },
+ {
+  "old": "### Modul `ki`: KI-Funktionen, RAG, Agenten, MCP (5)",
+  "new": "### Modul `ki`: KI-Funktionen, Datenpipelines, RAG, Agenten, MCP (6)"
+ },
+ {
+  "old": "### Modul `finanzen`: Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse (4)",
+  "new": "### Modul `finanzen`: Fachsichten Controlling, Cloud-Kosten, Finanzmodell, Wertpapieranalyse, Zahlungen (5)"
+ },
+ {
+  "old": "`workflow-finanzen` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“).",
+  "new": "`workflow-finanzen`, `workflow-betrieb` und `workflow-ruhend` mit weiteren Rollen (siehe „Installieren“)."
+ },
+ {
+  "old": "| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung |",
+  "new": "| Abnahme | `/workflow:team-abnahme` | Abnahmebericht mit Empfehlung; wahlweise Zweitprüfung durch eine andere Modellfamilie |"
+ },
+ {
+  "old": "Die Diagramme beider Workflows und alle 57 Rollen stehen in",
+  "new": "Die Diagramme beider Workflows und alle 65 Rollen stehen in"
+ },
+ {
+  "old": "`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`.",
+  "new": "`/workflow:uebergabe`, `/workflow:weiter`, `/workflow:fehlersuche`,"
+ },
+ {
+  "old": "`team-abnahme`, `review-team`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach",
+  "new": "`team-abnahme`, `review-team`, `pr-abschliessen`), sagen das in ihrer ersten Zeile. Hooks für Codex werden nur nach"
+ },
+ {
+  "old": "Review-Teams (an einem Spielprojekt) mit acht der heute 57 Rollen. Alles andere ist",
+  "new": "Review-Teams (an einem Spielprojekt) mit acht der heute 65 Rollen. Alles andere ist"
+ },
+ {
+  "old": "Grund fehlschlagen (Ausgabe des Testlaufs, mit Befehl und Stand, für den sie gilt).",
+  "new": "Grund fehlschlagen (Ausgabe des Testlaufs, mit Befehl und Stand, für den sie gilt);"
+ },
+ {
+  "old": "`workflow-ki`, `workflow-app`, `workflow-finanzen`. Nenne dem Menschen die passenden",
+  "new": "`workflow-ki`, `workflow-app`, `workflow-finanzen`, `workflow-betrieb`. Nenne dem Menschen die passenden"
+ },
+ {
+  "old": "ein Modell außerhalb von Claude Entwürfe schreiben soll). Nenne Fähigkeiten, keine",
+  "new": "ein Modell außerhalb von Claude Entwürfe schreiben soll; `abnahme` mit `zweitpruefung`,"
+ },
+ {
+  "old": "wird. Die Entscheidung über den Merge trifft der Mensch.",
+  "new": "wird. Die Entscheidung über den Merge trifft der Mensch. Danach führt"
+ },
+ {
+  "old": "berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (Wert kurz ändern,",
+  "new": "berührter Stelle zeigst du an mindestens einem Test, dass er anschlägt (in einer"
+ },
+ {
+  "old": "rot, zurück). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu",
+  "new": "Wegwerf-Kopie außerhalb des Projekts einen Wert ändern, rot; im Projekt keinen Code ändern). Seltsames Verhalten meldest du als offene Frage, statt es im Test zu"
+ },
+ {
+  "old": "dass er anschlägt: kurz einen Wert im Code ändern, Test rot, Änderung zurück. Ein Test,",
+  "new": "einen Wert im Code ändern, Test rot. Im Projekt selbst ändert er keinen Code, auch nicht"
+ },
+ {
+  "old": "der bei falschem Verhalten grün bleibt, hält nichts fest.",
+  "new": "kurz (Schreibrecht nur für Tests). Ein Test, der bei falschem Verhalten grün bleibt,"
+ },
+ {
+  "old": "**In English:** A Claude Code marketplace with five plugins. `daily` is a lightweight",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "companion for every session (hand-over notes, resuming work, small changes with a test first,",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "debugging with a feedback loop, a check command before each commit, shorter command output",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "via rtk). `workflow` organises work in teams of roles, each running as a subagent with its",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "own view and write permissions enforced by hooks, from idea to review; switch it on per",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "project and it brings `daily` along. `spuernase` is a web research MCP server that needs no",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "API keys. `backlog-check` checks a backlog against fixed rules (no AI), `accessibility` runs a",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "WCAG 2.2 AA test with axe-core and Playwright. All texts, skills and role frames are in German; most role bodies are English.",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "Install with `/plugin marketplace add seb-nsu/Claude-Workflow-Plugin`, then",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "`/plugin install daily@seb-nsu` and optionally `/plugin install workflow@seb-nsu`.",
+  "new": "**Languages:** Since version 2.0 all texts of the plugin (skills, role frames, hook",
+  "reason": "2.0: the English summary of the German README is superseded by the README in English"
+ },
+ {
+  "old": "- [not checked] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`",
+  "new": "- [checked: Claude Code 2.1.334, 2026-12-02] whether `claude -p` with `--plugin-dir` and `--output-format stream-json`",
+  "reason": "checked with the trigger probe on 2026-12-02"
+ },
+ {
+  "old": "  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them.",
+  "new": "  loads the plugin and outputs the skill calls the way `tools/probe.py` reads them (trigger probe below).",
+  "reason": "checked with the trigger probe on 2026-12-02"
+ }
+]

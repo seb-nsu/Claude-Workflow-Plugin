@@ -1,0 +1,90 @@
+{
+  "_note": "Example of a machine's catalog. Copy to ~/.claude/workflow/catalog.json and adjust. Whatever is missing here comes from the plugin's default. Keys starting with _ are ignored. Do not enter credentials, only the name of the environment variable.",
+
+  "tiers": {
+    "_example_redirect": {
+      "model": "haiku",
+      "effort": "low",
+      "actual": "<actual model, if this tier runs through a redirect>",
+      "fallback": ["standard"]
+    },
+    "_example_disabled": {
+      "model": "opus",
+      "active": false,
+      "fallback": ["standard"]
+    }
+  },
+
+  "tools": {
+    "_order": "For every capability, the first available tool in this order applies. If everything is missing, the skill prints the steps as a list for the human.",
+    "_mcp": "With kind mcp, `mcp` is the server's name as in `claude mcp list`. catalog.py looks whether it is in .mcp.json or ~/.claude.json; whether it is connected is checked by the session. Claude Code loads new MCP servers only after a restart.",
+
+    "meshy": {
+      "capabilities": ["image-generate", "image-edit", "3d-model", "3d-rig", "3d-motion"],
+      "kind": "mcp",
+      "mcp": "meshy",
+      "cost": "Credits: image about 4, model with rig about 20, library clip 3, motion from text 13",
+      "approval": true,
+      "note": "Reuse rigs: clips fit every rig with the same skeleton. No quadrupeds."
+    },
+    "gemini-image": {
+      "capabilities": ["image-generate", "image-edit"],
+      "kind": "mcp",
+      "mcp": "gemini-image",
+      "cost": "about $0.05 to $0.07 per image in 2K",
+      "approval": true,
+      "note": "Batches without the chat's daily limit. Name the budget limit beforehand."
+    },
+    "blender": {
+      "capabilities": ["3d-read", "3d-render"],
+      "kind": "mcp",
+      "mcp": "blender",
+      "note": "Blender must be running on the machine. Play clips, read bone angles, render a side view."
+    },
+    "aseprite": {
+      "capabilities": ["pixel-edit", "sprite-export"],
+      "kind": "mcp",
+      "mcp": "aseprite"
+    },
+    "aseprite-cli": {
+      "capabilities": ["pixel-edit", "sprite-export"],
+      "kind": "cli",
+      "program": "aseprite",
+      "call": "aseprite -b --script-param <name>=<value> --script <script.lua>",
+      "note": "Fallback if the MCP server is missing. On Windows the program is called Aseprite.exe."
+    },
+    "gemini-chat": {
+      "capabilities": ["image-generate", "image-edit"],
+      "kind": "human",
+      "note": "The human creates the image in the chat of an image model; the skill provides prompt, template and dimensions."
+    },
+    "deepseek": {
+      "capabilities": ["code-draft"],
+      "kind": "api",
+      "env": "DEEPSEEK_API_KEY",
+      "call": "python3 <plugin folder>/skills/team-development/scripts/code_draft.py --base-url https://api.deepseek.com --model deepseek-chat --env DEEPSEEK_API_KEY --brief <file> --target <draft folder> --context <files>",
+      "actual": "DeepSeek (check the model name in the provider's price list)",
+      "cost": "tokens according to the provider's price list",
+      "approval": true
+    },
+    "codex": {
+      "capabilities": ["second-opinion"],
+      "kind": "cli",
+      "program": "codex",
+      "call": "python3 <plugin folder>/skills/team-acceptance/scripts/second_opinion.py --program codex --brief <file> --target <file>",
+      "actual": "model according to Codex's settings",
+      "cost": "according to the Codex account's plan (subscription quota or tokens)",
+      "approval": true,
+      "note": "Runs read-only (--sandbox read-only); the script checks afterwards that nothing in the project was changed."
+    },
+    "cursor-agent": {
+      "capabilities": ["second-opinion"],
+      "kind": "cli",
+      "program": "cursor-agent",
+      "call": "python3 <plugin folder>/skills/team-acceptance/scripts/second_opinion.py --program cursor-agent --brief <file> --target <file>",
+      "cost": "according to the Cursor account's plan",
+      "approval": true,
+      "note": "Fallback if Codex is missing. Set the model in Cursor to a family other than Claude."
+    }
+  }
+}

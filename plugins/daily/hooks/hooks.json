@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/vor-commit.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/pre-commit.mjs\"",
             "timeout": 1200
           },
           {

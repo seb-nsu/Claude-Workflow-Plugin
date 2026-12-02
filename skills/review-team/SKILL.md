@@ -1,135 +1,135 @@
 ---
 name: review-team
-description: Prüft einen Projektstand mit einem Team aus Rollen als Unteragenten und liefert einen belegten Bericht mit Arbeitspaketen. Verwenden für Stand-Reviews an Meilensteinen und für Konzept-Reviews. Das Team prüft nur und ändert nichts. Nicht für die Abnahme eines einzelnen Pull Requests vor dem Merge: dafür team-abnahme.
+description: Checks a project state with a team of roles as subagents and delivers a report backed by evidence, with work packages. Use for state reviews at milestones and for concept reviews. The team only checks and changes nothing. Not for the acceptance of a single pull request before the merge: use team-acceptance for that.
 ---
 
-# Review-Team
+# Review team
 
-> **Ohne Hooks unsicher:** Die Schreibrechte der Rollen setzen die Hooks des Plugins durch. Lädt ein Programm nur die Skills (zum Beispiel über das offene Plugin-Format), gelten sie nicht; dann jede Änderung vom Menschen prüfen lassen.
+> **Unsafe without hooks:** The roles' write access is enforced by the plugin's hooks. If a program loads only the skills (for example through the open plugin format), they do not apply; then have the human check every change.
 
-Ein Team aus Rollen prüft denselben Stand aus verschiedenen Sichten. Jede Rolle schreibt
-eigene Notizen mit Belegen, eine Rolle prüft die Belege gegen, die Teamleitung führt
-zusammen, der Reality Checker prüft den fertigen Bericht.
+A team of roles checks the same state from different views. Every role writes
+its own notes with evidence, one role cross-checks the evidence, the team lead merges,
+the reality checker checks the finished report.
 
-Lade zuerst den Skill `workflow:bauplan`. Er gilt vollständig; hier steht nur, was für ein
-Review dazukommt.
+Load the skill `workflow:blueprint` first. It applies completely; here is only what a
+review adds.
 
-**Zuerst die Eingangsprüfung** aus dem Bauplan mit `--phase review`. Bei Fehlern
-startet das Team nicht.
+**First the entry check** from the blueprint with `--phase review`. If there are errors,
+the team does not start.
 
-## 1. Rahmen klären
+## 1. Clarify the frame
 
-Stelle aus der `CLAUDE.md` des Projekts (Abschnitt „Team“) und der Anfrage zusammen:
+Put together from the project's `CLAUDE.md` (section "Team") and the request:
 
-- **Art:** Stand-Review (volles Rollenset) oder Konzept-Review. Für die Abnahme eines Pull
-  Requests ist `workflow:team-abnahme` zuständig.
-- **Gegenstand und Stand:** Branch und Commit. Geprüft wird ein fester Stand, am besten in
-  einem eigenen Checkout oder Worktree.
-- **Umfang:** als Liste (Räume, Seiten, Module, Stories, Kapitel). Die Liste ist die
-  Grundlage der Abdeckungstabelle.
-- **Rollenset:** aus dem Abschnitt „Team“, sonst ein Set aus `rollensets/` in diesem
-  Skill-Ordner, ergänzt um die Rollen der Module aus `.claude/workflow.json`. Immer dabei sind `evidence-collector` und `reality-checker`, beim
-  Stand-Review auch `workflow-optimizer`.
-  Kommt das Set aus `rollensets/`, läuft die Eingangsprüfung mit `--rollenset <set>`;
-  ein fehlender Abschnitt „Team“ ist dann nur eine Warnung.
-- **Frühere Reviews:** Pfade der Berichte, damit behobene Funde nicht erneut gemeldet
-  werden.
+- **Kind:** state review (full role set) or concept review. The acceptance of a pull
+  request is the job of `workflow:team-acceptance`.
+- **Subject and state:** branch and commit. A fixed state is checked, ideally in
+  a checkout or worktree of its own.
+- **Scope:** as a list (rooms, pages, modules, stories, chapters). The list is the
+  basis of the coverage table.
+- **Role set:** from the section "Team", otherwise a set from `role-sets/` in this
+  skill folder, plus the roles of the modules from `.claude/workflow.json`. Always included are `evidence-collector` and `reality-checker`, in the
+  state review also `workflow-optimizer`.
+  If the set comes from `role-sets/`, the entry check runs with `--role-set <set>`;
+  a missing section "Team" is then only a warning.
+- **Earlier reviews:** paths of the reports, so that fixed findings are not reported
+  again.
 
-Fehlt etwas davon und lässt es sich nicht aus dem Repo ableiten, frage einmal gebündelt
-nach. Nenne dabei die Zahl der Rollen.
+If something of this is missing and cannot be derived from the repo, ask once, bundled.
+Name the number of roles when you do.
 
-## 2. Ordner und gemeinsamer Auftrag
+## 2. Folder and shared brief
 
-Lege `docs/review/<JJJJ-MM-TT>/` mit `notizen/` und `belege/` an. Schreibe
-`notizen/00-gemeinsamer-auftrag.md` nach `vorlagen/gemeinsamer-auftrag.md`. Der Auftrag
-muss ohne Rückfrage ausführbar sein: genaue Befehle, Pfade und Werkzeuge des Projekts
-gehören hinein.
+Create `docs/review/<YYYY-MM-DD>/` with `notes/` and `evidence/`. Write
+`notes/00-shared-brief.md` after `templates/shared-brief.md`. The brief
+must be executable without asking back: exact commands, paths and tools of the project
+belong in it.
 
-## 3. Gemeinsame Belege zuerst
+## 3. Shared evidence first
 
-Hat das Projekt ein Werkzeug, das den Stand für alle sichtbar macht (Aufnahmen aller
-Räume oder Seiten, Testlauf mit Abdeckung, Auszug der Datenbank, Diff des Pull Requests),
-führe es vor dem Start der Rollen einmal aus und lege das Ergebnis unter
-`belege/gemeinsam/` ab. Beschreibe im Auftrag, was dort liegt und unter welchen
-Bedingungen es entstanden ist. Das spart jeder Rolle dieselbe Arbeit und verhindert, dass
-ein Teil des Umfangs gar nicht aufgenommen wird.
+If the project has a tool that makes the state visible to everyone (recordings of all
+rooms or pages, test run with coverage, extract of the database, diff of the pull request),
+run it once before the roles start and store the result under
+`evidence/shared/`. Describe in the brief what lies there and under which
+conditions it was made. That saves every role the same work and prevents
+part of the scope from not being captured at all.
 
-Führt das Projekt eine Rückverfolgung oder einen Graphen (Skill `workflow:graph`), erzeuge
-beides für den geprüften Stand neu und lege die Rückverfolgung zu den gemeinsamen Belegen.
-Ihre Lücken (Stories ohne Test, als erledigt geführte Stories ohne Fundstelle) sind
-Hinweise für die Rollen, wo genauer zu prüfen ist, noch keine Funde.
+If the project keeps traceability or a graph (skill `workflow:graph`), generate
+both anew for the state under check and put the traceability with the shared evidence.
+Its gaps (stories without a test, stories marked done without a location) are
+hints for the roles where to check more closely, not findings yet.
 
-## 4. Fachrollen starten
+## 4. Start the specialist roles
 
-Starte je Fachrolle einen Unteragenten (`workflow:<rolle>` oder die Rolle aus
-`.claude/agents/` des Projekts), parallel. Jeder bekommt denselben kurzen Startsatz:
-Rollen aus Teil-Plugins heißen `workflow-spiel:<rolle>`, `workflow-ki:<rolle>` usw. (siehe `wer`).
+Start one subagent per specialist role (`workflow:<role>` or the role from
+`.claude/agents/` of the project), in parallel. Each gets the same short opening sentence:
+Roles from sub-plugins are called `workflow-game:<role>`, `workflow-ai:<role>` and so on (see `who`).
 
-> Lies `docs/review/<Datum>/notizen/00-gemeinsamer-auftrag.md` vollständig und prüfe den
-> gesamten Umfang aus deiner Sicht. Schreibe nach `notizen/<rolle>.md`, Belege nach
-> `belege/<rolle>/`. Trage am Ende deine Zeile der Abdeckungstabelle ein.
+> Read `docs/review/<date>/notes/00-shared-brief.md` completely and check the
+> whole scope from your view. Write to `notes/<role>.md`, evidence to
+> `evidence/<role>/`. At the end, fill in your row of the coverage table.
 
-Warte, bis alle fertig sind. Lies die Notizen. Kläre leere Zellen der Abdeckungstabelle:
-entweder die Rolle noch einmal mit dem fehlenden Teil beauftragen oder die Lücke als
-„nicht geprüft“ übernehmen.
+Wait until all are done. Read the notes. Clear up empty cells of the coverage table:
+either brief the role again with the missing part or take over the gap as
+"not checked".
 
-## 5. Belege gegenprüfen
+## 5. Cross-check the evidence
 
-Starte `workflow:evidence-collector` mit dem Auftrag, jeden Fund aller Notizdateien gegen
-Beleg und Quelle zu prüfen, das Ergebnis je Fund (`bestätigt`, `teilweise`,
-`nicht prüfbar`, `falsch`) nach `notizen/belege.md` zu schreiben und fehlende Belege selbst
-aufzunehmen.
+Start `workflow:evidence-collector` with the brief to check every finding of all notes files against
+evidence and source, to write the result per finding (`confirmed`, `partial`,
+`unverifiable`, `wrong`) to `notes/evidence.md` and to capture missing evidence
+itself.
 
-## 6. Zusammenführen
+## 6. Merge
 
-Schreibe `bericht.md` nach `vorlagen/bericht.md`:
+Write `report.md` after `templates/report.md`:
 
-- Doppelungen entfernen, Rollen-IDs in Klammern behalten.
-- Jeden Fund genau einmal zählen. Sammelzeilen ausdrücklich als „nicht gezählt“ markieren.
-- Funde, die nur `teilweise` bestätigt sind, auch so formulieren; `falsch` streichen;
-  `nicht prüfbar` in den Anhang „Nicht geprüft“.
-- Eine Regel für die Priorität gleichartiger Fälle festlegen und in den Bericht schreiben.
-- Jeder Fund verlinkt seinen Beleg (Bild, Datei mit Zeile, Messwert als abgelegte Datei).
-- Alle Pfade relativ zum Review-Ordner.
+- Remove duplicates, keep role IDs in brackets.
+- Count every finding exactly once. Mark summary lines explicitly as "not counted".
+- Word findings that are only `partial` confirmed that way too; drop `wrong`;
+  `unverifiable` goes into the appendix "Not checked".
+- Set a rule for the priority of similar cases and write it into the report.
+- Every finding links its evidence (image, file with line, measured value as a stored file).
+- All paths relative to the review folder.
 
-## 7. Reality-Check
+## 7. Reality check
 
-Starte `workflow:reality-checker` mit dem Auftrag, `bericht.md` gegen Notizen, Belege,
-Quellen und frühere Reviews zu prüfen und nach `notizen/reality-check.md` zu schreiben:
-Gesamturteil, Tabelle der Befunde (Stelle, Problem, Beleg, Korrekturvorschlag), Stichproben
-mit Ergebnis „stimmt“, tote Links.
+Start `workflow:reality-checker` with the brief to check `report.md` against notes, evidence,
+sources and earlier reviews and to write to `notes/reality-check.md`:
+overall verdict, table of findings (spot, problem, evidence, proposed correction), samples
+with the result "correct", dead links.
 
-Arbeite jeden Befund ein oder begründe im Kapitel „Reality-Check“ des Berichts, warum
-nicht. Korrigiere danach die Zählung im Kurzfazit.
+Work in every finding or explain in the chapter "Reality check" of the report why
+not. Then correct the count in the short summary.
 
-## 8. Arbeitspakete
+## 8. Work packages
 
-Schreibe `arbeitspakete.md`:
+Write `work-packages.md`:
 
-- Jeder Fund steht in genau einem Paket; eine Liste am Ende weist das nach.
-- Je Paket: Funde, was zu tun ist, betroffene Dateien, „Fertig, wenn …“, Aufwand.
-- Pakete so schneiden, dass zwei Pakete möglichst nicht dieselben Dateien ändern. Wo das
-  nicht geht, Reihenfolge nennen. Wellen angeben, die parallel laufen können.
-- Was eine Entscheidung des Menschen braucht, als solche kennzeichnen.
+- Every finding is in exactly one package; a list at the end proves it.
+- Per package: findings, what to do, affected files, "Done when …", effort.
+- Cut packages so that two packages change the same files as rarely as possible. Where that
+  does not work, name the order. Give waves that can run in parallel.
+- Mark what needs a decision by the human as such.
 
-## 9. Abschluss
+## 9. Closing
 
-- Mit `git status` prüfen, dass nur der Review-Ordner neu ist.
-- Dem Menschen kurz melden: Zahl der Funde je Priorität, die drei wichtigsten, was nicht
-  geprüft wurde, wo Bericht und Arbeitspakete liegen, welche Prüfwerkzeuge entstanden sind.
+- Check with `git status` that only the review folder is new.
+- Report briefly to the human: number of findings per priority, the three most important, what was not
+  checked, where report and work packages are, which check tools were created.
 
-## Abgrenzung
+## Boundaries
 
-- **Abnahme eines Pull Requests:** eigener Skill `workflow:team-abnahme` (kleines Team,
-  Umfang sind die Akzeptanzkriterien, Ergebnis ist ein Abnahmebericht ohne Arbeitspakete).
-- **Konzept-Review:** dieser Skill. Umfang sind die Abschnitte des Konzepts, Rollen aus dem
-  Set `konzept` in `rollensets/`, Beleg ist die Stelle im Konzept und eine Quelle oder
-  Gegenquelle. Schritt 3 entfällt, Schritt 8 liefert statt Arbeitspaketen die Liste der
-  Änderungen am Konzept.
+- **Acceptance of a pull request:** a skill of its own, `workflow:team-acceptance` (small team,
+  scope is the acceptance criteria, the result is an acceptance report without work packages).
+- **Concept review:** this skill. The scope is the sections of the concept, roles from the
+  set `concept` in `role-sets/`, evidence is the location in the concept and a source or
+  counter-source. Step 3 is dropped, step 8 delivers the list of
+  changes to the concept instead of work packages.
 
-<!-- rueckmeldung:anfang (erzeugt von tools/rueckmeldung.py, nicht von Hand ändern) -->
-## Rückmeldung zum Skill
+<!-- feedback:start (generated by tools/feedback.py, do not edit by hand) -->
+## Feedback on this skill
 
-Weicht `review-team` von dem ab, was hier steht: lies `${CLAUDE_PLUGIN_ROOT}/pruefung/rueckmeldung.md`
-und halte es so fest. Nach außen nur mit Zustimmung des Menschen.
-<!-- rueckmeldung:ende -->
+If `review-team` departs from what is written here: read `${CLAUDE_PLUGIN_ROOT}/evals/feedback.md`
+and record it that way. Outside only with the human's consent.
+<!-- feedback:end -->

@@ -1,0 +1,60 @@
+# Template: checks of the workflow plugin in the project's CI.
+# Copy to .github/workflows/workflow-check.yml. Changes nothing in the code, only reads.
+#
+# - Weakened checks (weaknesses.py from team-acceptance): tests changed afterwards,
+#   new skip markers, changed check configuration, masked CI commands, closing
+#   keywords in the text of the pull request. A hit makes the run fail, unless
+#   the pull request carries the label "weakening-justified" (the human's decision).
+#   "not checked" also makes the run fail; it never means "no weakening".
+# - Reconciliation of the newest handoff (reconcile.py from resume), only as a hint.
+#
+# Set PLUGIN_REF to a fixed commit of the plugin so that the check does not change
+# unnoticed. If the plugin repository is private, the checkout needs a token with
+# read access (secret WORKFLOW_PLUGIN_TOKEN).
+
+name: Workflow check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  PLUGIN_REF: main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: seb-nsu/Claude-Workflow-Plugin
+          ref: ${{ env.PLUGIN_REF }}
+          path: .workflow-plugin
+          token: ${{ secrets.WORKFLOW_PLUGIN_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Weakened checks
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE: origin/${{ github.base_ref }}
+          JUSTIFIED: ${{ contains(github.event.pull_request.labels.*.name, 'weakening-justified') }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          code=0
+          python3 .workflow-plugin/skills/team-acceptance/scripts/weaknesses.py --base "$BASE" --pr-body "$RUNNER_TEMP/pr-body.md" || code=$?
+          if [ "$code" = "1" ] && [ "$JUSTIFIED" = "true" ]; then
+            echo "::warning::Weakenings found, marked as justified by the human."
+            exit 0
+          fi
+          exit "$code"
+      - name: Reconciliation of the handoff (hint)
+        if: hashFiles('docs/handoff/CURRENT.md', 'docs/uebergabe/AKTUELL.md') != ''
+        run: python3 .workflow-plugin/skills/resume/scripts/reconcile.py

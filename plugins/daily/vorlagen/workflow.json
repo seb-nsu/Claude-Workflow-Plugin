@@ -1,9 +1,0 @@
-{
-  "pruefbefehl": "npm test --silent",
-  "vor_commit": "npm test --silent",
-  "vor_commit_sekunden": 600,
-  "notizordner": "docs",
-  "rtk": true,
-  "claude_md_hinweis": true,
-  "pruefer": "immer"
-}

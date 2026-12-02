@@ -1,0 +1,52 @@
+# Template: Dependabot for dependencies and GitHub Actions.
+# Copy to .github/dependabot.yml. Keep only the ecosystems the project has:
+#   npm (package-lock.json), pip (requirements*.txt, pyproject.toml), cargo (Cargo.toml),
+#   gomod (go.mod), nuget (*.csproj), docker (Dockerfile), github-actions (.github/workflows).
+# If a lock file lies in a subfolder, add its path under "directories".
+#
+# Small updates (minor, patch) come bundled in one pull request per ecosystem,
+# large ones individually. Security updates come immediately regardless of the schedule; for that, switch on
+# "Dependabot security updates" in the repository settings.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Europe/Berlin
+    labels: [dependencies]
+    commit-message:
+      prefix: deps
+    groups:
+      npm-small:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directories: ["/"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Europe/Berlin
+    labels: [dependencies]
+    commit-message:
+      prefix: deps
+    groups:
+      pip-small:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "05:00"
+      timezone: Europe/Berlin
+    labels: [dependencies]
+    commit-message:
+      prefix: ci
+    groups:
+      actions-small:
+        update-types: [minor, patch]

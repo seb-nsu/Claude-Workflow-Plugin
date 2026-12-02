@@ -1,21 +1,21 @@
-# Backlog-Check (Plugin)
+# Backlog Check (plugin)
 
-Prüft einen Backlog gegen feste Regeln, bevor Stories in die Umsetzung gehen: fehlende oder
-nicht prüfbare Akzeptanzkriterien, zu große Stories, versteckte Abhängigkeiten, Zyklen,
-mögliche Dubletten und Widersprüche. Jeder Befund nennt Regel und Textstelle. Ohne KI, nur
-Python-Standardbibliothek.
+Checks a backlog against fixed rules before stories go into implementation: missing or
+uncheckable acceptance criteria, stories that are too large, hidden dependencies, cycles,
+possible duplicates and contradictions. Every finding names rule and text passage. Without AI, only
+Python's standard library.
 
 ```
 /plugin marketplace add seb-nsu/Claude-Workflow-Plugin
 /plugin install backlog-check@seb-nsu
 ```
 
-- Voraussetzung: Python 3.11 oder neuer. Aufruf über `scripts/backlog_pruefen.py`, das den
-  Quelltext aus `quelle/src` lädt; nichts muss installiert werden.
-- Der Skill `backlog-check` beschreibt Aufruf und Umgang mit den Befunden.
-- Das Workflow-Plugin ruft dieselbe Kopie in `team-backlog` und `team-abnahme` auf. Ist
-  `workflow` an, braucht es dieses Plugin nicht.
+- Requirement: Python 3.11 or newer. Call via `scripts/check_backlog.py`, which loads the
+  source from `source/src`; nothing has to be installed.
+- The skill `backlog-check` describes the call and how to deal with the findings.
+- The Workflow plugin calls the same copy in `team-backlog` and `team-acceptance`. If
+  `workflow` is on, this plugin is not needed.
 
-Herkunft: `quelle/` ist eine Kopie von Backlog-Check (Version und Commit in
-`quelle/HERKUNFT.json`), geholt mit `tools/werkzeug_holen.py`. Lizenz MIT, siehe
-`quelle/LICENSE`. Regeln und Formate stehen in `quelle/docs/KONZEPT.md`.
+Origin: `source/` is a copy of Backlog-Check (version and commit in
+`source/ORIGIN.json`), fetched with `tools/fetch_tool.py`. Licence MIT, see
+`source/LICENSE`. Rules and formats are in `source/docs/KONZEPT.md` (German, like the source).

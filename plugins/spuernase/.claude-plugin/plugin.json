@@ -1,6 +1,6 @@
 {
   "name": "spuernase",
-  "description": "Web-Recherche ohne API-Schlüssel als MCP-Server: Meta-Suche über Suchmaschinen und Communities, jede URL samt PDF lesen, Suche innerhalb einer Website. Braucht uv.",
+  "description": "Web research without API keys as an MCP server: meta search across search engines and communities, read any URL including PDF, search within a website. Needs uv.",
   "author": {
     "name": "seb-nsu"
   },
@@ -9,9 +9,9 @@
   "license": "MIT",
   "keywords": [
     "web",
-    "recherche",
+    "research",
     "mcp",
-    "suche"
+    "search"
   ],
-  "version": "1.0.0"
+  "version": "2.0.0"
 }

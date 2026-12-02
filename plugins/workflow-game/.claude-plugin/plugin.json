@@ -1,0 +1,14 @@
+{
+  "name": "workflow-game",
+  "description": "Roles of the game workflow (design, balancing, production, Godot) for the Workflow plugin. Needs the plugin workflow.",
+  "author": {
+    "name": "seb-nsu"
+  },
+  "repository": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
+  "license": "MIT",
+  "dependencies": [
+    "workflow"
+  ],
+  "version": "2.0.0"
+}

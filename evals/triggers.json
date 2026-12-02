@@ -1,0 +1,68 @@
+{
+  "_note": "Two to three requests per skill that do not name the skill. Skills with disable-model-invocation (team-development, small-change, team-pilot, game-production, finish-pr) are missing here: the model should never choose them on its own. German requests: triggers.de.json.",
+  "blueprint": [
+    "Which rules apply to all teams in this workflow before one starts?",
+    "What counts as evidence here, and which kinds of findings are there?"
+  ],
+  "graph": [
+    "Show me which tests belong to which acceptance criteria.",
+    "Generate an overview of which modules call which functions and which stories depend on them."
+  ],
+  "retro": [
+    "The work package is merged. Update the docs and collect what we learn from it.",
+    "The release is through. Evaluate which roles contributed something and suggest changes to the CLAUDE.md."
+  ],
+  "setup-project": [
+    "Set up this repository for working with teams of roles.",
+    "I want to start with the workflow here. What needs to be set up once?"
+  ],
+  "review-team": [
+    "We are at a milestone. Check the whole project state from several angles and write a report with work packages.",
+    "Have a team look through the current state without changing anything."
+  ],
+  "game-balancing": [
+    "The economy in my game is too easy. Calculate the values and suggest adjustments.",
+    "Check whether the costs of the buildings in the game match the income."
+  ],
+  "game-design": [
+    "I have a game idea about a lighthouse keeper. Turn it into a design document with rules.",
+    "For my building game I need a new trading system with rule IDs."
+  ],
+  "team-acceptance": [
+    "The pull request for the sign-in package is finished. Check independently whether every criterion is backed by evidence before I merge.",
+    "Before this gets merged: accept the PR against the acceptance criteria."
+  ],
+  "team-backlog": [
+    "The concept is done. Turn it into stories with acceptance criteria and cut the first release.",
+    "Break the concept down into work packages and kickoff briefs."
+  ],
+  "team-discovery": [
+    "Is an app for swapping children's clothes worth it? Clarify market, competition and price.",
+    "Before we write a concept: is there a market for this idea at all?"
+  ],
+  "team-concept": [
+    "The discovery for the club management says go ahead. Now work out the concept.",
+    "For the larger extension to multi-tenancy I need a concept document backed by evidence."
+  ],
+  "handoff": [
+    "I am stopping for today. Record the state so that I can carry on tomorrow.",
+    "Write down where we stand right now before I close the session."
+  ],
+  "resume": [
+    "Where did we leave off?",
+    "I am back from the break. What did we last work on, and what is next?"
+  ],
+  "who": [
+    "Whom do I take to set a price for the app?",
+    "Which roles and teams are there here at all?"
+  ],
+  "debugging": [
+    "The export sometimes aborts with a timeout error, I do not know why. Find the cause.",
+    "Since yesterday the calculation for February delivers wrong totals. What is going on?",
+    "A test fails only in CI, locally it is green."
+  ],
+  "session-audit": [
+    "Yesterday the wrong skill started in the session. Find out why, and back it with evidence.",
+    "Why did the acceptance in my last run not start any roles? Look at the transcript."
+  ]
+}

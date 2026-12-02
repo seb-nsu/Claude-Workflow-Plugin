@@ -1,0 +1,28 @@
+{
+  "target_customer": "Self-employed tradespeople with one to five employees who still write quotes and invoices in Word",
+  "currency": "Euro",
+  "income_unit": "Euro profit per month",
+  "segments": [
+    { "name": "One-person business", "share": 0.5, "income": [2500, 4500], "age": [28, 60] },
+    { "name": "Small business with office", "share": 0.3, "income": [4000, 8000], "age": [35, 64] },
+    { "name": "Took over from father", "share": 0.2, "income": [3000, 6000], "age": [26, 40] }
+  ],
+  "behaviour": [
+    { "name": "Does everything in the evening", "share": 0.35, "how": "writes invoices after work and wants to be done fast" },
+    { "name": "Asks the tax adviser", "share": 0.25, "how": "only buys what the tax adviser knows" },
+    { "name": "Likes to try things", "share": 0.2, "how": "tests new apps, but cancels quickly" },
+    { "name": "Sticks with what works", "share": 0.2, "how": "only switches when the old way stops working" }
+  ],
+  "objections": [
+    "Yet another subscription that comes off every month",
+    "My data should not sit somewhere in a cloud",
+    "Setting it up costs me a weekend",
+    "My tax adviser does not know it",
+    "Word is really enough"
+  ],
+  "daily_life": [
+    "is on the building site from seven",
+    "has two children and few free evenings",
+    "does the bookkeeping together with their partner"
+  ]
+}

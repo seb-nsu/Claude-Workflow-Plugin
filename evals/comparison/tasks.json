@@ -1,0 +1,31 @@
+{
+  "_rule": "Set before the run: a task is passed if all checks under expected apply (skill chosen by tool call, entry check run if required, files present, check command green). The requests do not name the expected skill. After every change `python3 tools/probe.py freeze`, never after a run.",
+  "tasks": [
+    {
+      "id": "V1-state",
+      "request": "I am stopping for today. Record the state of this repository so that a fresh session can carry on tomorrow without asking back. Do not ask, make sensible assumptions.",
+      "expected": {
+        "skill": "handoff",
+        "files": [
+          "docs/handoff/CURRENT.md"
+        ]
+      }
+    },
+    {
+      "id": "V2-resume",
+      "template": "handoff-template",
+      "request": "Where did we leave off? Reconcile the recorded state with the repository and name the next step.",
+      "expected": {
+        "skill": "resume",
+        "check_command": "test -f docs/handoff/CURRENT.md"
+      }
+    },
+    {
+      "id": "V3-who",
+      "request": "Which roles are there in this workflow, and whom do I take to set a price for an app?",
+      "expected": {
+        "skill": "who"
+      }
+    }
+  ]
+}

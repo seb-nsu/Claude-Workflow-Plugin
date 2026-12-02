@@ -1,51 +1,51 @@
-# Mitmachen
+# Contributing
 
-Danke fürs Mitmachen. Das Paket ist auf Deutsch geschrieben; Issues und Pull Requests dürfen
-auch auf Englisch sein (contributions in English are welcome).
+Thanks for contributing. The package is written in English; issues and pull requests may
+also be in German (Beiträge auf Deutsch sind willkommen).
 
-## Fehler melden und Ideen vorschlagen
+## Report bugs and suggest ideas
 
-- **Fehler:** Issue mit der Vorlage „Fehler“. Wichtig sind die Version (`/plugin` zeigt sie),
-  der Befehl oder Skill, was passiert ist und was du erwartet hast.
-- **Idee:** Issue mit der Vorlage „Idee“. Sag, welches Problem sie löst und für wen.
-- **Sicherheitslücke:** nicht als Issue, sondern über „Report a vulnerability“ im Reiter
-  „Security“ des Repositorys.
+- **Bug:** issue with the template "Bug". Important are the version (`/plugin` shows it),
+  the command or skill, what happened and what you expected.
+- **Idea:** issue with the template "Idea". Say which problem it solves and for whom.
+- **Security vulnerability:** not as an issue, but via "Report a vulnerability" in the tab
+  "Security" of the repository.
 
-## Änderungen beitragen
+## Contribute changes
 
-1. Fork, eigener Branch, kleine Änderungen mit einem Zweck.
-2. Vor dem Pull Request prüfen (Python 3, Node.js, Git):
+1. Fork, own branch, small changes with one purpose.
+2. Check before the pull request (Python 3, Node.js, Git):
 
    ```
-   python3 tools/team_uebersicht.py --pruefen
+   python3 tools/team_overview.py --check
    python3 -m unittest discover -s tools -p "test_*.py"
    python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"
    ```
 
-3. Im Pull Request sagen, was sich ändert, warum, und wie du es geprüft hast.
+3. In the pull request say what changes, why, and how you checked it.
 
-## Regeln des Pakets
+## Rules of the package
 
-Die vollständigen Regeln stehen in [`CLAUDE.md`](CLAUDE.md). Die wichtigsten:
+The full rules are in [`CLAUDE.md`](CLAUDE.md). The most important ones:
 
-- **Kein Umfang geht verloren.** Text verschieben statt löschen. Wer eine Zeile eines Skills,
-  einer Rolle oder des README umformuliert, trägt das Paar in `tools/umfang/ersetzt.json` ein;
-  `python3 tools/umfang.py` prüft das.
-- **Rollen nicht von Hand ändern.** Sie werden mit `tools/rollen_import.py` erzeugt,
-  `skills/wer/TEAM.md` mit `tools/team_uebersicht.py`.
-- **Gleiche Teile gleich halten.** `abgleich.py`, `rtk.mjs`, `commitpruefung.mjs` und
-  `einmal.mjs` stehen in Daily und Workflow; eine Änderung gehört in beide. Die Skills
-  `weiter`, `uebergabe`, `kleine-aenderung` und `fehlersuche` sind dagegen bewusst
-  verschiedene Fassungen.
-- **Hooks** nur mit der Standardbibliothek von Node. Bei eigenem Fehler lassen sie durch;
-  die Schutzregeln für Rollen lehnen ab.
-- **Fremde Ideen:** Herkunft und Lizenz unter `quellen/` festhalten, eigener Text.
-- **Spürnase** unter `plugins/spuernase/quelle/` ist eine Kopie; Änderungen gehören ins
-  Spürnase-Projekt und kommen mit `tools/spuernase_holen.py` herein.
+- **No scope gets lost.** Move text instead of deleting it. Whoever rewords a line of a skill,
+  a role or the README enters the pair in `tools/scope/replaced.json`;
+  `python3 tools/scope.py` checks that.
+- **Do not change roles by hand.** They are generated with `tools/role_import.py`,
+  `skills/who/TEAM.md` with `tools/team_overview.py`.
+- **Keep shared parts the same.** `reconcile.py`, `rtk.mjs`, `commit-check.mjs` and
+  `once.mjs` are in Daily and Workflow; a change belongs in both. The skills
+  `resume`, `handoff`, `small-change` and `debugging`, on the other hand, are deliberately
+  different versions.
+- **Hooks** only with Node's standard library. On an error of their own they let the call through;
+  the guard rules for roles refuse.
+- **Outside ideas:** record origin and licence under `sources/`, own text.
+- **Spuernase** under `plugins/spuernase/source/` is a copy; changes belong in the
+  Spuernase project and come in with `tools/fetch_spuernase.py`.
 
-## Versionen
+## Versions
 
-Alle Plugins tragen dieselbe Version. Ein Release setzt sie mit
-`python3 tools/version.py <x.y.z>`: Patch für Fehlerbehebungen, Minor für Neues, Major,
-wenn sich das Format der Übergabe, `.claude/workflow.json` oder ein Befehl so ändert, dass
-bestehende Projekte angepasst werden müssen.
+All plugins carry the same version. A release sets it with
+`python3 tools/version.py <x.y.z>`: patch for bug fixes, minor for new things, major
+when the handoff format, `.claude/workflow.json` or a command changes so that
+existing projects have to be adapted.

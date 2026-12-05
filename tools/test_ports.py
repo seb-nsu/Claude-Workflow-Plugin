@@ -231,5 +231,20 @@ class Adapter(unittest.TestCase):
         self.assertIsNotNone(self.denied(self.hook("cursor", "pre-commit.mjs", shell, base=ports.DAILY)))
 
 
+class RepoAgentsFile(unittest.TestCase):
+    """AGENTS.md of this repository points to CLAUDE.md and repeats its check command word for word."""
+
+    def test_points_to_claude_md(self) -> None:
+        self.assertIn("(CLAUDE.md)", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_check_command_matches_claude_md(self) -> None:
+        claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        found = [line for line in claude.splitlines() if line.startswith("- Check: `")]
+        self.assertEqual(len(found), 1, "CLAUDE.md needs exactly one line '- Check: `...`'")
+        command = found[0].removeprefix("- Check: `").removesuffix("`")
+        self.assertIn("\n" + command + "\n", agents, "copy the check command from CLAUDE.md into AGENTS.md")
+
+
 if __name__ == "__main__":
     unittest.main()

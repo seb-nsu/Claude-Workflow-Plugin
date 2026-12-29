@@ -7,5 +7,6 @@
   "claude_md_hint": true,
   "check_rules_guard": true,
   "repeated_error_hint": true,
+  "bypass_hint": true,
   "checker": "always"
 }

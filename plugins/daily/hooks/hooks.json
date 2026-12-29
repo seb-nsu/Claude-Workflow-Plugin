@@ -24,6 +24,11 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/pre-commit.mjs\"",
             "timeout": 1200
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/bypassed-checks.mjs\"",
+            "timeout": 10
           }
         ]
       },

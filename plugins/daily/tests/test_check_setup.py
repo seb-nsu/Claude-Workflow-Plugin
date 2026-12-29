@@ -71,7 +71,7 @@ class Setup(unittest.TestCase):
         code, text = self.check()
         self.assertEqual(code, 0, text)
         self.assertIn(f"{NAME} 1.0.0 matches the catalogue", text)
-        for script in ("check-rules", "repeated-error", "pre-commit", "rtk", "claude-md"):
+        for script in ("check-rules", "repeated-error", "bypassed-checks", "pre-commit", "rtk", "claude-md"):
             self.assertIn(f"✓ {script}.mjs", text)
 
     def test_hooks_off_twice_or_plugin_off(self) -> None:

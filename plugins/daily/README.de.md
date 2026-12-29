@@ -23,6 +23,7 @@ trotzdem nur einmal je Befehl.
 | `claude-md.mjs` | Hook beim Start | jede Sitzung | meldet fehlende, falsch geschriebene (`Claude.md`) oder sehr lange CLAUDE.md (über 10.000 Zeichen); sonst still |
 | `pre-commit.mjs` | Hook vor Bash und PowerShell | `git commit` | führt `pre_commit` aus und verhindert den Commit, wenn er rot ist |
 | `check-rules.mjs` | Hook vor Edit, Write, Bash und PowerShell | Änderung an Prüfregeln | stoppt Änderungen an bestehenden Regeln von ESLint, Ruff und mypy; neu anlegen bleibt erlaubt |
+| `bypassed-checks.mjs` | Hook vor Bash und PowerShell | `git commit` | meldet neue Stellen, die eine Prüfung umgehen (`noqa`, `ts-ignore`, übersprungene oder gelöschte Tests, gesenkte Abdeckungsgrenze); sperrt nichts, Claude nennt je Stelle einen Grund |
 | `repeated-error.mjs` | Hook nach Bash und PowerShell | fehlgeschlagener Befehl | schlägt beim dritten gleichen Fehler einmal `daily:debugging` vor, ohne Modellaufruf |
 | `rtk.mjs` | Hook vor Bash | jeder Befehl | schreibt Befehle über [rtk](https://github.com/rtk-ai/rtk) um; ohne rtk geschieht nichts |
 
@@ -72,7 +73,7 @@ erlauben; sonst fragt Claude Code wie gewohnt.
 ### Globale Grundregeln
 
 `templates/global-CLAUDE.de.md` nach `~/.claude/CLAUDE.md` kopieren und anpassen. Sie wird in
-jeder Sitzung geladen und kostet etwa 250 Tokens.
+jeder Sitzung geladen und kostet etwa 300 Tokens.
 
 In Codex und Cursor: Daily steht in beiden Katalogen des Pakets (`.agents/plugins/marketplace.json`,
 `.cursor-plugin/marketplace.json`). Seine Skills und der Prüfbefehl vor dem Commit wirken dort; der Hook
@@ -94,6 +95,7 @@ Alle in `.claude/workflow.json` des Projekts, alle optional (Vorlage: `templates
 | `claude_md_hint` | `false` schaltet den Hinweis beim Start ab | an |
 | `check_rules_guard` | `false` schaltet den Schutz der Prüfregeln ab; setzt nur der Mensch | an |
 | `repeated_error_hint` | `false` schaltet den Hinweis beim dritten gleichen Fehler ab | an |
+| `bypass_hint` | `false` schaltet die Meldung umgangener Prüfungen vor dem Commit ab | an |
 | `required_keys` | Liste von Umgebungsvariablen, die das Projekt braucht, zum Beispiel `["MEINE_API_KEY"]`; nur Namen, nie Werte; liest `check_setup.py` | keine |
 | `checker` | `always` oder `never`: ob `small-change` die frische Prüfung startet | fragen |
 
@@ -109,6 +111,28 @@ Dateien und nicht auf ein Skript, das die Datei schreibt. Versucht Claude, den S
 Schreibwerkzeug abzuschalten, wird auch das gestoppt.
 
 Mit dem Workflow-Plugin zusammen: Es sperrt `setup.cfg` für seine Rollen selbst, dort hält sich der Hook zurück.
+
+### Meldung umgangener Prüfungen
+
+Vor einem `git commit` durchsucht der Hook die Zeilen, die der Commit hinzufügt oder entfernt:
+
+| Art | Erkannt |
+| --- | --- |
+| Prüfung stummgeschaltet | `noqa`, `type: ignore`, `pyright: ignore`, `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `pragma: no cover`, `istanbul ignore`, `c8 ignore` |
+| Test übersprungen | `skip`, `skipif`, `xfail`, `skipTest`, `it.skip`, `test.todo`, `xit`, `t.Skip`, `#[ignore]`, `@Disabled`; auch `.only`, das alle anderen überspringt |
+| Test gelöscht | ein Test fehlt in der Datei, oder die ganze Testdatei ist weg |
+| Abdeckungsgrenze gesenkt oder entfernt | `fail_under`, `--cov-fail-under`, Grenzen von Jest, Vitest, nyc und c8, `target` in `codecov.yml` |
+
+Der Commit läuft durch. Claude bekommt Datei, Zeile und Art und muss je Stelle einen Grund nennen;
+du siehst eine Zeile mit der Anzahl und der ersten Stelle. Nur neue Stellen zählen: Verschobene Zeilen,
+eine geänderte Zeile mit gleicher Markierung, umbenannte Tests und Merges werden nicht gemeldet.
+
+Gemessen unter Linux, je `git commit`: etwa 0,1 bis 0,2 Sekunden bei einer kleinen Änderung, 0,3 bis 0,6
+Sekunden bei 50.000 geänderten Zeilen. Jeder andere Befehl kostet unter 0,05 Sekunden, fast alles davon der Start von Node.
+
+Grenzen: Muster, kein Parser, also sind falsche Treffer und Lücken möglich. Der Hook läuft vor dem Befehl: Er
+berücksichtigt `git add`, `git rm` und `git commit -a` im selben Befehl, aber nicht Dateien, die ein anderer
+Teil desselben Befehls ändert (`rm`, ein Formatierer). Abgeschwächte Zusicherungen erkennt er nicht.
 
 ### Knappe Prüfausgabe
 
@@ -137,6 +161,6 @@ Im Paket aus dem Wurzelordner: `python3 -m unittest discover -s plugins/daily/te
 Herkunft: `resume`, `handoff`, `small-change`, `reconcile.py` und `pre-commit.mjs`
 stammen aus dem Workflow-Plugin und sind gekürzt. `debugging` folgt den Ideen von
 diagnosing-bugs (Matt Pocock) und systematic-debugging (superpowers, Jesse Vincent), beide
-MIT, eigener Text; Lizenzen unter `sources/`. Die Ideen zu `check-rules.mjs`, `repeated-error.mjs` und
+MIT, eigener Text; Lizenzen unter `sources/`. Die Ideen zu `check-rules.mjs`, `repeated-error.mjs`, `bypassed-checks.mjs` und
 `check_setup.py` stehen mit Commit und Lizenz in `sources/other-sources.md` des Pakets. Der rtk-Hook nutzt das Protokoll von
 `rtk rewrite`, keinen Code aus rtk.

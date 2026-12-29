@@ -1,7 +1,7 @@
 # Daily plugin
 
 Lean Claude Code plugin for every session: skills `resume`, `handoff`,
-`small-change`, `debugging`, one review role and five hooks. Counterpart to the
+`small-change`, `debugging`, one review role and six hooks. Counterpart to the
 Workflow plugin (teams and roles) in the same package, which is only enabled for team runs and
 depends on Daily.
 
@@ -16,6 +16,7 @@ depends on Daily.
 - `skills/<name>/SKILL.md`: skills; `resume/scripts/reconcile.py` is the same as in the Workflow plugin
 - `agents/checker.md`: the only role, read-only
 - `hooks/`: `claude-md.mjs` (SessionStart), `pre-commit.mjs` and `rtk.mjs` (PreToolUse Bash),
+  `bypassed-checks.mjs` (PreToolUse Bash; reports only, stops nothing), `bash.mjs` (reads Bash commands),
   `check-rules.mjs` (PreToolUse Write, Edit, Bash; `powershell.mjs` reads PowerShell commands), `repeated-error.mjs`
   (PostToolUseFailure Bash), shared helpers in `common.mjs`;
   `rtk.mjs`, `commit-check.mjs`, `once.mjs`, `legacy.mjs` and `legacy-de.json` are the same as in the Workflow plugin

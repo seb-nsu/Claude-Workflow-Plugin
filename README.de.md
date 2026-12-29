@@ -348,6 +348,8 @@ die sagt, wie die Skills Skills und Rollen benennen.
   Commit, Nachprüfung einer Rolle). Nicht übernommen: `rtk.mjs` (Codex nimmt einen umgeschriebenen
   Befehl nur zusammen mit einer Freigabe an, die an den Freigaben in Codex vorbeiginge; Cursor hat
   keinen Weg dafür) und in Cursor der Hinweis auf `CLAUDE.md`. Der Adapter gibt nie eine Freigabe weiter.
+- Aus Daily wird `repeated-error.mjs` nicht übernommen (der Adapter übersetzt das Ereignis für
+  fehlgeschlagene Befehle nicht), und `check-rules.mjs` schützt nur eigene Dateien wie `ruff.toml`.
 - Codex ändert Dateien als ein Patch: der Adapter prüft jede Datei darin; einen Patch, den er nicht
   lesen kann, lehnt er für eine Rolle ab.
 - Die Rolle: Claude Code nennt sie in jedem Aufruf einer Rolle. Codex und Cursor nennen sie beim

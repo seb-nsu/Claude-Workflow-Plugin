@@ -20,6 +20,8 @@ only once per command.
 | `daily:checker` | role | from `small-change` | reads case, test, diff and callers; changes nothing |
 | `claude-md.mjs` | hook at start | every session | reports a missing, misspelled (`Claude.md`) or very long CLAUDE.md (over 10,000 characters); otherwise silent |
 | `pre-commit.mjs` | hook before Bash | `git commit` | runs `pre_commit` and prevents the commit if it is red |
+| `check-rules.mjs` | hook before Edit, Write and Bash | change to check rules | stops changes to existing rules of ESLint, Ruff and mypy; creating new ones stays allowed |
+| `repeated-error.mjs` | hook after Bash | failed command | suggests `daily:debugging` once when the same error comes for the third time, without a model call |
 | `rtk.mjs` | hook before Bash | every command | rewrites commands via [rtk](https://github.com/rtk-ai/rtk); without rtk nothing happens |
 
 ## Installation
@@ -38,6 +40,18 @@ For one project only instead of globally: in the project's `.claude/settings.jso
 ```
 
 Requirements: Node.js (for the hooks) and Python 3 (for `resume`).
+
+### Check the setup
+
+In the project's folder, with the path to a clone of this repository:
+
+```
+python3 <clone>/plugins/daily/scripts/check_setup.py
+```
+
+Shows whether the hooks are wired, whether the plugins match the catalogue and whether the required
+keys are there (only whether, never the value). It changes nothing. With `--repair` the script offers
+updates and asks before each one.
 
 ### rtk (optional, recommended)
 
@@ -58,7 +72,8 @@ every session and costs about 250 tokens.
 
 In Codex and Cursor: Daily is in both catalogues of the package (`.agents/plugins/marketplace.json`,
 `.cursor-plugin/marketplace.json`). Its skills and the check command before the commit work there; the
-hook runs through `hooks/adapter.mjs`. Not carried over: rtk, and in Cursor the hint for `CLAUDE.md`.
+hook runs through `hooks/adapter.mjs`. The guard of the check rules only covers files of their own there (`ruff.toml`),
+not parts of a mixed file (`pyproject.toml`). Not carried over: rtk, the hint about repeated errors, and in Cursor the hint for `CLAUDE.md`.
 Details in the README of the package, "In other agent programs".
 
 ## Settings
@@ -73,9 +88,22 @@ All in the project's `.claude/workflow.json`, all optional (template: `templates
 | `notes_dir` | folder for `handoff/` | `docs` |
 | `rtk` | `false` turns the rtk hook off in the project | on if rtk is installed |
 | `claude_md_hint` | `false` turns the hint at start off | on |
+| `check_rules_guard` | `false` turns the guard of the check rules off; only the human sets it | on |
+| `repeated_error_hint` | `false` turns the hint at the third same error off | on |
+| `required_keys` | list of environment variables the project needs, for example `["MY_API_KEY"]`; only names, never values; read by `check_setup.py` | none |
 | `checker` | `always` or `never`: whether `small-change` starts the fresh check | ask |
 
 The template sets `checker` to `always`; whoever prefers to be asked deletes the line.
+
+### Guard of the check rules
+
+Every change to an existing `eslint.config.*`, `.eslintrc*`, `.eslintignore`, `ruff.toml` and
+`mypy.ini` is stopped. In `pyproject.toml`, `setup.cfg` and `package.json` only the part for these
+tools is locked. In the shell the hook recognises the usual routes (`>`, `tee`, `sed -i`, `perl -i`,
+`cp`, `mv`, `rm`, `truncate`) to the files of their own, not to mixed files and not a script that
+writes the file. If Claude tries to turn the guard off with a write tool, that is stopped too.
+
+Together with the Workflow plugin: it locks `setup.cfg` for its roles itself, there the hook holds back.
 
 ### Short check output
 
@@ -104,7 +132,8 @@ In the package from the root folder: `python3 -m unittest discover -s plugins/da
 Origin: `resume`, `handoff`, `small-change`, `reconcile.py` and `pre-commit.mjs`
 come from the Workflow plugin and are shortened. `debugging` follows the ideas of
 diagnosing-bugs (Matt Pocock) and systematic-debugging (superpowers, Jesse Vincent), both
-MIT, own text; licences under `sources/`. The rtk hook uses the protocol of
+MIT, own text; licences under `sources/`. The ideas for `check-rules.mjs`, `repeated-error.mjs` and
+`check_setup.py` are listed with commit and licence in `sources/other-sources.md` of the package. The rtk hook uses the protocol of
 `rtk rewrite`, no code from rtk.
 
 German names of version 1.x (`/daily:weiter`, `pruefbefehl`, `docs/uebergabe/`) are still read. German: [README.de.md](README.de.md).

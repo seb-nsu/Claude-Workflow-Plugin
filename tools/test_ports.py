@@ -230,6 +230,20 @@ class Adapter(unittest.TestCase):
         shell = {"hook_event_name": "beforeShellExecution", "command": "git commit -m x", "cwd": str(self.project)}
         self.assertIsNotNone(self.denied(self.hook("cursor", "pre-commit.mjs", shell, base=ports.DAILY)))
 
+    def test_daily_guard_of_the_check_rules(self) -> None:
+        (self.project / "ruff.toml").write_text("line-length = 80\n", encoding="utf-8")
+        cwd = str(self.project)
+        for program, data in (
+            ("codex", {"hook_event_name": "PreToolUse", "tool_name": "apply_patch", "tool_input": {
+                "command": "*** Begin Patch\n*** Update File: a.py\n*** Update File: ruff.toml\n*** End Patch"}}),
+            ("cursor", {"hook_event_name": "preToolUse", "tool_name": "Delete",
+                        "tool_input": {"file_path": str(self.project / "ruff.toml")}}),
+            ("cursor", {"hook_event_name": "beforeShellExecution", "command": "rm ruff.toml"}),
+        ):
+            with self.subTest(program=program, event=data["hook_event_name"]):
+                self.assertIn("ruff.toml", self.denied(self.hook(program, "check-rules.mjs", {**data, "cwd": cwd},
+                                                                 base=ports.DAILY)))
+
 
 class RepoAgentsFile(unittest.TestCase):
     """AGENTS.md of this repository points to CLAUDE.md and repeats its check command word for word."""

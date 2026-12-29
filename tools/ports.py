@@ -49,12 +49,16 @@ NOT_PORTED = {
                           "would go past the approvals the human set in Codex.",
     ("cursor", "rtk.mjs"): "Cursor has no channel for a rewritten shell command that keeps its own approval.",
     ("cursor", "claude-md.mjs"): "Cursor reads AGENTS.md itself; the hint for CLAUDE.md is not needed.",
+    ("codex", "repeated-error.mjs"): "adapter.mjs does not translate the event for failed commands.",
+    ("cursor", "repeated-error.mjs"): "adapter.mjs does not translate the event for failed commands.",
 }
 
 # How the events and matchers of Claude Code are called in the other programs.
-CODEX_MATCHER = {"Write|Edit|NotebookEdit": "apply_patch|Edit|Write", "Bash": "Bash"}
+CODEX_MATCHER = {"Write|Edit|NotebookEdit": "apply_patch|Edit|Write", "Write|Edit|MultiEdit": "apply_patch|Edit|Write",
+                 "Bash": "Bash"}
 CURSOR_EVENT = {
     ("PreToolUse", "Write|Edit|NotebookEdit"): ("preToolUse", "Write|Delete"),
+    ("PreToolUse", "Write|Edit|MultiEdit"): ("preToolUse", "Write|Delete"),
     ("PreToolUse", "Bash"): ("beforeShellExecution", None),
     ("SubagentStart", None): ("subagentStart", None),
     ("SubagentStop", None): ("subagentStop", None),

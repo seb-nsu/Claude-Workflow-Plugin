@@ -4,6 +4,18 @@ What reaches the users with a new version. All plugins of the package carry the 
 patch for bug fixes, minor for new things, major when existing projects have to be adapted
 (details: [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 2.2.0
+
+### New
+
+- **Daily stops changes to existing check rules** of ESLint, Ruff and mypy, so that a red run does not
+  turn green because the rule disappears. Turn off with `"check_rules_guard": false`; only the human does that.
+- **Daily suggests `daily:debugging`** once when the same error comes for the third time, without a
+  model call. Turn off with `"repeated_error_hint": false`.
+- **Setup check:** `plugins/daily/scripts/check_setup.py` shows whether hooks, plugins and required
+  keys (`required_keys`) are in place, and repairs only after a question.
+- `small-change` is only done once the check command has run in the same answer.
+
 ## 2.1.0
 
 ### New

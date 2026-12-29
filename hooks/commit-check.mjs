@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 import { once } from "./once.mjs";
 
 // "git", optionally with -C <path> or -c <key=value>, then the subcommand.
-export const GIT = String.raw`\bgit(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+))*\s+`;
+export const GIT = String.raw`\bgit(?:\.exe)?(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+))*\s+`;
 export const COMMIT = new RegExp(GIT + String.raw`commit\b`);
 
 export function preCommitReason(input, root, config) {

@@ -55,11 +55,12 @@ NOT_PORTED = {
 
 # How the events and matchers of Claude Code are called in the other programs.
 CODEX_MATCHER = {"Write|Edit|NotebookEdit": "apply_patch|Edit|Write", "Write|Edit|MultiEdit": "apply_patch|Edit|Write",
-                 "Bash": "Bash"}
+                 "Bash": "Bash", "Bash|PowerShell": "Bash"}
 CURSOR_EVENT = {
     ("PreToolUse", "Write|Edit|NotebookEdit"): ("preToolUse", "Write|Delete"),
     ("PreToolUse", "Write|Edit|MultiEdit"): ("preToolUse", "Write|Delete"),
     ("PreToolUse", "Bash"): ("beforeShellExecution", None),
+    ("PreToolUse", "Bash|PowerShell"): ("beforeShellExecution", None),
     ("SubagentStart", None): ("subagentStart", None),
     ("SubagentStop", None): ("subagentStop", None),
     ("SessionStart", None): ("sessionStart", None),

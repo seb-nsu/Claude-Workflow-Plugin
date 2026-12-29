@@ -1,4 +1,4 @@
-// PreToolUse hook for Edit, Write, MultiEdit and Bash: Claude does not change existing check
+// PreToolUse hook for Edit, Write, MultiEdit, Bash and PowerShell: Claude does not change existing check
 // rules of ESLint, Ruff and mypy. Otherwise a red run turns green because the rule disappears
 // instead of the error.
 //
@@ -7,7 +7,7 @@
 // - Mixed files (pyproject.toml, setup.cfg, package.json): denied only if the part for ESLint,
 //   Ruff or mypy changes. Dependencies and version stay free.
 // - Bash: only the usual routes (>, tee, sed -i, perl -i, cp, mv, rm, truncate) to own files.
-//   No complete protection, for example not against a script that writes the file.
+//   PowerShell: the same with its cmdlets (powershell.mjs). No complete protection, for example not against a script that writes the file.
 //
 // Turn off per project: "check_rules_guard": false in .claude/workflow.json. The human does
 // that; if Claude sets the key with a write tool, the hook denies that too.
@@ -24,6 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { deny, findRoot, passThrough, readConfig, readInput, warn } from "./common.mjs";
 import { fromLegacy } from "./legacy.mjs";
+import { powerShellTargets } from "./powershell.mjs";
 
 const OWN = [
   /^\.eslintrc(\.[\w-]+)*$/, /^eslint\.config(\.[\w-]+)*\.[cm]?[jt]s$/, /^\.eslintignore$/,
@@ -162,6 +163,11 @@ function targets(words) {
   return found;
 }
 
+function checkPowerShell(command, cwd) {
+  const target = powerShellTargets(command).find(({ file, folders }) => isOwn(file) && exists(path.resolve(cwd, ...folders, file)));
+  return target ? reason(path.basename(target.file)) : null;
+}
+
 function checkCommand(command, cwd) {
   let folder = cwd;
   for (const words of split(command)) {
@@ -179,7 +185,8 @@ try {
   const root = findRoot(cwd);
   if (readConfig(root).check_rules_guard === false) passThrough();
   const command = input.tool_input.command;
-  const result = typeof command === "string" ? checkCommand(command, cwd) : checkWrite(input, cwd, root);
+  const checkShell = input.tool_name === "PowerShell" ? checkPowerShell : checkCommand;
+  const result = typeof command === "string" ? checkShell(command, cwd) : checkWrite(input, cwd, root);
   if (result) deny(result);
   passThrough();
 } catch (error) {

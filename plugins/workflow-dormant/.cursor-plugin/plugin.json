@@ -1,7 +1,7 @@
 {
   "name": "workflow-dormant",
   "description": "Reserve of the Workflow plugin: roles that are dormant according to metrics. Install only when needed. Needs the plugin workflow.",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "author": {
     "name": "seb-nsu"
   },

@@ -18,8 +18,9 @@ import path from "node:path";
 
 export const CLOSING = /\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+((?:[\w.-]+\/[\w.-]+)?#\d+|https:\/\/github\.com\/\S+\/issues\/\d+)/i;
 
-// Splits a command line into words, with single and double quotes.
-export function words(command) {
+// Splits a command line into words, with single and double quotes. In PowerShell the escape
+// character is "`", and "\\" belongs to the path.
+export function words(command, escape = "\\") {
   const result = [];
   let current = "";
   let quote = null;
@@ -28,7 +29,7 @@ export function words(command) {
     const z = command[i];
     if (quote) {
       if (z === quote) quote = null;
-      else if (z === "\\" && quote === '"' && i + 1 < command.length) current += command[++i];
+      else if (z === escape && quote === '"' && i + 1 < command.length) current += command[++i];
       else current += z;
     } else if (z === "'" || z === '"') {
       quote = z;
@@ -37,7 +38,7 @@ export function words(command) {
       if (started || current) result.push(current);
       current = "";
       started = false;
-    } else if (z === "\\" && i + 1 < command.length) {
+    } else if (z === escape && i + 1 < command.length) {
       current += command[++i];
       started = true;
     } else {
@@ -136,9 +137,9 @@ function ghApi(w, cwd) {
   return keyword(read.text, `The body file ${fields.body.slice(1)}`);
 }
 
-export function checkPr(command, cwd) {
+export function checkPr(command, cwd, powerShell = false) {
   for (const part of commands(command)) {
-    const w = words(part.trim());
+    const w = words(part.trim(), powerShell ? "`" : "\\");
     const start = w.indexOf("gh");
     if (start < 0) continue;
     const rest = w.slice(start);

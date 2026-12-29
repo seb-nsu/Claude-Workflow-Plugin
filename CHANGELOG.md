@@ -4,6 +4,13 @@ What reaches the users with a new version. All plugins of the package carry the 
 patch for bug fixes, minor for new things, major when existing projects have to be adapted
 (details: [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 2.2.1
+
+- **Windows:** The hooks for commands now also apply to the tool PowerShell, with which Claude Code runs
+  commands there. Until now they only listened to Bash, so the check command before the commit, the guard
+  of the check rules, the hint at repeated errors and, in Workflow, the rules for roles and pull requests did
+  not apply. rtk stays with Bash: it rewrites Bash syntax and judges by the allow rules for Bash.
+
 ## 2.2.0
 
 ### New

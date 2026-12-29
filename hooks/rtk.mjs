@@ -8,6 +8,9 @@
 // This file is the same in the daily plugin and the workflow plugin (test:
 // tools/test_shared_parts.py). If both are active, only one rewrites (once.mjs).
 //
+// Only for Bash, not for the tool PowerShell: rtk rewrites Bash syntax and judges by the allow rules
+// for Bash, while Claude Code has rules of its own for PowerShell.
+//
 // Flow:
 // - rtk not installed or "rtk": false in .claude/workflow.json: nothing.
 // - Command contains "check_command" or "pre_commit" from .claude/workflow.json: nothing.

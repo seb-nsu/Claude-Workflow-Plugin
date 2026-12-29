@@ -1,4 +1,4 @@
-// PostToolUseFailure hook for Bash: when the same error comes for the third time, it suggests
+// PostToolUseFailure hook for Bash and PowerShell: when the same error comes for the third time, it suggests
 // daily:debugging once. No model call, otherwise no output, holds nothing up.
 //
 // "The same error": same error lines without folders, times and standalone numbers, because
@@ -21,7 +21,7 @@ import { findRoot, passThrough, readConfig, readInput, warn } from "./common.mjs
 const LIMIT = 3;
 const HOUR = 60 * 60 * 1000;
 const FOLDER = path.join(os.tmpdir(), "daily-errors");
-const ERROR = /\b\w*(?:Error|Exception)\b|\b(?:error|fatal|failed|failure|panic|fehler)\b|not found|no such file|cannot |permission denied|^not ok\b|^(?:--- )?FAIL\b|^\s*[✕✗×]/i;
+const ERROR = /\b\w*(?:Error|Exception)\b|\b(?:error|fatal|failed|failure|panic|fehler)\b|not found|not recognized|no such file|cannot |permission denied|^not ok\b|^(?:--- )?FAIL\b|^\s*[✕✗×]/i;
 // Headings and counts do not say what went wrong.
 const EMPTY = /^Traceback |^Exit code \d+$|^=+.*=+$|\b\d+ (?:failed|errors?|failures?)\b|^npm (?:ERR!|error) (?:code|errno|A complete log)/i;
 

@@ -12,7 +12,9 @@ and the sub-plugins.
 - Check: `python3 tools/team_overview.py --check && python3 tools/ports.py && python3 -m unittest discover -s tools -p "test_*.py" && python3 -m unittest discover -s plugins/daily/tests -p "test_*.py"`
 - Update Spuernase: `python3 tools/fetch_spuernase.py <path-to-clone>`
 - Update Backlog Check or Accessibility: `python3 tools/fetch_tool.py backlog-check|accessibility <path-to-clone>`
-- Release: `python3 tools/version.py <x.y.z>` (all manifests the same); without a new version nothing arrives
+- Release: `python3 tools/version.py <x.y.z>` (all manifests the same) and a section in `CHANGELOG.md`; without a new version nothing arrives
+- Does a change need a new version: `python3 tools/version.py --check --base origin/main` (also in CI)
+- Trigger probe: `python3 tools/probe.py trigger --estimate` (cost, starts nothing); without `--estimate` it costs money
 - Files for Codex and Cursor: `python3 tools/ports.py` (check), `--write` (renew); install for users:
   `python3 tools/ports.py install codex|cursor`
 - Regenerate icons: `python3 tools/icons.py` (Pillow)

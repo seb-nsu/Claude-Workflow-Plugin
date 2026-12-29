@@ -110,6 +110,7 @@ Then the skills are available as `/workflow:<name>` and the roles as `workflow:<
 All plugins of the package carry the same version (`version` in `plugin.json`,
 set with `python3 tools/version.py <x.y.z>`). When updating, a new state only arrives
 if the version rises; commits on `main` without a new version do not reach the users.
+What is new is in [`CHANGELOG.md`](CHANGELOG.md).
 
 Roles for the game workflow and the modules are in small plugins of their own, so that every
 session only loads the roles the project needs. Install them in addition when needed:
@@ -379,6 +380,8 @@ Two runners help with it, both started by hand and only advisory:
   `evals/triggers.json` (German: `triggers.de.json`) that do not name the skill. Per request one session without a
   user interface in an empty throwaway folder; the tool call shows whether the
   expected skill was loaded. Result under `evals/results/`.
+  `--estimate` shows number and cost and starts nothing; `--fail-under 80` turns the result into an
+  exit code. In GitHub: Actions, "Trigger probe", only by hand.
 - `tools/probe.py compare --base main`: comparison run. The fixed tasks from
   `evals/comparison/` run once with the main branch and once with the current
   state. Four results: `passed`, `failed`, `not applicable`,

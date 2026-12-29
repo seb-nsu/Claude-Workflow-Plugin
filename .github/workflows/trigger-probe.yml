@@ -1,0 +1,61 @@
+# Trigger probe: does the model load the right skill? Started only by hand, because it costs money:
+# Actions, "Trigger probe", "Run workflow". It needs the secret ANTHROPIC_API_KEY. Without the tick
+# at "paid" the run only shows number and cost of the sessions.
+name: Trigger probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      paid:
+        description: Start the paid sessions (otherwise only the estimate)
+        type: boolean
+        default: false
+      model:
+        description: Model of the sessions
+        type: choice
+        options: [haiku, sonnet, opus]
+        default: haiku
+      language:
+        description: Language of the requests
+        type: choice
+        options: [en, de]
+        default: en
+      fail_under:
+        description: Lowest hit rate in percent
+        default: "80"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # with pipefail, so that `| tee` does not hide a failed probe
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      REQUESTS: ${{ inputs.language == 'de' && 'evals/triggers.de.json' || 'evals/triggers.json' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Number and cost
+        run: python3 tools/probe.py trigger --estimate --file "$REQUESTS" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: inputs.paid
+        with:
+          node-version: "22"
+      - name: Load Claude Code (fixed version)
+        if: inputs.paid
+        run: npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+      - name: Trigger probe
+        if: inputs.paid
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          FAIL_UNDER: ${{ inputs.fail_under }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "Not checked: the secret ANTHROPIC_API_KEY is missing."; exit 2; }
+          python3 tools/probe.py trigger --file "$REQUESTS" --model "$MODEL" --fail-under "$FAIL_UNDER" | tee -a "$GITHUB_STEP_SUMMARY"

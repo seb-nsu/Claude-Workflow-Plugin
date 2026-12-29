@@ -85,3 +85,21 @@ the human merges), keeping specifications under a folder of their own (here back
 and concept apply), the bridge to issue trackers, roles per programming language or framework (the
 `implementer` adopts the project's conventions; such roles cost space in the role list in every
 session) as well as marketing, SEO and sales roles.
+
+## Delivery, trigger probe and causes in the retro (2026-12-29)
+
+Adopted were thoughts, no code and no text: the files are new and own text. Nothing from the
+projects was run.
+
+| Source | State | Licence | What of it is in here | Where |
+| --- | --- | --- | --- | --- |
+| [obra/superpowers](https://github.com/obra/superpowers), `scripts/bump-version.sh` | `522986d`, 2026-12-11 | MIT (`LICENSE-superpowers`) | find manifests whose version differs or that the release script does not know | `tools/version.py --check` |
+| [mattpocock/skills](https://github.com/mattpocock/skills), retro | `558baad`, 2026-12-28 | MIT (`LICENSE-mattpocock-skills`) | search causes by category: finding files, automatic checks, rules, instructions without effect; a check before a rule; connect an existing check first | `skills/retro/SKILL.md` |
+| [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), check `skill-used` and guide "Test Agent Skills" | `15b41af`, 2026-12-27 | MIT | a skill call that ended in an error does not count; ask requests for the neighbouring skill too | `tools/probe.py`, `evals/triggers.json` |
+
+Deliberately not adopted: promptfoo as a program (it judges by the same skill call as
+`tools/probe.py`, but brings a large package tree, sends usage data unless switched off and does not
+know the state "not run" when the plugin was not loaded).
+
+The CI can load [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) (Apache-2.0) at the commit
+`507556b` (v2.14.0) as a program, after approval; nothing of it is in this repository.

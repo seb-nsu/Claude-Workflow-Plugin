@@ -64,5 +64,27 @@
   "session-audit": [
     "Gestern hat in der Sitzung der falsche Skill gestartet. Finde heraus, warum, und belege es.",
     "Warum hat die Abnahme in meinem letzten Lauf keine Rollen gestartet? Schau dir den Verlauf an."
+  ],
+  "_near_misses": [
+    {
+      "not": "handoff",
+      "instead": "retro",
+      "request": "Das Release ist raus. Was haben wir daraus gelernt, und welche Regeln sollten sich ändern?"
+    },
+    {
+      "not": "retro",
+      "instead": "handoff",
+      "request": "Ich muss mitten im Paket aufhören. Halte den Stand für die nächste Sitzung fest."
+    },
+    {
+      "not": "team-concept",
+      "instead": "team-discovery",
+      "request": "Ich habe nur eine grobe Idee für eine App. Finde erst heraus, ob jemand dafür zahlen würde."
+    },
+    {
+      "not": "review-team",
+      "instead": "team-acceptance",
+      "request": "Kann dieser eine Pull Request gemergt werden? Prüfe ihn gegen seine Kriterien."
+    }
   ]
 }

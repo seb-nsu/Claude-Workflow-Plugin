@@ -33,13 +33,18 @@ print(json.dumps({"type": "system", "subtype": "init", "model": "fake-1", "slash
 skill = "resume" if "leave off" in request or "last work" in request else "handoff"
 if os.environ.get("FAKE_WRONG"):
     skill = "who"
+if os.environ.get("FAKE_TURNS_USED_UP"):
+    print(json.dumps({"type": "result", "subtype": "error_max_turns", "total_cost_usd": 0.01})); sys.exit(1)
 print(json.dumps({"type": "assistant", "message": {"content": [
-    {"type": "tool_use", "name": "Skill", "input": {"skill": "workflow:" + skill}},
+    {"type": "tool_use", "id": "t1", "name": "Skill", "input": {"skill": "workflow:" + skill}},
     {"type": "tool_use", "name": "Bash", "input": {"command": "python3 x/entry_check.py --phase development"}}]}}))
 if skill == "handoff":
     Path("docs/handoff").mkdir(parents=True, exist_ok=True)
     Path("docs/handoff/CURRENT.md").write_text("x", encoding="utf-8")
-print(json.dumps({"type": "result", "result": "answer text is not judged"}))
+if os.environ.get("FAKE_SKILL_ERROR"):
+    print(json.dumps({"type": "user", "message": {"content": [
+        {"type": "tool_result", "tool_use_id": "t1", "is_error": True, "content": "unknown skill"}]}}))
+print(json.dumps({"type": "result", "result": "answer text is not judged", "total_cost_usd": 0.02}))
 '''
 
 
@@ -69,6 +74,32 @@ class Probe(unittest.TestCase):
     def test_trigger_wrong_skill_zero_hits(self) -> None:
         _, _, data = self.run_probe("trigger", "--skill", "resume", FAKE_WRONG="1")
         self.assertEqual(data["skills"]["resume"]["hits"], 0)
+
+    def test_failed_skill_call_is_no_hit(self) -> None:
+        _, _, data = self.run_probe("trigger", "--skill", "resume", FAKE_SKILL_ERROR="1")
+        self.assertEqual(data["skills"]["resume"]["result"], "0 of 2")
+
+    def test_turn_limit_without_skill_is_a_miss_and_not_an_abort(self) -> None:
+        _, _, data = self.run_probe("trigger", "--skill", "resume", FAKE_TURNS_USED_UP="1")
+        self.assertEqual(data["skills"]["resume"]["result"], "0 of 2")
+
+    def test_estimate_starts_nothing(self) -> None:
+        code, output, data = self.run_probe("trigger", "--estimate", FAKE_CRASH="1")
+        self.assertEqual(code, 0)
+        self.assertIn("37 sessions", output)
+        self.assertIsNone(data)
+
+    def test_near_miss_and_cost(self) -> None:
+        # The fake answers everything unknown with handoff: right for one near miss, wrong for the other.
+        code, _, data = self.run_probe("trigger", "--skill", "handoff", "--fail-under", "80")
+        self.assertEqual({m["not"]: m["result"] for m in data["near_misses"]}, {"handoff": "failed", "retro": "passed"})
+        self.assertEqual(data["cost_usd"], 0.08)
+        self.assertEqual(code, 1)
+
+    def test_fail_under(self) -> None:
+        self.assertEqual(self.run_probe("trigger", "--skill", "resume", "--fail-under", "100")[0], 0)
+        self.assertEqual(self.run_probe("trigger", "--skill", "resume", "--fail-under", "50", FAKE_WRONG="1")[0], 1)
+        self.assertEqual(self.run_probe("trigger", "--skill", "resume", "--fail-under", "50", FAKE_CRASH="1")[0], 2)
 
     def test_plugin_not_loaded_is_not_run_and_never_zero_percent(self) -> None:
         _, _, data = self.run_probe("trigger", "--skill", "resume", FAKE_WITHOUT_PLUGIN="1")
@@ -114,6 +145,11 @@ class Tasks(unittest.TestCase):
         for name in ("triggers.json", "triggers.de.json"):
             trigger = json.loads((ROOT / "evals" / name).read_text(encoding="utf-8"))
             pairs += [(s, a) for s, items in trigger.items() if not s.startswith("_") for a in items]
+            self.assertTrue(trigger["_near_misses"], name)
+            for miss in trigger["_near_misses"]:
+                for skill in (miss["not"], miss["instead"]):
+                    self.assertIn(skill, trigger, name)
+                    pairs.append((skill, miss["request"]))
         for skill, request in pairs:
             self.assertNotRegex(request.lower(), rf"\b{re.escape(skill)}\b|workflow:|übergabe", f"{skill}: {request}")
 

@@ -72,6 +72,26 @@ and from that:
   model probe after `reference/model-probe.md` in this skill folder. Only when passed in this
   project is it entered under `role_tiers`.
 
+### Four causes, searched separately
+
+Several rounds, a repeated mistake or a correction by the human has one of four causes.
+Go through the material once per cause, not once for all: whoever looks for everything at
+once finds the missing rule and overlooks the rest. A cause without evidence stays empty.
+
+| Cause | Look for | Proposal |
+| --- | --- | --- |
+| **File hard to find** | long searching, a wrong file read or changed first, two files that only work together without saying so | one pointer at the place where the search began, not a new explanation |
+| **Missing automatic check** | a mistake that a test, linter, type check or hook would have recognised; a check that exists but does not run in the check command or in CI | connect the existing check first, otherwise build a new one |
+| **Missing rule** | a decision only the human could make, or a mistake that needs judgement | one sentence in the `CLAUDE.md`, or in the role that checks for it |
+| **Superfluous rule** | a rule a check already enforces, one that contradicts another or the code, one that no run since the last retro needed | delete, shorten or replace by the check |
+
+- **Order:** If a machine can recognise the mistake, it becomes a check and not a rule.
+  A rule costs space in every session, a check only when it fails.
+- **Superfluous needs evidence too:** name what makes the rule unnecessary (check, code,
+  other rule). "Did not occur" alone is not enough for rules on safety, data and money.
+- Every item names cause, evidence (run, file with line, commit) and proposal, and goes into
+  the list of section 5. If all four stay empty, say so in one sentence.
+
 ## 4. Lessons learned
 
 New entries in `docs/lessons-learned.md` (or the project's place), per entry: what
@@ -87,6 +107,8 @@ Put a short list in front of the human, per item with occasion and concrete chan
 - a rule that applies in several projects: proposal for the blueprint or a role in
   this plugin (as an issue or pull request in the plugin repository),
 - change to the project's role set,
+- rule that can go, with what replaces it,
+- pointer to a file that was hard to find,
 - new automatic check.
 
 Implement only what the human confirms.

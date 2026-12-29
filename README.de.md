@@ -109,6 +109,7 @@ Danach stehen die Skills als `/workflow:<name>` und die Rollen als `workflow:<ro
 Verfügung. Alle Plugins des Pakets tragen dieselbe Version (`version` in `plugin.json`,
 gesetzt mit `python3 tools/version.py <x.y.z>`). Beim Aktualisieren kommt ein neuer Stand nur an,
 wenn die Version steigt; Commits auf `main` ohne neue Version erreichen die Nutzer nicht.
+Was neu ist, steht in [`CHANGELOG.md`](CHANGELOG.md) (englisch).
 
 Rollen für den Spiel-Workflow und die Module liegen in eigenen kleinen Plugins, damit jede
 Sitzung nur die Rollen lädt, die das Projekt braucht. Bei Bedarf dazu installieren:
@@ -376,11 +377,13 @@ echten Projekt erprobt.
 
 Zwei Läufer helfen dabei, beide von Hand gestartet und nur beratend:
 
-- `tools/probe.py ausloesen`: Auslöse-Probe. Je Skill zwei bis drei deutsche Aufträge aus
-  `evals/triggers.json`, die den Skill nicht nennen. Je Auftrag eine Sitzung ohne
+- `tools/probe.py trigger`: Auslöse-Probe. Je Skill zwei bis drei Aufträge aus
+  `evals/triggers.json` (deutsch: `triggers.de.json`), die den Skill nicht nennen. Je Auftrag eine Sitzung ohne
   Oberfläche in einem leeren Wegwerfordner; gezählt wird am Werkzeugaufruf, ob der
   erwartete Skill geladen wurde. Ergebnis unter `evals/results/`.
-- `tools/probe.py vergleich --basis main`: Vergleichslauf. Die festen Aufgaben aus
+  `--estimate` zeigt Anzahl und Kosten und startet nichts; `--fail-under 80` macht aus dem Ergebnis
+  einen Rückgabewert. In GitHub: Actions, „Trigger probe“, nur von Hand.
+- `tools/probe.py compare --base main`: Vergleichslauf. Die festen Aufgaben aus
   `evals/comparison/` laufen einmal mit dem Hauptzweig und einmal mit dem aktuellen
   Stand. Vier Ergebnisse: `bestanden`, `nicht bestanden`, `nicht anwendbar`,
   `nicht ausgeführt` mit Grund.

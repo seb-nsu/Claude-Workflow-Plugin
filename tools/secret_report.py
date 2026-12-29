@@ -6,7 +6,7 @@
 The value of a finding never appears: gitleaks runs with full redaction, its own output is
 suppressed, and from its report only file, commit and rule are read. The report lies in a throwaway
 folder and is deleted afterwards. Comments such as `gitleaks:allow` in the code do not count;
-an exception belongs in .gitleaksignore, where a review sees it.
+a checked false positive belongs in .gitleaks.toml with a reason, where a review sees it.
 
 Exit code 0: no finding. 1: findings. 2: not checked (gitleaks missing or aborted), never "clean".
 Standard library only.
@@ -57,7 +57,7 @@ def main() -> int:
         return not_checked("gitleaks reports findings, but the report is empty.")
     for file, commit, rule in places:
         print(f"{file}  commit {commit}  ({rule})")
-    print(f"\n{len(places)} places. Renew the key at the provider; do not rewrite the history.")
+    print(f"\n{len(places)} places. If a key is real: renew it at the provider, do not rewrite the history.")
     return 1
 
 

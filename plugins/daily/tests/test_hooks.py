@@ -124,6 +124,151 @@ class PreCommit(Base):
         self.assertIsNone(self.bash("pre-commit.mjs", "git commit -m x"))
 
 
+class CheckRules(Base):
+    def file(self, name: str, content: str = "x = 1\n") -> Path:
+        path = self.project / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        return path
+
+    def tool(self, name: str, tool_input: dict, **more: str) -> dict | None:
+        return self.call("check-rules.mjs", {"hook_event_name": "PreToolUse", "cwd": str(self.project),
+                                             "tool_name": name, "tool_input": tool_input, **more})
+
+    def edit(self, file: Path, old: str, new: str, **more: str) -> dict | None:
+        return self.tool("Edit", {"file_path": str(file), "old_string": old, "new_string": new}, **more)
+
+    def assertStopped(self, answer: dict | None, hint: object = None) -> None:
+        self.assertIsNotNone(answer, hint)
+        self.assertEqual(answer["permissionDecision"], "deny", hint)
+
+    def test_own_files_stopped(self) -> None:
+        for name in ("eslint.config.js", "eslint.config.base.mjs", ".eslintrc", ".eslintrc.json", ".eslintignore",
+                     "ruff.toml", ".ruff.toml", "mypy.ini", ".mypy.ini", "package/ruff.toml"):
+            file = self.file(name)
+            self.assertStopped(self.edit(file, "x = 1", "x = 2"), name)
+            self.assertStopped(self.tool("Write", {"file_path": str(file), "content": ""}), name)
+
+    def test_creating_new_allowed(self) -> None:
+        self.assertIsNone(self.tool("Write", {"file_path": str(self.project / "ruff.toml"), "content": "x"}))
+        self.assertIsNone(self.bash("check-rules.mjs", "echo x > ruff.toml"))
+
+    def test_other_files_free(self) -> None:
+        for name in ("app.py", "vite.config.ts", "tsconfig.json", "ruff.toml.md", "eslint.config.md"):
+            self.assertIsNone(self.edit(self.file(name), "x = 1", "x = 2"), name)
+
+    def test_pyproject_only_the_check_part(self) -> None:
+        file = self.file("pyproject.toml", '[project]\nversion = "1"\n\n[tool.ruff.lint]\nselect = [\n  "E",\n]\n\n[tool.pytest]\na = 1\n')
+        self.assertStopped(self.edit(file, '  "E",\n', ""))
+        self.assertStopped(self.edit(file, "[tool.ruff.lint]", "[tool.other]"))
+        self.assertIsNone(self.edit(file, 'version = "1"', 'version = "2"'))
+        self.assertIsNone(self.edit(file, "a = 1", "a = 2"))
+        self.assertIsNone(self.edit(file, "[tool.pytest]", "[tool.pytest]\n# comment"))
+        self.assertStopped(self.tool("Write", {"file_path": str(file), "content": "[project]\n"}))
+        self.assertStopped(self.tool("MultiEdit", {"file_path": str(file), "edits": [
+            {"old_string": "a = 1", "new_string": "a = 2"}, {"old_string": '"E"', "new_string": '"F"'}]}))
+
+    def test_pyproject_dotted_keys(self) -> None:
+        file = self.file("pyproject.toml", "[tool]\nmypy.strict = true\nother.x = 1\n")
+        self.assertStopped(self.edit(file, "strict = true", "strict = false"))
+        self.assertIsNone(self.edit(file, "x = 1", "x = 2"))
+
+    def test_pyproject_without_check_part_may_get_one(self) -> None:
+        file = self.file("pyproject.toml", "[project]\n")
+        self.assertIsNone(self.edit(file, "[project]", "[tool.ruff]\n[project]"))
+
+    def test_windows_line_ends(self) -> None:
+        file = self.project / "pyproject.toml"
+        file.write_bytes(b"[tool.mypy]\r\nstrict = true\r\nx = 1\r\n")
+        self.assertStopped(self.edit(file, "strict = true\nx = 1", "x = 1"))
+
+    def test_package_json(self) -> None:
+        file = self.file("package.json", '{"version": "1", "eslintConfig": {"rules": {"eqeqeq": "error"}}}')
+        self.assertStopped(self.edit(file, '"error"', '"off"'))
+        self.assertIsNone(self.edit(file, '"1"', '"2"'))
+
+    def test_setup_cfg_not_twice_with_workflow(self) -> None:
+        file = self.file("setup.cfg", "[mypy]\nstrict = true\n")
+        self.assertStopped(self.edit(file, "true", "false"))
+        # The Workflow plugin locks setup.cfg for its roles itself, ruff.toml it does not.
+        for role in ("workflow:implementer", "workflow-game:godot"):
+            self.assertIsNone(self.edit(file, "true", "false", agent_type=role), role)
+            self.assertStopped(self.edit(self.file("ruff.toml"), "x = 1", "x = 2", agent_type=role), role)
+
+    def test_bash_writes(self) -> None:
+        self.file("ruff.toml")
+        self.file("package/mypy.ini")
+        for command in ("sed -i 's|a;b|c|' ruff.toml", "sed -E -i.bak s/a/b/ ./ruff.toml", "echo x > ruff.toml",
+                        "echo x >>ruff.toml", "echo x | tee -a ruff.toml", "git rm ruff.toml", "mv ruff.toml old.toml",
+                        "cp new.toml ruff.toml", "cd package && rm -f mypy.ini", "cat > 'ruff.toml' <<EOF\nx\nEOF",
+                        "perl -pi -e s/a/b/ ruff.toml", "ls 2>&1; truncate -s0 ruff.toml"):
+            self.assertStopped(self.bash("check-rules.mjs", command), command)
+
+    def test_bash_reads(self) -> None:
+        self.file("ruff.toml")
+        for command in ("cat ruff.toml", "ruff check --config ruff.toml . > report.txt", "sed -n 1,5p ruff.toml",
+                        "cp ruff.toml backup.toml", "grep x ruff.toml 2>&1", "git add ruff.toml",
+                        "git commit -m 'rm ruff.toml'", "cat > a.sh <<'EOF'\nrm ruff.toml\nEOF"):
+            self.assertIsNone(self.bash("check-rules.mjs", command), command)
+
+    def test_only_the_human_turns_it_off(self) -> None:
+        file = self.file(".claude/workflow.json", '{"rtk": true}')
+        for key in ("check_rules_guard", "pruefkonfig_schutz"):
+            self.assertStopped(self.edit(file, "true", f'true, "{key}": false'), key)
+        self.assertIsNone(self.edit(file, "true", "false"))
+
+    def test_can_be_turned_off(self) -> None:
+        file = self.file("ruff.toml")
+        for key in ("check_rules_guard", "pruefkonfig_schutz"):
+            self.config({key: False})
+            self.assertIsNone(self.edit(file, "x = 1", "x = 2"), key)
+            self.assertIsNone(self.bash("check-rules.mjs", "rm ruff.toml"), key)
+
+    def test_own_error_lets_through(self) -> None:
+        self.assertIsNone(self.edit(self.file("package.json", "{broken"), "broken", "x"))
+        self.assertIsNone(self.call("check-rules.mjs", {}))
+        self.assertIsNone(self.tool("Edit", {"file_path": 5}))
+
+
+class RepeatedError(Base):
+    def setUp(self) -> None:
+        super().setUp()
+        self.session = f"test-{self.project.name}"
+
+    def error(self, text: str, **more: object) -> dict | None:
+        return self.call("repeated-error.mjs", {
+            "hook_event_name": "PostToolUseFailure", "cwd": str(self.project), "session_id": self.session,
+            "tool_name": "Bash", "tool_input": {"command": "x"}, "error": text, **more})
+
+    def test_exactly_the_third_time(self) -> None:
+        answers = [self.error(f"Exit code 1\n  File \"/a/b{n}/m.py\", line {n}\nValueError: broken in {n}.5s") for n in range(5)]
+        self.assertEqual([a is not None for a in answers], [False, False, True, False, False])
+        self.assertEqual(answers[2]["hookEventName"], "PostToolUseFailure")
+        self.assertIn("daily:debugging", answers[2]["additionalContext"])
+
+    def test_different_errors(self) -> None:
+        # Same heading, same count at the end, another error: not the same.
+        for name in ("a", "b", "c", "d"):
+            self.assertIsNone(self.error(f"Exit code 1\nTraceback (most recent call last):\nKeyError: '{name}'\n1 failed in 0.1s"))
+
+    def test_without_error_line_and_interruption(self) -> None:
+        for _ in range(4):
+            self.assertIsNone(self.error("Exit code 1"))
+            self.assertIsNone(self.error("Exit code 1\nonly text"))
+            self.assertIsNone(self.error("ValueError: x", is_interrupt=True))
+
+    def test_per_session_and_role(self) -> None:
+        for role in ("a", "b", "c"):
+            self.assertIsNone(self.error("ValueError: x", agent_id=role))
+
+    def test_can_be_turned_off_and_broken_input(self) -> None:
+        self.assertIsNone(self.call("repeated-error.mjs", {}))
+        for key in ("repeated_error_hint", "fehlerhinweis"):
+            self.config({key: False})
+            for _ in range(4):
+                self.assertIsNone(self.error(f"ValueError: {key}"))
+
+
 @unittest.skipIf(os.name == "nt", "the fake rtk is a shell script")
 class Rtk(Base):
     def fake_rtk(self, code: int, output: str) -> None:

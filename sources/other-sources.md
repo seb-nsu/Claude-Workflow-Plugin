@@ -103,3 +103,14 @@ know the state "not run" when the plugin was not loaded).
 
 The CI can load [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) (Apache-2.0) at the commit
 `507556b` (v2.14.0) as a program, after approval; nothing of it is in this repository.
+
+## Guard of the check rules, repeated errors, setup check (2026-12-29)
+
+Adopted were thoughts, no code and no text: the files are new and own text. Nothing from the
+projects was run.
+
+| Source | State | Licence | What of it is in here | Where |
+| --- | --- | --- | --- | --- |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC), `scripts/hooks/config-protection.js` | `b5aa19e`, read on 2026-12-29 | MIT | stop changes to existing check configuration; here only ESLint, Ruff and mypy, also as part of a mixed file and via the shell, fail open | `plugins/daily/hooks/check-rules.mjs` |
+| [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer), `tokeneconomizer/loopguard/` | `7cdeb26`, read on 2026-12-29 | MIT | recognise repetition without a model; here only the same error for the third time | `plugins/daily/hooks/repeated-error.mjs` |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC), `scripts/doctor.js` | `b5aa19e`, read on 2026-12-29 | MIT | check an installation and repair it; here hooks, plugins and keys, repair only after a question | `plugins/daily/scripts/check_setup.py` |

@@ -39,6 +39,7 @@ human before committing.
 
 ## 4. Close
 
+It is only done once the check command has run in this answer and its output shows it.
 Commit with a message that names the case. Push and pull request only on instruction.
 Report in two or three sentences: case, change, evidence (check command green, test name) and what
 was not checked. If the session ends afterwards, write a handoff with `daily:handoff`.

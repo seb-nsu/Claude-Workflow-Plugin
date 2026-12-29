@@ -1,7 +1,7 @@
 # Daily plugin
 
 Lean Claude Code plugin for every session: skills `resume`, `handoff`,
-`small-change`, `debugging`, one review role and three hooks. Counterpart to the
+`small-change`, `debugging`, one review role and five hooks. Counterpart to the
 Workflow plugin (teams and roles) in the same package, which is only enabled for team runs and
 depends on Daily.
 
@@ -15,8 +15,10 @@ depends on Daily.
 - `.claude-plugin/`: manifest; the marketplace is at the root of the package
 - `skills/<name>/SKILL.md`: skills; `resume/scripts/reconcile.py` is the same as in the Workflow plugin
 - `agents/checker.md`: the only role, read-only
-- `hooks/`: `claude-md.mjs` (SessionStart), `pre-commit.mjs` and `rtk.mjs` (PreToolUse Bash), shared helpers in `common.mjs`;
+- `hooks/`: `claude-md.mjs` (SessionStart), `pre-commit.mjs` and `rtk.mjs` (PreToolUse Bash),
+  `check-rules.mjs` (PreToolUse Write, Edit, Bash), `repeated-error.mjs` (PostToolUseFailure Bash), shared helpers in `common.mjs`;
   `rtk.mjs`, `commit-check.mjs`, `once.mjs`, `legacy.mjs` and `legacy-de.json` are the same as in the Workflow plugin
+- `scripts/check_setup.py`: checks the setup on a machine; called by the human, not a skill
 - `templates/`: global CLAUDE.md (English, German copy `.de.md`) and `.claude/workflow.json` to copy
 - `tests/`: Python standard library, hooks are called with Node
 - `sources/`: licences of the models for `debugging`

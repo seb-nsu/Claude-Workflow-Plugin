@@ -348,6 +348,8 @@ says how the skills name skills and roles.
   commit, post-check of a role). Not carried over: `rtk.mjs` (Codex takes a rewritten command only
   together with an approval, which would go past the approvals in Codex; Cursor has no channel for it)
   and in Cursor the hint for `CLAUDE.md`. The adapter never passes on an approval.
+- From Daily, `repeated-error.mjs` is not carried over (the adapter does not translate the event for
+  failed commands), and `check-rules.mjs` only protects files of their own such as `ruff.toml`.
 - Codex changes files as one patch: the adapter checks every file of it; a patch it cannot read is
   denied for a role.
 - The role: Claude Code names it in every call of a role. Codex and Cursor name it at the start of

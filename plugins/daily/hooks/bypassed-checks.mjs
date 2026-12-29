@@ -52,10 +52,11 @@ const LANGUAGES = [
   {
     files: /\.(?:[cm]?[jt]sx?|vue|svelte)$/,
     comment: /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|((?:\/\/|\/\*|<!--).*)$/g,
+    // The tools only read a marker at the start of a comment.
     silenced: [
-      /\beslint-disable(?:-next-line|-line)?\b(?:\s+[\w@][\w@/-]*(?:\s*,\s*[\w@][\w@/-]*)*)?/,
-      /@ts-(?:ignore|expect-error|nocheck)\b/,
-      /\b(?:istanbul|c8|v8)\s+ignore\b(?:\s+(?:next|if|else|file|start))?|\bnode:coverage\s+(?:ignore next|disable)\b/,
+      /^(?:\/{2,}|\/\*+|<!--)\s*eslint-disable(?:-next-line|-line)?\b(?:\s+[\w@][\w@/-]*(?:\s*,\s*[\w@][\w@/-]*)*)?/,
+      /^(?:\/{2,}|\/\*+)\s*@ts-(?:ignore|expect-error|nocheck)\b/,
+      /^(?:\/{2,}|\/\*+)\s*(?:(?:istanbul|c8|v8)\s+ignore\b(?:\s+(?:next|if|else|file|start))?|node:coverage\s+(?:ignore next|disable)\b)/,
     ],
     skipped: new RegExp(String.raw`(?<![.\w])(?:${JS_TEST}(?:\.\w+)*\.(?:skip|skipIf|todo|fixme|only)\b|x${JS_TEST}\s*\(|f(?:it|describe)\s*\()|\bskip\s*:\s*(?:true\b|"")`),
     test: /(?<![.\w])(?:[xf]?it|x?test)(?:\.\w+)*\s*\(\s*(["'`])(.+?)\1/,
@@ -77,7 +78,7 @@ function parts(text, pattern) {
   return { code, comment };
 }
 
-const tidy = (text) => text.replace(/^#\s*(?=\w)/, "").replace(/\s+/g, " ").trim().slice(0, 60);
+const tidy = (text) => text.replace(/^(?:#(?=\s*\w)|\/{2,}|\/\*+|<!--)\s*/, "").replace(/\s+/g, " ").trim().slice(0, 60);
 
 /** [{kind, marker}] of one line. */
 function bypasses(file, text) {

@@ -365,6 +365,7 @@ class BypassedChecks(Base):
         self.base()
         for name, line in (
             ("a.py", "x = '# noqa'"), ("a.py", "# the noqa markers are gone"), ("a.md", "Use # noqa and it.skip()"),
+            ("a.js", "// recognises eslint-disable and @ts-ignore"),
             ("a.py", "model.fit(x)"), ("a.ts", "query.skip(10)"), ("a.test.ts", "const only = list.only(1)"),
             ("a.ts", 'const s = "// @ts-ignore"'), ("node_modules/a.js", "// eslint-disable"),
         ):

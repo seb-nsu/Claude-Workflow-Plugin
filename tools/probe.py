@@ -4,13 +4,18 @@
 Both runs are started by hand, cost tokens and are advisory only. They block
 no merge.
 
+    python3 tools/probe.py trigger --estimate    # number and cost of the sessions, starts nothing
     python3 tools/probe.py trigger [--skill resume] [--model sonnet] [--file evals/triggers.de.json]
+                                   [--max-turns 3] [--max-budget-usd 0.50] [--fail-under 80]
     python3 tools/probe.py compare --base main [--model sonnet]
     python3 tools/probe.py freeze          # set the hash of the comparison tasks anew (before the run, never after)
 
 Per request a session without a user interface starts in an empty throwaway folder:
     claude -p <request> --plugin-dir <plugin> --output-format stream-json --verbose
-Judged only by tool calls and files, never by the answer text.
+Judged only by tool calls and files, never by the answer text. A skill call that ended in an error
+does not count. The trigger probe also asks near misses (`_near_misses` in the file): requests that
+belong to a neighbouring skill, where the named skill must stay away. It needs only the choice of the
+skill, so every session ends after a few turns and at a cost limit.
 
 Results per run: `passed`, `failed`, `not applicable`, `not run` (with a
 reason). If the plugin does not load, the program aborts or an installed copy of the
@@ -45,6 +50,13 @@ RESULTS = Path(os.environ.get("PROBE_RESULTS") or ROOT / "evals" / "results")
 PLUGIN = "workflow"
 TIME_LIMIT = 900
 
+# Estimate of the cost, not a measurement: list prices in USD per million tokens (as of 2026-12-10) for
+# writing the cache (5 minutes), reading it and output. Per session: one start that writes the context
+# (program, skill list, role list), further turns that read it and add the text of the loaded skill.
+PRICES = {"haiku": (0.125, 0.01, 0.50), "sonnet": (2.50, 0.10, 10.00), "opus": (5.00, 0.20, 20.00)}
+CONTEXT, PER_TURN, OUTPUT = 45_000, 6_000, 700
+MAX_TURNS, MAX_BUDGET = 3, 0.50
+
 PASSED, FAILED, NOT_APPLICABLE, NOT_RUN = ("passed", "failed", "not applicable", "not run")
 
 
@@ -60,7 +72,8 @@ def program_version(command: list[str]) -> str:
         return "unknown"
 
 
-def session(command: list[str], request: str, plugin: Path, folder: Path, model: str | None) -> dict:
+def session(command: list[str], request: str, plugin: Path, folder: Path, model: str | None,
+            max_turns: int | None = None, max_budget: float | None = None) -> dict:
     """Starts a session and reads the tool calls from the stream-json output."""
     call = [*command, "-p", request, "--plugin-dir", str(plugin)]
     # workflow depends on daily; without daily Claude Code does not load the plugin (dependency-unsatisfied).
@@ -69,6 +82,10 @@ def session(command: list[str], request: str, plugin: Path, folder: Path, model:
     call += ["--output-format", "stream-json", "--verbose"]
     if model:
         call += ["--model", model]
+    if max_turns:
+        call += ["--max-turns", str(max_turns)]
+    if max_budget:
+        call += ["--max-budget-usd", f"{max_budget:.2f}"]
     try:
         run = subprocess.run(call, cwd=folder, capture_output=True, text=True, timeout=TIME_LIMIT,
                              encoding="utf-8", errors="replace")
@@ -76,7 +93,11 @@ def session(command: list[str], request: str, plugin: Path, folder: Path, model:
         return {"error": f"program `{command[0]}` not found"}
     except subprocess.TimeoutExpired:
         return {"error": f"time limit of {TIME_LIMIT} s exceeded"}
-    result: dict = {"skills": [], "bash": [], "model": None, "plugin_loaded": None, "other_copy": False}
+    result: dict = {"skills": [], "bash": [], "model": None, "plugin_loaded": None, "other_copy": False,
+                    "cost_usd": None}
+    skill_calls: list[tuple[str | None, str]] = []
+    failed_calls: set[str] = set()
+    limit_reached = False
     for line in run.stdout.splitlines():
         try:
             event = json.loads(line)
@@ -94,14 +115,21 @@ def session(command: list[str], request: str, plugin: Path, folder: Path, model:
                 if isinstance(p, dict) and p.get("name") == PLUGIN and p.get("path") and \
                         Path(p["path"]).resolve() != plugin.resolve():
                     result["other_copy"] = True
+        if event.get("type") == "result":
+            result["cost_usd"] = event.get("total_cost_usd")
+            limit_reached = event.get("subtype") == "error_max_turns"
         for block in (event.get("message") or {}).get("content", []) if isinstance(event.get("message"), dict) else []:
             if isinstance(block, dict) and block.get("type") == "tool_use":
                 tool_input = block.get("input") or {}
                 if block.get("name") == "Skill":
-                    result["skills"].append(str(tool_input.get("skill") or tool_input.get("command") or ""))
+                    skill_calls.append((block.get("id"), str(tool_input.get("skill") or tool_input.get("command") or "")))
                 elif block.get("name") == "Bash":
                     result["bash"].append(str(tool_input.get("command", "")))
-    if run.returncode != 0 and not result["skills"]:
+            elif isinstance(block, dict) and block.get("type") == "tool_result" and block.get("is_error"):
+                failed_calls.add(str(block.get("tool_use_id")))
+    result["skills"] = [name for call_id, name in skill_calls if call_id is None or call_id not in failed_calls]
+    # The turn limit is ours: without a skill call it is a miss, not an aborted run.
+    if run.returncode != 0 and not result["skills"] and not limit_reached:
         return {"error": f"exit code {run.returncode}: {run.stderr.strip()[:200]}"}
     if result["plugin_loaded"] is not True:
         return {"error": "the plugin was not loaded (or the output names no loaded plugins)"}
@@ -123,18 +151,45 @@ def write(kind: str, data: dict) -> Path:
 
 # ---------------------------------------------------------------- trigger probe (WP-16)
 
+def estimate(sessions: int, args: argparse.Namespace) -> None:
+    print(f"{sessions} sessions, at most {args.max_turns} turns each. Nothing was started.")
+    for model, (write, read, output) in PRICES.items():
+        further = args.max_turns - 1
+        tokens_read = sum(CONTEXT + PER_TURN * turn for turn in range(further))
+        one = ((CONTEXT + PER_TURN * further) * write + tokens_read * read + OUTPUT * args.max_turns * output) / 1e6
+        print(f"  {model:7} about ${one * sessions:.2f} (${one:.3f} per session)")
+    print(f"Cost limit: about ${args.max_budget_usd * sessions:.2f} (${args.max_budget_usd:.2f} per session). "
+          "The estimate assumes list prices and token numbers from tools/probe.py; it is not measured.")
+
+
 def trigger(args: argparse.Namespace) -> int:
     requests = json.loads(Path(args.file or TRIGGERS).read_text(encoding="utf-8"))
+    chosen_skills = {skill: items for skill, items in sorted(requests.items())
+                     if not skill.startswith("_") and (not args.skill or skill == args.skill)}
+    near = [m for m in requests.get("_near_misses", []) if not args.skill or args.skill in (m["not"], m["instead"])]
+    if not chosen_skills:
+        print(f"No requests for the skill {args.skill}.", file=sys.stderr)
+        return 2
+    if args.estimate:
+        estimate(sum(map(len, chosen_skills.values())) + len(near), args)
+        return 0
     command = runner(args.runner)
     data = {"date": dt.date.today().isoformat(), "program_version": program_version(command),
-            "model": args.model or "program default", "state": state(ROOT), "skills": {}}
-    for skill, items in sorted(requests.items()):
-        if skill.startswith("_") or (args.skill and skill != args.skill):
-            continue
+            "model": args.model or "program default", "state": state(ROOT), "skills": {}, "near_misses": []}
+    costs: list[float] = []
+
+    def ask(request: str) -> dict:
+        with tempfile.TemporaryDirectory() as empty:
+            e = session(command, request, Path(args.plugin or ROOT), Path(empty), args.model,
+                        args.max_turns, args.max_budget_usd)
+        if isinstance(e.get("cost_usd"), (int, float)):
+            costs.append(e["cost_usd"])
+        return e
+
+    for skill, items in chosen_skills.items():
         hits, runs, reasons = 0, 0, []
         for request in items:
-            with tempfile.TemporaryDirectory() as empty:
-                e = session(command, request, Path(args.plugin or ROOT), Path(empty), args.model)
+            e = ask(request)
             if "error" in e:
                 reasons.append(e["error"])
                 continue
@@ -146,11 +201,34 @@ def trigger(args: argparse.Namespace) -> int:
         else:
             data["skills"][skill] = {"result": f"{hits} of {runs}", "hits": hits, "runs": runs,
                                      "not_run": len(reasons)}
+    for miss in near:
+        e = ask(miss["request"])
+        row = {"not": miss["not"], "instead": miss["instead"]}
+        if "error" in e:
+            row |= {"result": NOT_RUN, "reason": e["error"]}
+        else:
+            row |= {"result": FAILED if chosen(e, miss["not"]) else PASSED, "skills": e["skills"]}
+        data["near_misses"].append(row)
+    data["cost_usd"] = round(sum(costs), 4) if costs else None
     target = write("trigger", data)
     for skill, e in data["skills"].items():
         print(f"  {skill:22} {e['result']}" + (f" ({e['reason']})" if e.get("reason") else ""))
-    print(f"\nProgram version {data['program_version']}, result in {target}")
-    return 0
+    for row in data["near_misses"]:
+        print(f"  not {row['not']:18} {row['result']}" + (f" ({row['reason']})" if row.get("reason") else ""))
+    cost = "not reported" if data["cost_usd"] is None else f"${data['cost_usd']:.2f}"
+    print(f"\nProgram version {data['program_version']}, cost {cost}, result in {target}")
+    if args.fail_under is None:
+        return 0
+    done = [e for e in data["skills"].values() if e.get("runs")]
+    missing = [e for e in data["skills"].values() if not e.get("runs") or e["not_run"]]
+    missing += [row for row in data["near_misses"] if row["result"] == NOT_RUN]
+    if missing:
+        print("Not checked: not every session ran.", file=sys.stderr)
+        return 2
+    rate = 100 * sum(e["hits"] for e in done) / sum(e["runs"] for e in done)
+    wrong = sum(row["result"] == FAILED for row in data["near_misses"])
+    print(f"Hit rate {rate:.0f} percent (at least {args.fail_under:.0f}), {wrong} near misses loaded the wrong skill.")
+    return 0 if rate >= args.fail_under and not wrong else 1
 
 
 # ---------------------------------------------------------------- comparison run (WP-10)
@@ -261,6 +339,12 @@ def main() -> int:
         u.add_argument("--plugin", help="folder of the plugin (default: this repository)")
         if name == "trigger":
             u.add_argument("--skill", help="only this skill")
+            u.add_argument("--estimate", action="store_true", help="only show number and cost, start nothing")
+            u.add_argument("--max-turns", type=int, default=MAX_TURNS, help="turns per session (default: %(default)s)")
+            u.add_argument("--max-budget-usd", type=float, default=MAX_BUDGET,
+                           help="cost limit per session (default: %(default)s)")
+            u.add_argument("--fail-under", type=float, metavar="PERCENT",
+                           help="exit 1 below this hit rate or on a near miss, 2 if a session did not run")
             u.add_argument("--file", help="requests (default: evals/triggers.json; German: evals/triggers.de.json)")
         else:
             u.add_argument("--base", default="main", help="state to compare with (default: main)")

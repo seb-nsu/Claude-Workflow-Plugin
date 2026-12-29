@@ -64,5 +64,27 @@
   "session-audit": [
     "Yesterday the wrong skill started in the session. Find out why, and back it with evidence.",
     "Why did the acceptance in my last run not start any roles? Look at the transcript."
+  ],
+  "_near_misses": [
+    {
+      "not": "handoff",
+      "instead": "retro",
+      "request": "The release is out. What did we learn from it, and which rules should change?"
+    },
+    {
+      "not": "retro",
+      "instead": "handoff",
+      "request": "I have to stop in the middle of the package. Note down the state for the next session."
+    },
+    {
+      "not": "team-concept",
+      "instead": "team-discovery",
+      "request": "I only have a rough idea for an app. Find out first whether anyone would pay for it."
+    },
+    {
+      "not": "review-team",
+      "instead": "team-acceptance",
+      "request": "Is this one pull request ready to merge? Check it against its criteria."
+    }
   ]
 }

@@ -1,0 +1,25 @@
+# A change to a shipped file only reaches the users with a higher version (tools/version.py --check).
+name: Version
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Shipped file changed, version raised?
+        env:
+          # Pull request: tip of the target branch. Push: state of main before it.
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: python3 tools/version.py --check --base "$BASE"

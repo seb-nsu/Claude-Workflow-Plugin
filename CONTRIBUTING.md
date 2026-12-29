@@ -50,3 +50,6 @@ All plugins carry the same version. A release sets it with
 `python3 tools/version.py <x.y.z>`: patch for bug fixes, minor for new things, major
 when the handoff format, `.claude/workflow.json` or a command changes so that
 existing projects have to be adapted.
+
+If a shipped file changes, the version must rise in the same pull request, with a section in
+[`CHANGELOG.md`](CHANGELOG.md). `python3 tools/version.py --check --base origin/main` and the CI check that.

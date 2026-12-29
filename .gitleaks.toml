@@ -1,0 +1,14 @@
+# Exceptions for the secret scan (tools/secret_report.py). Only checked false positives, each as narrow
+# as possible: rule, commit and file together. Never the value itself.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Backlog Check: variable `key` holds the name of a message such as a rule number with words, no credential. Checked on 2026-12-29: every value is also used as a message name in suggest.py."
+condition = "AND"
+targetRules = ["generic-api-key"]
+commits = ["e445148c2e495350b90e9a3b0c34249807dc53a8"]
+paths = [
+  '''^plugins/backlog-check/quelle/src/backlog_check/fix\.py$''',
+  '''^plugins/backlog-check/quelle/src/backlog_check/rules/bc08_dependency_order\.py$''',
+]

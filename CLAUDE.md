@@ -39,6 +39,8 @@ and the sub-plugins.
   The root `plugin.json` (open format, with the Codex hooks under `extensions`) is written by hand
 - `skills/who/TEAM.md`: generated from the roles' header lines
 - `sources/`: origin and licences; `docs/backlog.csv`: backlog WP-xx
+- `.github/`: checks, secret scan over the whole history (`tools/secret_report.py`), Dependabot; actions only at a
+  fixed commit with the version behind it (`tools/test_ci.py`)
 - `docs/handbook.md`: details for humans; the README stays the entry point; `CONTRIBUTING.md` for contributors
 - `tools/scope/`: frozen scope (names, line hashes, `replaced.json`, `translated.json`), checked by `tools/scope.py`
 - German copies: `README.de.md`, `docs/handbook.de.md`, `evals/triggers.de.json`, `plugins/daily/README.de.md`,

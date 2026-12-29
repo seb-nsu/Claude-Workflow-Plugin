@@ -1,0 +1,15 @@
+# Updates once a month, all in one pull request, so that few pull requests arise.
+#
+# Only the actions of this repository. The packages under plugins/*/source/ are copies of other
+# repositories and are not changed here (CLAUDE.md): an update there would be overwritten by the
+# next `tools/fetch_tool.py` or `tools/fetch_spuernase.py`. It belongs in the original repository.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]

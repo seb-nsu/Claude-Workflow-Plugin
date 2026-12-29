@@ -266,6 +266,215 @@ class CheckRules(Base):
         self.assertIsNone(self.tool("Edit", {"file_path": 5}))
 
 
+GIT = shutil.which("git")
+
+
+@unittest.skipUnless(GIT, "git is not installed")
+class BypassedChecks(Base):
+    """Runs against a real repository: the hook reads the change from git."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.path = f"{self.path}{os.pathsep}{os.path.dirname(GIT)}"
+        (self.project / ".git").rmdir()
+        self.git("init", "-q")
+
+    def git(self, *args: str) -> None:
+        subprocess.run([GIT, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *args],
+                       cwd=self.project, check=True, capture_output=True)
+
+    def write(self, name: str, content: str) -> None:
+        file = self.project / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(content, encoding="utf-8")
+
+    def base(self, **files: str) -> None:
+        for name, content in files.items():
+            self.write(name, content)
+        self.git("add", "-A")
+        self.git("commit", "-q", "--allow-empty", "-m", "base")
+
+    def run_hook(self, command: str = "git commit -m x", **more: object) -> dict | None:
+        run = subprocess.run(
+            [NODE, str(ROOT / "hooks" / "bypassed-checks.mjs")], capture_output=True, text=True, timeout=60,
+            input=json.dumps({"hook_event_name": "PreToolUse", "cwd": str(self.project), "tool_name": "Bash",
+                              "tool_input": {"command": command}, **more}),
+            env={**os.environ, "PATH": self.path})
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(run.stderr, "")
+        return json.loads(run.stdout) if run.stdout.strip() else None
+
+    def places(self, command: str = "git commit -m x", **more: object) -> list[str]:
+        answer = self.run_hook(command, **more)
+        if answer is None:
+            return []
+        return [line[2:] for line in answer["hookSpecificOutput"]["additionalContext"].splitlines() if line.startswith("- ")]
+
+    def staged(self, **files: str) -> list[str]:
+        for name, content in files.items():
+            self.write(name, content)
+        self.git("add", "-A")
+        return self.places()
+
+    def test_reports_and_does_not_stop(self) -> None:
+        self.base(**{"a.py": "x = 1\n"})
+        self.write("a.py", "x = 1\nimport os  # noqa: F401\n")
+        self.git("add", "-A")
+        answer = self.run_hook()
+        self.assertNotIn("permissionDecision", answer["hookSpecificOutput"])
+        self.assertNotIn("decision", answer)
+        self.assertEqual(answer["hookSpecificOutput"]["hookEventName"], "PreToolUse")
+        self.assertIn("a.py:2 check silenced (noqa: F401)", answer["hookSpecificOutput"]["additionalContext"])
+        self.assertIn("the reason", answer["hookSpecificOutput"]["additionalContext"])
+        self.assertIn("a.py:2", answer["systemMessage"])
+
+    def test_silenced_checkers(self) -> None:
+        self.base()
+        for name, line, marker in (
+            ("a.py", "x = f()  # type: ignore[arg-type]", "type: ignore[arg-type]"),
+            ("a.py", "# ruff: noqa", "ruff: noqa"), ("a.py", "x = 1  #noqa", "noqa"),
+            ("a.py", "if x:  # pragma: no cover", "pragma: no cover"),
+            ("a.ts", "// @ts-ignore", "@ts-ignore"), ("a.tsx", "{/* @ts-expect-error old */}", "@ts-expect-error"),
+            ("a.js", "// eslint-disable-next-line no-console, eqeqeq -- why", "eslint-disable-next-line no-console, eqeqeq"),
+            ("a.mjs", "/* eslint-disable */", "eslint-disable"), ("a.vue", "<!-- eslint-disable -->", "eslint-disable"),
+            ("a.js", "/* istanbul ignore next */", "istanbul ignore next"),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(self.staged(**{name: line + "\n"}), [f"{name}:1 check silenced ({marker})"])
+                self.git("rm", "-qf", name)
+
+    def test_skipped_tests(self) -> None:
+        self.base()
+        for name, line, text in (
+            ("tests/a.py", "@pytest.mark.skipif(True, reason='x')", "test skipped (pytest.mark.skipif)"),
+            ("test_a.py", "@unittest.skip('x')", "test skipped (@unittest.skip)"),
+            ("test_a.py", "    self.skipTest('x')", "test skipped (.skipTest()"),
+            ("a.test.ts", "it.skip('adds', () => {})", "test skipped (it.skip)"),
+            ("a.spec.js", "xdescribe('adds', () => {})", "test skipped (xdescribe()"),
+            ("a.spec.js", "test.only('adds', () => {})", "all other tests skipped (test.only)"),
+            ("a.spec.js", "fit('adds', () => {})", "all other tests skipped (fit()"),
+            ("a_test.go", "\tt.Skip(\"x\")", "test skipped (t.Skip()"),
+            ("src/a.rs", "    #[ignore]", "test skipped (#[ignore)"),
+            ("src/test/java/ATest.java", "  @Disabled(\"x\")", "test skipped (@Disabled)"),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(self.staged(**{name: line + "\n"}), [f"{name}:1 {text}"])
+                self.git("rm", "-qf", name)
+
+    def test_no_false_hits(self) -> None:
+        self.base()
+        for name, line in (
+            ("a.py", "x = '# noqa'"), ("a.py", "# the noqa markers are gone"), ("a.md", "Use # noqa and it.skip()"),
+            ("a.js", "// recognises eslint-disable and @ts-ignore"),
+            ("a.py", "model.fit(x)"), ("a.ts", "query.skip(10)"), ("a.test.ts", "const only = list.only(1)"),
+            ("a.ts", 'const s = "// @ts-ignore"'), ("node_modules/a.js", "// eslint-disable"),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(self.staged(**{name: line + "\n"}), [])
+                self.git("rm", "-qf", name)
+
+    def test_only_new_places_count(self) -> None:
+        old = "a = 1\nimport os  # noqa: F401\nb = 2\nc = 3\n"
+        self.base(**{"a.py": old, "test_a.py": "@pytest.mark.skip\ndef test_a():\n    pass\n"})
+        for new in (old + "d = 4\n",                                                  # neighbour changed
+                    old.replace("import os ", "import sys "),                          # line changed, marker kept
+                    "import os  # noqa: F401\na = 1\nb = 2\nc = 3\n",                  # moved
+                    old.replace("  # noqa: F401", "")):                                # removed
+            with self.subTest(new=new):
+                self.assertEqual(self.staged(**{"a.py": new}), [])
+        self.assertEqual(self.staged(**{"a.py": old.replace("noqa: F401", "noqa")}), ["a.py:2 check silenced (noqa)"])
+        self.git("checkout", "-q", "HEAD", "--", "a.py")
+        self.git("mv", "a.py", "b.py")
+        self.assertEqual(self.places(), [])
+
+    def test_deleted_tests(self) -> None:
+        body = "def test_{0}():\n    assert {0}\n\n\n"
+        self.base(**{"tests/test_a.py": "".join(body.format(n) for n in "abc"), "tests/data.json": "{}\n",
+                     "tests/a.test.ts": "it('adds', () => {})\n"})
+        self.assertEqual(self.staged(**{"tests/test_a.py": body.format("a") + body.format("c")}),
+                         ["tests/test_a.py:5 test deleted (test_b; line before the change)"])
+        # Commented out is gone too; renamed or moved is not.
+        self.assertEqual(self.staged(**{"tests/test_a.py": body.format("a") + "# def test_b():\n" + body.format("c")}),
+                         ["tests/test_a.py:5 test deleted (test_b; line before the change)"])
+        self.assertEqual(self.staged(**{"tests/test_a.py": body.format("a") + body.format("new") + body.format("c")}), [])
+        self.assertEqual(self.staged(**{"tests/test_a.py": body.format("a") + body.format("c"),
+                                        "tests/test_b.py": "import x\n" + body.format("b")}), [])
+        self.git("reset", "-q", "--hard")
+        self.git("rm", "-q", "tests/test_a.py", "tests/data.json")
+        self.assertEqual(self.places(), ["tests/test_a.py test file deleted (3 tests)"])
+        self.git("reset", "-q", "--hard")
+        self.assertEqual(self.staged(**{"tests/a.test.ts": "it.skip('adds', () => {})\n"}),
+                         ["tests/a.test.ts:1 test skipped (it.skip)"])
+
+    def test_coverage_threshold(self) -> None:
+        self.base(**{"pyproject.toml": "[tool.coverage.report]\nfail_under = 80\n", "ci.yml": "run: pytest --cov-fail-under=90\n",
+                     "jest.config.js": "coverageThreshold: { global: { lines: 80, branches: 70 } }\n"})
+        for name, new, expected in (
+            ("pyproject.toml", "[tool.coverage.report]\nfail_under = 75.5\n", ["2 coverage threshold lowered (fail_under 80 -> 75.5)"]),
+            ("pyproject.toml", "[tool.coverage.report]\n", ["2 coverage threshold removed (fail_under 80; line before the change)"]),
+            ("pyproject.toml", "[tool.coverage.report]\n# fail_under = 80\n",
+             ["2 coverage threshold removed (fail_under 80; line before the change)"]),
+            ("pyproject.toml", "[tool.coverage.report]\nfail_under = 85\n", []),
+            ("ci.yml", "run: pytest --cov-fail-under=60\n", ["1 coverage threshold lowered (fail_under 90 -> 60)"]),
+            ("jest.config.js", "coverageThreshold: { global: { lines: 80, branches: 60 } }\n",
+             ["1 coverage threshold lowered (branches 70 -> 60)"]),
+        ):
+            with self.subTest(new=new):
+                self.assertEqual(self.staged(**{name: new}), [f"{name}:{e}" for e in expected])
+                self.git("reset", "-q", "--hard")
+
+    def test_staged_in_the_same_command(self) -> None:
+        self.base(**{"a.py": "x = 1\n", "sub/b.py": "x = 1\n", "test_old.py": "def test_a():\n    pass\n"})
+        self.write("a.py", "x = 1  # noqa\n")
+        self.write("sub/b.py", "x = 1  # noqa\n")
+        self.write("sub/new.py", "x = 1  # noqa\n")
+        a, b, new = (f"{n}:1 check silenced (noqa)" for n in ("a.py", "sub/b.py", "sub/new.py"))
+        gone = "test_old.py test file deleted (1 test)"
+        for command, expected in (
+            ("git commit -m x", []), ("git status", []),
+            ("git add -A && git commit -m x", [a, b, new]), ("git add . 2>/dev/null; git commit -m x", [a, b, new]),
+            ("cd sub && git add -A && git commit -m x", [a, b, new]), ("cd sub && git add . && git commit -m x", [b, new]),
+            ("git -C sub add new.py && git -C sub commit -m x", [new]), ("git add -u && git commit -m x", [a, b]),
+            ("git commit -am 'x y'", [a, b]), ("git commit -m a", []), ("git commit -m x a.py 2>&1", [a]),
+            ("git add a.py && git commit -m \"$(cat <<'EOF'\ngit add -A\nEOF\n)\"", [a]),
+            ("git rm -q test_old.py && git commit -m x", [gone]),
+        ):
+            with self.subTest(command=command):
+                self.assertEqual(self.places(command), expected)
+        for command, expected in (("git add .\\sub\\new.py; git.exe commit -m x", [new]),
+                                  ("Set-Location sub; git add new.py, b.py; git commit -m x", [b, new])):
+            with self.subTest(powershell=command):
+                self.assertEqual(self.places(command, tool_name="PowerShell"), expected)
+
+    def test_first_commit_and_merge(self) -> None:
+        self.write("a.py", "x = 1  # noqa\n")
+        self.assertEqual(self.places("git add a.py && git commit -m x"), ["a.py:1 check silenced (noqa)"])
+        self.git("add", "-A")
+        self.assertEqual(self.places(), ["a.py:1 check silenced (noqa)"])
+        self.base()
+        self.git("checkout", "-q", "-b", "other")
+        self.base(**{"b.py": "x = 1  # noqa\n"})
+        self.git("checkout", "-q", "-")
+        self.git("merge", "-q", "--no-ff", "--no-commit", "other")
+        self.assertEqual(self.places(), [])
+
+    def test_long_list_is_cut(self) -> None:
+        self.base()
+        places = self.staged(**{"a.py": "x = 1  # noqa\n" * 30})
+        self.assertEqual(len(places), 21)
+        self.assertIn("10 more", places[-1])
+
+    def test_can_be_turned_off(self) -> None:
+        self.base()
+        self.config({"bypass_hint": False})
+        self.assertEqual(self.staged(**{"a.py": "x = 1  # noqa\n"}), [])
+
+    def test_own_error_lets_through(self) -> None:
+        self.assertIsNone(self.call("bypassed-checks.mjs", {}))
+        self.path = str(self.bin)  # git not found
+        self.assertIsNone(self.bash("bypassed-checks.mjs", "git commit -m x"))
+
+
 class RepeatedError(Base):
     def setUp(self) -> None:
         super().setUp()

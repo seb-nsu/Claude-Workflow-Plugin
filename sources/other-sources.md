@@ -114,3 +114,16 @@ projects was run.
 | [affaan-m/ECC](https://github.com/affaan-m/ECC), `scripts/hooks/config-protection.js` | `b5aa19e`, read on 2026-12-29 | MIT | stop changes to existing check configuration; here only ESLint, Ruff and mypy, also as part of a mixed file and via the shell, fail open | `plugins/daily/hooks/check-rules.mjs` |
 | [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer), `tokeneconomizer/loopguard/` | `7cdeb26`, read on 2026-12-29 | MIT | recognise repetition without a model; here only the same error for the third time | `plugins/daily/hooks/repeated-error.mjs` |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC), `scripts/doctor.js` | `b5aa19e`, read on 2026-12-29 | MIT | check an installation and repair it; here hooks, plugins and keys, repair only after a question | `plugins/daily/scripts/check_setup.py` |
+
+## Report of bypassed checks, pull request texts (2026-12-29)
+
+Adopted were thoughts, no code and no text: the files are new and own text. Nothing from the
+projects was run.
+
+| Source | State | Licence | What of it is in here | Where |
+| --- | --- | --- | --- | --- |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), `skills/constraint-driven-development/` | `702dac3`, 2026-12-22 | MIT | search only the change for silenced checkers, easier tests and lowered thresholds, name the place without its text; here before the commit, as a report that stops nothing | `plugins/daily/hooks/bypassed-checks.mjs` |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), `skills/i-have-adhd/SKILL.md` | `658a9d0`, 2026-12-10 | MIT | the reader's next action comes first, few points | `plugins/daily/templates/global-CLAUDE.md` |
+
+Deliberately not adopted: the file `CONSTRAINTS.md` with its interview, blocking on a finding, and the search for
+removed assertions, unfinished stubs and `TODO` (too many false hits for a report on every commit).

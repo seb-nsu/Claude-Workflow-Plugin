@@ -42,7 +42,7 @@ KEYS = {
     "workflow": str, "modules": list, "id_pattern": str, "phases": dict, "capabilities": dict, "guides": dict,
     "rigor": str, "role_tiers": dict, "measure_command": str,
     "rtk": bool, "pr_rules": bool, "claude_md_hint": bool, "checker": str,
-    "check_rules_guard": bool, "repeated_error_hint": bool, "required_keys": list,
+    "check_rules_guard": bool, "repeated_error_hint": bool, "bypass_hint": bool, "required_keys": list,
 }
 EFFORT = ("low", "medium", "high", "xhigh", "max")
 FOREIGN = re.compile(r"gpt|codex|gemini|o[0-9]|llama|mistral|grok", re.I)

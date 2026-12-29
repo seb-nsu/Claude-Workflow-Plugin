@@ -22,6 +22,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { splitBash } from "./bash.mjs";
 import { deny, findRoot, passThrough, readConfig, readInput, warn } from "./common.mjs";
 import { fromLegacy } from "./legacy.mjs";
 import { powerShellTargets } from "./powershell.mjs";
@@ -112,44 +113,6 @@ function checkWrite(input, cwd, root) {
   return after !== null && part(after) !== old ? `${reason(name)} The rest of the file is free.` : null;
 }
 
-/** Split a command line into simple commands; redirections are in it as a word of their own, ">". */
-function split(command) {
-  const text = command.replace(/<<-?\s*(["']?)(\w+)\1([^\n]*)\n[\s\S]*?\n[ \t]*\2(?=\n|$)/g, "$3");
-  const commands = [[]];
-  let word = null;
-  let quote = "";
-  const endWord = () => {
-    if (word !== null) commands.at(-1).push(word);
-    word = null;
-  };
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quote) {
-      if (c === quote) quote = "";
-      else word += c;
-    } else if (c === "'" || c === '"') {
-      quote = c;
-      word ??= "";
-    } else if (c === "\\" && i + 1 < text.length) {
-      i += 1;
-      if (text[i] !== "\n") word = (word ?? "") + text[i];
-    } else if (c === ">") {
-      endWord();
-      if (text[i + 1] === ">" || text[i + 1] === "|") i += 1;
-      commands.at(-1).push(">");
-    } else if (/[;|&\n()]/.test(c)) {
-      endWord();
-      commands.push([]);
-    } else if (/\s/.test(c)) {
-      endWord();
-    } else {
-      word = (word ?? "") + c;
-    }
-  }
-  endWord();
-  return commands.filter((words) => words.length);
-}
-
 /** Files that a simple command writes, moves or deletes. */
 function targets(words) {
   const found = words.filter((_, i) => words[i - 1] === ">");
@@ -170,7 +133,7 @@ function checkPowerShell(command, cwd) {
 
 function checkCommand(command, cwd) {
   let folder = cwd;
-  for (const words of split(command)) {
+  for (const words of splitBash(command)) {
     if (words[0] === "cd" && words[1]) folder = path.resolve(folder, words[1]);
     const target = targets(words).find((t) => isOwn(t) && exists(path.resolve(folder, t)));
     if (target) return reason(path.basename(target));

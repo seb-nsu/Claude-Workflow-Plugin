@@ -21,6 +21,7 @@ only once per command.
 | `claude-md.mjs` | hook at start | every session | reports a missing, misspelled (`Claude.md`) or very long CLAUDE.md (over 10,000 characters); otherwise silent |
 | `pre-commit.mjs` | hook before Bash and PowerShell | `git commit` | runs `pre_commit` and prevents the commit if it is red |
 | `check-rules.mjs` | hook before Edit, Write, Bash and PowerShell | change to check rules | stops changes to existing rules of ESLint, Ruff and mypy; creating new ones stays allowed |
+| `bypassed-checks.mjs` | hook before Bash and PowerShell | `git commit` | reports new places that get around a check (`noqa`, `ts-ignore`, skipped or deleted tests, lowered coverage threshold); stops nothing, Claude names a reason for each |
 | `repeated-error.mjs` | hook after Bash and PowerShell | failed command | suggests `daily:debugging` once when the same error comes for the third time, without a model call |
 | `rtk.mjs` | hook before Bash | every command | rewrites commands via [rtk](https://github.com/rtk-ai/rtk); without rtk nothing happens |
 
@@ -70,7 +71,7 @@ otherwise Claude Code asks as usual.
 ### Global ground rules
 
 Copy `templates/global-CLAUDE.md` (German: `global-CLAUDE.de.md`) to `~/.claude/CLAUDE.md` and adapt it. It is loaded in
-every session and costs about 250 tokens.
+every session and costs about 300 tokens.
 
 In Codex and Cursor: Daily is in both catalogues of the package (`.agents/plugins/marketplace.json`,
 `.cursor-plugin/marketplace.json`). Its skills and the check command before the commit work there; the
@@ -92,6 +93,7 @@ All in the project's `.claude/workflow.json`, all optional (template: `templates
 | `claude_md_hint` | `false` turns the hint at start off | on |
 | `check_rules_guard` | `false` turns the guard of the check rules off; only the human sets it | on |
 | `repeated_error_hint` | `false` turns the hint at the third same error off | on |
+| `bypass_hint` | `false` turns the report of bypassed checks before the commit off | on |
 | `required_keys` | list of environment variables the project needs, for example `["MY_API_KEY"]`; only names, never values; read by `check_setup.py` | none |
 | `checker` | `always` or `never`: whether `small-change` starts the fresh check | ask |
 
@@ -106,6 +108,28 @@ tools is locked. In the shell the hook recognises the usual routes (`>`, `tee`, 
 writes the file. If Claude tries to turn the guard off with a write tool, that is stopped too.
 
 Together with the Workflow plugin: it locks `setup.cfg` for its roles itself, there the hook holds back.
+
+### Report of bypassed checks
+
+Before a `git commit` the hook searches the lines the commit adds or removes:
+
+| Kind | Recognised |
+| --- | --- |
+| check silenced | `noqa`, `type: ignore`, `pyright: ignore`, `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `pragma: no cover`, `istanbul ignore`, `c8 ignore` |
+| test skipped | `skip`, `skipif`, `xfail`, `skipTest`, `it.skip`, `test.todo`, `xit`, `t.Skip`, `#[ignore]`, `@Disabled`; also `.only`, which skips all the others |
+| test deleted | a test is gone from the file, or the whole test file |
+| coverage threshold lowered or removed | `fail_under`, `--cov-fail-under`, thresholds of Jest, Vitest, nyc and c8, `target` in `codecov.yml` |
+
+The commit goes through. Claude gets file, line and kind and has to name a reason for each place;
+you see one line with the number and the first place. Only new places count: moved lines, a changed
+line that keeps its marker, renamed tests and merges are not reported.
+
+Measured on Linux, for each `git commit`: about 0.1 to 0.2 seconds for a small change, 0.3 to 0.6
+seconds for 50,000 changed lines. Every other command costs less than 0.05 seconds, almost all of it the start of Node.
+
+Limits: patterns, no parser, so false hits and gaps are possible. The hook runs before the command: it takes
+`git add`, `git rm` and `git commit -a` in the same command into account, but not files that another
+part of the same command changes (`rm`, a formatter). Weakened assertions are not recognised.
 
 ### Short check output
 
@@ -134,7 +158,7 @@ In the package from the root folder: `python3 -m unittest discover -s plugins/da
 Origin: `resume`, `handoff`, `small-change`, `reconcile.py` and `pre-commit.mjs`
 come from the Workflow plugin and are shortened. `debugging` follows the ideas of
 diagnosing-bugs (Matt Pocock) and systematic-debugging (superpowers, Jesse Vincent), both
-MIT, own text; licences under `sources/`. The ideas for `check-rules.mjs`, `repeated-error.mjs` and
+MIT, own text; licences under `sources/`. The ideas for `check-rules.mjs`, `repeated-error.mjs`, `bypassed-checks.mjs` and
 `check_setup.py` are listed with commit and licence in `sources/other-sources.md` of the package. The rtk hook uses the protocol of
 `rtk rewrite`, no code from rtk.
 

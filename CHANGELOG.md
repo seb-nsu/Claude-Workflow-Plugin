@@ -4,6 +4,16 @@ What reaches the users with a new version. All plugins of the package carry the 
 patch for bug fixes, minor for new things, major when existing projects have to be adapted
 (details: [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 2.3.0
+
+### New
+
+- **Daily reports new places that get around a check** before a commit: `noqa`, `type: ignore`,
+  `eslint-disable`, `ts-ignore`, skipped or deleted tests, a lowered coverage threshold. It stops nothing;
+  Claude has to name a reason for each place. Turn off with `"bypass_hint": false`.
+- **Template for the global CLAUDE.md:** pull request texts begin with what the human has to do or decide,
+  at most five points. Whoever already copied the template adds the line by hand.
+
 ## 2.2.1
 
 - **Windows:** The hooks for commands now also apply to the tool PowerShell, with which Claude Code runs

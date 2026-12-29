@@ -46,13 +46,13 @@ class SameFiles(unittest.TestCase):
                 self.assertEqual(workflow, daily, f"{part} differs between Workflow and Daily. "
                                  "Take the change over into both files.")
 
-    def test_both_attach_rtk_and_commit_check_to_bash(self) -> None:
+    def test_both_attach_rtk_to_bash_and_commit_check_to_powershell_too(self) -> None:
         for root, commit_hook in ((ROOT, "commands.mjs"), (DAILY, "pre-commit.mjs")):
             data = json.loads((root / "hooks" / "hooks.json").read_text(encoding="utf-8"))
-            commands = [h["command"] for e in data["hooks"]["PreToolUse"] if e.get("matcher") == "Bash"
-                        for h in e["hooks"]]
-            self.assertTrue(any("rtk.mjs" in c for c in commands), root)
-            self.assertTrue(any(commit_hook in c for c in commands), root)
+            tools = {script: [t for e in data["hooks"]["PreToolUse"] for t in e["matcher"].split("|")
+                              if any(script in h["command"] for h in e["hooks"])] for script in ("rtk.mjs", commit_hook)}
+            self.assertEqual(tools["rtk.mjs"], ["Bash"], root)
+            self.assertEqual(tools[commit_hook], ["Bash", "PowerShell"], root)
             self.assertIn("commit-check.mjs", (root / "hooks" / commit_hook).read_text(encoding="utf-8"))
 
     def test_skills_stay_different_versions(self) -> None:

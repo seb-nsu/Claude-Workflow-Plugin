@@ -21,9 +21,9 @@ trotzdem nur einmal je Befehl.
 | `daily:debugging` | Skill, auch automatisch | Fehler mit unklarer Ursache | erst eine Schleife, die den Fehler zeigt, dann Hypothesen einzeln prüfen, dann Fix mit Test |
 | `daily:checker` | Rolle | aus `small-change` | liest Fall, Test, Diff und Aufrufer; ändert nichts |
 | `claude-md.mjs` | Hook beim Start | jede Sitzung | meldet fehlende, falsch geschriebene (`Claude.md`) oder sehr lange CLAUDE.md (über 10.000 Zeichen); sonst still |
-| `pre-commit.mjs` | Hook vor Bash | `git commit` | führt `pre_commit` aus und verhindert den Commit, wenn er rot ist |
-| `check-rules.mjs` | Hook vor Edit, Write und Bash | Änderung an Prüfregeln | stoppt Änderungen an bestehenden Regeln von ESLint, Ruff und mypy; neu anlegen bleibt erlaubt |
-| `repeated-error.mjs` | Hook nach Bash | fehlgeschlagener Befehl | schlägt beim dritten gleichen Fehler einmal `daily:debugging` vor, ohne Modellaufruf |
+| `pre-commit.mjs` | Hook vor Bash und PowerShell | `git commit` | führt `pre_commit` aus und verhindert den Commit, wenn er rot ist |
+| `check-rules.mjs` | Hook vor Edit, Write, Bash und PowerShell | Änderung an Prüfregeln | stoppt Änderungen an bestehenden Regeln von ESLint, Ruff und mypy; neu anlegen bleibt erlaubt |
+| `repeated-error.mjs` | Hook nach Bash und PowerShell | fehlgeschlagener Befehl | schlägt beim dritten gleichen Fehler einmal `daily:debugging` vor, ohne Modellaufruf |
 | `rtk.mjs` | Hook vor Bash | jeder Befehl | schreibt Befehle über [rtk](https://github.com/rtk-ai/rtk) um; ohne rtk geschieht nichts |
 
 ## Installation
@@ -62,6 +62,8 @@ Aktualisierungen an und fragt vor jeder einzeln.
    doppelt umgeschrieben. Wer es schon getan hat, entfernt den rtk-Eintrag unter `hooks`
    in `~/.claude/settings.json`.
 3. Nach einer Woche `rtk gain` aufrufen: zeigt, wie viel tatsächlich gespart wurde.
+
+Der Hook gilt nur für Bash, nicht für PowerShell: rtk schreibt Bash-Syntax um und richtet sich nach deinen Allow-Regeln für Bash.
 
 Der Hook dieses Plugins braucht weder Bash noch `jq` und lässt den Prüfbefehl ungekürzt.
 Erlaubt wird ein umgeschriebener Befehl nur, wenn deine eigenen Allow-Regeln ihn ohnehin
@@ -102,7 +104,7 @@ Die Vorlage setzt `checker` auf `always`; wer lieber gefragt wird, löscht die Z
 Gestoppt wird jede Änderung an vorhandenen `eslint.config.*`, `.eslintrc*`, `.eslintignore`,
 `ruff.toml` und `mypy.ini`. In `pyproject.toml`, `setup.cfg` und `package.json` ist nur der Teil
 für diese Werkzeuge gesperrt. Über die Shell erkennt der Hook die üblichen Wege (`>`, `tee`,
-`sed -i`, `perl -i`, `cp`, `mv`, `rm`, `truncate`) auf die eigenen Dateien, nicht auf gemischte
+`sed -i`, `perl -i`, `cp`, `mv`, `rm`, `truncate`; in PowerShell `Set-Content`, `Out-File`, `Remove-Item` und ähnliche) auf die eigenen Dateien, nicht auf gemischte
 Dateien und nicht auf ein Skript, das die Datei schreibt. Versucht Claude, den Schutz mit einem
 Schreibwerkzeug abzuschalten, wird auch das gestoppt.
 

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spuernase",
   "description": "Web research without API keys as an MCP server: meta search across search engines and communities, read any URL including PDF, search within a website. Needs uv.",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "author": {
     "name": "seb-nsu"
   },

@@ -105,6 +105,13 @@ class PreCommit(Base):
         self.config({"pre_commit": f'"{sys.executable}" -c "import sys; sys.exit(0)"'})
         self.assertIsNone(self.bash("pre-commit.mjs", "git commit -m x"))
 
+    def test_red_denies_in_powershell_too(self) -> None:
+        self.config({"pre_commit": "exit 1"})
+        for command in ("git commit -m x", "git add .; git.exe commit -m x"):
+            answer = self.call("pre-commit.mjs", {"hook_event_name": "PreToolUse", "cwd": str(self.project),
+                                                  "tool_name": "PowerShell", "tool_input": {"command": command}})
+            self.assertEqual(answer["permissionDecision"], "deny", command)
+
     def test_red_denies(self) -> None:
         self.config({"pre_commit": f'"{sys.executable}" -c "print(\'broken\'); import sys; sys.exit(3)"'})
         answer = self.bash("pre-commit.mjs", "git -C . commit -m x")
@@ -211,6 +218,35 @@ class CheckRules(Base):
                         "git commit -m 'rm ruff.toml'", "cat > a.sh <<'EOF'\nrm ruff.toml\nEOF"):
             self.assertIsNone(self.bash("check-rules.mjs", command), command)
 
+    def powershell(self, command: str) -> dict | None:
+        return self.tool("PowerShell", {"command": command, "description": "x"})
+
+    def test_powershell_writes(self) -> None:
+        self.file("ruff.toml")
+        self.file("package/mypy.ini")
+        for command in ("Set-Content ruff.toml 'x'", "Set-Content -Path .\\ruff.toml -Value x -Encoding utf8",
+                        "set-content -value x -literalpath 'ruff.toml'", "'x' | Out-File -FilePath ruff.toml",
+                        "(Get-Content ruff.toml) -replace '80','200' | Set-Content ruff.toml", "'x' > ruff.toml",
+                        "'x' >> .\\ruff.toml", "Remove-Item ruff.toml -Force", "del a.txt, ruff.toml", "rm ruff.toml",
+                        "Move-Item ruff.toml old.toml", "Rename-Item -Path ruff.toml -NewName old.toml",
+                        "Copy-Item new.toml ruff.toml -Force", "copy -Destination ruff.toml -Path new.toml",
+                        "Set-Location package; Remove-Item mypy.ini", "cd .\\package\ndel mypy.ini",
+                        "if ($true) { Clear-Content package\\mypy.ini }", "$null = New-Item ruff.toml -Force",
+                        "Set-Content `\n  ruff.toml x", "Set-Content -Path:ruff.toml x", "git rm ruff.toml",
+                        "sed -i s/a/b/ ruff.toml", "@'\nx\n'@ | Set-Content ruff.toml",
+                        "[IO.File]::WriteAllText('ruff.toml', $text)", "'x' | Tee-Object ruff.toml"):
+            self.assertStopped(self.powershell(command), command)
+
+    def test_powershell_reads(self) -> None:
+        self.file("ruff.toml")
+        for command in ("Get-Content ruff.toml", "ruff check --config .\\ruff.toml . > report.txt",
+                        "Copy-Item ruff.toml backup.toml", "Copy-Item -Path ruff.toml -Destination backup.toml",
+                        "Set-Content -Path notes.txt -Value ruff.toml", "Set-Content notes.txt 'ruff.toml'",
+                        "Select-String x ruff.toml 2>&1", "git add ruff.toml", "git commit -m 'del ruff.toml'",
+                        "@'\ndel ruff.toml\n'@ | Set-Content a.ps1", "[IO.File]::ReadAllText('ruff.toml')",
+                        "New-Item mypy.ini", "Test-Path ruff.toml"):
+            self.assertIsNone(self.powershell(command), command)
+
     def test_only_the_human_turns_it_off(self) -> None:
         file = self.file(".claude/workflow.json", '{"rtk": true}')
         for key in ("check_rules_guard", "pruefkonfig_schutz"):
@@ -245,6 +281,11 @@ class RepeatedError(Base):
         self.assertEqual([a is not None for a in answers], [False, False, True, False, False])
         self.assertEqual(answers[2]["hookEventName"], "PostToolUseFailure")
         self.assertIn("daily:debugging", answers[2]["additionalContext"])
+
+    def test_powershell_error(self) -> None:
+        text = "Exit code 1\nfoo: The term 'foo' is not recognized as a name of a cmdlet, function, script file, or executable program."
+        answers = [self.error(text, tool_name="PowerShell") for _ in range(3)]
+        self.assertEqual([a is not None for a in answers], [False, False, True])
 
     def test_different_errors(self) -> None:
         # Same heading, same count at the end, another error: not the same.

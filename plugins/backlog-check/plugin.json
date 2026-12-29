@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backlog-check",
   "description": "Checks a backlog against fixed rules before stories go into implementation: missing or uncheckable acceptance criteria, stories that are too large, dependencies, cycles, duplicates. No AI, needs Python 3.11.",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "author": {
     "name": "seb-nsu"
   },

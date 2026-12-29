@@ -55,7 +55,7 @@ const PERMANENT = [
   { pattern: /\bregister-scheduledtask\b/i, what: "a Windows scheduled task" },
   { pattern: /\bsystemctl\s+--user\s+(?:enable|link)\b/i, what: "a systemd service" },
   { pattern: /\blaunchctl\s+(?:load|bootstrap)\b/i, what: "a macOS launch service" },
-  { pattern: /\breg(?:\.exe)?\s+add\b[^|;&\n]*\\run\b/i, what: "a Windows autostart entry" },
+  { pattern: /\breg(?:\.exe)?\s+add\b[^|;&\n]*[\\/]run\b/i, what: "a Windows autostart entry" },
 ];
 
 // Signs that a command writes to a file.
@@ -68,8 +68,15 @@ const WRITES = [
   /\bperl\s+-[a-z]*i/i,
 ];
 
+// In PowerShell also its aliases and .NET. Not for Bash, where "copy" or "move" is just a word.
+const WRITES_POWERSHELL = [
+  /\b(?:clear-content|rename-item|tee-object)\b/i,
+  /(?:^|[\s;|&({])(?:sc|ac|clc|ni|ri|rni|ren|cpi|copy|mi|move|del|erase|rd|rmdir)\s/i,
+  /::(?:WriteAll|AppendAll|Delete|Move|Copy|Create)/i,
+];
+
 // "git config" with a write option or key and value.
-const GIT_CONFIG = /\bgit(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+))*\s+config\b([^|;&\n]*)/i;
+const GIT_CONFIG = /\bgit(?:\.exe)?(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+))*\s+config\b([^|;&\n]*)/i;
 const GIT_CONFIG_READ = /\s(?:--get|--get-all|--get-regexp|--list|-l|--show-origin|--name-only)\b/;
 const GIT_CONFIG_WRITE = /\s(?:--add|--unset|--unset-all|--replace-all|--rename-section|--remove-section|--edit|-e)\b/;
 
@@ -87,12 +94,13 @@ function gitConfigWrites(command) {
  * Checks a role's shell command. Returns the reason for denial or null.
  * Throws no error to the outside; the caller treats exceptions as denial.
  */
-export function checkCommand(command) {
+export function checkCommand(command, powerShell = false) {
   if (command.length > MAX_LENGTH) {
     return `At ${command.length} characters the command is too long to check. Roles do not run it.`;
   }
   // Resolve line continuations, so that a pattern cannot escape across a line break.
-  const b = command.replace(/\\\r?\n/g, " ");
+  // In PowerShell the line continues after "`", and "\\" separates folders.
+  const b = powerShell ? command.replace(/`\r?\n/g, " ").replaceAll("\\", "/") : command.replace(/\\\r?\n/g, " ");
   if (NETWORK_TO_INTERPRETER.some((pattern) => pattern.test(b))) {
     return "Code loaded from the network is not run directly. Download the file, read it and name it to the team lead.";
   }
@@ -103,7 +111,7 @@ export function checkCommand(command) {
   if (gitConfigWrites(b)) {
     return "Roles do not change the git configuration (for example core.hooksPath). Reading with --get or --list is allowed.";
   }
-  if (WRITES.some((pattern) => pattern.test(b))) {
+  if (WRITES.some((pattern) => pattern.test(b)) || (powerShell && WRITES_POWERSHELL.some((pattern) => pattern.test(b)))) {
     for (const word of b.split(/[\s"'`;|&()<>=]+/)) {
       const what = word && isProtected(word);
       if (what) return `Roles do not change ${what}, not through the shell either. If a change is needed, report it to the team lead.`;

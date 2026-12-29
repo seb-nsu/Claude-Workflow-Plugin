@@ -1,4 +1,4 @@
-// PreToolUse hook for Bash: before every "git commit", the project's check command runs if
+// PreToolUse hook for Bash and PowerShell: before every "git commit", the project's check command runs if
 // .claude/workflow.json names one under "pre_commit". If it fails, the commit does not
 // happen, and Claude gets the last 40 lines of output.
 //

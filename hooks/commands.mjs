@@ -1,4 +1,4 @@
-// PreToolUse hook for Bash.
+// PreToolUse hook for Bash and PowerShell (on Windows, Claude Code runs commands with PowerShell).
 //
 // 1. Roles with restricted write access may not change the state of the repository through
 //    git. Review roles, test author and docs updater: no commit, push, reset,
@@ -39,11 +39,12 @@ const PUSH_OR_PR = new RegExp(`${GIT}push\\b|\\bgh\\s+pr\\s+(?:create|merge)\\b`
 
 // The guard rule comes before everything else and fails closed.
 const raw = readInput();
+const powerShell = raw?.tool_name === "PowerShell";
 if (!raw) deny(UNREADABLE);
 if (raw.agent_type && raw.tool_input && typeof raw.tool_input.command === "string") {
   let reason;
   try {
-    reason = checkCommand(raw.tool_input.command);
+    reason = checkCommand(raw.tool_input.command, powerShell);
   } catch (error) {
     reason = `The guard check failed (${error.message}); the call is denied.`;
   }
@@ -73,7 +74,7 @@ try {
 
   if (/\bgh\s/.test(command) && fs.existsSync(path.join(root, ".claude", "workflow.json"))
       && readConfig(root).pr_rules !== false) {
-    const reason = checkPr(command, cwd);
+    const reason = checkPr(command, cwd, powerShell);
     if (reason) deny(reason);
   }
 

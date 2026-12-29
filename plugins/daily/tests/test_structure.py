@@ -46,6 +46,15 @@ class Structure(unittest.TestCase):
         self.assertNotIn("Write", head["tools"])
         self.assertNotIn("Edit", head["tools"])
 
+    def test_command_hooks_also_apply_to_powershell(self) -> None:
+        # On Windows, Claude Code runs commands with the tool PowerShell. rtk stays with Bash (reason in rtk.mjs).
+        data = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+        for event in ("PreToolUse", "PostToolUseFailure"):
+            for group in data["hooks"][event]:
+                tools = group["matcher"].split("|")
+                if "Bash" in tools:
+                    self.assertEqual("PowerShell" not in tools, "rtk.mjs" in json.dumps(group), group)
+
     def test_hooks_refer_to_existing_scripts(self) -> None:
         data = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
         for groups in data["hooks"].values():

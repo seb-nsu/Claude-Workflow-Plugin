@@ -296,6 +296,8 @@ Nicht `rtk init -g` ausführen, sonst laufen zwei Hooks. Der Prüfbefehl wird ni
 umgeschrieben, weil seine Ausgabe der Beleg ist. Abschalten mit `"rtk": false` in
 `.claude/workflow.json`. Ohne rtk ändert sich nichts.
 
+Unter Windows führt Claude Code Befehle mit dem Werkzeug PowerShell aus. Die Regeln für Befehle gelten auch dort, rtk nicht.
+
 `rtk.mjs` und die Prüfung vor dem Commit (`commit-check.mjs`) sind im Daily-Plugin gleich.
 Da `workflow` von `daily` abhängt, sind beide Hooks aktiv; `once.mjs` sorgt dafür, dass je
 Befehl nur einer arbeitet (Marke je `tool_use_id` im temporären Ordner).

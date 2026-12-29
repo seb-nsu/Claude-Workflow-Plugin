@@ -19,9 +19,9 @@ only once per command.
 | `daily:debugging` | skill, also automatic | bug with an unclear cause | first a loop that shows the bug, then check hypotheses one by one, then fix with a test |
 | `daily:checker` | role | from `small-change` | reads case, test, diff and callers; changes nothing |
 | `claude-md.mjs` | hook at start | every session | reports a missing, misspelled (`Claude.md`) or very long CLAUDE.md (over 10,000 characters); otherwise silent |
-| `pre-commit.mjs` | hook before Bash | `git commit` | runs `pre_commit` and prevents the commit if it is red |
-| `check-rules.mjs` | hook before Edit, Write and Bash | change to check rules | stops changes to existing rules of ESLint, Ruff and mypy; creating new ones stays allowed |
-| `repeated-error.mjs` | hook after Bash | failed command | suggests `daily:debugging` once when the same error comes for the third time, without a model call |
+| `pre-commit.mjs` | hook before Bash and PowerShell | `git commit` | runs `pre_commit` and prevents the commit if it is red |
+| `check-rules.mjs` | hook before Edit, Write, Bash and PowerShell | change to check rules | stops changes to existing rules of ESLint, Ruff and mypy; creating new ones stays allowed |
+| `repeated-error.mjs` | hook after Bash and PowerShell | failed command | suggests `daily:debugging` once when the same error comes for the third time, without a model call |
 | `rtk.mjs` | hook before Bash | every command | rewrites commands via [rtk](https://github.com/rtk-ai/rtk); without rtk nothing happens |
 
 ## Installation
@@ -60,6 +60,8 @@ updates and asks before each one.
    rewritten twice. If you already did, remove the rtk entry under `hooks`
    in `~/.claude/settings.json`.
 3. After a week, call `rtk gain`: it shows how much was actually saved.
+
+The hook only applies to Bash, not to PowerShell: rtk rewrites Bash syntax and judges by your allow rules for Bash.
 
 This plugin's hook needs neither Bash nor `jq` and leaves the check command unshortened.
 A rewritten command is only allowed if your own allow rules allow it anyway;
@@ -100,7 +102,7 @@ The template sets `checker` to `always`; whoever prefers to be asked deletes the
 Every change to an existing `eslint.config.*`, `.eslintrc*`, `.eslintignore`, `ruff.toml` and
 `mypy.ini` is stopped. In `pyproject.toml`, `setup.cfg` and `package.json` only the part for these
 tools is locked. In the shell the hook recognises the usual routes (`>`, `tee`, `sed -i`, `perl -i`,
-`cp`, `mv`, `rm`, `truncate`) to the files of their own, not to mixed files and not a script that
+`cp`, `mv`, `rm`, `truncate`; in PowerShell `Set-Content`, `Out-File`, `Remove-Item` and the like) to the files of their own, not to mixed files and not a script that
 writes the file. If Claude tries to turn the guard off with a write tool, that is stopped too.
 
 Together with the Workflow plugin: it locks `setup.cfg` for its roles itself, there the hook holds back.

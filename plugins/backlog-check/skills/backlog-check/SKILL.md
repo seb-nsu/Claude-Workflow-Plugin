@@ -1,6 +1,6 @@
 ---
 name: backlog-check
-description: Checks a backlog (CSV or JSON, also exports from Jira and Azure DevOps) against fixed rules BC-01 to BC-18 and names per finding rule, story and text passage. Use for "check the backlog", "are the stories ready", "check acceptance criteria", "Definition of Ready".
+description: Checks a backlog (CSV or JSON, also exports from Jira and Azure DevOps) against fixed rules BC-01 to BC-20 and names per finding rule, story and text passage. Use for "check the backlog", "are the stories ready", "check acceptance criteria", "Definition of Ready".
 ---
 
 # Backlog Check
@@ -10,6 +10,7 @@ large, several concerns in one story, missing benefit, missing estimate, hidden
 or wrongly ordered dependencies, cycles, possible duplicates, contradictions, outdated
 entries, placeholders. The rules are in `source/docs/KONZEPT.md` (two levels above
 this skill folder; German, like the original repository).
+New are BC-19 (only the good case is described, no error or limit) and BC-20 (open question in the text).
 
 ## Call
 

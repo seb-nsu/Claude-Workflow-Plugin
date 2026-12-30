@@ -3,6 +3,8 @@
 # Repository-Variablen (Settings → Secrets and variables → Actions → Variables):
 #   A11Y_BASE_URL  zu prüfende Website. Leer = mitgelieferte Demo-Seiten.
 #   A11Y_SITEMAP   "true" = nächtlicher Lauf liest die Seiten aus der Sitemap (je Vorlage eine).
+#   A11Y_COOKIES   Cookie-Banner: ablehnen (Standard), akzeptieren oder aus.
+# Login: Secrets A11Y_BENUTZER/A11Y_KENNWORT und Variable A11Y_LOGIN_SKRIPT (z. B. beispiele/login-demo.ts als Vorlage).
 name: Barrierefreiheit
 
 on:
@@ -45,15 +47,20 @@ jobs:
       BASE_URL: ${{ inputs.base_url || vars.A11Y_BASE_URL }}
       A11Y_FORMS_SUBMIT: ${{ inputs.formulare_absenden && '1' || '0' }}
       SITEMAP: ${{ (github.event_name == 'schedule' && vars.A11Y_SITEMAP == 'true') || inputs.sitemap }}
+      A11Y_COOKIES: ${{ vars.A11Y_COOKIES || 'ablehnen' }}
+      A11Y_LOGIN_SKRIPT: ${{ vars.A11Y_LOGIN_SKRIPT }}
+      A11Y_BENUTZER: ${{ secrets.A11Y_BENUTZER }}
+      A11Y_KENNWORT: ${{ secrets.A11Y_KENNWORT }}
+      A11Y_VERLAUF: verlauf-speicher/verlauf.json
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: npm-Cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.npm
           key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
@@ -64,7 +71,7 @@ jobs:
 
       - name: Browser-Cache
         id: browser-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
@@ -83,16 +90,53 @@ jobs:
           node scripts/sitemap.ts
           echo "A11Y_PAGES_FILE=reports/seiten.json" >> "$GITHUB_ENV"
           # Sitemap-Seiten haben keine eingecheckten Snapshots
-          echo "A11Y_PRUEFUNGEN=axe,formulare,kontrast,tastatur,hover,eingabe,layout,darstellung" >> "$GITHUB_ENV"
+          echo "A11Y_PRUEFUNGEN=axe,formulare,kontrast,tastatur,hover,eingabe,layout,darstellung,namen,bewegung,medien,gestaltung,dokumente" >> "$GITHUB_ENV"
 
       - name: Supertest ausführen
         run: npx playwright test
 
-      - name: Bericht erzeugen
+      - name: Verlauf früherer Läufe holen
+        if: always()
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: verlauf-speicher
+          key: a11y-verlauf-keiner
+          restore-keys: a11y-verlauf-${{ github.ref_name }}-
+
+      - name: Bericht, Storys und Erklärung erzeugen
         if: always()
         run: |
           node scripts/report.ts || true
+          node scripts/stories.ts || true
+          node scripts/erklaerung.ts || true
           if [ -f reports/bericht.md ]; then cat reports/bericht.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Verlauf sichern
+        if: always() && github.event_name != 'pull_request' && hashFiles('verlauf-speicher/verlauf.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: verlauf-speicher
+          key: a11y-verlauf-${{ github.ref_name }}-${{ github.run_id }}
+
+      # ---------- Storys prüfen (Backlog-Check, nur Bericht, blockiert nicht) ----------
+      - name: Storys mit Backlog-Check prüfen
+        if: always() && hashFiles('reports/stories.json') != ''
+        continue-on-error: true
+        # v0.2.0 (Commit vom 02.12.2026); auf den Tag umstellen, sobald er im Repository existiert
+        uses: seb-nsu/Backlog-Check@c332dd2e1b7683971e4c5f4074cff6d2f05bc601
+        with:
+          file: reports/stories.json
+          config: backlog-check.json
+          format: markdown
+          output: reports/backlog-check.md
+          fail-on: none
+          args: --suggest
+
+      - name: Umsetzungsplan in die Zusammenfassung
+        if: always() && hashFiles('reports/stories.md') != ''
+        run: |
+          { echo; head -n 40 reports/stories.md; echo; echo "Vollständig: Artefakt barrierefreiheit-${{ github.run_number }} → reports/stories.html"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f reports/backlog-check.md ]; then { echo; echo "## Backlog-Check der Storys"; cat reports/backlog-check.md; } >> "$GITHUB_STEP_SUMMARY"; fi
 
       # ---------- Vergleich mit main ----------
       - name: Stand von main sichern
@@ -101,14 +145,14 @@ jobs:
 
       - name: Stand von main in den Cache
         if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('basis-speicher/ergebnis.json') != ''
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: basis-speicher
           key: a11y-main-${{ github.run_id }}
 
       - name: Letzten Stand von main holen
         if: always() && github.event_name == 'pull_request'
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: basis-speicher
           key: a11y-main-keiner
@@ -120,7 +164,7 @@ jobs:
 
       - name: PR-Kommentar
         if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('reports/delta.md') != ''
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -136,14 +180,14 @@ jobs:
       - name: SARIF hochladen
         if: always() && hashFiles('reports/a11y.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         continue-on-error: true # Code Scanning muss im Repository verfügbar sein
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: reports/a11y.sarif
           category: barrierefreiheit
 
       - name: Bericht und Playwright-Report hochladen
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: barrierefreiheit-${{ github.run_number }}
           path: |
@@ -158,20 +202,20 @@ jobs:
     env:
       BASE_URL: ''
       A11Y_PAGES: /kaputt.html,/
-      A11Y_PRUEFUNGEN: axe,formulare,kontrast,tastatur,hover,eingabe,layout,darstellung
+      A11Y_PRUEFUNGEN: axe,formulare,kontrast,tastatur,hover,eingabe,layout,darstellung,namen,bewegung,medien,gestaltung,dokumente
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.npm
           key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
           restore-keys: npm-${{ runner.os }}-
       - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       - id: browser-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
@@ -187,4 +231,5 @@ jobs:
         shell: bash # mit pipefail: ein fehlgeschlagener Selbsttest bricht trotz tee ab
         run: |
           node scripts/report.ts
+          node scripts/stories.ts
           node scripts/selbsttest-pruefen.ts | tee -a "$GITHUB_STEP_SUMMARY"

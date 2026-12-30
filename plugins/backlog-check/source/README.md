@@ -6,16 +6,16 @@ Prüft einen Backlog gegen feste Regeln, bevor Stories in die Umsetzung gehen: f
 
 | Datei | Inhalt |
 | --- | --- |
-| [docs/KONZEPT.md](docs/KONZEPT.md) | Ein- und Ausgabeformat, die Regeln BC-01 bis BC-18, Konfiguration, Akzeptanzkriterien |
+| [docs/KONZEPT.md](docs/KONZEPT.md) | Ein- und Ausgabeformat, die Regeln BC-01 bis BC-20, Konfiguration, Akzeptanzkriterien |
 | [docs/OFFENE-FRAGEN.md](docs/OFFENE-FRAGEN.md) | Lücken im Konzept und die bis zur Entscheidung getroffenen Annahmen |
 | [CLAUDE.md](CLAUDE.md) | Projektregeln für Claude Code |
 
 ## Installation
 
-Python 3.11 oder neuer. Das Paket wird nicht auf PyPI veröffentlicht, sondern mit fester Version aus dem Repository installiert:
+Python 3.11 oder neuer. Das Paket wird nicht auf PyPI veröffentlicht, sondern aus einem festen Commit des Repositorys installiert (Stand `main` vom 29.12.2026; die Version 0.2.0 ist noch nicht als Tag veröffentlicht, `v0.1.0` enthält nur einen Teil der Regeln):
 
 ```
-pip install "git+https://github.com/seb-nsu/Backlog-Check@v0.2.0"
+pip install "git+https://github.com/seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff"
 ```
 
 Für die Entwicklung:
@@ -118,7 +118,7 @@ Als Schritt in einem GitHub-Workflow, z. B. mit SARIF-Upload in Code Scanning:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: seb-nsu/Backlog-Check@v0.2.0
+- uses: seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff # main, 2026-12-29
   with:
     file: backlog.csv
     config: backlog-check.json   # optional
@@ -137,7 +137,7 @@ Weitere Eingaben: `preset`, `lang`, `python-version`. Als pre-commit-Hook (die D
 ```yaml
 repos:
   - repo: https://github.com/seb-nsu/Backlog-Check
-    rev: v0.2.0
+    rev: e0a9776a7abd373fded02049c8376d0540d6d5ff # main, 2026-12-29
     hooks:
       - id: backlog-check
         args: [backlog.csv, --fail-on, warning]
@@ -189,6 +189,8 @@ print(template("story", "de"))
 | BC-16 | Platzhalter nicht ausgefüllt | Text enthält noch „<…>“, „TODO“, „TBD“, „FIXME“, „XXX“ oder „???“ (`placeholder_patterns`) | warning |
 | BC-17 | Unbekannte Kennung | `depends_on` oder `parent` nennt eine Kennung, die es im Backlog nicht gibt | warning |
 | BC-18 | Doppeltes Kriterium | Kriterium wiederholt ein früheres desselben Eintrags (ohne Groß-/Kleinschreibung, Leerraum und Satzzeichen am Ende) | info |
+| BC-19 | Nur der gute Fall | Story mit Kriterien, von denen keines einen Fehler, eine leere Eingabe oder eine Grenze nennt (`edge_case_patterns`) | info |
+| BC-20 | Offene Frage | Beschreibung oder Kriterium endet mit „?“ oder enthält „klären“ bzw. „tbc“; was BC-16 schon meldet („???“), zählt nicht (`open_question_patterns`) | warning |
 
 Erledigte Einträge (`done`, `closed`, `erledigt`, `abgeschlossen`) werden nicht geprüft, zählen aber als Ziel von Abhängigkeiten.
 
@@ -218,7 +220,7 @@ Eine JSON-Datei (`--config`); jeder Wert ist optional:
 
 Ein Eintrag in `ignore` als Liste unterdrückt alle Befunde der Regel am Eintrag; als Objekt mit `field` oder `related` genau einen.
 
-`language` ist `de`, `en` oder `auto` (beide). Zusätzlich einstellbar: `placeholder_patterns` (BC-16), `custom_rules` (siehe unten), `measurable_hints` (Ersatz je vagem Wort für die Vorschläge zu BC-02), `benefit_patterns`, `conjunctions`, `activity_patterns`, `units`, `term_stopwords`, `similarity_stopwords`, `repro_patterns` (je Sprache), `unit_conversions` und `list_separator`. BC-10 und BC-11 lassen sich höchstens auf `warning` setzen.
+`language` ist `de`, `en` oder `auto` (beide). Zusätzlich einstellbar: `placeholder_patterns` (BC-16), `edge_case_patterns` (BC-19), `open_question_patterns` (BC-20), `custom_rules` (siehe unten), `measurable_hints` (Ersatz je vagem Wort für die Vorschläge zu BC-02), `benefit_patterns`, `conjunctions`, `activity_patterns`, `units`, `term_stopwords`, `similarity_stopwords`, `repro_patterns` (je Sprache), `unit_conversions` und `list_separator`. BC-10 und BC-11 lassen sich höchstens auf `warning` setzen.
 
 ### Eigene Regeln
 
@@ -262,10 +264,10 @@ Checks a backlog against fixed rules before stories go into delivery: missing or
 
 ### Installation
 
-Python 3.11 or newer. Install a fixed version from the repository:
+Python 3.11 or newer. Install a fixed commit from the repository (`main` as of 2026-12-29; version 0.2.0 has no published tag yet, and `v0.1.0` contains only some of the rules):
 
 ```
-pip install "git+https://github.com/seb-nsu/Backlog-Check@v0.2.0"
+pip install "git+https://github.com/seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff"
 ```
 
 ### Example
@@ -321,6 +323,8 @@ Input fields: `id`, `kind` (`epic`, `story`, `bug`) and `title` are required; `d
 | BC-16 | Placeholder not filled in | Text still contains "<…>", "TODO", "TBD", "FIXME", "XXX" or "???" (`placeholder_patterns`) | warning |
 | BC-17 | Unknown id | `depends_on` or `parent` names an id that does not exist in the backlog | warning |
 | BC-18 | Duplicate criterion | Criterion repeats an earlier one of the same item (ignoring case, white space and closing punctuation) | info |
+| BC-19 | Happy path only | Story with criteria, none of which names an error, an empty input or a limit (`edge_case_patterns`) | info |
+| BC-20 | Open question | Description or criterion ends with "?" or contains "tbc" or "to be clarified"; what BC-16 reports already ("???") does not count (`open_question_patterns`) | warning |
 
 Done items are not checked but still count as targets of dependencies. Configuration is described above; the keys are the same in both languages. An `ignore` entry given as an object with `field` or `related` suppresses exactly one finding.
 
@@ -334,7 +338,7 @@ Done items are not checked but still count as targets of dependencies. Configura
 
 ### GitHub Action and pre-commit
 
-See the German section above: `uses: seb-nsu/Backlog-Check@v0.2.0` in a workflow, or the hook `backlog-check` in `.pre-commit-config.yaml`.
+See the German section above: `uses: seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff` in a workflow, or the hook `backlog-check` in `.pre-commit-config.yaml`.
 
 ## Lizenz / License
 

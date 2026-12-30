@@ -1,24 +1,28 @@
 {
   "repository": "Accessibility",
-  "commit": "6ceda7e8605bbc5148dd5dee41419e70df3130eb",
+  "commit": "96bed6d002bb4263aa90bbc5fe3fdf315d0e2f06",
   "clean": true,
   "version": "0.2.0",
-  "licence": "LICENSE (MIT, added in the package; the repository has none)",
+  "licence": "LICENSE",
   "adjusted": [
-    "\"@beispiel.de\" replaced by \"@example.org\" in 7 files (no real domains)",
-    "\"example.de\" replaced by \"example.org\" in 3 files (no real domains)"
+    "\"@beispiel.de\" replaced by \"@example.org\" in 12 files (no real domains)",
+    "\"example.de\" replaced by \"example.org\" in 3 files (no real domains)",
+    "LICENSE: rights holder as seb-nsu (the same holder, without the full name)"
   ],
   "parts": [
+    "LICENSE",
     "README.md",
     "package.json",
     "package-lock.json",
     "a11y.config.ts",
     "a11y-baseline.json",
+    "backlog-check.json",
     "playwright.config.ts",
     "tsconfig.json",
     "supertest.sh",
     "supertest.bat",
     ".gitignore",
+    "beispiele",
     "demo",
     "docs",
     "scripts",

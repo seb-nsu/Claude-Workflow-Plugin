@@ -11,9 +11,21 @@ from . import __version__
 MODES = ["strict", "extended", "full", "stealth", "strikt", "erweitert", "voll", "getarnt"]
 
 
+def _is_utf(stream) -> bool:
+    return (getattr(stream, "encoding", None) or "utf-8").lower().replace("-", "").startswith("utf")
+
+
+def _tolerate_unknown_characters() -> None:
+    """Redirected output on Windows uses the system encoding (cp1252), which lacks "→", emojis and most scripts:
+    print "?" for them instead of crashing. The encoding itself stays what the receiving program expects."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and not _is_utf(stream):
+            stream.reconfigure(errors="replace")
+
+
 def _print(out: dict, as_text: bool) -> int:
-    if not as_text:
-        json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
+    if not as_text:  # outside UTF-8 write \uXXXX, so that no character of the JSON is lost
+        json.dump(out, sys.stdout, ensure_ascii=not _is_utf(sys.stdout), indent=1)
         sys.stdout.write("\n")
         return 0 if out.get("ok", True) else 1
     if isinstance(out, dict) and out.get("ok") is False:
@@ -64,7 +76,7 @@ def main(argv=None) -> int:
     s.add_argument("--lang", help="language/region of the results, e.g. de, en, fr (default SPUERNASE_LANG)")
     s.add_argument("--days", type=int, help="only results of the last N days")
 
-    r = sub.add_parser("read", help="read any URL as clean Markdown (HTML, PDF, feeds, JSON)")
+    r = sub.add_parser("read", help="read any URL as clean Markdown (HTML, PDF, Office, EPUB, feeds, JSON)")
     r.add_argument("url")
     r.add_argument("--max-chars", type=int, default=30000)
     r.add_argument("--offset", type=int, default=0, help="continue a long document")
@@ -142,6 +154,7 @@ def main(argv=None) -> int:
     sub.add_parser("mcp", help="run as an MCP server over stdio")
 
     a = ap.parse_args(argv)
+    _tolerate_unknown_characters()
     t = getattr(a, "timeout", 25.0)
     a.text = getattr(a, "text", False)
     if a.cmd == "search":

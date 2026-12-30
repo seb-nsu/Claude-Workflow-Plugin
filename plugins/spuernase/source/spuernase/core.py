@@ -31,11 +31,13 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
-from . import adapters, extract, net
-from .result import (ACCESS_DENIED, BAD_INPUT, FINAL_CODES, NOT_FOUND, RATE_LIMITED, TIMEOUT, UPSTREAM_BROKEN,
+from . import adapters, extract, net, office, prepare
+from .result import (ACCESS_DENIED, BAD_INPUT, FINAL_CODES, NEED_SETUP, NOT_FOUND, RATE_LIMITED, TIMEOUT, UPSTREAM_BROKEN,
                      ReachError, Timer, classify, envelope, item)
 
 MIN_GOOD_CHARS = 200
+#: Files and data: short is fine, and they are no paywall or cookie page
+FILE_KINDS = ("structured", "feed", "json", "pdf", *office.KINDS)
 
 
 def _third_party_ok() -> bool:
@@ -56,7 +58,7 @@ THIRD_PARTY_ROUTES = {"jina", "wayback"}
 
 def _direct(url: str, timeout: float, keep_links: bool = False, stealth: bool = False) -> dict:
     r = net.fetch(url, timeout=timeout, stealth=stealth)
-    doc = extract.body_to_doc(r.content, r.content_type, r.url, r.text, keep_links=keep_links)
+    doc = prepare.body(r, keep_links=keep_links)
     doc["final_url"] = r.url
     doc["cached"] = r.from_cache
     return doc
@@ -95,7 +97,7 @@ def _browser(url: str, timeout: float, keep_links: bool = False, stealth: bool =
     from . import browser
 
     final, html, blocked = browser.render(url, timeout, stealth=stealth)
-    doc = extract.html_to_doc(html, final, keep_links=keep_links)
+    doc = prepare.html(html, final, keep_links=keep_links)
     doc["final_url"] = final
     doc["needs_js"] = False
     if blocked:
@@ -115,7 +117,7 @@ def _good(doc: dict) -> bool:
 
 
 def _wall(doc: Optional[dict]) -> Optional[str]:
-    if not doc or doc.get("kind") in ("structured", "feed", "json", "pdf"):
+    if not doc or doc.get("kind") in FILE_KINDS:
         return None
     return extract.access_wall(doc.get("text") or "", doc.get("meta") or {}, doc.get("final_url") or "")
 
@@ -142,7 +144,7 @@ def _fail(errors: list, attempts: list, best: Optional[dict]) -> ReachError:
         final = ReachError(ACCESS_DENIED, "the page only shows a cookie-consent wall; the allowed routes found no text",
                            hint="Open the page in a browser, or allow more routes with --mode extended/full.")
     else:
-        final = next((e for code in (ACCESS_DENIED, NOT_FOUND, TIMEOUT) for e in errors if e.code == code), None)
+        final = next((e for code in (NEED_SETUP, ACCESS_DENIED, NOT_FOUND, TIMEOUT) for e in errors if e.code == code), None)
         final = final or (errors[0] if errors else ReachError(UPSTREAM_BROKEN, "no readable content"))
     final.attempts = attempts
     return final
@@ -178,7 +180,7 @@ def read_doc(url: str, *, timeout: float = 25, use_adapters: bool = True, archiv
         doc["route"] = name
         doc["mode"] = mode
         wall = _wall(doc)
-        ok = (_good(doc) or doc.get("kind") in ("structured", "feed", "json", "pdf")) and not wall
+        ok = (_good(doc) or doc.get("kind") in FILE_KINDS) and not wall
         attempts.append({"route": name, "result": "ok" if ok else (wall or ("bot_check" if doc.get("challenge") else "thin")),
                          "chars": len(doc.get("text") or "")})
         if best is None or len(doc.get("text") or "") > len(best.get("text") or ""):
@@ -199,7 +201,8 @@ def read_doc(url: str, *, timeout: float = 25, use_adapters: bool = True, archiv
     doc = attempt("direct", lambda: _direct(url, timeout, keep_links))
     if doc:
         return doc, attempts
-    refused = best is None and errors and errors[-1].code in (ACCESS_DENIED, UPSTREAM_BROKEN, TIMEOUT, RATE_LIMITED)
+    refused = (best is None and errors and errors[-1].code in (ACCESS_DENIED, UPSTREAM_BROKEN, TIMEOUT, RATE_LIMITED)
+               and not getattr(errors[-1], "preparing", False))
     challenged = best is not None and bool(best.get("challenge"))
     stealth_browser = False
     if "stealth" in allowed and (refused or challenged):

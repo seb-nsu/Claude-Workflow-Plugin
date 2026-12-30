@@ -20,9 +20,9 @@ from urllib.parse import quote_plus, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from . import extract, net
+from . import extract, net, prepare
 from .passages import select as select_passages
-from .passages import terms
+from .passages import match, terms, words
 from .result import (BAD_INPUT, NO_RESULTS, ReachError, Timer, classify, envelope, item)
 
 _COMMON_FEEDS = ("/feed", "/rss", "/rss.xml", "/feed.xml", "/atom.xml", "/index.xml", "/feed/atom", "/blog/feed")
@@ -45,10 +45,9 @@ def tokens(s: str) -> list:
 def relevance(query_tokens: list, *texts: str) -> float:
     if not query_tokens:
         return 0.0
-    hay = set()
-    for t in texts:
-        hay.update(tokens(t or ""))
-    hits = sum(1 for q in query_tokens if q in hay or any(h.startswith(q) for h in hay if len(q) >= 4))
+    hay = {w for t in texts for w in words(t or "")}
+    hits = sum(max((1.0 if len(q) >= 4 and w.startswith(q) else match(q, w) for w in hay), default=0.0)
+               for q in query_tokens)
     return hits / len(query_tokens)
 
 
@@ -332,7 +331,7 @@ def crawl(start_url: str, *, max_pages: int = 15, max_depth: int = 2, query: Opt
             return url, None, {"url": url, "result": "robots_disallowed"}
         try:
             r = net.fetch(url, timeout=timeout)
-            return url, (r, extract.body_to_doc(r.content, r.content_type, r.url, r.text, keep_links=True)), None
+            return url, (r, prepare.body(r, keep_links=True)), None
         except Exception as e:  # noqa: BLE001
             return url, None, {"url": url, "result": classify(e).code}
 

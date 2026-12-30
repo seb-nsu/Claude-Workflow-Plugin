@@ -20,7 +20,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
-from . import net
+from . import net, ranking
 from .result import (NEED_SETUP, NO_RESULTS, RATE_LIMITED, UPSTREAM_BROKEN, ReachError,
                      Timer, classify, envelope, item)
 
@@ -433,8 +433,10 @@ def _mark(name: str, err: Optional[ReachError]) -> None:
         pass
 
 
-def fuse(results: Dict[str, list], limit: int, k: int = 60) -> list:
-    """Reciprocal Rank Fusion with provider weights; merges duplicates."""
+def fuse(results: Dict[str, list], limit: int, k: int = 60, query: Optional[str] = None) -> list:
+    """Reciprocal Rank Fusion with provider weights; merges the same URL and copies of one story.
+
+    With query, hits that share only a common word with it are pushed down (see ranking.py)."""
     merged: Dict[str, dict] = {}
     for name, hits in results.items():
         w = PROVIDERS[name].weight if name in PROVIDERS else 1.0
@@ -456,7 +458,12 @@ def fuse(results: Dict[str, list], limit: int, k: int = 60) -> list:
                         m[f] = h[f]
                 if h.get("text") and m.get("text") and len(h["text"]) > len(m["text"]):
                     m["text"] = h["text"]
+    if query:
+        for m in merged.values():
+            if ranking.only_generic(query, m):
+                m["score"] *= ranking.GENERIC_FACTOR
     ranked = sorted(merged.values(), key=lambda x: -x["score"])
+    ranked = sorted(ranking.merge_stories(ranked, parse_date), key=lambda x: -x["score"])
     for r in ranked:
         r["score"] = round(r["score"] * 1000, 2)
         r["source"] = r["sources"][0]
@@ -523,7 +530,7 @@ def search(query: str, *, sources="auto", site: Optional[str] = None, limit: int
     for f in pending:
         attempts.append({"source": futures[f], "result": "TIMEOUT"})
     pool.shutdown(wait=False, cancel_futures=True)
-    items = fuse(results, limit)
+    items = fuse(results, limit, query=query)
     if not items:
         all_failed = not results
         code = UPSTREAM_BROKEN if all_failed else NO_RESULTS

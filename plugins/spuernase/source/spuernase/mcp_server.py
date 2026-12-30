@@ -38,7 +38,7 @@ def build():
     @app.tool()
     def read(url: str, query: Optional[str] = None, max_chars: int = 8000, offset: int = 0,
              mode: Optional[str] = None, archive: bool = False) -> str:
-        """Read a URL (HTML, PDF, feed, Reddit/HN/GitHub/YouTube …) as Markdown. query: only matching passages.
+        """Read a URL (HTML, PDF, Office, feed, Reddit/HN/GitHub/YouTube …) as Markdown. query: only matching passages.
         Continue long pages with offset. mode: strict|extended|full|stealth (server default if empty)."""
         return for_agent(core.read(url, max_chars=max_chars, offset=offset, archive=archive, mode=mode, query=query))
 

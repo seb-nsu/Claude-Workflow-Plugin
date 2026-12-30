@@ -1,7 +1,7 @@
 """Turn any fetched resource into clean text + metadata.
 
-Handles HTML (main-content extraction to Markdown), PDF, RSS/Atom, JSON and
-plain text. Works on every site; no per-site rules.
+Handles HTML (main-content extraction to Markdown), PDF, RSS/Atom, JSON, plain
+text and, with the extra "office", Word, Excel, PowerPoint and EPUB files. Works on every site; no per-site rules.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Comment, Tag
 
+from . import office
 from .result import UNSUPPORTED, ReachError
 
 _NEG = re.compile(
@@ -35,6 +36,8 @@ def sniff_kind(content_type: str, body: bytes, url: str = "") -> str:
     path = urlsplit(url).path.lower()
     if "pdf" in ct or head.startswith(b"%pdf") or (path.endswith(".pdf") and not ct.startswith("text/html")):
         return "pdf"
+    if office.is_container(body):  # before the content type: "openxmlformats" contains "xml"
+        return office.sniff(body) or "binary"
     if any(t in ct for t in ("rss", "atom")) or (head.startswith(b"<?xml") and (b"<rss" in head or b"<feed" in head)) \
             or head.startswith(b"<rss") or head.startswith(b"<feed"):
         return "feed"
@@ -390,6 +393,8 @@ def parse_feed(body: bytes, url: str) -> dict:
 
 def body_to_doc(body: bytes, content_type: str, url: str, text_fn=None, *, keep_links=False) -> dict:
     kind = sniff_kind(content_type, body, url)
+    if kind in office.KINDS:
+        return office.to_doc(body, kind, url)
     decoded = text_fn() if text_fn else body.decode("utf-8", "replace")
     if kind == "html":
         return html_to_doc(decoded, url, keep_links=keep_links)

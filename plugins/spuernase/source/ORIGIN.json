@@ -1,8 +1,8 @@
 {
   "repository": "Spuernase",
-  "commit": "4137c1f257ae9ea20a74846a79ece34dcfd18ee4",
+  "commit": "67e3b67aaa97eae9e688a73185cdfa4a8748fdbb",
   "clean": true,
-  "version": "0.5.0",
+  "version": "0.6.1",
   "parts": [
     "LICENSE",
     "README.md",

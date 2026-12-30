@@ -3,7 +3,7 @@ name: spuernase
 description: >
   Read-only access to the whole public web. Use when the user asks to search the web, look something up
   across communities (Reddit, Hacker News, Stack Overflow, GitHub, arXiv, news, YouTube), read any link
-  (articles, PDFs, feeds, Reddit/HN threads with comments, YouTube transcripts, X/Bluesky/Mastodon posts),
+  (articles, PDFs, Word/Excel/PowerPoint/EPUB files, feeds, Reddit/HN threads with comments, YouTube transcripts, X/Bluesky/Mastodon posts),
   search inside a specific website, or crawl a site; or when built-in web tools fail or return empty pages.
   Never posts, logs in, or reads browser cookies.
 ---
@@ -31,7 +31,7 @@ github, stackoverflow, arxiv, news, youtube.
 ## Results
 
 - `ok: true` → `items[]` with `title, url, author, published_at, text, source, kind`.
-  Search items carry `sources` (which engines agreed) and `score`.
+  Search items carry `sources` (which engines agreed), `score` and, for a story found on several sites, `duplicates`.
 - `read --mode strict|extended|full|stealth` controls workarounds for blocked pages (default from `SPUERNASE_MODE`,
   else full). `stealth` gets past bot checks (Cloudflare and the like); use it only when the user or project allows it.
 - `read` reports the route that worked in `items[0].source` (`adapter:reddit`, `direct`, `stealth`, `amp`, `jina`, `wayback`).

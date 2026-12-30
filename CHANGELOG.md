@@ -4,6 +4,17 @@ What reaches the users with a new version. All plugins of the package carry the 
 patch for bug fixes, minor for new things, major when existing projects have to be adapted
 (details: [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 2.5.0
+
+### New
+
+- **Spuernase 0.6.1** (before 0.5.0): hits that only share a common word with the question move down, copies of the
+  same story are folded into the best hit; their links are in the field `duplicates`. Whoever reads the JSON output
+  in a script should look there too.
+- Word, Excel, PowerPoint and EPUB files can be read as text with the extra `office`.
+- Pages are prepared in a separate process without network and with a time limit (30 seconds, PDF 300), so a broken
+  or hostile page can no longer block the research. Change it with `SPUERNASE_PREPARE_TIMEOUT`.
+
 ## 2.4.0
 
 ### New

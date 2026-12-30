@@ -1116,5 +1116,13 @@
   "old": "BC-18 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).",
   "new": "BC-20 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).",
   "reason": "Backlog-Check c332dd2 fetched: rules now up to BC-20"
+ },
+ {
+  "old": "(articles, PDFs, feeds, Reddit/HN threads with comments, YouTube transcripts, X/Bluesky/Mastodon posts),",
+  "new": "(articles, PDFs, Word/Excel/PowerPoint/EPUB files, feeds, Reddit/HN threads with comments, YouTube transcripts, X/Bluesky/Mastodon posts),"
+ },
+ {
+  "old": "Search items carry `sources` (which engines agreed) and `score`.",
+  "new": "Search items carry `sources` (which engines agreed), `score` and, for a story found on several sites, `duplicates`."
  }
 ]

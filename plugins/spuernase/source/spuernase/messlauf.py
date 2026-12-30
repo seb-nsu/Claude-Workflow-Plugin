@@ -110,8 +110,8 @@ def run(out_dir: str = "messlauf", urls: Optional[list] = None, with_search: boo
               "pages": pages, "search": searches}
     path = Path(out_dir)
     path.mkdir(parents=True, exist_ok=True)
-    (path / "messlauf.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
-    (path / "messlauf.md").write_text(markdown(report))
+    (path / "messlauf.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    (path / "messlauf.md").write_text(markdown(report), encoding="utf-8")
     return report
 
 
@@ -153,7 +153,7 @@ def markdown(report: dict) -> str:
 def main_args(a) -> dict:
     urls = None
     if a.urls:
-        urls = [u.strip() for u in Path(a.urls).read_text().splitlines() if u.strip() and not u.startswith("#")]
+        urls = [u.strip() for u in Path(a.urls).read_text(encoding="utf-8").splitlines() if u.strip() and not u.startswith("#")]
     rep = run(a.out, urls=urls, with_search=not a.no_search, quick=a.quick, timeout=getattr(a, "timeout", 25.0))
     print(markdown(rep))
     return {"ok": True, "op": "messlauf", "items": [{"dir": os.path.abspath(a.out)}]}

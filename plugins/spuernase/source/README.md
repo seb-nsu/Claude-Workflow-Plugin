@@ -12,30 +12,34 @@ liefern nur Zusatzdaten.
 
 ## Installation
 
-**Ohne Installation, mit [`uv`](https://docs.astral.sh/uv/):** `uvx` lädt die feste Version beim ersten Aufruf und hält sie
+**Ohne Installation, mit [`uv`](https://docs.astral.sh/uv/):** `uvx` lädt den festen Commit (Version 0.6.1) beim ersten Aufruf und hält ihn
 im Zwischenspeicher.
 
 ```bash
-uvx --from "spuernase[all] @ git+https://github.com/seb-nsu/Spuernase@v0.5.0" spuernase research "rust async cancellation"
-claude mcp add spuernase -- uvx --from "spuernase[pdf,ocr,mcp] @ git+https://github.com/seb-nsu/Spuernase@v0.5.0" spuernase mcp
+uvx --from "spuernase[all] @ git+https://github.com/seb-nsu/Spuernase@9fed96b58a6a702aa6b829157c86a6bb1b4345e1" spuernase research "rust async cancellation"
+claude mcp add spuernase -- uvx --from "spuernase[pdf,ocr,mcp] @ git+https://github.com/seb-nsu/Spuernase@9fed96b58a6a702aa6b829157c86a6bb1b4345e1" spuernase mcp
 ```
 
 **Mit pip:**
 
 ```bash
-pip install "spuernase[all] @ git+https://github.com/seb-nsu/Spuernase@v0.5.0"   # feste Version (Tag oder Commit)
-pip install -e ".[all,dev]"                                                   # Entwicklung
-claude mcp add spuernase -- spuernase mcp                                     # als MCP-Server in Claude Code
+pip install "spuernase[all] @ git+https://github.com/seb-nsu/Spuernase@9fed96b58a6a702aa6b829157c86a6bb1b4345e1"   # fester Commit, Version 0.6.1
+pip install -e ".[all,dev]"   # Entwicklung
+claude mcp add spuernase -- spuernase mcp   # als MCP-Server in Claude Code
 ```
 
-Neue Version: `version` in `pyproject.toml` erhöhen, Tag setzen (`git tag v0.5.0 && git push origin v0.5.0`) und
-die Befehle oben sowie `.mcp.json` im Workflow-Plugin nachziehen.
+Neue Version: `version` in `pyproject.toml` und `__version__` in `spuernase/__init__.py` erhöhen (die CI verlangt das,
+sobald sich eine ausgelieferte Datei ändert: `python scripts/version_pruefen.py --basis origin/main`). Nach dem Merge
+die Befehle oben auf den neuen Commit setzen. Einen Tag erst eintragen, wenn es ihn gibt (bisher nur `v0.3.0`), sonst
+schlägt der Befehl fehl. Das Workflow-Plugin enthält eine Kopie und wird dort mit
+`python3 tools/fetch_spuernase.py <Pfad zum Klon>` nachgezogen.
 
 Pflicht-Abhängigkeiten: `requests`, `beautifulsoup4`, `lxml`, `markdownify`.
 Optional (Extras): `pdf` (PDFs), `ocr` (gescannte PDFs, dazu das Programm `tesseract` mit Sprachpaketen
 `deu`/`eng`), `browser` (Playwright für JavaScript-Seiten, dazu Chrome/Chromium oder `playwright install chromium`),
 `youtube` (yt-dlp), `mcp` (MCP-Server), `stealth` (curl_cffi und patchright für den Modus `stealth`),
-`extract` (trafilatura als zweiter Extraktor). Alles zusammen: `.[all]`.
+`extract` (trafilatura als zweiter Extraktor), `office` (Word, Excel, PowerPoint und EPUB über
+[markitdown](https://github.com/microsoft/markitdown), ab 0.6.0). Alles zusammen: `.[all]`.
 
 ## Befehle
 
@@ -45,7 +49,7 @@ spuernase research "Wärmepumpe Förderung" --lang de --days 30   # deutsch, nur
 spuernase search "vector db benchmark" -s all --text       # Meta-Suche über alle Quellen
 spuernase search "lora finetuning" --site reddit.com       # site: + automatisches Routing zur Reddit-API
 spuernase search "SAP Quartalszahlen" -s news --lang de --days 7   # Sprache und Zeitraum
-spuernase read https://beliebige-seite.de/artikel          # HTML/PDF/RSS/JSON → Markdown
+spuernase read https://beliebige-seite.de/artikel          # HTML/PDF/Office/EPUB/RSS/JSON → Markdown
 spuernase read URL --offset 30000                          # lange Dokumente seitenweise
 spuernase read URL -q "Wie hoch ist die Förderung?"        # nur die Absätze, die zur Frage passen
 spuernase site-search heise.de "wärmepumpe förderung"      # Suche INNERHALB jeder Website
@@ -96,8 +100,20 @@ Positionen in `meta.passages`. `research` liefert so standardmäßig höchstens 
 Seiten). Welche Seiten erkannt wurden, steht in `metadata.ocr_pages`; fehlt Tesseract, steht der Grund in
 `metadata.ocr_note`.
 
+Verglichen werden Wörter ohne Umlaute und Endungen; „für“, „über“ und „können“ zählen nicht. Ein Suchwort ab fünf
+Buchstaben findet auch Zusammensetzungen („Zufriedenheit“ in „Kundenzufriedenheit“), mit halbem Gewicht.
+
+**Word, Excel, PowerPoint, EPUB** (Extra `office`): `.docx`, `.xlsx`, `.xls`, `.pptx` und `.epub` werden am Inhalt
+erkannt. Die alten Formate `.doc` und `.ppt` und verschlüsselte Dateien gehen nicht.
+
+**Aufbereiten mit Grenzen:** Jede Seite wird in einem eigenen Prozess in Text umgewandelt, der nach 30 Sekunden (PDF:
+300, wegen der Texterkennung) beendet wird; höchstens 4 Seiten gleichzeitig. Diese Prozesse haben kein Netz.
+
 **Suchen** (`search`): Provider laufen parallel, Ergebnisse werden per Reciprocal Rank Fusion gemischt und per
-kanonischer URL dedupliziert. Treffer, die mehrere Engines liefern, steigen nach oben.
+kanonischer URL dedupliziert. Treffer, die mehrere Engines liefern, steigen nach oben. Treffer, die mit der Anfrage nur
+ein Allerweltswort teilen („Test“, „Vergleich“, „2026“), sinken nach unten. Dieselbe Meldung auf verschiedenen Seiten
+mit leicht anderem Titel wird ein Treffer; die übrigen Links stehen in `duplicates`. Titel, die sich in einer Zahl, einer
+Verneinung oder auf beiden Seiten in einem Wort unterscheiden, bleiben getrennt.
 `--lang de` und `--days 7` gehen an jede Quelle in ihrem eigenen Format (DuckDuckGo Region und Zeitraum, Google
 News `when:7d`, Brave `freshness`, SearXNG `time_range`, Hacker News, Reddit, GitHub, Stack Overflow, arXiv,
 Wikipedia-Sprache). Danach fallen datierte Treffer, die älter sind, heraus; Treffer ohne Datum bleiben.
@@ -123,6 +139,9 @@ Abgleich gegen Sitemap- und Feed-Einträge.
   im lokalen Browser löst Chrome selbst auf; dort gilt die Prüfung je Anfrage ohne Pinning.
 - Cache unter `~/.cache/spuernase`: Einträge älter als 7 Tage werden gelöscht, über 200 MB die ältesten zuerst;
   einzelne Antworten über 20 MB werden nicht gespeichert.
+- Office- und EPUB-Dateien: Verlinkte Bilder oder Vorlagen lädt niemand nach. Von markitdown laufen nur die
+  Umwandler auf den schon geladenen Bytes, in einem Prozess, in dem Python-Code keine Verbindung öffnen kann.
+  Dateien, die entpackt über 128 MB groß wären, werden abgelehnt.
 - Größenlimit (15 MB), Zeitlimits, Höflichkeitsabstand pro Host, Rate-Limit-Cooldown pro Provider
 - Keine Logins, kein Kopieren von Browser-Cookies, kein Schreiben auf Plattformen
 - `SPUERNASE_NO_THIRD_PARTY=1` schaltet alle Dienste ab, die die URL bzw. Anfrage an Dritte schicken
@@ -162,6 +181,8 @@ Abgleich gegen Sitemap- und Feed-Einträge.
 | `SPUERNASE_LANG` | Standardsprache der Suche, z. B. `de` |
 | `SPUERNASE_BROWSER`, `SPUERNASE_BROWSER_PATH` | lokaler Browser `auto` (Standard) oder `off`; Pfad zu Chrome/Chromium |
 | `SPUERNASE_OCR`, `SPUERNASE_OCR_LANG`, `SPUERNASE_OCR_MAX_PAGES` | Texterkennung `auto`/`off`, Sprachen (`deu+eng`), Seitenlimit (30) |
+| `SPUERNASE_PREPARE_TIMEOUT`, `SPUERNASE_PREPARE_TIMEOUT_PDF` | Sekunden für das Aufbereiten einer Seite (30) bzw. eines PDFs (300); `0` = ohne Grenze |
+| `SPUERNASE_PREPARE_WORKERS` | so viele Seiten werden höchstens gleichzeitig aufbereitet (4, je Prozess von Spürnase) |
 | `SPUERNASE_CRAWL_WORKERS` | parallele Abrufe beim Crawlen (4) |
 | `SPUERNASE_WIKI_LANG`, `SPUERNASE_NEWS_LANG`, `SPUERNASE_SUB_LANGS` | Sprache für Wikipedia, News, Untertitel |
 
@@ -184,7 +205,7 @@ zusammen: rund 4.350 statt 6.335 Zeichen je Sitzung (etwa 1.100 statt 1.600 Toke
 
 ## Stand
 
-Version 0.5.0. Die GitHub-Such-API ist echt getestet; die Trending-Seite nur gegen nachgebautes HTML, weil sie
+Version 0.6.1. Die GitHub-Such-API ist echt getestet; die Trending-Seite nur gegen nachgebautes HTML, weil sie
 aus der Arbeitsumgebung gesperrt war. Alle Tests laufen offline gegen eine nachgebaute Website; Browser (Chrome über Playwright) und
 Texterkennung (Tesseract) sind dabei echt getestet, ebenso der getarnte Abruf (curl_cffi mit DNS-Pinning) und der
 getarnte Browser (patchright) gegen eine nachgebaute Prüfseite. Gegen echtes Cloudflare ist das Turnstile-Klicken
@@ -195,7 +216,7 @@ das Layout, meldet der Provider jetzt `UPSTREAM_BROKEN` mit dem Hinweis auf eine
 ## Tests
 
 ```bash
-pytest -q        # 127 Tests, offline gegen einen lokalen Test-Server mit Beispiel-Website (ohne Browser oder Tesseract werden einige übersprungen)
+pytest -q        # 185 Tests, offline gegen einen lokalen Test-Server mit Beispiel-Website (ohne Browser oder Tesseract werden einige übersprungen)
 ```
 
 ## Grenzen

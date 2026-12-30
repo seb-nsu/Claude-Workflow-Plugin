@@ -1,6 +1,6 @@
 [project]
 name = "spuernase"
-version = "0.5.0"
+version = "0.6.1"
 description = "Spürnase: search and read the whole public web for AI agents – any site, meta-search, site search, crawl. No API keys required."
 readme = "README.md"
 license = {text = "MIT"}
@@ -20,8 +20,9 @@ browser = ["playwright>=1.40"]
 ocr = ["pypdf>=4", "pypdfium2>=4"]
 stealth = ["curl_cffi>=0.10", "patchright>=1.49"]
 extract = ["trafilatura>=2"]
+office = ["markitdown[docx,xlsx,xls,pptx]>=0.1.10"]
 all = ["pypdf>=4", "yt-dlp", "mcp>=1.2", "playwright>=1.40", "pypdfium2>=4", "curl_cffi>=0.10", "patchright>=1.49",
-       "trafilatura>=2"]
+       "trafilatura>=2", "markitdown[docx,xlsx,xls,pptx]>=0.1.10"]
 dev = ["pytest>=8"]
 
 [project.scripts]

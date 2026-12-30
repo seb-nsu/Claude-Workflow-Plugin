@@ -163,7 +163,7 @@ website. The roles with web research (`business-strategist`, `data-privacy-offic
 Two own check tools are kept as a copy in the package and are called by the team skills:
 
 - [Backlog Check](plugins/backlog-check/README.md) checks the backlog against the rules BC-01 to
-  BC-18 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).
+  BC-20 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).
   `team-backlog` runs it before the `reality-checker`, `team-acceptance` stores the output as
   evidence. Needs Python 3.11; the format of `docs/backlog.csv` is recognised.
 - The [accessibility supertest](plugins/accessibility/README.md) checks after WCAG 2.2 AA and

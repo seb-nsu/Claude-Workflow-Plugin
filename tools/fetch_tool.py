@@ -29,29 +29,6 @@ ROOT = Path(__file__).resolve().parent.parent
 NOT_NEEDED = shutil.ignore_patterns("__pycache__", "*.pyc", "node_modules", "reports", "test-results",
                                     "playwright-report", ".DS_Store")
 
-MIT = """MIT License
-
-Copyright (c) 2026 seb-nsu
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-"""
-
 # Section that is inserted into the accessibility tool's skill after the first heading.
 A11Y_SETUP = """## In the package
 
@@ -84,9 +61,10 @@ TOOLS = {
     "accessibility": {
         "repository": "Accessibility",
         "check": ("package.json", "tests/supertest.spec.ts"),
-        "parts": ("README.md", "package.json", "package-lock.json", "a11y.config.ts", "a11y-baseline.json",
-                  "playwright.config.ts", "tsconfig.json", "supertest.sh", "supertest.bat", ".gitignore",
-                  "demo", "docs", "scripts", "templates", "tests", ".github/workflows/barrierefreiheit.yml"),
+        "parts": ("LICENSE", "README.md", "package.json", "package-lock.json", "a11y.config.ts", "a11y-baseline.json",
+                  "backlog-check.json", "playwright.config.ts", "tsconfig.json", "supertest.sh", "supertest.bat",
+                  ".gitignore", "beispiele", "demo", "docs", "scripts", "templates", "tests",
+                  ".github/workflows/barrierefreiheit.yml"),
         "version": ("package.json", r'"version"\s*:\s*"([^"]+)"'),
         # Published: no real domains in demo data (rule 3 of the blueprint).
         "replace": {"@beispiel.de": "@example.org", "example.de": "example.org"},
@@ -153,17 +131,11 @@ def main() -> int:
                 changed += 1
         if changed:
             adjusted.append(f"\"{old}\" replaced by \"{new}\" in {changed} files (no real domains)")
-    licence = "LICENSE"
-    if (source / "LICENSE").exists():
-        text = (source / "LICENSE").read_text(encoding="utf-8")
-        new = re.sub(r"(?m)^(Copyright \(c\) \d{4}) .+$", r"\1 seb-nsu", text)
-        if new != text:
-            (source / "LICENSE").write_text(new, encoding="utf-8")
-            adjusted.append("LICENSE: rights holder as seb-nsu (the same holder, without the full name)")
-    if not (source / "LICENSE").exists():
-        # The accessibility repository has no licence file (state 2026-12-02); MIT applies in the package.
-        (source / "LICENSE").write_text(MIT, encoding="utf-8")
-        licence = "LICENSE (MIT, added in the package; the repository has none)"
+    text = (source / "LICENSE").read_text(encoding="utf-8")
+    new = re.sub(r"(?m)^(Copyright \(c\) \d{4}) .+$", r"\1 seb-nsu", text)
+    if new != text:
+        (source / "LICENSE").write_text(new, encoding="utf-8")
+        adjusted.append("LICENSE: rights holder as seb-nsu (the same holder, without the full name)")
     if args.tool == "accessibility":
         original = (clone / ".claude" / "skills" / "a11y-supertest" / "SKILL.md").read_text(encoding="utf-8")
         (target / "skills" / "a11y-supertest").mkdir(parents=True, exist_ok=True)
@@ -172,7 +144,7 @@ def main() -> int:
     name, pattern = kind["version"]
     match = re.search(pattern, (source / name).read_text(encoding="utf-8"), re.M)
     origin = {"repository": kind["repository"], "commit": commit or None, "clean": clean,
-              "version": match.group(1) if match else "", "licence": licence, "adjusted": adjusted, "parts": list(kind["parts"])}
+              "version": match.group(1) if match else "", "licence": "LICENSE", "adjusted": adjusted, "parts": list(kind["parts"])}
     (source / "ORIGIN.json").write_text(json.dumps(origin, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{kind['repository']} {origin['version']} ({(commit or '?')[:8]}) fetched to {source.relative_to(ROOT)}.")
     if not clean:

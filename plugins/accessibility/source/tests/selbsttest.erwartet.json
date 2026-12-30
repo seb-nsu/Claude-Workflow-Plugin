@@ -1,26 +1,326 @@
 {
-  "sauber": ["/", "/ (mobil)"],
+  "sauber": [
+    "/",
+    "/ (mobil)"
+  ],
   "erwartet": [
-    { "beschreibung": "1.1.1 Bild ohne Alternativtext (axe)", "seite": "/kaputt.html", "quelle": "image-alt" },
-    { "beschreibung": "1.4.3 zu geringer Textkontrast (axe)", "seite": "/kaputt.html", "quelle": "color-contrast", "art": "automatisch" },
-    { "beschreibung": "Feld ohne Label (axe)", "seite": "/kaputt.html", "quelle": "label" },
-    { "beschreibung": "3.1.1 Seite ohne lang (axe)", "seite": "/kaputt.html", "quelle": "html-has-lang" },
-    { "beschreibung": "1.4.3 Kontrast im Dunkelmodus (axe)", "seite": "/kaputt.html", "titel": "Dunkelmodus" },
-    { "beschreibung": "Mobil: axe-Befunde (Pixel 7)", "seite": "/kaputt.html (mobil)", "quelle": "axe-core" },
-    { "beschreibung": "1.4.10 Querscrollen bei 320 px", "seite": "/kaputt.html", "kriterium": "1.4.10", "art": "automatisch" },
-    { "beschreibung": "1.4.11 Eingabefeld ohne erkennbaren Rahmen", "seite": "/kaputt.html", "kriterium": "1.4.11" },
-    { "beschreibung": "1.4.12 Text bei Textabstand abgeschnitten", "seite": "/kaputt.html", "kriterium": "1.4.12" },
-    { "beschreibung": "1.4.13 Tooltip nicht per Esc ausblendbar", "seite": "/kaputt.html", "kriterium": "1.4.13", "titel": "Esc" },
-    { "beschreibung": "1.4.13 Tooltip nicht überfahrbar", "seite": "/kaputt.html", "kriterium": "1.4.13", "titel": "Darüberfahren" },
-    { "beschreibung": "2.1.1 div-Button ohne Tastaturzugang", "seite": "/kaputt.html", "kriterium": "2.1.1" },
-    { "beschreibung": "2.1.2 Tastaturfalle", "seite": "/kaputt.html", "kriterium": "2.1.2", "art": "automatisch" },
-    { "beschreibung": "2.4.1 kein Skip-Link", "seite": "/kaputt.html", "kriterium": "2.4.1" },
-    { "beschreibung": "2.4.7 Fokus unsichtbar", "seite": "/kaputt.html", "kriterium": "2.4.7", "art": "automatisch" },
-    { "beschreibung": "2.4.7 Fokus nur schwach sichtbar", "seite": "/kaputt.html", "kriterium": "2.4.7", "titel": "schwach" },
-    { "beschreibung": "2.4.7 Fokus im Kontrastmodus unsichtbar (nur box-shadow)", "seite": "/kaputt.html", "kriterium": "2.4.7", "titel": "Kontrastmodus" },
-    { "beschreibung": "2.4.11 Fokus vom Banner verdeckt", "seite": "/kaputt.html", "kriterium": "2.4.11", "art": "automatisch" },
-    { "beschreibung": "3.2.2 Auswahl löst Seitenwechsel aus", "seite": "/kaputt.html", "kriterium": "3.2.2" },
-    { "beschreibung": "3.2.6 Hilfe an anderer Stelle als auf /", "seite": "/kaputt.html", "kriterium": "3.2.6" },
-    { "beschreibung": "3.3.8 Einfügen ins Passwortfeld blockiert", "seite": "/kaputt.html", "kriterium": "3.3.8", "art": "automatisch" }
+    {
+      "beschreibung": "1.1.1 Bild ohne Alternativtext (axe)",
+      "seite": "/kaputt.html",
+      "quelle": "image-alt"
+    },
+    {
+      "beschreibung": "1.4.3 zu geringer Textkontrast (axe)",
+      "seite": "/kaputt.html",
+      "quelle": "color-contrast",
+      "art": "automatisch"
+    },
+    {
+      "beschreibung": "Feld ohne Label (axe)",
+      "seite": "/kaputt.html",
+      "quelle": "label"
+    },
+    {
+      "beschreibung": "3.1.1 Seite ohne lang (axe)",
+      "seite": "/kaputt.html",
+      "quelle": "html-has-lang"
+    },
+    {
+      "beschreibung": "1.4.3 Kontrast im Dunkelmodus (axe)",
+      "seite": "/kaputt.html",
+      "titel": "Dunkelmodus"
+    },
+    {
+      "beschreibung": "Mobil: axe-Befunde (Pixel 7)",
+      "seite": "/kaputt.html (mobil)",
+      "quelle": "axe-core"
+    },
+    {
+      "beschreibung": "1.4.10 Querscrollen bei 320 px",
+      "seite": "/kaputt.html",
+      "kriterium": "1.4.10",
+      "art": "automatisch"
+    },
+    {
+      "beschreibung": "1.4.11 Eingabefeld ohne erkennbaren Rahmen",
+      "seite": "/kaputt.html",
+      "kriterium": "1.4.11"
+    },
+    {
+      "beschreibung": "1.4.12 Text bei Textabstand abgeschnitten",
+      "seite": "/kaputt.html",
+      "kriterium": "1.4.12"
+    },
+    {
+      "beschreibung": "1.4.13 Tooltip nicht per Esc ausblendbar",
+      "seite": "/kaputt.html",
+      "kriterium": "1.4.13",
+      "titel": "Esc"
+    },
+    {
+      "beschreibung": "1.4.13 Tooltip nicht überfahrbar",
+      "seite": "/kaputt.html",
+      "kriterium": "1.4.13",
+      "titel": "Darüberfahren"
+    },
+    {
+      "beschreibung": "2.1.1 div-Button ohne Tastaturzugang",
+      "seite": "/kaputt.html",
+      "kriterium": "2.1.1"
+    },
+    {
+      "beschreibung": "2.1.2 Tastaturfalle",
+      "seite": "/kaputt.html",
+      "kriterium": "2.1.2",
+      "art": "automatisch"
+    },
+    {
+      "beschreibung": "2.4.1 kein Skip-Link",
+      "seite": "/kaputt.html",
+      "kriterium": "2.4.1"
+    },
+    {
+      "beschreibung": "2.4.7 Fokus unsichtbar",
+      "seite": "/kaputt.html",
+      "kriterium": "2.4.7",
+      "art": "automatisch"
+    },
+    {
+      "beschreibung": "2.4.7 Fokus nur schwach sichtbar",
+      "seite": "/kaputt.html",
+      "kriterium": "2.4.7",
+      "titel": "schwach"
+    },
+    {
+      "beschreibung": "2.4.7 Fokus im Kontrastmodus unsichtbar (nur box-shadow)",
+      "seite": "/kaputt.html",
+      "kriterium": "2.4.7",
+      "titel": "Kontrastmodus"
+    },
+    {
+      "beschreibung": "2.4.11 Fokus vom Banner verdeckt",
+      "seite": "/kaputt.html",
+      "kriterium": "2.4.11",
+      "art": "automatisch"
+    },
+    {
+      "beschreibung": "3.2.2 Auswahl löst Seitenwechsel aus",
+      "seite": "/kaputt.html",
+      "kriterium": "3.2.2"
+    },
+    {
+      "beschreibung": "3.2.6 Hilfe an anderer Stelle als auf /",
+      "seite": "/kaputt.html",
+      "kriterium": "3.2.6"
+    },
+    {
+      "beschreibung": "3.3.8 Einfügen ins Passwortfeld blockiert",
+      "seite": "/kaputt.html",
+      "kriterium": "3.3.8",
+      "art": "automatisch"
+    },
+    {
+      "beschreibung": "1.4.4 Text bei 200 % Zoom abgeschnitten",
+      "seite": "/kaputt.html",
+      "kriterium": "1.4.4"
+    },
+    {
+      "beschreibung": "2.4.4 nichtssagender Linktext „hier“",
+      "seite": "/kaputt.html",
+      "kriterium": "2.4.4",
+      "quelle": "namen-skript"
+    },
+    {
+      "beschreibung": "2.5.3 aria-label ohne sichtbaren Text (axe)",
+      "seite": "/kaputt.html",
+      "kriterium": "2.5.3",
+      "quelle": "label-content-name-mismatch"
+    },
+    {
+      "beschreibung": "2.5.8 Klickziele zu klein (axe)",
+      "seite": "/kaputt.html",
+      "kriterium": "2.5.8",
+      "quelle": "target-size"
+    },
+    {
+      "beschreibung": "PDF ohne Tags",
+      "seite": "/kaputt.html",
+      "quelle": "dokumente-skript",
+      "titel": "ohne Tags"
+    },
+    {
+      "beschreibung": "Fundort im Code für die Tastaturfalle",
+      "seite": "/kaputt.html",
+      "kriterium": "2.1.2",
+      "fundort": "demo/kaputt.html"
+    },
+    {
+      "beschreibung": "2.2.2 CSS-Laufband läuft trotz „weniger Bewegung“",
+      "seite": "/kaputt.html",
+      "kriterium": "2.2.2",
+      "art": "kandidat",
+      "titel": "Bewegung läuft trotz",
+      "element": "#laufband"
+    },
+    {
+      "beschreibung": "2.2.2 Ticker per Skript läuft trotz „weniger Bewegung“",
+      "seite": "/kaputt.html",
+      "kriterium": "2.2.2",
+      "art": "kandidat",
+      "titel": "Bewegung läuft trotz",
+      "element": "#ticker"
+    },
+    {
+      "beschreibung": "2.2.2 Video startet von selbst",
+      "seite": "/kaputt.html",
+      "kriterium": "2.2.2",
+      "art": "kandidat",
+      "titel": "Bewegung läuft trotz",
+      "element": "#film-stumm"
+    },
+    {
+      "beschreibung": "1.2.2 Video ohne Untertitelspur (axe)",
+      "seite": "/kaputt.html",
+      "kriterium": "1.2.2",
+      "art": "kandidat",
+      "quelle": "video-caption",
+      "element": "#film-stumm"
+    },
+    {
+      "beschreibung": "1.2.2 Untertitelspur lädt nicht",
+      "seite": "/kaputt.html",
+      "kriterium": "1.2.2",
+      "art": "kandidat",
+      "quelle": "medien-skript",
+      "element": "#film-spur"
+    },
+    {
+      "beschreibung": "1.3.5 unbekannter autocomplete-Wert (axe)",
+      "seite": "/kaputt.html",
+      "kriterium": "1.3.5",
+      "art": "automatisch",
+      "quelle": "autocomplete-valid",
+      "element": "#ac-falsch"
+    },
+    {
+      "beschreibung": "1.3.5 autocomplete passt nicht zum Feldtyp",
+      "seite": "/kaputt.html",
+      "kriterium": "1.3.5",
+      "art": "kandidat",
+      "quelle": "formular-skript",
+      "element": "#ac-typ"
+    },
+    {
+      "beschreibung": "1.3.5 autocomplete=\"none\"",
+      "seite": "/kaputt.html",
+      "kriterium": "1.3.5",
+      "art": "kandidat",
+      "quelle": "formular-skript",
+      "element": "#ac-none"
+    },
+    {
+      "beschreibung": "1.1.1 svg ohne Namen",
+      "seite": "/kaputt.html",
+      "kriterium": "1.1.1",
+      "art": "kandidat",
+      "quelle": "namen-skript",
+      "element": "#grafik"
+    },
+    {
+      "beschreibung": "Hinweis: Text läuft über",
+      "seite": "/kaputt.html",
+      "art": "hinweis",
+      "titel": "läuft über",
+      "element": "#ueberlauf"
+    },
+    {
+      "beschreibung": "Hinweis: Text abgeschnitten",
+      "seite": "/kaputt.html",
+      "art": "hinweis",
+      "titel": "abgeschnitten",
+      "element": "#abgeschnitten"
+    },
+    {
+      "beschreibung": "Hinweis: Schrift zu klein",
+      "seite": "/kaputt.html",
+      "art": "hinweis",
+      "titel": "zu klein",
+      "element": "#winzig"
+    },
+    {
+      "beschreibung": "Hinweis: Layout springt beim Überfahren",
+      "seite": "/kaputt.html",
+      "art": "hinweis",
+      "titel": "springt",
+      "element": "#springt"
+    }
+  ],
+  "unerwartet": [
+    {
+      "beschreibung": "2.2.2 Animation, die bei „weniger Bewegung“ stoppt",
+      "seite": "/kaputt.html",
+      "kriterium": "2.2.2",
+      "element": "#puls"
+    },
+    {
+      "beschreibung": "1.2.2 Video mit funktionierender Untertitelspur",
+      "seite": "/kaputt.html",
+      "kriterium": "1.2.2",
+      "element": "#film-gut"
+    },
+    {
+      "beschreibung": "1.1.1 Schmuckgrafik mit aria-hidden",
+      "seite": "/kaputt.html",
+      "kriterium": "1.1.1",
+      "element": "#grafik-schmuck"
+    },
+    {
+      "beschreibung": "Hinweis: gewolltes Kürzen mit Auslassungspunkten",
+      "seite": "/kaputt.html",
+      "art": "hinweis",
+      "element": "#gekuerzt"
+    },
+    {
+      "beschreibung": "Hinweis: Anheben per transform verschiebt nichts",
+      "seite": "/kaputt.html",
+      "art": "hinweis",
+      "element": "#hebt"
+    }
+  ],
+  "storys": [
+    {
+      "beschreibung": "Fokus-Befunde (normal + Kontrastmodus) in einer Story",
+      "titel": "Einheitlichen Fokusindikator einführen",
+      "epic": "A11Y-E-TASTATUR"
+    },
+    {
+      "beschreibung": "Textkontrast hell und dunkel in einer Story",
+      "titel": "Textfarben auf mindestens 4,5:1 Kontrast anheben",
+      "epic": "A11Y-E-FARBE"
+    },
+    {
+      "beschreibung": "Verdeckter Fokus hängt vom Fokusindikator ab",
+      "titel": "Fokussierte Elemente nicht verdecken",
+      "abhaengig": "Einheitlichen Fokusindikator einführen"
+    },
+    {
+      "beschreibung": "Labels gehören zum Epic Formulare",
+      "titel": "Formularfelder beschriften",
+      "epic": "A11Y-E-FORMULARE"
+    },
+    {
+      "beschreibung": "PDF-Verdachtsfälle als Klärungs-Story im Epic Dokumente",
+      "titel": "Verdachtsfälle zu „Barrierefreie Dokumente“ bewerten",
+      "epic": "A11Y-E-DOKUMENTE"
+    },
+    {
+      "beschreibung": "Offene Verdachtsfälle als Klärungs-Story",
+      "titel": "Verdachtsfälle zu „Bedienung per Tastatur“ bewerten"
+    },
+    {
+      "beschreibung": "Bewegung und Untertitel als Klärungs-Story im neuen Epic",
+      "titel": "Verdachtsfälle zu „Bewegung und Medien“ bewerten",
+      "epic": "A11Y-E-MEDIEN"
+    }
   ]
 }

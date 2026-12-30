@@ -4,6 +4,18 @@ What reaches the users with a new version. All plugins of the package carry the 
 patch for bug fixes, minor for new things, major when existing projects have to be adapted
 (details: [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
+## 2.4.0
+
+### New
+
+- **Backlog Check** has two more rules: BC-19 (note) when the criteria only describe the good case, with no
+  error, empty input or limit, and BC-20 (warning) for an open question in a description or criterion. A run with
+  `--fail-on warning` can therefore report stories that passed before; switch a rule off in the configuration.
+- **Accessibility supertest** also checks link texts, movement, subtitles, PDFs and text at 200 % zoom. It closes
+  cookie banners, can sign in with a script of the project, turns findings into stories with acceptance criteria
+  (files only) and re-checks a single story with `npm run retest`. A supertest that is already set up in a
+  project stays as it is; whoever wants the new state copies `source/` again and keeps the own pages and baseline.
+
 ## 2.3.0
 
 ### New

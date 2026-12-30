@@ -12,3 +12,12 @@ paths = [
   '''^plugins/backlog-check/quelle/src/backlog_check/fix\.py$''',
   '''^plugins/backlog-check/quelle/src/backlog_check/rules/bc08_dependency_order\.py$''',
 ]
+
+[[allowlists]]
+description = "Accessibility: fixed name of a cache entry in the CI template (`key:` of actions/cache/restore, line 103), no credential. Checked on 2026-12-30; the Accessibility repository lists the same place in its .gitleaksignore."
+condition = "AND"
+targetRules = ["generic-api-key"]
+commits = ["9196bd218dbfcc0db4bcd39bed842f8a3f835372"]
+paths = [
+  '''^plugins/accessibility/source/\.github/workflows/barrierefreiheit\.yml$''',
+]

@@ -2,6 +2,7 @@
   "name": "a11y-supertest",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "description": "Barrierefreiheits-Supertest: WCAG 2.2 AA / EN 301 549 für Quellcode und Live-Websites",
   "type": "module",
   "engines": {
@@ -11,8 +12,11 @@
     "test": "playwright test",
     "test:desktop": "playwright test --project=desktop",
     "report": "node scripts/report.ts",
-    "supertest": "playwright test; node scripts/report.ts",
-    "selbsttest": "A11Y_PAGES=/kaputt.html,/ A11Y_PRUEFUNGEN=axe,formulare,kontrast,tastatur,hover,eingabe,layout,darstellung playwright test; node scripts/report.ts && node scripts/selbsttest-pruefen.ts",
+    "stories": "node scripts/stories.ts",
+    "supertest": "playwright test; node scripts/report.ts && node scripts/stories.ts",
+    "selbsttest": "A11Y_PAGES=/kaputt.html,/ A11Y_PRUEFUNGEN=axe,formulare,kontrast,tastatur,hover,eingabe,layout,darstellung,namen,bewegung,medien,gestaltung,dokumente playwright test; node scripts/report.ts && node scripts/stories.ts && node scripts/selbsttest-pruefen.ts",
+    "retest": "node scripts/retest.ts",
+    "erklaerung": "node scripts/erklaerung.ts",
     "snapshots:update": "A11Y_PRUEFUNGEN=snapshot playwright test --project=desktop --update-snapshots",
     "baseline": "node scripts/baseline.ts",
     "sitemap": "node scripts/sitemap.ts",
@@ -20,8 +24,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
-    "@playwright/test": "^1.50.0",
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }

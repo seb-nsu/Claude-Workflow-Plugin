@@ -162,7 +162,7 @@ Website. Die Rollen mit Web-Recherche (`business-strategist`, `data-privacy-offi
 Zwei eigene Prüfwerkzeuge liegen als Kopie im Paket und werden von den Team-Skills aufgerufen:
 
 - [Backlog-Check](plugins/backlog-check/README.md) prüft das Backlog gegen die Regeln BC-01 bis
-  BC-18 (fehlende oder nicht prüfbare Kriterien, zu große Stories, Zyklen, Dubletten).
+  BC-20 (fehlende oder nicht prüfbare Kriterien, zu große Stories, Zyklen, Dubletten).
   `team-backlog` lässt es vor dem `reality-checker` laufen, `team-acceptance` legt die Ausgabe als
   Beleg ab. Braucht Python 3.11; das Format von `docs/backlog.csv` wird erkannt.
 - Der [Barrierefreiheits-Supertest](plugins/accessibility/README.md) prüft nach WCAG 2.2 AA und

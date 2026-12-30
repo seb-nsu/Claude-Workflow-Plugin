@@ -1091,5 +1091,30 @@
   "old": "ausdrücklicher Zustimmung gebaut.",
   "new": "wenn der Mensch ihnen in Codex vertraut (`/hooks`); Codex fragt erneut, sobald sich ein Hook ändert.",
   "reason": "Codex and Cursor compatibility: hooks now run in Codex through hooks/adapter.mjs once the human trusts them"
+ },
+ {
+  "old": "Abschnitt **„Zur manuellen Prüfung (Kandidaten)“** im Bericht: je Kandidat entscheiden – echter Befund (mit Schweregrad) oder kein Problem (kurz begründen).",
+  "new": "Abschnitt **„Zur manuellen Prüfung (Kandidaten)“** im Bericht: je Kandidat entscheiden – echter Befund (mit Schweregrad) oder kein Problem (kurz begründen). Urteile in `a11y-bewertung.json` eintragen, nur nach Bestätigung durch den Menschen:",
+  "reason": "Accessibility 96bed6d fetched: original skill reworded (judgements, re-test, new checks)"
+ },
+ {
+  "old": "Abschnitt **„Bleibt manuell“**: im Browser prüfen, soweit möglich.",
+  "new": "Abschnitt **„Bleibt manuell“**: im Browser prüfen, soweit möglich. Der Abschnitt **„Gestaltungshinweise“** enthält keine WCAG-Befunde: weitergeben, aber nicht als Barriere bewerten.",
+  "reason": "Accessibility 96bed6d fetched: original skill reworded (judgements, re-test, new checks)"
+ },
+ {
+  "old": "Für jeden Befund einen konkreten Code-Vorschlag. Nach dem Fix nur die betroffenen Kriterien erneut prüfen und *Re-Test* auf „bestanden (Datum)“ setzen.",
+  "new": "Für jeden Befund einen konkreten Code-Vorschlag. Nach dem Fix `npm run retest -- <Story-ID>`: prüft nur die Seiten und Prüfungen der Story und setzt den Re-Test in `reports/stories.json` auf bestanden (Datum) oder nennt die offenen Befunde.",
+  "reason": "Accessibility 96bed6d fetched: original skill reworded (judgements, re-test, new checks)"
+ },
+ {
+  "old": "description: Checks a backlog (CSV or JSON, also exports from Jira and Azure DevOps) against fixed rules BC-01 to BC-18 and names per finding rule, story and text passage. Use for \"check the backlog\", \"are the stories ready\", \"check acceptance criteria\", \"Definition of Ready\".",
+  "new": "description: Checks a backlog (CSV or JSON, also exports from Jira and Azure DevOps) against fixed rules BC-01 to BC-20 and names per finding rule, story and text passage. Use for \"check the backlog\", \"are the stories ready\", \"check acceptance criteria\", \"Definition of Ready\".",
+  "reason": "Backlog-Check c332dd2 fetched: rules now up to BC-20"
+ },
+ {
+  "old": "BC-18 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).",
+  "new": "BC-20 (missing or uncheckable criteria, stories that are too large, cycles, duplicates).",
+  "reason": "Backlog-Check c332dd2 fetched: rules now up to BC-20"
  }
 ]

@@ -15,7 +15,7 @@
   ],
   "homepage": "https://github.com/seb-nsu/Claude-Workflow-Plugin",
   "license": "MIT",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "extensions": {
     "com.openai": {
       "hooks": "./hooks/codex-hooks.json",
